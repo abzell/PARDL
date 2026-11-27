@@ -1,0 +1,7 @@
+TextCAD format specification
+Copyright 2026 The TextCAD authors
+
+This product is licensed under the Apache License, Version 2.0.
+
+The conformance corpus's reference models (corpus/*/reference.py) are written for build123d
+(Apache-2.0), which is not included here.
