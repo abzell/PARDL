@@ -1,7 +1,6 @@
 tcad 0.2
 
 part label "Label" {
-
   sketch s on plane.XY {
     rect r corner=(0 mm, 0 mm) w=30 mm h=10 mm
   }

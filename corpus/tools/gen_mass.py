@@ -40,11 +40,11 @@ PA6 = ("PA6", 1.14)
 def box_text(name, title, w, d, h, material=None, meta="", extra=""):
     mat = f"  material \"{material[0]}\" density={material[1]:g} g/cm^3\n" if material else ""
     meta = f"  meta {meta}\n" if meta else ""
+    head = mat + meta + "\n" if mat or meta else ""   # no blank line straight after the brace
     return f"""tcad 0.2
 
 part {name} "{title}" {{
-{mat}{meta}
-  sketch s on plane.XY {{
+{head}  sketch s on plane.XY {{
     rect r corner=(0 mm, 0 mm) w={w:g} mm h={d:g} mm
   }}
   extrude body from s.r distance={h:g} mm
