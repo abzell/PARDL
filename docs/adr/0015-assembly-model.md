@@ -19,7 +19,7 @@ raw faces and edges of parts and pick "the closest" solution; both break those g
 2. **Connectors owned by the part** (named frames, plus explicitly published faces and edges for the
    mates that need surfaces). One extra declaration per mating location; assemblies depend only on a
    part's public interface; frames are stored in the manifest so solving needs no kernel.
-3. **Hashes in the assembly text** (`part("rod.tcad", hash="sha256:...")`) versus **a lock file**
+3. **Hashes in the assembly text** (`part("rod.pdlprt", hash="sha256:...")`) versus **a lock file**
    (`bundle.lock`). Inline hashes make every part edit a diff in every assembly that uses it; a lock file
    keeps that churn in one generated file, like `Cargo.lock`.
 4. **Solution choice**: "closest to the current pose" (as interactive CAD does) versus explicit
