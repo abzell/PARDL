@@ -129,6 +129,15 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
   whose frames are listed for every swept parameter set (#28).
 
 ### Fixed
+- Topology counts no longer follow one modeller's storage (#119, ADR 0025). The primitives' expected
+  `faces`, `edges` and `vertices` were the counts of a kernel that cuts periodic surfaces at a seam
+  and stores poles as degenerate edges, so other conforming tools failed them. `corpus/README.md`
+  § Topology now defines the counts: faces are connected pieces of one surface, edges maximal curves
+  between two different faces (no seams, no degenerate edges), vertices the end points of edges that
+  are not closed curves. New counts: `prim_cylinder` 3/2/0, `prim_cone` 2/1/0, `prim_sphere` 1/0/0,
+  `prim_torus` 1/0/0, `prim_tube` 4/4/0 (faces/edges/vertices); the block, wedge and hexagonal prism
+  are unchanged. The reference models count by the same rule and `compare_reference.py` now compares
+  every count, not only `solids`.
 - Nine assembly cases of #38 and #39 were not in canonical form (spec/canonical-form.md): the flag
   `flexible` came before `at=`, and some `config` blocks spanned several lines. Their generator now
   writes them canonically; their expected results are unchanged.

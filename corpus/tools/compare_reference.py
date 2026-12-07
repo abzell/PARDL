@@ -4,7 +4,8 @@
 For every corpus/<name>/reference.py: run it, and compare the printed properties with
 expected.json at determinism tier T2 (requirements 8.2): volume and area to 1e-6 relative,
 center of mass and bounding box to 1e-5 mm (10 x the default modeling tolerance of 1e-6 mm);
-connector frames: origins to 1e-5 mm, axis components to 1e-9; published entities likewise.
+connector frames: origins to 1e-5 mm, axis components to 1e-9; published entities likewise;
+topology: every count in expected.json exactly, counted by the rule of corpus/README.md § Topology.
 
 Usage: python3 corpus/tools/compare_reference.py [corpus_dir]
 Needs `pip install build123d`. Run in CI only; build123d is never part of the product.
@@ -105,8 +106,10 @@ def main():
             for e, h in zip(ents, g):
                 if not same_entity(e, h):
                     problems.append(f"published {key}: build123d {h} vs expected {e}")
-        if exp.get("topology") and got["topology"]["solids"] != exp["topology"]["solids"]:
-            problems.append(f"solids: build123d {got['topology']['solids']} vs {exp['topology']['solids']}")
+        for key, want in exp.get("topology", {}).items():
+            have = got.get("topology", {}).get(key)
+            if have != want:
+                problems.append(f"topology {key}: build123d {have} vs expected {want}")
         checked += 1
         if problems:
             failures += 1

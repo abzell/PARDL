@@ -43,9 +43,28 @@ never edited by hand.
 | --- | --- |
 | `volume_mm3`, `bbox_min_mm`, `bbox_max_mm` | Closed-form values. |
 | `area_mm2`, `center_of_mass_mm` | Closed-form for the primitives; for parts with fillets and tapers taken from the build123d model (listed under `baseline`). |
-| `topology` | Counts that must match exactly (any of `solids`, `faces`, `edges`, `vertices`). |
+| `topology` | Counts that must match exactly (any of `solids`, `faces`, `edges`, `vertices`), by the rule in § Topology below. |
 | `sweeps` | `[{ "set": { "param": "value" }, "volume_mm3", "bbox_min_mm", "bbox_max_mm" }]`: for every parameter set the part must build, keep the same persistent names, and match. |
 | `builds` | Like `sweeps`, for parameter sets where the topology changes (so the names may differ): the part must build, resolve every reference and match. |
+
+### Topology
+
+Topology counts describe the shape, not how a modeller stores it. A tool counts:
+
+- **solids**: the connected solid bodies.
+- **faces**: the connected pieces of one surface. Faces that share an edge and lie on the same
+  surface are one face, however a kernel stores them: a kernel that cuts a cylinder's side into two
+  half-faces still has one face. This is the rule `spec/naming.md` uses for names.
+- **edges**: the maximal curves along which two different faces meet. A seam (an edge with the same
+  face on both sides, where a kernel closes a periodic surface) and a degenerate edge (a point, such as
+  the pole of a sphere or the apex of a cone) are not edges. Two pieces of one curve that meet between
+  the same two faces are one edge, so a full circle is one edge however many arcs a kernel stores.
+- **vertices**: the end points of edges that are not closed curves. A full circle has no vertex; a
+  pole or an apex where no edge ends is not a vertex.
+
+So a cylinder has 3 faces, 2 edges and 0 vertices, a sphere 1 face, 0 edges and 0 vertices, a block
+6, 12 and 8. The build123d reference models count by the same rule (`corpus/tools/gen_primitives.py`),
+so the cross-check compares counts, not storage.
 
 ## Connectors and published geometry
 
