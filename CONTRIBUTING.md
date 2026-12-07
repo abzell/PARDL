@@ -1,5 +1,8 @@
 # Contributing
 
+The working method for a format change (draft, conformance cases, promotion, merge) is in
+[`DEVELOPMENT.md`](DEVELOPMENT.md).
+
 - The specification, examples and corpus are licensed under Apache-2.0. Contributions are accepted
   under the same license.
 - Sign off every commit (`git commit -s`) to certify the
