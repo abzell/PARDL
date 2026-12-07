@@ -493,7 +493,9 @@ GEAR_FREE = f"""pardl 0.2
 assembly asm_gear_free "A free gear pair" {{
   instance plate = part("../parts/plate.pdlprt")
   instance a = part("../parts/gear.pdlprt") at=(0 mm, 0 mm, 5 mm) rotate=[(+Z, 10 deg)]
-  instance b = part("../parts/gear.pdlprt") at=(60 mm, 0 mm, 5 mm) rotate=[(+Z, -5 deg)] {{ r = 40 mm }}
+  instance b = part("../parts/gear.pdlprt") at=(60 mm, 0 mm, 5 mm) rotate=[(+Z, -5 deg)] {{
+    r = 40 mm
+  }}
 
   ground plate
 

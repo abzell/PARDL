@@ -140,6 +140,9 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   `docs/PARDL-Requirements.md`. Earlier entries in this file use the new name and extensions too.
 
 ### Fixed
+- After the rename, `asm_gear_free` was not in canonical form: the longer extension took one
+  instance line past 100 columns, so its override block now stands on its own lines. `.gitattributes`
+  keeps `.pdlasm` and `.pdldrw` files at LF line endings, like `.pdlprt`.
 - Topology counts no longer follow one modeller's storage (#119, ADR 0025). The primitives' expected
   `faces`, `edges` and `vertices` were the counts of a kernel that cuts periodic surfaces at a seam
   and stores poles as degenerate edges, so other conforming tools failed them. `corpus/README.md`

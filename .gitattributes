@@ -1,5 +1,7 @@
 * text=auto
 *.pdlprt text eol=lf
+*.pdlasm text eol=lf
+*.pdldrw text eol=lf
 *.pdlz binary
 *.md text eol=lf
 *.ebnf text eol=lf
