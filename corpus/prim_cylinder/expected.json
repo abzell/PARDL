@@ -20,7 +20,7 @@
   "topology": {
     "solids": 1,
     "faces": 3,
-    "edges": 3,
-    "vertices": 2
+    "edges": 2,
+    "vertices": 0
   }
 }
