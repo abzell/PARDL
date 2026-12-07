@@ -1,0 +1,8 @@
+pardl 0.2
+
+assembly pair "Pair of blocks" {
+  instance a = part("../parts/block.pdlprt")
+  instance b = part("../parts/block.pdlprt") at=(0 mm, 30 mm, 0 mm) rotate=[(+X, 90 deg)]
+
+  ground a
+}

@@ -1,5 +1,5 @@
 format = "0.1"
 name = "nam_bracket"
-entry = "parts/nam_bracket.tcad"
+entry = "parts/nam_bracket.pdlprt"
 units = "mm"
 license = "Apache-2.0"

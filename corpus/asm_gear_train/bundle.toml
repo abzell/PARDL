@@ -1,5 +1,5 @@
 format = "0.1"
 name = "asm_gear_train"
-entry = "assemblies/asm_gear_train.tcad"
+entry = "assemblies/asm_gear_train.pdlasm"
 units = "mm"
 license = "Apache-2.0"

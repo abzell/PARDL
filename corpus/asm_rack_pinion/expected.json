@@ -6,7 +6,7 @@
   "dof": 0,
   "instances": {
     "frame": {
-      "file": "parts/frame.tcad",
+      "file": "parts/frame.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,
@@ -30,7 +30,7 @@
       ]
     },
     "pinion": {
-      "file": "parts/gear.tcad",
+      "file": "parts/gear.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,
@@ -54,7 +54,7 @@
       ]
     },
     "rack": {
-      "file": "parts/rack.tcad",
+      "file": "parts/rack.pdlprt",
       "config": null,
       "origin_mm": [
         -68.58407346410206,
@@ -78,7 +78,7 @@
       ]
     },
     "dial": {
-      "file": "parts/gear.tcad",
+      "file": "parts/gear.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,
@@ -123,7 +123,7 @@
     "start": {
       "instances": {
         "frame": {
-          "file": "parts/frame.tcad",
+          "file": "parts/frame.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -147,7 +147,7 @@
           ]
         },
         "pinion": {
-          "file": "parts/gear.tcad",
+          "file": "parts/gear.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -171,7 +171,7 @@
           ]
         },
         "rack": {
-          "file": "parts/rack.tcad",
+          "file": "parts/rack.pdlprt",
           "config": null,
           "origin_mm": [
             -68.58407346410206,
@@ -195,7 +195,7 @@
           ]
         },
         "dial": {
-          "file": "parts/gear.tcad",
+          "file": "parts/gear.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -235,7 +235,7 @@
     "three_turns": {
       "instances": {
         "frame": {
-          "file": "parts/frame.tcad",
+          "file": "parts/frame.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -259,7 +259,7 @@
           ]
         },
         "pinion": {
-          "file": "parts/gear.tcad",
+          "file": "parts/gear.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -283,7 +283,7 @@
           ]
         },
         "rack": {
-          "file": "parts/rack.tcad",
+          "file": "parts/rack.pdlprt",
           "config": null,
           "origin_mm": [
             276.99111843077515,
@@ -307,7 +307,7 @@
           ]
         },
         "dial": {
-          "file": "parts/gear.tcad",
+          "file": "parts/gear.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -347,7 +347,7 @@
     "reverse": {
       "instances": {
         "frame": {
-          "file": "parts/frame.tcad",
+          "file": "parts/frame.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -371,7 +371,7 @@
           ]
         },
         "pinion": {
-          "file": "parts/gear.tcad",
+          "file": "parts/gear.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -395,7 +395,7 @@
           ]
         },
         "rack": {
-          "file": "parts/rack.tcad",
+          "file": "parts/rack.pdlprt",
           "config": null,
           "origin_mm": [
             -115.70796326794897,
@@ -419,7 +419,7 @@
           ]
         },
         "dial": {
-          "file": "parts/gear.tcad",
+          "file": "parts/gear.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,

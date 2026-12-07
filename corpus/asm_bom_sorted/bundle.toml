@@ -1,5 +1,5 @@
 format = "0.1"
 name = "asm_bom_sorted"
-entry = "assemblies/asm_bom_sorted.tcad"
+entry = "assemblies/asm_bom_sorted.pdlasm"
 units = "mm"
 license = "Apache-2.0"

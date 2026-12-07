@@ -1,5 +1,5 @@
 format = "0.1"
 name = "prim_wedge"
-entry = "parts/prim_wedge.tcad"
+entry = "parts/prim_wedge.pdlprt"
 units = "mm"
 license = "Apache-2.0"

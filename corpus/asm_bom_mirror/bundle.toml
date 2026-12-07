@@ -1,5 +1,5 @@
 format = "0.1"
 name = "asm_bom_mirror"
-entry = "assemblies/asm_bom_mirror.tcad"
+entry = "assemblies/asm_bom_mirror.pdlasm"
 units = "mm"
 license = "Apache-2.0"

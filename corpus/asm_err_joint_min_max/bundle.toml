@@ -1,5 +1,5 @@
 format = "0.1"
 name = "asm_err_joint_min_max"
-entry = "assemblies/asm_err_joint_min_max.tcad"
+entry = "assemblies/asm_err_joint_min_max.pdlasm"
 units = "mm"
 license = "Apache-2.0"

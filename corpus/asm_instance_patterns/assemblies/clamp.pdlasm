@@ -1,0 +1,8 @@
+pardl 0.2
+
+assembly clamp "Two slabs" {
+  instance base = part("../parts/slab.pdlprt")
+  instance jaw = part("../parts/slab.pdlprt") at=(0 mm, 0 mm, 10 mm)
+
+  ground base
+}

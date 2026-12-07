@@ -11,7 +11,7 @@
   "active": [],
   "instances": {
     "layout": {
-      "file": "skeletons/frame_layout.tcad",
+      "file": "skeletons/frame_layout.pdlprt",
       "config": "narrow",
       "origin_mm": [
         100.0,
@@ -35,7 +35,7 @@
       ]
     },
     "rail_a": {
-      "file": "parts/rail.tcad",
+      "file": "parts/rail.pdlprt",
       "config": "narrow",
       "origin_mm": [
         25.000000000000014,
@@ -59,7 +59,7 @@
       ]
     },
     "rail_b": {
-      "file": "parts/rail.tcad",
+      "file": "parts/rail.pdlprt",
       "config": "wide",
       "origin_mm": [
         175.0,
@@ -83,7 +83,7 @@
       ]
     },
     "crossbar": {
-      "file": "parts/crossbar.tcad",
+      "file": "parts/crossbar.pdlprt",
       "config": "narrow",
       "origin_mm": [
         100.0,
@@ -184,7 +184,7 @@
     "narrow": {
       "instances": {
         "layout": {
-          "file": "skeletons/frame_layout.tcad",
+          "file": "skeletons/frame_layout.pdlprt",
           "config": "narrow",
           "origin_mm": [
             100.0,
@@ -208,7 +208,7 @@
           ]
         },
         "rail_a": {
-          "file": "parts/rail.tcad",
+          "file": "parts/rail.pdlprt",
           "config": "narrow",
           "origin_mm": [
             25.000000000000014,
@@ -232,7 +232,7 @@
           ]
         },
         "rail_b": {
-          "file": "parts/rail.tcad",
+          "file": "parts/rail.pdlprt",
           "config": "wide",
           "origin_mm": [
             175.0,
@@ -256,7 +256,7 @@
           ]
         },
         "crossbar": {
-          "file": "parts/crossbar.tcad",
+          "file": "parts/crossbar.pdlprt",
           "config": "narrow",
           "origin_mm": [
             100.0,
@@ -359,7 +359,7 @@
     "wide": {
       "instances": {
         "layout": {
-          "file": "skeletons/frame_layout.tcad",
+          "file": "skeletons/frame_layout.pdlprt",
           "config": "wide",
           "origin_mm": [
             100.0,
@@ -383,7 +383,7 @@
           ]
         },
         "rail_a": {
-          "file": "parts/rail.tcad",
+          "file": "parts/rail.pdlprt",
           "config": "wide",
           "origin_mm": [
             25.000000000000014,
@@ -407,7 +407,7 @@
           ]
         },
         "rail_b": {
-          "file": "parts/rail.tcad",
+          "file": "parts/rail.pdlprt",
           "config": "wide",
           "origin_mm": [
             175.0,
@@ -431,7 +431,7 @@
           ]
         },
         "crossbar": {
-          "file": "parts/crossbar.tcad",
+          "file": "parts/crossbar.pdlprt",
           "config": "wide",
           "origin_mm": [
             100.0,

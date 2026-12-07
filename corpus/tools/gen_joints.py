@@ -300,7 +300,7 @@ def joint_args(kind, kw):
     return (" " + " ".join(out)) if out else ""
 
 
-SLAB_FILE = "parts/slab.tcad"
+SLAB_FILE = "parts/slab.pdlprt"
 
 # --- 1. asm_joint_kinds: every joint, driven and free ----------------------------------------------
 # Driven blocks (`<kind>_d`) have every coordinate driven, so their pose is F_b · J(q) whatever the
@@ -358,7 +358,7 @@ def joint_kinds():
     case = "asm_joint_kinds"
     a = JAsm()
     a.add("base", SLAB_FRAMES, placement(), grounded=True)
-    lines, mates, poses = ["  instance base = part(\"../parts/slab.tcad\")\n"], [], {"base": placement()}
+    lines, mates, poses = ["  instance base = part(\"../parts/slab.pdlprt\")\n"], [], {"base": placement()}
     base_east = place(placement(), SLAB_FRAMES["east"])
     base_top = place(placement(), SLAB_FRAMES["top"])
     for k, (kind, q, opposed) in enumerate(DRIVEN):
@@ -373,7 +373,7 @@ def joint_kinds():
             [((0, 0, 1), 4.0)]
         a.add(n, SLAB_FRAMES, (rotation_of(steps), start_t))
         a.mate(n + "_j", kind, f"{n}.origin", "base.east", **kw)
-        lines.append(f"  instance {n} = part(\"../parts/slab.tcad\") at={at_text(start_t)}"
+        lines.append(f"  instance {n} = part(\"../parts/slab.pdlprt\") at={at_text(start_t)}"
                      f" rotate={rotate_text(steps)}\n")
         mates.append(f"  mate {n}_j {kind}({n}.origin, base.east){joint_args(kind, kw)}\n")
         poses[n] = pose
@@ -387,7 +387,7 @@ def joint_kinds():
             sys.exit(f"{case}: start rotations of {n} do not give its frame")
         a.add(n, SLAB_FRAMES, pose)
         a.mate(n + "_j", kind, f"{n}.origin", "base.top", **kw)
-        lines.append(f"  instance {n} = part(\"../parts/slab.tcad\") at={at_text(pose[1])}"
+        lines.append(f"  instance {n} = part(\"../parts/slab.pdlprt\") at={at_text(pose[1])}"
                      f" rotate={rotate_text(steps)}\n")
         mates.append(f"  mate {n}_j {kind}({n}.origin, base.top){joint_args(kind, kw)}\n")
         poses[n] = pose
@@ -404,7 +404,7 @@ def joint_kinds():
     dof, per = a.freedom(poses)
     if a.redundant(poses):
         sys.exit(f"{case}: redundant {a.redundant(poses)}")
-    src = ("tcad 0.2\n\nassembly asm_joint_kinds \"Every joint, driven and free\" {\n" + "".join(lines)
+    src = ("pardl 0.2\n\nassembly asm_joint_kinds \"Every joint, driven and free\" {\n" + "".join(lines)
            + "\n  ground base\n\n" + "".join(mates) + "}\n")
     expected = {
         "note": "One block per joint kind with every coordinate driven (`*_d`, on the base's east face, "
@@ -421,7 +421,7 @@ def joint_kinds():
         "instances": instances_json(a, poses, {n: SLAB_FILE for n in a.inst}),
         "joints": joints,
     }
-    bundle(case, {SLAB_FILE: SLAB, f"assemblies/{case}.tcad": src}, f"assemblies/{case}.tcad", expected)
+    bundle(case, {SLAB_FILE: SLAB, f"assemblies/{case}.pdlasm": src}, f"assemblies/{case}.pdlasm", expected)
 
 
 def rot_vector(r):
@@ -439,7 +439,7 @@ def rot_vector(r):
 
 # --- 2. asm_cylinder_basic: slider and revolute, a drive, poses and a sweep ---------------------------
 
-BARREL = """tcad 0.2
+BARREL = """pardl 0.2
 
 part barrel "Barrel" {
   sketch s on plane.XY {
@@ -450,7 +450,7 @@ part barrel "Barrel" {
   connector bore origin=(0 mm, 0 mm, 0 mm) z=+Z
 }
 """
-ROD = """tcad 0.2
+ROD = """pardl 0.2
 
 part rod "Rod" {
   sketch s on plane.XY {
@@ -462,7 +462,7 @@ part rod "Rod" {
   connector tip origin=body.cap_end z=body.cap_end
 }
 """
-EYE = """tcad 0.2
+EYE = """pardl 0.2
 
 part eye "Rod eye" {
   sketch s on plane.XY {
@@ -478,16 +478,16 @@ BARREL_FRAMES = {"origin": ORIGIN_Z, "bore": ORIGIN_Z}
 ROD_FRAMES = {"origin": ORIGIN_Z, "foot": ORIGIN_Z, "tip": frame([0, 0, 250], [0, 0, 1])}
 EYE_FRAMES = {"origin": ORIGIN_Z, "thread": ORIGIN_Z}
 
-CYLINDER = """tcad 0.2
+CYLINDER = """pardl 0.2
 
 assembly asm_cylinder_basic "Barrel, rod and eye" {
   param stroke = 300 mm
   param extension = 120 mm doc "Rod extension, the driving value"
   param eye_turn = 90 deg
 
-  instance barrel = part("../parts/barrel.tcad")
-  instance rod = part("../parts/rod.tcad") at=(2 mm, -1 mm, 100 mm) rotate=[(+Z, 10 deg)]
-  instance eye = part("../parts/eye.tcad") at=(0 mm, 3 mm, 380 mm) rotate=[(+Z, 80 deg)]
+  instance barrel = part("../parts/barrel.pdlprt")
+  instance rod = part("../parts/rod.pdlprt") at=(2 mm, -1 mm, 100 mm) rotate=[(+Z, 10 deg)]
+  instance eye = part("../parts/eye.pdlprt") at=(0 mm, 3 mm, 380 mm) rotate=[(+Z, 80 deg)]
 
   ground barrel
 
@@ -523,7 +523,7 @@ def cylinder_assembly(extension, eye_turn, stroke=300.0):
 
 def cylinder_basic():
     case = "asm_cylinder_basic"
-    files = {"barrel": "parts/barrel.tcad", "rod": "parts/rod.tcad", "eye": "parts/eye.tcad"}
+    files = {"barrel": "parts/barrel.pdlprt", "rod": "parts/rod.pdlprt", "eye": "parts/eye.pdlprt"}
 
     def result(ext, turn, stroke=300.0):
         a, poses = cylinder_assembly(ext, turn, stroke)
@@ -551,8 +551,8 @@ def cylinder_basic():
         "configs": configs,
         "sweep": sweep,
     }
-    bundle(case, {"parts/barrel.tcad": BARREL, "parts/rod.tcad": ROD, "parts/eye.tcad": EYE,
-                  f"assemblies/{case}.tcad": CYLINDER}, f"assemblies/{case}.tcad", expected)
+    bundle(case, {"parts/barrel.pdlprt": BARREL, "parts/rod.pdlprt": ROD, "parts/eye.pdlprt": EYE,
+                  f"assemblies/{case}.pdlasm": CYLINDER}, f"assemblies/{case}.pdlasm", expected)
 
 
 # --- 3. asm_four_bar: a planar crank-rocker through a full turn of its crank ------------------------
@@ -562,7 +562,7 @@ def cylinder_basic():
 
 GROUND, CRANK, COUPLER, ROCKER = 100.0, 40.0, 120.0, 80.0
 
-LINK = """tcad 0.2
+LINK = """pardl 0.2
 
 part link "Link" {
   param len = 100 mm
@@ -607,19 +607,19 @@ def four_bar_poses(theta2):
             "rocker": (rot((0, 0, 1), math.degrees(t4)), np.array([GROUND, 0, 0]))}
 
 
-FOUR_BAR = f"""tcad 0.2
+FOUR_BAR = f"""pardl 0.2
 
 assembly asm_four_bar "Four-bar linkage" {{
   param crank_angle = 0 deg
 
-  instance frame = part("../parts/link.tcad") {{ len = {fmt(GROUND)} mm }}
-  instance crank = part("../parts/link.tcad") at=(0 mm, 0 mm, 0 mm) rotate=[(+Z, 5 deg)] {{
+  instance frame = part("../parts/link.pdlprt") {{ len = {fmt(GROUND)} mm }}
+  instance crank = part("../parts/link.pdlprt") at=(0 mm, 0 mm, 0 mm) rotate=[(+Z, 5 deg)] {{
     len = {fmt(CRANK)} mm
   }}
-  instance coupler = part("../parts/link.tcad") at=(42 mm, 3 mm, 0 mm) rotate=[(+Z, 60 deg)] {{
+  instance coupler = part("../parts/link.pdlprt") at=(42 mm, 3 mm, 0 mm) rotate=[(+Z, 60 deg)] {{
     len = {fmt(COUPLER)} mm
   }}
-  instance rocker = part("../parts/link.tcad") at=(100 mm, 0 mm, 0 mm) rotate=[(+Z, 95 deg)] {{
+  instance rocker = part("../parts/link.pdlprt") at=(100 mm, 0 mm, 0 mm) rotate=[(+Z, 95 deg)] {{
     len = {fmt(ROCKER)} mm
   }}
 
@@ -656,7 +656,7 @@ def four_bar_assembly(theta2):
 
 def four_bar():
     case = "asm_four_bar"
-    files = {n: "parts/link.tcad" for n in ("frame", "crank", "coupler", "rocker")}
+    files = {n: "parts/link.pdlprt" for n in ("frame", "crank", "coupler", "rocker")}
 
     def result(theta2):
         a, poses = four_bar_assembly(theta2)
@@ -684,20 +684,20 @@ def four_bar():
         "configs": {"start": base, "quarter": result(90.0)},
         "sweep": sweep,
     }
-    bundle(case, {"parts/link.tcad": LINK, f"assemblies/{case}.tcad": FOUR_BAR}, f"assemblies/{case}.tcad",
+    bundle(case, {"parts/link.pdlprt": LINK, f"assemblies/{case}.pdlasm": FOUR_BAR}, f"assemblies/{case}.pdlasm",
            expected)
 
 
 # --- 4. asm_joint_limit: free joints that start beyond a limit ---------------------------------------
 
-LIMIT = """tcad 0.2
+LIMIT = """pardl 0.2
 
 assembly asm_joint_limit "Joints that start beyond their limits" {
-  instance base = part("../parts/slab.tcad")
-  instance hinge = part("../parts/slab.tcad") at=(0 mm, 0 mm, 10 mm) rotate=[(+Z, 80 deg)]
-  instance slide = part("../parts/slab.tcad") at=(20 mm, 0 mm, 5 mm) rotate=[(+Y, 90 deg), (+X, 90 deg)]
-  instance turn = part("../parts/slab.tcad") at=(0 mm, 0 mm, 10 mm) rotate=[(+Z, -170 deg)]
-  instance inner = part("../parts/slab.tcad") at=(0 mm, 0 mm, 10 mm) rotate=[(+Z, 20 deg)]
+  instance base = part("../parts/slab.pdlprt")
+  instance hinge = part("../parts/slab.pdlprt") at=(0 mm, 0 mm, 10 mm) rotate=[(+Z, 80 deg)]
+  instance slide = part("../parts/slab.pdlprt") at=(20 mm, 0 mm, 5 mm) rotate=[(+Y, 90 deg), (+X, 90 deg)]
+  instance turn = part("../parts/slab.pdlprt") at=(0 mm, 0 mm, 10 mm) rotate=[(+Z, -170 deg)]
+  instance inner = part("../parts/slab.pdlprt") at=(0 mm, 0 mm, 10 mm) rotate=[(+Z, 20 deg)]
 
   ground base
 
@@ -765,16 +765,16 @@ def joint_limit():
         "joints": joints,
         "active": a.active(poses),
     }
-    bundle(case, {SLAB_FILE: SLAB, f"assemblies/{case}.tcad": LIMIT}, f"assemblies/{case}.tcad", expected)
+    bundle(case, {SLAB_FILE: SLAB, f"assemblies/{case}.pdlasm": LIMIT}, f"assemblies/{case}.pdlasm", expected)
 
 
 # --- 5. diagnostics ---------------------------------------------------------------------------------
 
 
 def slab_pair(name, body):
-    return (f"tcad 0.2\n\nassembly {name} \"Invalid\" {{\n"
-            "  instance base = part(\"../parts/slab.tcad\")\n"
-            "  instance a = part(\"../parts/slab.tcad\") at=(0 mm, 0 mm, 10 mm)\n\n  ground base\n\n"
+    return (f"pardl 0.2\n\nassembly {name} \"Invalid\" {{\n"
+            "  instance base = part(\"../parts/slab.pdlprt\")\n"
+            "  instance a = part(\"../parts/slab.pdlprt\") at=(0 mm, 0 mm, 10 mm)\n\n  ground base\n\n"
             + body + "}\n")
 
 
@@ -820,8 +820,8 @@ def diagnostics():
         expected = {"codes": codes, "fails": True, "note": note}
         if name == "asm_err_joint_limit_conflict":
             expected["conflict"] = ["slide", "gap"]
-        bundle(name, {SLAB_FILE: SLAB, f"assemblies/{name}.tcad": slab_pair(name, body)},
-               f"assemblies/{name}.tcad", expected)
+        bundle(name, {SLAB_FILE: SLAB, f"assemblies/{name}.pdlasm": slab_pair(name, body)},
+               f"assemblies/{name}.pdlasm", expected)
 
 
 def main():

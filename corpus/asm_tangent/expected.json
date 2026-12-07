@@ -22,7 +22,7 @@
   },
   "instances": {
     "base": {
-      "file": "parts/base.tcad",
+      "file": "parts/base.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,
@@ -46,7 +46,7 @@
       ]
     },
     "ball": {
-      "file": "parts/ball.tcad",
+      "file": "parts/ball.pdlprt",
       "config": null,
       "origin_mm": [
         15.0,
@@ -70,7 +70,7 @@
       ]
     },
     "shaft": {
-      "file": "parts/shaft.tcad",
+      "file": "parts/shaft.pdlprt",
       "config": null,
       "origin_mm": [
         97.0,
@@ -94,7 +94,7 @@
       ]
     },
     "roller": {
-      "file": "parts/roller.tcad",
+      "file": "parts/roller.pdlprt",
       "config": null,
       "origin_mm": [
         60.0,

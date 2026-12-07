@@ -7,7 +7,7 @@
   "info": [],
   "instances": {
     "plate": {
-      "file": "parts/flange.tcad",
+      "file": "parts/flange.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,
@@ -31,7 +31,7 @@
       ]
     },
     "washer": {
-      "file": "parts/washer.tcad",
+      "file": "parts/washer.pdlprt",
       "config": null,
       "origin_mm": [
         45.0,
@@ -55,7 +55,7 @@
       ]
     },
     "bolt": {
-      "file": "parts/bolt.tcad",
+      "file": "parts/bolt.pdlprt",
       "config": null,
       "origin_mm": [
         45.0,
@@ -79,7 +79,7 @@
       ]
     },
     "block": {
-      "file": "parts/block.tcad",
+      "file": "parts/block.pdlprt",
       "config": null,
       "origin_mm": [
         200.0,
@@ -103,7 +103,7 @@
       ]
     },
     "stud": {
-      "file": "parts/pin.tcad",
+      "file": "parts/pin.pdlprt",
       "config": null,
       "origin_mm": [
         212.32050807568876,
@@ -127,7 +127,7 @@
       ]
     },
     "side_pin": {
-      "file": "parts/pin.tcad",
+      "file": "parts/pin.pdlprt",
       "config": null,
       "origin_mm": [
         225.98076211353316,
@@ -151,7 +151,7 @@
       ]
     },
     "bolts.i2.washer": {
-      "file": "parts/washer.tcad",
+      "file": "parts/washer.pdlprt",
       "config": null,
       "origin_mm": [
         22.500000000000004,
@@ -175,7 +175,7 @@
       ]
     },
     "bolts.i2.bolt": {
-      "file": "parts/bolt.tcad",
+      "file": "parts/bolt.pdlprt",
       "config": null,
       "origin_mm": [
         22.500000000000004,
@@ -199,7 +199,7 @@
       ]
     },
     "bolts.i3.washer": {
-      "file": "parts/washer.tcad",
+      "file": "parts/washer.pdlprt",
       "config": null,
       "origin_mm": [
         -22.49999999999999,
@@ -223,7 +223,7 @@
       ]
     },
     "bolts.i3.bolt": {
-      "file": "parts/bolt.tcad",
+      "file": "parts/bolt.pdlprt",
       "config": null,
       "origin_mm": [
         -22.49999999999999,
@@ -247,7 +247,7 @@
       ]
     },
     "bolts.i5.washer": {
-      "file": "parts/washer.tcad",
+      "file": "parts/washer.pdlprt",
       "config": null,
       "origin_mm": [
         -22.50000000000002,
@@ -271,7 +271,7 @@
       ]
     },
     "bolts.i5.bolt": {
-      "file": "parts/bolt.tcad",
+      "file": "parts/bolt.pdlprt",
       "config": null,
       "origin_mm": [
         -22.50000000000002,
@@ -295,7 +295,7 @@
       ]
     },
     "bolts.i6.washer": {
-      "file": "parts/washer.tcad",
+      "file": "parts/washer.pdlprt",
       "config": null,
       "origin_mm": [
         22.500000000000004,
@@ -319,7 +319,7 @@
       ]
     },
     "bolts.i6.bolt": {
-      "file": "parts/bolt.tcad",
+      "file": "parts/bolt.pdlprt",
       "config": null,
       "origin_mm": [
         22.500000000000004,
@@ -343,7 +343,7 @@
       ]
     },
     "studs.i2.stud": {
-      "file": "parts/pin.tcad",
+      "file": "parts/pin.pdlprt",
       "config": null,
       "origin_mm": [
         177.67949192431124,
@@ -367,7 +367,7 @@
       ]
     },
     "studs.i3.stud": {
-      "file": "parts/pin.tcad",
+      "file": "parts/pin.pdlprt",
       "config": null,
       "origin_mm": [
         222.32050807568876,
@@ -391,7 +391,7 @@
       ]
     },
     "studs.i4.stud": {
-      "file": "parts/pin.tcad",
+      "file": "parts/pin.pdlprt",
       "config": null,
       "origin_mm": [
         187.67949192431124,
@@ -415,7 +415,7 @@
       ]
     },
     "side_pins.i2.side_pin": {
-      "file": "parts/pin.tcad",
+      "file": "parts/pin.pdlprt",
       "config": null,
       "origin_mm": [
         174.01923788646684,

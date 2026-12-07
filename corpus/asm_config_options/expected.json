@@ -5,7 +5,7 @@
   "dof": 0,
   "instances": {
     "barrel": {
-      "file": "parts/barrel.tcad",
+      "file": "parts/barrel.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,
@@ -29,7 +29,7 @@
       ]
     },
     "rod": {
-      "file": "parts/rod.tcad",
+      "file": "parts/rod.pdlprt",
       "config": "short",
       "origin_mm": [
         0.0,
@@ -53,7 +53,7 @@
       ]
     },
     "eye": {
-      "file": "parts/eye.tcad",
+      "file": "parts/eye.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,
@@ -77,7 +77,7 @@
       ]
     },
     "guard": {
-      "file": "parts/slab.tcad",
+      "file": "parts/slab.pdlprt",
       "config": null,
       "origin_mm": [
         40.0,
@@ -115,7 +115,7 @@
     "standard": {
       "instances": {
         "barrel": {
-          "file": "parts/barrel.tcad",
+          "file": "parts/barrel.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -139,7 +139,7 @@
           ]
         },
         "rod": {
-          "file": "parts/rod.tcad",
+          "file": "parts/rod.pdlprt",
           "config": "short",
           "origin_mm": [
             0.0,
@@ -163,7 +163,7 @@
           ]
         },
         "eye": {
-          "file": "parts/eye.tcad",
+          "file": "parts/eye.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -187,7 +187,7 @@
           ]
         },
         "guard": {
-          "file": "parts/slab.tcad",
+          "file": "parts/slab.pdlprt",
           "config": null,
           "origin_mm": [
             40.0,
@@ -222,7 +222,7 @@
     "long": {
       "instances": {
         "barrel": {
-          "file": "parts/barrel.tcad",
+          "file": "parts/barrel.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -246,7 +246,7 @@
           ]
         },
         "rod": {
-          "file": "parts/rod.tcad",
+          "file": "parts/rod.pdlprt",
           "config": "long",
           "origin_mm": [
             0.0,
@@ -270,7 +270,7 @@
           ]
         },
         "eye": {
-          "file": "parts/eye.tcad",
+          "file": "parts/eye.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -294,7 +294,7 @@
           ]
         },
         "guard": {
-          "file": "parts/slab.tcad",
+          "file": "parts/slab.pdlprt",
           "config": null,
           "origin_mm": [
             40.0,
@@ -329,7 +329,7 @@
     "bare": {
       "instances": {
         "barrel": {
-          "file": "parts/barrel.tcad",
+          "file": "parts/barrel.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -353,7 +353,7 @@
           ]
         },
         "rod": {
-          "file": "parts/rod.tcad",
+          "file": "parts/rod.pdlprt",
           "config": "short",
           "origin_mm": [
             0.0,
@@ -377,7 +377,7 @@
           ]
         },
         "eye": {
-          "file": "parts/eye.tcad",
+          "file": "parts/eye.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -414,7 +414,7 @@
     "no_eye": {
       "instances": {
         "barrel": {
-          "file": "parts/barrel.tcad",
+          "file": "parts/barrel.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -438,7 +438,7 @@
           ]
         },
         "rod": {
-          "file": "parts/rod.tcad",
+          "file": "parts/rod.pdlprt",
           "config": "short",
           "origin_mm": [
             0.0,
@@ -462,7 +462,7 @@
           ]
         },
         "guard": {
-          "file": "parts/slab.tcad",
+          "file": "parts/slab.pdlprt",
           "config": null,
           "origin_mm": [
             40.0,

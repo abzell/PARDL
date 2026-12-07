@@ -1,5 +1,5 @@
 format = "0.1"
 name = "con_datum_hole"
-entry = "parts/con_datum_hole.tcad"
+entry = "parts/con_datum_hole.pdlprt"
 units = "mm"
 license = "Apache-2.0"

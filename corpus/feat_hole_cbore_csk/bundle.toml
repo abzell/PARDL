@@ -1,5 +1,5 @@
 format = "0.1"
 name = "feat_hole_cbore_csk"
-entry = "parts/feat_hole_cbore_csk.tcad"
+entry = "parts/feat_hole_cbore_csk.pdlprt"
 units = "mm"
 license = "Apache-2.0"

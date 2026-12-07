@@ -1,5 +1,5 @@
 format = "0.1"
 name = "asm_err_hint_arity"
-entry = "assemblies/asm_err_hint_arity.tcad"
+entry = "assemblies/asm_err_hint_arity.pdlasm"
 units = "mm"
 license = "Apache-2.0"

@@ -4,7 +4,7 @@
   "fails": false,
   "instances": {
     "base": {
-      "file": "parts/plate.tcad",
+      "file": "parts/plate.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,
@@ -28,7 +28,7 @@
       ]
     },
     "blk": {
-      "file": "parts/block.tcad",
+      "file": "parts/block.pdlprt",
       "config": null,
       "origin_mm": [
         10.0,
@@ -52,7 +52,7 @@
       ]
     },
     "cyl": {
-      "file": "parts/rod.tcad",
+      "file": "parts/rod.pdlprt",
       "config": null,
       "origin_mm": [
         80.0,
@@ -76,7 +76,7 @@
       ]
     },
     "wt": {
-      "file": "parts/weight.tcad",
+      "file": "parts/weight.pdlprt",
       "config": null,
       "origin_mm": [
         60.0,
@@ -100,7 +100,7 @@
       ]
     },
     "lbl": {
-      "file": "parts/label.tcad",
+      "file": "parts/label.pdlprt",
       "config": null,
       "origin_mm": [
         5.0,
@@ -124,7 +124,7 @@
       ]
     },
     "shim": {
-      "file": "parts/shim.tcad",
+      "file": "parts/shim.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,
@@ -148,7 +148,7 @@
       ]
     },
     "pk": {
-      "file": "assemblies/pack.tcad",
+      "file": "assemblies/pack.pdlasm",
       "config": null,
       "origin_mm": [
         0.0,
@@ -172,7 +172,7 @@
       ]
     },
     "pk.a": {
-      "file": "parts/block.tcad",
+      "file": "parts/block.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,
@@ -196,7 +196,7 @@
       ]
     },
     "pk.b": {
-      "file": "parts/rod.tcad",
+      "file": "parts/rod.pdlprt",
       "config": null,
       "origin_mm": [
         -9.999999999999993,
@@ -220,7 +220,7 @@
       ]
     },
     "pk.c": {
-      "file": "parts/label.tcad",
+      "file": "parts/label.pdlprt",
       "config": null,
       "origin_mm": [
         -30.0,
@@ -244,7 +244,7 @@
       ]
     },
     "pr": {
-      "file": "assemblies/pair.tcad",
+      "file": "assemblies/pair.pdlasm",
       "config": null,
       "origin_mm": [
         120.0,
@@ -268,7 +268,7 @@
       ]
     },
     "pr.a": {
-      "file": "parts/block.tcad",
+      "file": "parts/block.pdlprt",
       "config": null,
       "origin_mm": [
         120.0,
@@ -292,7 +292,7 @@
       ]
     },
     "pr.b": {
-      "file": "parts/block.tcad",
+      "file": "parts/block.pdlprt",
       "config": null,
       "origin_mm": [
         120.0,
@@ -316,7 +316,7 @@
       ]
     },
     "rods.i2.cyl": {
-      "file": "parts/rod.tcad",
+      "file": "parts/rod.pdlprt",
       "config": null,
       "origin_mm": [
         80.0,
@@ -340,7 +340,7 @@
       ]
     },
     "blk_r": {
-      "file": "parts/block.tcad",
+      "file": "parts/block.pdlprt",
       "config": null,
       "origin_mm": [
         90.0,
@@ -371,7 +371,7 @@
     "std": {
       "instances": {
         "base": {
-          "file": "parts/plate.tcad",
+          "file": "parts/plate.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -395,7 +395,7 @@
           ]
         },
         "blk": {
-          "file": "parts/block.tcad",
+          "file": "parts/block.pdlprt",
           "config": null,
           "origin_mm": [
             10.0,
@@ -419,7 +419,7 @@
           ]
         },
         "cyl": {
-          "file": "parts/rod.tcad",
+          "file": "parts/rod.pdlprt",
           "config": null,
           "origin_mm": [
             80.0,
@@ -443,7 +443,7 @@
           ]
         },
         "wt": {
-          "file": "parts/weight.tcad",
+          "file": "parts/weight.pdlprt",
           "config": null,
           "origin_mm": [
             60.0,
@@ -467,7 +467,7 @@
           ]
         },
         "lbl": {
-          "file": "parts/label.tcad",
+          "file": "parts/label.pdlprt",
           "config": null,
           "origin_mm": [
             5.0,
@@ -491,7 +491,7 @@
           ]
         },
         "shim": {
-          "file": "parts/shim.tcad",
+          "file": "parts/shim.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -515,7 +515,7 @@
           ]
         },
         "pk": {
-          "file": "assemblies/pack.tcad",
+          "file": "assemblies/pack.pdlasm",
           "config": null,
           "origin_mm": [
             0.0,
@@ -539,7 +539,7 @@
           ]
         },
         "pk.a": {
-          "file": "parts/block.tcad",
+          "file": "parts/block.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -563,7 +563,7 @@
           ]
         },
         "pk.b": {
-          "file": "parts/rod.tcad",
+          "file": "parts/rod.pdlprt",
           "config": null,
           "origin_mm": [
             -9.999999999999993,
@@ -587,7 +587,7 @@
           ]
         },
         "pk.c": {
-          "file": "parts/label.tcad",
+          "file": "parts/label.pdlprt",
           "config": null,
           "origin_mm": [
             -30.0,
@@ -611,7 +611,7 @@
           ]
         },
         "pr": {
-          "file": "assemblies/pair.tcad",
+          "file": "assemblies/pair.pdlasm",
           "config": null,
           "origin_mm": [
             120.0,
@@ -635,7 +635,7 @@
           ]
         },
         "pr.a": {
-          "file": "parts/block.tcad",
+          "file": "parts/block.pdlprt",
           "config": null,
           "origin_mm": [
             120.0,
@@ -659,7 +659,7 @@
           ]
         },
         "pr.b": {
-          "file": "parts/block.tcad",
+          "file": "parts/block.pdlprt",
           "config": null,
           "origin_mm": [
             120.0,
@@ -683,7 +683,7 @@
           ]
         },
         "rods.i2.cyl": {
-          "file": "parts/rod.tcad",
+          "file": "parts/rod.pdlprt",
           "config": null,
           "origin_mm": [
             80.0,
@@ -707,7 +707,7 @@
           ]
         },
         "blk_r": {
-          "file": "parts/block.tcad",
+          "file": "parts/block.pdlprt",
           "config": null,
           "origin_mm": [
             90.0,
@@ -738,7 +738,7 @@
     "lite": {
       "instances": {
         "base": {
-          "file": "parts/plate.tcad",
+          "file": "parts/plate.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -762,7 +762,7 @@
           ]
         },
         "blk": {
-          "file": "parts/block.tcad",
+          "file": "parts/block.pdlprt",
           "config": null,
           "origin_mm": [
             10.0,
@@ -786,7 +786,7 @@
           ]
         },
         "wt": {
-          "file": "parts/weight.tcad",
+          "file": "parts/weight.pdlprt",
           "config": null,
           "origin_mm": [
             60.0,
@@ -810,7 +810,7 @@
           ]
         },
         "lbl": {
-          "file": "parts/label.tcad",
+          "file": "parts/label.pdlprt",
           "config": null,
           "origin_mm": [
             5.0,
@@ -834,7 +834,7 @@
           ]
         },
         "shim": {
-          "file": "parts/shim.tcad",
+          "file": "parts/shim.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -858,7 +858,7 @@
           ]
         },
         "pr": {
-          "file": "assemblies/pair.tcad",
+          "file": "assemblies/pair.pdlasm",
           "config": null,
           "origin_mm": [
             120.0,
@@ -882,7 +882,7 @@
           ]
         },
         "pr.a": {
-          "file": "parts/block.tcad",
+          "file": "parts/block.pdlprt",
           "config": null,
           "origin_mm": [
             120.0,
@@ -906,7 +906,7 @@
           ]
         },
         "pr.b": {
-          "file": "parts/block.tcad",
+          "file": "parts/block.pdlprt",
           "config": null,
           "origin_mm": [
             120.0,
@@ -930,7 +930,7 @@
           ]
         },
         "blk_r": {
-          "file": "parts/block.tcad",
+          "file": "parts/block.pdlprt",
           "config": null,
           "origin_mm": [
             90.0,

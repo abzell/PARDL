@@ -191,7 +191,7 @@ def joints_json(a, poses):
 
 E, R_CAM, R_ROLL = 10.0, 30.0, 8.0
 
-CAM_BASE = """tcad 0.2
+CAM_BASE = """pardl 0.2
 
 part base "Cam base" {
   sketch s on plane.XY {
@@ -205,7 +205,7 @@ part base "Cam base" {
 """
 CAM_BASE_FRAMES = {"origin": frame([0, 0, 0], [0, 0, 1]), "shaft": frame([0, 0, 5], [0, 0, 1]),
                    "track": frame([0, 0, 5], [0, 1, 0])}
-CAM = f"""tcad 0.2
+CAM = f"""pardl 0.2
 
 part cam "Eccentric cam" {{
   sketch s on plane.XY {{
@@ -219,7 +219,7 @@ part cam "Eccentric cam" {{
 """
 CAM_FRAMES = {"origin": frame([0, 0, 0], [0, 0, 1]), "shaft": frame([0, 0, 0], [0, 0, 1])}
 CAM_PUB = {"lobe": ("circle_profile", np.array([E, 0.0, 0.0]), np.array([0.0, 0.0, 1.0]), R_CAM)}
-FOLLOWER = f"""tcad 0.2
+FOLLOWER = f"""pardl 0.2
 
 part follower "Roller follower" {{
   sketch s on plane.XY {{
@@ -234,14 +234,14 @@ part follower "Roller follower" {{
 FOLLOWER_FRAMES = {"origin": frame([0, 0, 0], [0, 0, 1]), "guide": frame([0, 0, 0], [0, 1, 0])}
 FOLLOWER_PUB = {"roller": ("cylinder", np.zeros(3), np.array([0.0, 0.0, 1.0]), R_ROLL, (0.0, 10.0))}
 
-CAM_FOLLOWER = """tcad 0.2
+CAM_FOLLOWER = """pardl 0.2
 
 assembly asm_cam_follower "Eccentric cam and roller follower" {
   param theta = 30 deg doc "The cam's angle"
 
-  instance base = part("../parts/base.tcad")
-  instance cam = part("../parts/cam.tcad") at=(0 mm, 0 mm, 5 mm)
-  instance follower = part("../parts/follower.tcad") at=(0 mm, 45 mm, 5 mm)
+  instance base = part("../parts/base.pdlprt")
+  instance cam = part("../parts/cam.pdlprt") at=(0 mm, 0 mm, 5 mm)
+  instance follower = part("../parts/follower.pdlprt") at=(0 mm, 45 mm, 5 mm)
 
   ground base
 
@@ -292,7 +292,7 @@ def cam_assembly(theta):
 
 def cam_follower():
     case = "asm_cam_follower"
-    files = {"base": "parts/base.tcad", "cam": "parts/cam.tcad", "follower": "parts/follower.tcad"}
+    files = {"base": "parts/base.pdlprt", "cam": "parts/cam.pdlprt", "follower": "parts/follower.pdlprt"}
 
     def result(theta):
         a, poses = cam_assembly(theta)
@@ -318,8 +318,8 @@ def cam_follower():
         "sweep": {"param": "theta", "from": 0.0, "to": 360.0, "steps": 12,
                   "results": [{"value": 30.0 * k, **result(30.0 * k)} for k in range(13)]},
     }
-    bundle(case, {"parts/base.tcad": CAM_BASE, "parts/cam.tcad": CAM, "parts/follower.tcad": FOLLOWER,
-                  f"assemblies/{case}.tcad": CAM_FOLLOWER}, f"assemblies/{case}.tcad", expected)
+    bundle(case, {"parts/base.pdlprt": CAM_BASE, "parts/cam.pdlprt": CAM, "parts/follower.pdlprt": FOLLOWER,
+                  f"assemblies/{case}.pdlasm": CAM_FOLLOWER}, f"assemblies/{case}.pdlasm", expected)
 
 
 # --- 2. asm_pin_in_slot: a pin runs along the inner edge of an arc slot ---------------------------------
@@ -327,7 +327,7 @@ def cam_follower():
 R_IN, R_OUT, PLATE_T = 45.0, 55.0, 5.0
 L_SLOT = R_IN * math.pi / 2
 
-SLOT_PLATE = f"""tcad 0.2
+SLOT_PLATE = f"""pardl 0.2
 
 part plate "Plate with an arc slot" {{
   sketch s on plane.XY {{
@@ -351,7 +351,7 @@ SLOT_PLATE_FRAMES = {"origin": frame([0, 0, 0], [0, 0, 1]), "top": frame([0, 0, 
 # chain starts where its right-handed turn starts
 SLOT_PLATE_PUB = {"slot_path": ("arc", np.array([0.0, 0.0, PLATE_T]), np.array([0.0, 0.0, 1.0]), R_IN,
                                 np.array([1.0, 0.0, 0.0]), math.pi / 2)}
-PIN = """tcad 0.2
+PIN = """pardl 0.2
 
 part pin "Slot pin" {
   sketch s on plane.XY {
@@ -367,13 +367,13 @@ PIN_FRAMES = {"origin": frame([0, 0, 0], [0, 0, 1]), "follow": frame([0, 0, 0], 
 
 def pin_slot_text(name, travel_default="20 mm", configs=True):
     cfg = ("\n  config default start { }\n  config end { travel = 70 mm }\n" if configs else "")
-    return f"""tcad 0.2
+    return f"""pardl 0.2
 
 assembly {name} "A pin along an arc slot" {{
   param travel = {travel_default} doc "Arc length along the slot's inner edge"
 
-  instance plate = part("../parts/plate.tcad")
-  instance pin = part("../parts/pin.tcad") at=(40 mm, 20 mm, 5 mm) rotate=[(+Z, 110 deg)]
+  instance plate = part("../parts/plate.pdlprt")
+  instance pin = part("../parts/pin.pdlprt") at=(40 mm, 20 mm, 5 mm) rotate=[(+Z, 110 deg)]
 
   ground plate
 
@@ -407,7 +407,7 @@ def pin_assembly(travel):
 
 def pin_in_slot():
     case = "asm_pin_in_slot"
-    files = {"plate": "parts/plate.tcad", "pin": "parts/pin.tcad"}
+    files = {"plate": "parts/plate.pdlprt", "pin": "parts/pin.pdlprt"}
 
     def result(travel):
         a, poses = pin_assembly(travel)
@@ -433,13 +433,13 @@ def pin_in_slot():
         "sweep": {"param": "travel", "from": 0.0, "to": 70.0, "steps": 7,
                   "results": [{"value": 10.0 * k, **result(10.0 * k)} for k in range(8)]},
     }
-    bundle(case, {"parts/plate.tcad": SLOT_PLATE, "parts/pin.tcad": PIN,
-                  f"assemblies/{case}.tcad": pin_slot_text(case)}, f"assemblies/{case}.tcad", expected)
+    bundle(case, {"parts/plate.pdlprt": SLOT_PLATE, "parts/pin.pdlprt": PIN,
+                  f"assemblies/{case}.pdlasm": pin_slot_text(case)}, f"assemblies/{case}.pdlasm", expected)
 
 
 # --- 3. asm_tangent: a ball, a shaft and a roller touching a base ----------------------------------------
 
-TBASE = """tcad 0.2
+TBASE = """pardl 0.2
 
 part base "Base with a post and a bore" {
   sketch s on plane.XY {
@@ -469,7 +469,7 @@ Z = np.array([0.0, 0.0, 1.0])
 TBASE_PUB = {"top": ("plane", np.array([60.0, 30.0, 20.0]), Z),
              "post_side": ("cylinder", np.array([30.0, 30.0, 0.0]), Z, 5.0, (20.0, 50.0)),
              "bore_wall": ("cylinder", np.array([90.0, 30.0, 0.0]), Z, 15.0, (0.0, 20.0))}
-BALL = """tcad 0.2
+BALL = """pardl 0.2
 
 part ball "Ball" {
   sketch s on plane.XZ {
@@ -487,7 +487,7 @@ BALL_PUB = {"skin": ("sphere", np.zeros(3), 10.0)}
 
 
 def rod(name, title, length, conn):
-    return f"""tcad 0.2
+    return f"""pardl 0.2
 
 part {name} "{title}" {{
   sketch s on plane.XY {{
@@ -507,13 +507,13 @@ ROLLER_FRAMES = {"origin": frame([0, 0, 0], [0, 0, 1]), "end": frame([0, 0, 0], 
 SHAFT_PUB = {"skin": ("cylinder", np.zeros(3), Z, 8.0, (0.0, 40.0))}
 ROLLER_PUB = {"skin": ("cylinder", np.zeros(3), Z, 8.0, (0.0, 20.0))}
 
-TANGENT = """tcad 0.2
+TANGENT = """pardl 0.2
 
 assembly asm_tangent "A ball, a shaft and a roller on a base" {
-  instance base = part("../parts/base.tcad")
-  instance ball = part("../parts/ball.tcad") at=(10 mm, 25 mm, 35 mm)
-  instance shaft = part("../parts/shaft.tcad") at=(95 mm, 28 mm, 2 mm)
-  instance roller = part("../parts/roller.tcad") at=(62 mm, 12 mm, 30 mm) rotate=[(+Y, 90 deg)]
+  instance base = part("../parts/base.pdlprt")
+  instance ball = part("../parts/ball.pdlprt") at=(10 mm, 25 mm, 35 mm)
+  instance shaft = part("../parts/shaft.pdlprt") at=(95 mm, 28 mm, 2 mm)
+  instance roller = part("../parts/roller.pdlprt") at=(62 mm, 12 mm, 30 mm) rotate=[(+Y, 90 deg)]
 
   ground base
 
@@ -576,26 +576,26 @@ def tangent_case():
         "fails": False,
         "dof": dof,
         "free": per,
-        "instances": instances_json(a, poses, {"base": "parts/base.tcad", "ball": "parts/ball.tcad",
-                                               "shaft": "parts/shaft.tcad", "roller": "parts/roller.tcad"}),
+        "instances": instances_json(a, poses, {"base": "parts/base.pdlprt", "ball": "parts/ball.pdlprt",
+                                               "shaft": "parts/shaft.pdlprt", "roller": "parts/roller.pdlprt"}),
     }
-    bundle(case, {"parts/base.tcad": TBASE, "parts/ball.tcad": BALL, "parts/shaft.tcad": SHAFT,
-                  "parts/roller.tcad": ROLLER, f"assemblies/{case}.tcad": TANGENT},
-           f"assemblies/{case}.tcad", expected)
+    bundle(case, {"parts/base.pdlprt": TBASE, "parts/ball.pdlprt": BALL, "parts/shaft.pdlprt": SHAFT,
+                  "parts/roller.pdlprt": ROLLER, f"assemblies/{case}.pdlasm": TANGENT},
+           f"assemblies/{case}.pdlasm", expected)
 
 
 # --- 4. errors -------------------------------------------------------------------------------------------
 
 def tangent_err(name, body):
-    return (f"tcad 0.2\n\nassembly {name} \"Invalid\" {{\n"
-            "  instance base = part(\"../parts/base.tcad\")\n"
-            "  instance ball = part(\"../parts/ball.tcad\") at=(15 mm, 30 mm, 30 mm)\n"
-            "  instance shaft = part(\"../parts/shaft.tcad\") at=(97 mm, 30 mm, 0 mm)\n\n  ground base\n\n"
+    return (f"pardl 0.2\n\nassembly {name} \"Invalid\" {{\n"
+            "  instance base = part(\"../parts/base.pdlprt\")\n"
+            "  instance ball = part(\"../parts/ball.pdlprt\") at=(15 mm, 30 mm, 30 mm)\n"
+            "  instance shaft = part(\"../parts/shaft.pdlprt\") at=(97 mm, 30 mm, 0 mm)\n\n  ground base\n\n"
             + body + "}\n")
 
 
 def diagnostics():
-    tparts = {"parts/base.tcad": TBASE, "parts/ball.tcad": BALL, "parts/shaft.tcad": SHAFT}
+    tparts = {"parts/base.pdlprt": TBASE, "parts/ball.pdlprt": BALL, "parts/shaft.pdlprt": SHAFT}
     cases = [
         ("asm_err_surface_frame", ["E6101"], "  mate t tangent(ball.centre, base.top)\n",
          "`tangent` takes a published face first; `ball.centre` is a connector frame."),
@@ -615,19 +615,19 @@ def diagnostics():
          "`path` takes a published edge chain; `base.post_side` is a face."),
     ]
     for name, codes, body, note in cases:
-        bundle(name, {**tparts, f"assemblies/{name}.tcad": tangent_err(name, body)},
-               f"assemblies/{name}.tcad", {"codes": codes, "fails": True, "note": note})
-    sparts = {"parts/plate.tcad": SLOT_PLATE, "parts/pin.tcad": PIN}
+        bundle(name, {**tparts, f"assemblies/{name}.pdlasm": tangent_err(name, body)},
+               f"assemblies/{name}.pdlasm", {"codes": codes, "fails": True, "note": note})
+    sparts = {"parts/plate.pdlprt": SLOT_PLATE, "parts/pin.pdlprt": PIN}
     name = "asm_err_path_beyond"
-    bundle(name, {**sparts, f"assemblies/{name}.tcad": pin_slot_text(name, "80 mm", configs=False)},
-           f"assemblies/{name}.tcad",
+    bundle(name, {**sparts, f"assemblies/{name}.pdlasm": pin_slot_text(name, "80 mm", configs=False)},
+           f"assemblies/{name}.pdlasm",
            {"codes": ["E6302"], "fails": True,
             "note": f"The slot's edge is {L_SLOT:.3f} mm long: `run.s` is limited to it, so driving it to "
                     "80 mm is outside the limits."})
     name = "asm_err_path_flag"
-    bundle(name, {**sparts, f"assemblies/{name}.tcad": pin_slot_text(name, configs=False)
+    bundle(name, {**sparts, f"assemblies/{name}.pdlasm": pin_slot_text(name, configs=False)
                   .replace("drive=travel tangent", "drive=travel inside tangent")},
-           f"assemblies/{name}.tcad",
+           f"assemblies/{name}.pdlasm",
            {"codes": ["E5001"], "fails": True, "note": "`path` has no `inside` or `outside`."})
 
 

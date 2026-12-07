@@ -5,7 +5,7 @@
   "dof": 0,
   "instances": {
     "clevis": {
-      "file": "parts/rod_clevis.tcad",
+      "file": "parts/rod_clevis.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,
@@ -29,7 +29,7 @@
       ]
     },
     "pin": {
-      "file": "parts/grease_pin.tcad",
+      "file": "parts/grease_pin.pdlprt",
       "config": null,
       "origin_mm": [
         50.0,
@@ -53,7 +53,7 @@
       ]
     },
     "eye": {
-      "file": "parts/rod_eye.tcad",
+      "file": "parts/rod_eye.pdlprt",
       "config": null,
       "origin_mm": [
         50.0,

@@ -1,5 +1,5 @@
 format = "0.1"
 name = "asm_gear_free"
-entry = "assemblies/asm_gear_free.tcad"
+entry = "assemblies/asm_gear_free.pdlasm"
 units = "mm"
 license = "Apache-2.0"

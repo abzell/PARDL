@@ -1,0 +1,6 @@
+pardl 0.2
+
+assembly other "Invalid" {
+  instance back = assembly("asm_err_cycle.pdlasm")
+  ground back
+}

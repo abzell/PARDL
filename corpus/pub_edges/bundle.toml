@@ -1,5 +1,5 @@
 format = "0.1"
 name = "pub_edges"
-entry = "parts/pub_edges.tcad"
+entry = "parts/pub_edges.pdlprt"
 units = "mm"
 license = "Apache-2.0"

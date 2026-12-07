@@ -1,12 +1,13 @@
-# TextCAD
+# PARDL
 
-**An open, human- and LLM-readable text format for parametric CAD.** A TextCAD file carries the full
-design intent of a mechanical part: parameters with units, sketches with constraints, the feature tree,
+**PARDL, the Parametric Assembly & Representation Design Language: an open, human- and
+LLM-readable text format for parametric CAD.** A PARDL file carries the full design intent of a
+mechanical part: parameters with units, sketches with constraints, the feature tree,
 stable references to faces and edges, configurations and part metadata. Assemblies, PMI, drawings,
 surfacing and sheet metal follow in later phases.
 
 ```
-tcad 0.2
+pardl 0.2
 
 part rod_clevis "Rod clevis, 20 mm pin" {
   material "AISI 1045" density=7.85 g/cm^3
@@ -24,7 +25,7 @@ part rod_clevis "Rod clevis, 20 mm pin" {
 ```
 
 This repository is the **format**: what a valid file is and what geometry it describes. It contains no
-program. Any tool, open or proprietary, may read, check, regenerate, edit, view or export TextCAD files
+program. Any tool, open or proprietary, may read, check, regenerate, edit, view or export PARDL files
 by following it.
 
 | Path | Content |
@@ -32,7 +33,7 @@ by following it.
 | [`spec/`](spec/README.md) | The normative specification: grammar, statements, units, naming, geometric semantics, diagnostics |
 | [`spec/examples/`](spec/examples/) | Example parts |
 | [`corpus/`](corpus/README.md) | The conformance corpus: 244 cases with expected results (computed independently of any CAD kernel; parts also checked against build123d models) and 4 migration cases |
-| [`docs/TextCAD-Requirements.md`](docs/TextCAD-Requirements.md) | What the format must achieve |
+| [`docs/PARDL-Requirements.md`](docs/PARDL-Requirements.md) | What the format must achieve |
 | [`docs/roadmap.md`](docs/roadmap.md) | Phases and open work |
 | [`docs/adr/`](docs/adr/) | Decisions about the format |
 

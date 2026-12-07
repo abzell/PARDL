@@ -1,5 +1,5 @@
 format = "0.1"
 name = "feat_sweep_arc"
-entry = "parts/feat_sweep_arc.tcad"
+entry = "parts/feat_sweep_arc.pdlprt"
 units = "mm"
 license = "Apache-2.0"

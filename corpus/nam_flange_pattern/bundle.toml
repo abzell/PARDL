@@ -1,5 +1,5 @@
 format = "0.1"
 name = "nam_flange_pattern"
-entry = "parts/nam_flange_pattern.tcad"
+entry = "parts/nam_flange_pattern.pdlprt"
 units = "mm"
 license = "Apache-2.0"

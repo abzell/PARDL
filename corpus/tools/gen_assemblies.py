@@ -95,7 +95,7 @@ IDENT_FRAME = frame([0, 0, 0], [0, 0, 1])
 
 # --- the parts: source, closed-form volume, geometry for the box, frames, build123d model ----------
 
-PLATE = """tcad 0.2
+PLATE = """pardl 0.2
 
 part plate "Base plate" {
   sketch s on plane.XY {
@@ -109,7 +109,7 @@ part plate "Base plate" {
 }
 """
 
-BLOCK = """tcad 0.2
+BLOCK = """pardl 0.2
 
 part block "Post block" {
   param h = 40 mm range(20 mm, 80 mm)
@@ -126,7 +126,7 @@ part block "Post block" {
 }
 """
 
-PIN = """tcad 0.2
+PIN = """pardl 0.2
 
 part pin "Pin" {
   sketch s on plane.XY {
@@ -279,28 +279,28 @@ def bundle(name, files, entry, expected, reference=None):
 
 # --- 1. asm_placement ------------------------------------------------------------------------------
 
-POST = """tcad 0.2
+POST = """pardl 0.2
 
 assembly post "Post with a pin" {
   param h = 40 mm range(20 mm, 80 mm)
 
-  instance block = part("../parts/block.tcad") { h = h }
-  instance pin = part("../parts/pin.tcad") at=(0 mm, 0 mm, h)
+  instance block = part("../parts/block.pdlprt") { h = h }
+  instance pin = part("../parts/pin.pdlprt") at=(0 mm, 0 mm, h)
 
   ground block
 }
 """
 
-TOP = """tcad 0.2
+TOP = """pardl 0.2
 
 assembly asm_placement "Parts and sub-assemblies placed by at= and rotate=" {
-  instance base = part("../parts/plate.tcad")
-  instance post_a = assembly("post.tcad") at=(30 mm, 40 mm, 10 mm)
-  instance post_b = assembly("post.tcad") at=(90 mm, 40 mm, 10 mm) rotate=[(+Z, 90 deg)] {
+  instance base = part("../parts/plate.pdlprt")
+  instance post_a = assembly("post.pdlasm") at=(30 mm, 40 mm, 10 mm)
+  instance post_b = assembly("post.pdlasm") at=(90 mm, 40 mm, 10 mm) rotate=[(+Z, 90 deg)] {
     h = 50 mm
   }
-  instance lying = part("../parts/block.tcad") config=tall at=(60 mm, -20 mm, 10 mm) rotate=[(+Y, 90 deg), (+Z, 30 deg)]
-  instance loose = part("../parts/pin.tcad") at=(0 mm, 100 mm, 0 mm) rotate=[((1, 1, 0), 45 deg)]
+  instance lying = part("../parts/block.pdlprt") config=tall at=(60 mm, -20 mm, 10 mm) rotate=[(+Y, 90 deg), (+Z, 30 deg)]
+  instance loose = part("../parts/pin.pdlprt") at=(0 mm, 100 mm, 0 mm) rotate=[((1, 1, 0), 45 deg)]
 
   ground base
 
@@ -317,15 +317,15 @@ def post(h):
 
 TREE = [
     # (path, file, config, placement, part or None for a sub-assembly, part args, children)
-    ("base", "parts/plate.tcad", None, placement(), "plate", (), None),
-    ("post_a", "assemblies/post.tcad", None, placement(at=(30, 40, 10)), None, (), post(40)),
-    ("post_b", "assemblies/post.tcad", None, placement([((0, 0, 1), 90)], (90, 40, 10)), None, (), post(50)),
-    ("lying", "parts/block.tcad", "tall", placement([((0, 1, 0), 90), ((0, 0, 1), 30)], (60, -20, 10)),
+    ("base", "parts/plate.pdlprt", None, placement(), "plate", (), None),
+    ("post_a", "assemblies/post.pdlasm", None, placement(at=(30, 40, 10)), None, (), post(40)),
+    ("post_b", "assemblies/post.pdlasm", None, placement([((0, 0, 1), 90)], (90, 40, 10)), None, (), post(50)),
+    ("lying", "parts/block.pdlprt", "tall", placement([((0, 1, 0), 90), ((0, 0, 1), 30)], (60, -20, 10)),
      "block", (60,), None),
-    ("loose", "parts/pin.tcad", None, placement([((1, 1, 0), 45)], (0, 100, 0)), "pin", (), None),
+    ("loose", "parts/pin.pdlprt", None, placement([((1, 1, 0), 45)], (0, 100, 0)), "pin", (), None),
 ]
 
-PART_FILE = {"plate": "parts/plate.tcad", "block": "parts/block.tcad", "pin": "parts/pin.tcad"}
+PART_FILE = {"plate": "parts/plate.pdlprt", "block": "parts/block.pdlprt", "pin": "parts/pin.pdlprt"}
 
 
 def main():
@@ -400,9 +400,9 @@ def main():
     }
     bundle(
         "asm_placement",
-        {"parts/plate.tcad": PLATE, "parts/block.tcad": BLOCK, "parts/pin.tcad": PIN,
-         "assemblies/post.tcad": POST, "assemblies/asm_placement.tcad": TOP},
-        "assemblies/asm_placement.tcad",
+        {"parts/plate.pdlprt": PLATE, "parts/block.pdlprt": BLOCK, "parts/pin.pdlprt": PIN,
+         "assemblies/post.pdlasm": POST, "assemblies/asm_placement.pdlasm": TOP},
+        "assemblies/asm_placement.pdlasm",
         expected,
         code,
     )
@@ -412,7 +412,7 @@ def main():
 
 # --- 2. invalid assemblies: each must fail with exactly the listed codes ---------------------------
 
-BOX = """tcad 0.2
+BOX = """pardl 0.2
 
 part box "Box" {
   sketch s on plane.XY {
@@ -425,75 +425,84 @@ part box "Box" {
 
 
 def asm(name, body, version="0.2"):
-    return f'tcad {version}\n\nassembly {name} "Invalid" {{\n{body}}}\n'
+    return f'pardl {version}\n\nassembly {name} "Invalid" {{\n{body}}}\n'
 
 
 def invalid():
     cases = [
         ("asm_err_unknown_ref", "E6001",
-         "  instance a = part(\"../parts/box.tcad\")\n  ground a\n  tag t = a.nosuch\n",
+         "  instance a = part(\"../parts/box.pdlprt\")\n  ground a\n  tag t = a.nosuch\n",
          "A path names a connector the part does not have; the message gives the nearest names.", {}),
         ("asm_err_unknown_instance", "E6001",
-         "  instance a = part(\"../parts/box.tcad\")\n  ground b\n",
+         "  instance a = part(\"../parts/box.pdlprt\")\n  ground b\n",
          "`ground` names an instance that does not exist.", {}),
         ("asm_err_missing_file", "E6002",
-         "  instance a = part(\"../parts/nope.tcad\")\n  ground a\n",
+         "  instance a = part(\"../parts/nope.pdlprt\")\n  ground a\n",
          "The referenced file does not exist.", {}),
         ("asm_err_outside", "E6002",
-         "  instance a = part(\"../../prim_box/parts/prim_box.tcad\")\n  ground a\n",
+         "  instance a = part(\"../../prim_box/parts/prim_box.pdlprt\")\n  ground a\n",
          "The path leaves the bundle (the file exists, in another corpus case); only `lib:` libraries reach "
          "outside.", {}),
         ("asm_err_wrong_kind", "E6002",
-         "  instance a = assembly(\"../parts/box.tcad\")\n  ground a\n",
+         "  instance a = assembly(\"../parts/box.pdlprt\")\n  ground a\n",
          "`assembly(...)` names a part file.", {}),
         ("asm_err_cycle", "E6004",
-         "  instance a = part(\"../parts/box.tcad\")\n  instance b = assembly(\"other.tcad\")\n  ground a\n",
+         "  instance a = part(\"../parts/box.pdlprt\")\n  instance b = assembly(\"other.pdlasm\")\n  ground a\n",
          "The assembly refers to another that refers back to it; the message lists the cycle.",
-         {"assemblies/other.tcad": asm("other",
-                                       "  instance back = assembly(\"asm_err_cycle.tcad\")\n  ground back\n")}),
+         {"assemblies/other.pdlasm": asm("other",
+                                       "  instance back = assembly(\"asm_err_cycle.pdlasm\")\n  ground back\n")}),
         ("asm_err_no_ground", "E6012",
-         "  instance a = part(\"../parts/box.tcad\")\n",
+         "  instance a = part(\"../parts/box.pdlprt\")\n",
          "No instance is grounded; the first is not grounded implicitly.", {}),
         ("asm_err_ground_at", "E5001",
-         "  instance a = part(\"../parts/box.tcad\")\n  ground a at=(0 mm, 0 mm, 0 mm)\n",
+         "  instance a = part(\"../parts/box.pdlprt\")\n  ground a at=(0 mm, 0 mm, 0 mm)\n",
          "`ground` takes no arguments: the placement is written once, on the instance.", {}),
         ("asm_err_override", "E2401",
-         "  instance a = part(\"../parts/box.tcad\") { nosuch = 1 mm }\n  ground a\n",
+         "  instance a = part(\"../parts/box.pdlprt\") { nosuch = 1 mm }\n  ground a\n",
          "The override block sets a parameter the part does not declare.", {}),
         ("asm_err_override_type", "E2402",
-         "  instance a = assembly(\"sub.tcad\") { w = 5 deg }\n  ground a\n",
+         "  instance a = assembly(\"sub.pdlasm\") { w = 5 deg }\n  ground a\n",
          "An override of a length parameter with an angle.",
-         {"assemblies/sub.tcad": asm("sub", "  param w = 10 mm\n  instance b = part(\"../parts/box.tcad\")\n"
+         {"assemblies/sub.pdlasm": asm("sub", "  param w = 10 mm\n  instance b = part(\"../parts/box.pdlprt\")\n"
                                             "  ground b\n")}),
         ("asm_err_config", "E6006",
-         "  instance a = part(\"../parts/box.tcad\") config=small\n  ground a\n",
+         "  instance a = part(\"../parts/box.pdlprt\") config=small\n  ground a\n",
          "`config=` names a configuration the part does not declare (it has `big`).", {}),
         ("asm_err_duplicate", "E2101",
-         "  instance a = part(\"../parts/box.tcad\")\n  instance a = part(\"../parts/box.tcad\")\n  ground a\n",
+         "  instance a = part(\"../parts/box.pdlprt\")\n  instance a = part(\"../parts/box.pdlprt\")\n  ground a\n",
          "Two instances with the same name.", {}),
         ("asm_err_zero_axis", "E6011",
-         "  instance a = part(\"../parts/box.tcad\") rotate=[((0, 0, 0), 30 deg)]\n  ground a\n",
+         "  instance a = part(\"../parts/box.pdlprt\") rotate=[((0, 0, 0), 30 deg)]\n  ground a\n",
          "A rotation about a zero vector.", {}),
     ]
     for name, code, body, note, extra in cases:
-        files = {"parts/box.tcad": BOX, f"assemblies/{name}.tcad": asm(name, body)}
+        files = {"parts/box.pdlprt": BOX, f"assemblies/{name}.pdlasm": asm(name, body)}
         files.update(extra)
-        bundle(name, files, f"assemblies/{name}.tcad", {"codes": [code], "fails": True, "note": note})
+        bundle(name, files, f"assemblies/{name}.pdlasm", {"codes": [code], "fails": True, "note": note})
     # format 0.1: `assembly` is a reserved word there
     name = "asm_err_version"
-    bundle(name, {"parts/box.tcad": BOX,
-                  f"assemblies/{name}.tcad": asm(name, "  instance a = part(\"../parts/box.tcad\")\n  ground a\n",
+    bundle(name, {"parts/box.pdlprt": BOX,
+                  f"assemblies/{name}.pdlasm": asm(name, "  instance a = part(\"../parts/box.pdlprt\")\n  ground a\n",
                                                  version="0.1")},
-           f"assemblies/{name}.tcad",
+           f"assemblies/{name}.pdlasm",
            {"codes": ["E0001"], "fails": True,
             "note": "Assemblies need format 0.2; under a 0.1 header `assembly` is a reserved word."})
     # one file, two top-level items
     name = "asm_err_two_items"
-    body = "  instance a = part(\"../parts/box.tcad\")\n  ground a\n"
-    bundle(name, {"parts/box.tcad": BOX,
-                  f"assemblies/{name}.tcad": BOX.rstrip("\n") + "\n\n" + asm(name, body)[len("tcad 0.2\n\n"):]},
-           f"assemblies/{name}.tcad",
+    body = "  instance a = part(\"../parts/box.pdlprt\")\n  ground a\n"
+    bundle(name, {"parts/box.pdlprt": BOX,
+                  f"assemblies/{name}.pdlasm": BOX.rstrip("\n") + "\n\n" + asm(name, body)[len("pardl 0.2\n\n"):]},
+           f"assemblies/{name}.pdlasm",
            {"codes": ["E2701"], "fails": True, "note": "A file holds one part or one assembly, not both."})
+    # a part stored under the assembly extension: the content decides, the extension only warns
+    name = "asm_warn_extension"
+    body = "  instance a = part(\"../parts/box.pdlasm\")\n  ground a\n"
+    bundle(name, {"parts/box.pdlasm": BOX, f"assemblies/{name}.pdlasm":
+                  asm(name, body).replace('"Invalid"', '"A part under the assembly extension"')},
+           f"assemblies/{name}.pdlasm",
+           {"codes": ["W2702"], "fails": False,
+            "note": "`parts/box.pdlasm` holds a part: it is read as a part, and W2702 says its extension "
+                    "should be `.pdlprt`. The assembly builds."})
 
 
 # --- 3. bundle.lock and rev= (spec/assembly.md § Version lock; issue #30) ----------------------------
@@ -507,7 +516,7 @@ def source_hash(text, config="", imports=()):
         label = label.encode()
         h.update(struct.pack("<Q", len(label)) + label + struct.pack("<Q", len(data)) + data)
 
-    piece("tcad-source-v1", b"")
+    piece("pardl-source-v1", b"")
     piece("text", text.encode())
     piece("config", config.encode())
     for path, data in imports:
@@ -523,7 +532,7 @@ def lock_text(files):
     return "\n".join(lines) + "\n"
 
 
-ROD = """tcad 0.2
+ROD = """pardl 0.2
 
 part rod "Rod" {
   meta revision="A"
@@ -546,8 +555,8 @@ UNUSED = BOX.replace("part box", "part spare")
 
 
 def lock_assembly(name, rev_b='"B"'):
-    return asm(name, f"""  instance a = part("../parts/rod.tcad") rev="A"
-  instance b = part("../parts/rod.tcad") config=long rev={rev_b} at=(20 mm, 0 mm, 0 mm)
+    return asm(name, f"""  instance a = part("../parts/rod.pdlprt") rev="A"
+  instance b = part("../parts/rod.pdlprt") config=long rev={rev_b} at=(20 mm, 0 mm, 0 mm)
 
   ground a
 """).replace('"Invalid"', '"Two rods pinned by revision"')
@@ -560,7 +569,7 @@ def locks():
     cases = [
         # name, lock from (files as locked), files on disk, codes, strict codes, note
         ("asm_lock", True, {}, [], [], note_ok),
-        ("asm_lock_modified", True, {"parts/rod.tcad": ROD.replace("r=5 mm", "r=6 mm")},
+        ("asm_lock_modified", True, {"parts/rod.pdlprt": ROD.replace("r=5 mm", "r=6 mm")},
          ["W6003"], ["E6003"], "The rod changed after the lock was written: a warning, an error in strict mode."),
         ("asm_lock_unlisted", "drop", {}, ["W6003"], ["E6003"],
          "The lock does not list the rod, which the assembly reaches."),
@@ -568,10 +577,10 @@ def locks():
          "No bundle.lock: nothing is checked, except in strict mode, where a missing lock is an error."),
     ]
     for name, lock, changes, codes, strict, note in cases:
-        entry = f"assemblies/{name}.tcad"
-        locked = {entry: lock_assembly(name), "parts/rod.tcad": ROD}
+        entry = f"assemblies/{name}.pdlasm"
+        locked = {entry: lock_assembly(name), "parts/rod.pdlprt": ROD}
         files = dict(locked)
-        files["parts/spare.tcad"] = UNUSED
+        files["parts/spare.pdlprt"] = UNUSED
         files.update(changes)
         if lock is True:
             files["bundle.lock"] = lock_text(locked)
@@ -582,8 +591,8 @@ def locks():
             expected["lock_written"] = True
         bundle(name, files, entry, expected)
     name = "asm_err_rev"
-    bundle(name, {"parts/rod.tcad": ROD, f"assemblies/{name}.tcad": lock_assembly(name, rev_b='"A"')},
-           f"assemblies/{name}.tcad",
+    bundle(name, {"parts/rod.pdlprt": ROD, f"assemblies/{name}.pdlasm": lock_assembly(name, rev_b='"A"')},
+           f"assemblies/{name}.pdlasm",
            {"codes": ["E6005"], "fails": True,
             "note": "rev=\"A\" on an instance built in the configuration `long`, whose meta.revision is B."})
 

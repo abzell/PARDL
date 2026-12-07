@@ -1,5 +1,5 @@
 format = "0.1"
 name = "prim_tube"
-entry = "parts/prim_tube.tcad"
+entry = "parts/prim_tube.pdlprt"
 units = "mm"
 license = "Apache-2.0"

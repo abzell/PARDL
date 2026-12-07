@@ -18,7 +18,7 @@
   },
   "instances": {
     "base": {
-      "file": "parts/slab.tcad",
+      "file": "parts/slab.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,
@@ -42,7 +42,7 @@
       ]
     },
     "hinted": {
-      "file": "parts/slab.tcad",
+      "file": "parts/slab.pdlprt",
       "config": null,
       "origin_mm": [
         12.0,
@@ -66,7 +66,7 @@
       ]
     },
     "placed": {
-      "file": "parts/slab.tcad",
+      "file": "parts/slab.pdlprt",
       "config": null,
       "origin_mm": [
         60.0,
@@ -90,7 +90,7 @@
       ]
     },
     "loose": {
-      "file": "parts/slab.tcad",
+      "file": "parts/slab.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,

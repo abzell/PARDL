@@ -85,7 +85,7 @@ def entry(file, pose, config=None, mirrored=False):
 
 # --- parts ---------------------------------------------------------------------------------------
 
-FLANGE = """tcad 0.2
+FLANGE = """pardl 0.2
 
 part bolt_flange "Flange with six bolt holes" {
   sketch s on plane.XY {
@@ -109,7 +109,7 @@ def bolt_circle(k):
 FLANGE_FRAMES = {"origin": frame([0, 0, 0], [0, 0, 1]),
                  **{f"seat.i{k}": bolt_circle(k) for k in range(1, 7)}}
 
-BOLT = """tcad 0.2
+BOLT = """pardl 0.2
 
 part bolt "Bolt M10 x 30" {
   sketch s on plane.XY {
@@ -127,7 +127,7 @@ part bolt "Bolt M10 x 30" {
 
 BOLT_FRAMES = {"origin": frame([0, 0, 0], [0, 0, 1]), "under_head": frame([0, 0, 30], [0, 0, 1])}
 
-WASHER = """tcad 0.2
+WASHER = """pardl 0.2
 
 part washer "Washer 10.5 x 18 x 2" {
   sketch s on plane.XY {
@@ -145,7 +145,7 @@ WASHER_FRAMES = {"origin": frame([0, 0, 0], [0, 0, 1]), "bottom": frame([0, 0, 0
                  "top": frame([0, 0, 2], [0, 0, 1])}
 
 # con_mirror_holes: four top holes from two mirrors (v4.m1.m1 ... v4.m2.m2) and two side holes
-BLOCK = """tcad 0.2
+BLOCK = """pardl 0.2
 
 part block "Block with mirrored holes" {
   sketch s on plane.XY {
@@ -173,7 +173,7 @@ BLOCK_FRAMES = {
     "side.m2": frame([-30, 0, 10], [-1, 0, 0]),
 }
 
-PIN = """tcad 0.2
+PIN = """pardl 0.2
 
 part pin "Pin 5 x 20" {
   sketch s on plane.XY {
@@ -189,15 +189,15 @@ PIN_FRAMES = {"origin": frame([0, 0, 0], [0, 0, 1]), "end": frame([0, 0, 0], [0,
 
 # --- 1. asm_bolted_flange ------------------------------------------------------------------------
 
-BOLTED = """tcad 0.2
+BOLTED = """pardl 0.2
 
 assembly asm_bolted_flange "Bolts following the holes of a flange and of a block" {
-  instance plate = part("../parts/flange.tcad") at=(0 mm, 0 mm, 100 mm) rotate=[(+X, 20 deg)]
-  instance washer = part("../parts/washer.tcad")
-  instance bolt = part("../parts/bolt.tcad")
-  instance block = part("../parts/block.tcad") at=(200 mm, 0 mm, 0 mm) rotate=[(+Z, 30 deg)]
-  instance stud = part("../parts/pin.tcad")
-  instance side_pin = part("../parts/pin.tcad")
+  instance plate = part("../parts/flange.pdlprt") at=(0 mm, 0 mm, 100 mm) rotate=[(+X, 20 deg)]
+  instance washer = part("../parts/washer.pdlprt")
+  instance bolt = part("../parts/bolt.pdlprt")
+  instance block = part("../parts/block.pdlprt") at=(200 mm, 0 mm, 0 mm) rotate=[(+Z, 30 deg)]
+  instance stud = part("../parts/pin.pdlprt")
+  instance side_pin = part("../parts/pin.pdlprt")
 
   ground plate
   ground block
@@ -240,8 +240,8 @@ def bolted_flange():
     dof, per = a.freedom(poses)
     assert dof == 0 and not per and not a.redundant(poses), (dof, per)
 
-    files = {"plate": "parts/flange.tcad", "washer": "parts/washer.tcad", "bolt": "parts/bolt.tcad",
-             "block": "parts/block.tcad", "stud": "parts/pin.tcad", "side_pin": "parts/pin.tcad"}
+    files = {"plate": "parts/flange.pdlprt", "washer": "parts/washer.pdlprt", "bolt": "parts/bolt.pdlprt",
+             "block": "parts/block.pdlprt", "stud": "parts/pin.pdlprt", "side_pin": "parts/pin.pdlprt"}
     inst = {n: entry(files[n], poses[n]) for n in files}
 
     def copies(pattern, seeds, part, conn, order, skip=()):
@@ -287,14 +287,14 @@ def bolted_flange():
         "instances": inst,
         "references": refs,
     }
-    bundle(case, {"parts/flange.tcad": FLANGE, "parts/washer.tcad": WASHER, "parts/bolt.tcad": BOLT,
-                  "parts/block.tcad": BLOCK, "parts/pin.tcad": PIN, f"assemblies/{case}.tcad": BOLTED},
-           f"assemblies/{case}.tcad", expected)
+    bundle(case, {"parts/flange.pdlprt": FLANGE, "parts/washer.pdlprt": WASHER, "parts/bolt.pdlprt": BOLT,
+                  "parts/block.pdlprt": BLOCK, "parts/pin.pdlprt": PIN, f"assemblies/{case}.pdlasm": BOLTED},
+           f"assemblies/{case}.pdlasm", expected)
 
 
 # --- 2. asm_instance_patterns --------------------------------------------------------------------
 
-HUB = """tcad 0.2
+HUB = """pardl 0.2
 
 part hub "Hub" {
   sketch s on plane.XY {
@@ -311,24 +311,24 @@ part hub "Hub" {
 HUB_FRAMES = {"origin": frame([0, 0, 0], [0, 0, 1]), "bore": frame([0, 0, 0], [0, 0, 1]),
               "rim": frame([20, 0, 5], [1, 0, 0]), "rim_low": frame([20, 0, 2], [1, 0, 0])}
 
-CLAMP = """tcad 0.2
+CLAMP = """pardl 0.2
 
 assembly clamp "Two slabs" {
-  instance base = part("../parts/slab.tcad")
-  instance jaw = part("../parts/slab.tcad") at=(0 mm, 0 mm, 10 mm)
+  instance base = part("../parts/slab.pdlprt")
+  instance jaw = part("../parts/slab.pdlprt") at=(0 mm, 0 mm, 10 mm)
 
   ground base
 }
 """
 
-PATTERNS = """tcad 0.2
+PATTERNS = """pardl 0.2
 
 assembly asm_instance_patterns "Linear and circular instance patterns" {
-  instance hub = part("../parts/hub.tcad") at=(0 mm, 0 mm, 50 mm) rotate=[(+X, 30 deg)]
-  instance spoke = part("../parts/knob.tcad")
-  instance arm = part("../parts/knob.tcad")
-  instance rail = part("../parts/slab.tcad") at=(0 mm, -100 mm, 0 mm)
-  instance clamp = assembly("clamp.tcad")
+  instance hub = part("../parts/hub.pdlprt") at=(0 mm, 0 mm, 50 mm) rotate=[(+X, 30 deg)]
+  instance spoke = part("../parts/knob.pdlprt")
+  instance arm = part("../parts/knob.pdlprt")
+  instance rail = part("../parts/slab.pdlprt") at=(0 mm, -100 mm, 0 mm)
+  instance clamp = assembly("clamp.pdlasm")
 
   ground hub
   ground rail
@@ -389,9 +389,9 @@ def instance_patterns():
     dof, per = a.freedom(poses)
     assert dof == 0 and not per and not a.redundant(poses), (dof, per)
 
-    files = {"hub": "parts/hub.tcad", "spoke": "parts/knob.tcad", "arm": "parts/knob.tcad",
-             "rail": "parts/slab.tcad", "clamp": "assemblies/clamp.tcad",
-             "clamp.base": "parts/slab.tcad", "clamp.jaw": "parts/slab.tcad"}
+    files = {"hub": "parts/hub.pdlprt", "spoke": "parts/knob.pdlprt", "arm": "parts/knob.pdlprt",
+             "rail": "parts/slab.pdlprt", "clamp": "assemblies/clamp.pdlasm",
+             "clamp.base": "parts/slab.pdlprt", "clamp.jaw": "parts/slab.pdlprt"}
     inst = {n: entry(files[n], poses[n]) for n in files}
     bore = place(hub, HUB_FRAMES["bore"])
     for k in range(2, 7):
@@ -418,14 +418,14 @@ def instance_patterns():
         "info": [],
         "instances": inst,
     }
-    bundle(case, {"parts/hub.tcad": HUB, "parts/knob.tcad": KNOB, "parts/slab.tcad": SLAB,
-                  "assemblies/clamp.tcad": CLAMP, f"assemblies/{case}.tcad": PATTERNS},
-           f"assemblies/{case}.tcad", expected)
+    bundle(case, {"parts/hub.pdlprt": HUB, "parts/knob.pdlprt": KNOB, "parts/slab.pdlprt": SLAB,
+                  "assemblies/clamp.pdlasm": CLAMP, f"assemblies/{case}.pdlasm": PATTERNS},
+           f"assemblies/{case}.pdlasm", expected)
 
 
 # --- 3. asm_mirror -------------------------------------------------------------------------------
 
-BRACKET = """tcad 0.2
+BRACKET = """pardl 0.2
 
 part bracket_lh "Bracket, left hand" {
   sketch s on plane.XY {
@@ -441,7 +441,7 @@ part bracket_lh "Bracket, left hand" {
 
 
 def bracket_rh(dx=0.0):
-    return f"""tcad 0.2
+    return f"""pardl 0.2
 
 part bracket_rh "Bracket, right hand" {{
   sketch s on plane.XY {{
@@ -463,7 +463,7 @@ def rh_frames(dx=0.0):
     return {"mount": frame([0, 0, 0], [0, 0, -1]), "fix_c": frame([-30 + dx, 10, 5], [0, 0, 1])}
 
 
-FRAME = """tcad 0.2
+FRAME = """pardl 0.2
 
 part frame "Frame" {
   sketch s on plane.XY {
@@ -482,12 +482,12 @@ FRAME_FRAMES = {"origin": frame([0, 0, 0], [0, 0, 1]), "mid": frame([0, 0, 10], 
 
 
 def mirror_asm(name, title):
-    return f"""tcad 0.2
+    return f"""pardl 0.2
 
 assembly {name} "{title}" {{
-  instance frame = part("../parts/frame.tcad") rotate=[(+Z, 10 deg)]
-  instance left_bracket = part("../parts/bracket_lh.tcad")
-  instance left_arm = part("../parts/knob.tcad")
+  instance frame = part("../parts/frame.pdlprt") rotate=[(+Z, 10 deg)]
+  instance left_bracket = part("../parts/bracket_lh.pdlprt")
+  instance left_arm = part("../parts/knob.pdlprt")
 
   ground frame
 
@@ -495,7 +495,7 @@ assembly {name} "{title}" {{
   mate arm_on fastened(left_arm.origin, frame.left_arm_seat) rotate=45 deg
 
   mirror_instance right_arm of=left_arm plane=frame.mid.yz
-  mirror_instance right_bracket of=left_bracket plane=frame.mid.yz part=part("../parts/bracket_rh.tcad")
+  mirror_instance right_bracket of=left_bracket plane=frame.mid.yz part=part("../parts/bracket_rh.pdlprt")
 }}
 """
 
@@ -552,11 +552,11 @@ def mirror_case(case, dx=0.0):
         worst = max(worst, max(np.linalg.norm(want[i] - got[i]) for i in range(4)))
     assert (worst > 0.5) == (dx != 0.0), worst
     inst = {
-        "frame": entry("parts/frame.tcad", fr),
-        "left_bracket": entry("parts/bracket_lh.tcad", poses["left_bracket"]),
-        "left_arm": entry("parts/knob.tcad", poses["left_arm"]),
-        "right_arm": entry("parts/knob.tcad", right_arm, mirrored=True),
-        "right_bracket": entry("parts/bracket_rh.tcad", q_pose),
+        "frame": entry("parts/frame.pdlprt", fr),
+        "left_bracket": entry("parts/bracket_lh.pdlprt", poses["left_bracket"]),
+        "left_arm": entry("parts/knob.pdlprt", poses["left_arm"]),
+        "right_arm": entry("parts/knob.pdlprt", right_arm, mirrored=True),
+        "right_bracket": entry("parts/bracket_rh.pdlprt", q_pose),
     }
     return inst
 
@@ -575,9 +575,9 @@ def mirror():
         "info": [],
         "instances": mirror_case(case),
     }
-    bundle(case, {"parts/frame.tcad": FRAME, "parts/bracket_lh.tcad": BRACKET, "parts/bracket_rh.tcad": bracket_rh(),
-                  "parts/knob.tcad": KNOB, f"assemblies/{case}.tcad": mirror_asm(case, "Mirrored arm and bracket")},
-           f"assemblies/{case}.tcad", expected)
+    bundle(case, {"parts/frame.pdlprt": FRAME, "parts/bracket_lh.pdlprt": BRACKET, "parts/bracket_rh.pdlprt": bracket_rh(),
+                  "parts/knob.pdlprt": KNOB, f"assemblies/{case}.pdlasm": mirror_asm(case, "Mirrored arm and bracket")},
+           f"assemblies/{case}.pdlasm", expected)
     case = "asm_mirror_mismatch"
     expected = {
         "note": "The right-hand bracket's hole is 1 mm off the mirror of the left one's: the part is posed by "
@@ -589,22 +589,22 @@ def mirror():
         "info": [],
         "instances": mirror_case(case, dx=1.0),
     }
-    bundle(case, {"parts/frame.tcad": FRAME, "parts/bracket_lh.tcad": BRACKET,
-                  "parts/bracket_rh.tcad": bracket_rh(dx=1.0), "parts/knob.tcad": KNOB,
-                  f"assemblies/{case}.tcad": mirror_asm(case, "A right-hand part that does not mirror")},
-           f"assemblies/{case}.tcad", expected)
+    bundle(case, {"parts/frame.pdlprt": FRAME, "parts/bracket_lh.pdlprt": BRACKET,
+                  "parts/bracket_rh.pdlprt": bracket_rh(dx=1.0), "parts/knob.pdlprt": KNOB,
+                  f"assemblies/{case}.pdlasm": mirror_asm(case, "A right-hand part that does not mirror")},
+           f"assemblies/{case}.pdlasm", expected)
 
 
 # --- 4. invalid assemblies -----------------------------------------------------------------------
 
 # --- 4. asm_flexible_pattern ---------------------------------------------------------------------
 
-ARM = """tcad 0.2
+ARM = """pardl 0.2
 
 assembly arm "A plate with pins in its holes and a mirrored knob" {
-  instance plate = part("../parts/flange.tcad")
-  instance pin = part("../parts/pin.tcad")
-  instance knob = part("../parts/knob.tcad")
+  instance plate = part("../parts/flange.pdlprt")
+  instance pin = part("../parts/pin.pdlprt")
+  instance knob = part("../parts/knob.pdlprt")
 
   ground plate
 
@@ -616,11 +616,11 @@ assembly arm "A plate with pins in its holes and a mirrored knob" {
 }
 """
 
-FLEXIBLE = """tcad 0.2
+FLEXIBLE = """pardl 0.2
 
 assembly asm_flexible_pattern "Copies inside a flexible sub-assembly follow the parent's solve" {
-  instance hub = part("../parts/hub.tcad") at=(100 mm, 50 mm, 0 mm) rotate=[(+Y, 20 deg)]
-  instance arm = assembly("arm.tcad") flexible
+  instance hub = part("../parts/hub.pdlprt") at=(100 mm, 50 mm, 0 mm) rotate=[(+Y, 20 deg)]
+  instance arm = assembly("arm.pdlasm") flexible
 
   ground hub
 
@@ -652,11 +652,11 @@ def flexible_pattern():
     dof, per = a.freedom(poses)
     assert dof == 0 and not per and not a.redundant(poses), (dof, per)
 
-    files = {"hub": "parts/hub.tcad", "arm.plate": "parts/flange.tcad", "arm.pin": "parts/pin.tcad",
-             "arm.knob": "parts/knob.tcad"}
+    files = {"hub": "parts/hub.pdlprt", "arm.plate": "parts/flange.pdlprt", "arm.pin": "parts/pin.pdlprt",
+             "arm.knob": "parts/knob.pdlprt"}
     inst = {n: entry(files[n], poses[n]) for n in files}
     # a flexible sub-assembly's own frame stays where its instance places it
-    inst["arm"] = entry("assemblies/arm.tcad", placement(()))
+    inst["arm"] = entry("assemblies/arm.pdlasm", placement(()))
     # the pins follow the plate's holes where the parent's solve put the plate
     f1 = place(plate, FLANGE_FRAMES["seat.i1"])
     copies = {}
@@ -695,9 +695,9 @@ def flexible_pattern():
         "instances": inst,
         "references": {"third_pin": as_json(frame_pose(third))},
     }
-    bundle(case, {"parts/hub.tcad": HUB, "parts/flange.tcad": FLANGE, "parts/pin.tcad": PIN,
-                  "parts/knob.tcad": KNOB, "assemblies/arm.tcad": ARM, f"assemblies/{case}.tcad": FLEXIBLE},
-           f"assemblies/{case}.tcad", expected)
+    bundle(case, {"parts/hub.pdlprt": HUB, "parts/flange.pdlprt": FLANGE, "parts/pin.pdlprt": PIN,
+                  "parts/knob.pdlprt": KNOB, "assemblies/arm.pdlasm": ARM, f"assemblies/{case}.pdlasm": FLEXIBLE},
+           f"assemblies/{case}.pdlasm", expected)
 
 
 def bolted_variant(name, old, new):
@@ -711,9 +711,9 @@ SEED = "  pattern bolts of=[washer, bolt] follow=plate.seat skip=[4]\n"
 
 
 def diagnostics():
-    bolted_files = {"parts/flange.tcad": FLANGE, "parts/washer.tcad": WASHER, "parts/bolt.tcad": BOLT,
-                    "parts/block.tcad": BLOCK, "parts/pin.tcad": PIN}
-    mirror_files = {"parts/frame.tcad": FRAME, "parts/bracket_lh.tcad": BRACKET, "parts/knob.tcad": KNOB}
+    bolted_files = {"parts/flange.pdlprt": FLANGE, "parts/washer.pdlprt": WASHER, "parts/bolt.pdlprt": BOLT,
+                    "parts/block.pdlprt": BLOCK, "parts/pin.pdlprt": PIN}
+    mirror_files = {"parts/frame.pdlprt": FRAME, "parts/bracket_lh.pdlprt": BRACKET, "parts/knob.pdlprt": KNOB}
     cases = [
         ("asm_err_pattern_two_kinds", ["E5001"], SEED,
          "  pattern bolts of=[washer, bolt] follow=plate.seat dir=+X skip=[4]\n",
@@ -758,8 +758,8 @@ def diagnostics():
          "`bolts.i1` is the seed: suppress `bolt` and `washer`, or skip a copy."),
     ]
     for name, codes, old, new, note in cases:
-        bundle(name, {**bolted_files, f"assemblies/{name}.tcad": bolted_variant(name, old, new)},
-               f"assemblies/{name}.tcad", {"codes": codes, "fails": True, "note": note})
+        bundle(name, {**bolted_files, f"assemblies/{name}.pdlasm": bolted_variant(name, old, new)},
+               f"assemblies/{name}.pdlasm", {"codes": codes, "fails": True, "note": note})
     mcases = [
         ("asm_err_mirror_missing", ["E6013"], bracket_rh().replace("  connector fix_c from=fix\n", ""),
          "plane=frame.mid.yz", "plane=frame.mid.yz",
@@ -775,8 +775,8 @@ def diagnostics():
         text = mirror_asm(name, "Invalid")
         assert old in text, old
         text = text.replace(old, new, 1)
-        bundle(name, {**mirror_files, "parts/bracket_rh.tcad": rh, f"assemblies/{name}.tcad": text},
-               f"assemblies/{name}.tcad", {"codes": codes, "fails": True, "note": note})
+        bundle(name, {**mirror_files, "parts/bracket_rh.pdlprt": rh, f"assemblies/{name}.pdlasm": text},
+               f"assemblies/{name}.pdlasm", {"codes": codes, "fails": True, "note": note})
 
 
 def main():

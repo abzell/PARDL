@@ -26,7 +26,7 @@ from gen_joints import JOINTS, LENGTHS, JAsm, coordinates, joint_frame, wrap  # 
 from gen_mates import SLAB, fmt, frame, instances_json, place, placement, pose_for, rot  # noqa: E402
 
 COUPLINGS = ("gear", "rack_pinion", "screw", "couple")
-SLAB_FILE = "parts/slab.tcad"
+SLAB_FILE = "parts/slab.pdlprt"
 
 
 def pm180(d):
@@ -137,7 +137,7 @@ def revolute_pose(frames, conn, base_frame, angle):
 
 # --- parts --------------------------------------------------------------------------------------------
 
-GEAR = """tcad 0.2
+GEAR = """pardl 0.2
 
 part gear "Gear blank" {
   param r = 20 mm
@@ -153,7 +153,7 @@ part gear "Gear blank" {
 GEAR_FRAMES = {"origin": frame([0, 0, 0], [0, 0, 1]), "hub": frame([0, 0, 0], [0, 0, 1])}
 
 P1, P2, P3 = (0.0, 0.0, 5.0), (60.0, 0.0, 5.0), (125.0, 0.0, 5.0)
-PLATE = """tcad 0.2
+PLATE = """pardl 0.2
 
 part plate "Gear plate" {
   sketch s on plane.XY {
@@ -174,19 +174,19 @@ PLATE_FRAMES = {"origin": frame([0, 0, 0], [0, 0, 1]), "p1": frame(P1, [0, 0, 1]
 R_IN, R_MID, R_OUT = 20.0, 40.0, 25.0
 G1, G2 = R_IN / R_MID, R_MID / R_OUT     # mid = −G1 · input, output = −G2 · mid
 
-GEAR_TRAIN = f"""tcad 0.2
+GEAR_TRAIN = f"""pardl 0.2
 
 assembly asm_gear_train "Three gears on a plate" {{
   param turn = 30 deg doc "The input gear's angle"
 
-  instance plate = part("../parts/plate.tcad")
-  instance input = part("../parts/gear.tcad") at=(0 mm, 0 mm, 5 mm) rotate=[(+Z, 5 deg)] {{
+  instance plate = part("../parts/plate.pdlprt")
+  instance input = part("../parts/gear.pdlprt") at=(0 mm, 0 mm, 5 mm) rotate=[(+Z, 5 deg)] {{
     r = {fmt(R_IN)} mm
   }}
-  instance mid = part("../parts/gear.tcad") at=(60 mm, 0 mm, 5 mm) rotate=[(+Z, -3 deg)] {{
+  instance mid = part("../parts/gear.pdlprt") at=(60 mm, 0 mm, 5 mm) rotate=[(+Z, -3 deg)] {{
     r = {fmt(R_MID)} mm
   }}
-  instance output = part("../parts/gear.tcad") at=(125 mm, 0 mm, 5 mm) rotate=[(+Z, 12 deg)] {{
+  instance output = part("../parts/gear.pdlprt") at=(125 mm, 0 mm, 5 mm) rotate=[(+Z, 12 deg)] {{
     r = {fmt(R_OUT)} mm
   }}
 
@@ -234,8 +234,8 @@ def gear_train_assembly(turn):
 
 def gear_train():
     case = "asm_gear_train"
-    files = {"plate": "parts/plate.tcad", "input": "parts/gear.tcad", "mid": "parts/gear.tcad",
-             "output": "parts/gear.tcad"}
+    files = {"plate": "parts/plate.pdlprt", "input": "parts/gear.pdlprt", "mid": "parts/gear.pdlprt",
+             "output": "parts/gear.pdlprt"}
 
     def result(turn):
         a, poses = gear_train_assembly(turn)
@@ -259,15 +259,15 @@ def gear_train():
         "sweep": {"param": "turn", "from": 0.0, "to": 720.0, "steps": 8,
                   "results": [{"value": 90.0 * k, **result(90.0 * k)} for k in range(9)]},
     }
-    bundle(case, {"parts/plate.tcad": PLATE, "parts/gear.tcad": GEAR, f"assemblies/{case}.tcad": GEAR_TRAIN},
-           f"assemblies/{case}.tcad", expected)
+    bundle(case, {"parts/plate.pdlprt": PLATE, "parts/gear.pdlprt": GEAR, f"assemblies/{case}.pdlasm": GEAR_TRAIN},
+           f"assemblies/{case}.pdlasm", expected)
 
 
 # --- 2. asm_rack_pinion: a pinion drives a rack, the rack a dial (linear to rotary) ----------------------
 
 RADIUS, DIAL_RATIO, DIAL_OFFSET = 20.0, 2.0, 10.0    # dial = 2 deg/mm · travel + 10 deg
 PIVOT, TRACK, DIAL_PIVOT = (0.0, 0.0, 5.0), (-100.0, -20.0, 5.0), (0.0, 80.0, 5.0)
-FRAME = """tcad 0.2
+FRAME = """pardl 0.2
 
 part frame "Rack frame" {
   sketch s on plane.XY {
@@ -282,7 +282,7 @@ part frame "Rack frame" {
 """
 FRAME_FRAMES = {"origin": frame([0, 0, 0], [0, 0, 1]), "pivot": frame(PIVOT, [0, 0, 1]),
                 "track": frame(TRACK, [1, 0, 0]), "dial_pivot": frame(DIAL_PIVOT, [0, 0, 1])}
-RACK = """tcad 0.2
+RACK = """pardl 0.2
 
 part rack "Rack" {
   sketch s on plane.XY {
@@ -295,17 +295,17 @@ part rack "Rack" {
 """
 RACK_FRAMES = {"origin": frame([0, 0, 0], [0, 0, 1]), "guide": frame([0, 0, 0], [1, 0, 0])}
 
-RACK_PINION = f"""tcad 0.2
+RACK_PINION = f"""pardl 0.2
 
 assembly asm_rack_pinion "Rack, pinion and dial" {{
   param turn = 90 deg doc "The pinion's angle"
 
-  instance frame = part("../parts/frame.tcad")
-  instance pinion = part("../parts/gear.tcad") at=(0 mm, 0 mm, 5 mm) rotate=[(+Z, 4 deg)] {{
+  instance frame = part("../parts/frame.pdlprt")
+  instance pinion = part("../parts/gear.pdlprt") at=(0 mm, 0 mm, 5 mm) rotate=[(+Z, 4 deg)] {{
     r = {fmt(RADIUS)} mm
   }}
-  instance rack = part("../parts/rack.tcad") at=(-90 mm, -20 mm, 5 mm)
-  instance dial = part("../parts/gear.tcad") at=(0 mm, 80 mm, 5 mm) rotate=[(+Z, 20 deg)] {{
+  instance rack = part("../parts/rack.pdlprt") at=(-90 mm, -20 mm, 5 mm)
+  instance dial = part("../parts/gear.pdlprt") at=(0 mm, 80 mm, 5 mm) rotate=[(+Z, 20 deg)] {{
     r = 15 mm
   }}
 
@@ -358,8 +358,8 @@ def rack_pinion_assembly(turn):
 
 def rack_pinion():
     case = "asm_rack_pinion"
-    files = {"frame": "parts/frame.tcad", "pinion": "parts/gear.tcad", "rack": "parts/rack.tcad",
-             "dial": "parts/gear.tcad"}
+    files = {"frame": "parts/frame.pdlprt", "pinion": "parts/gear.pdlprt", "rack": "parts/rack.pdlprt",
+             "dial": "parts/gear.pdlprt"}
 
     def result(turn):
         a, poses = rack_pinion_assembly(turn)
@@ -382,13 +382,13 @@ def rack_pinion():
         "poses": ["start", "three_turns", "reverse"],
         "configs": {"start": result(90.0), "three_turns": result(1080.0), "reverse": result(-45.0)},
     }
-    bundle(case, {"parts/frame.tcad": FRAME, "parts/gear.tcad": GEAR, "parts/rack.tcad": RACK,
-                  f"assemblies/{case}.tcad": RACK_PINION}, f"assemblies/{case}.tcad", expected)
+    bundle(case, {"parts/frame.pdlprt": FRAME, "parts/gear.pdlprt": GEAR, "parts/rack.pdlprt": RACK,
+                  f"assemblies/{case}.pdlasm": RACK_PINION}, f"assemblies/{case}.pdlasm", expected)
 
 
 # --- 3. asm_lead_screw: a nut on a lead screw through ten turns ------------------------------------------
 
-BASE = """tcad 0.2
+BASE = """pardl 0.2
 
 part base "Screw base" {
   sketch s on plane.XY {
@@ -400,7 +400,7 @@ part base "Screw base" {
 }
 """
 BASE_FRAMES = {"origin": frame([0, 0, 0], [0, 0, 1]), "bore": frame([0, 0, 10], [0, 0, 1])}
-NUT = """tcad 0.2
+NUT = """pardl 0.2
 
 part nut "Nut" {
   sketch s on plane.XY {
@@ -413,14 +413,14 @@ part nut "Nut" {
 """
 NUT_FRAMES = {"origin": frame([0, 0, 0], [0, 0, 1]), "thread": frame([0, 0, 0], [0, 0, 1])}
 
-LEAD_SCREW = """tcad 0.2
+LEAD_SCREW = """pardl 0.2
 
 assembly asm_lead_screw "Nut on a lead screw" {
   param lead = 5 mm
   param spin = 1800 deg doc "The nut's angle: five turns"
 
-  instance base = part("../parts/base.tcad")
-  instance nut = part("../parts/nut.tcad") at=(1 mm, -1 mm, 30 mm) rotate=[(+Z, 15 deg)]
+  instance base = part("../parts/base.pdlprt")
+  instance nut = part("../parts/nut.pdlprt") at=(1 mm, -1 mm, 30 mm) rotate=[(+Z, 15 deg)]
 
   ground base
 
@@ -457,7 +457,7 @@ def lead_screw_assembly(spin, lead=5.0):
 
 def lead_screw():
     case = "asm_lead_screw"
-    files = {"base": "parts/base.tcad", "nut": "parts/nut.tcad"}
+    files = {"base": "parts/base.pdlprt", "nut": "parts/nut.pdlprt"}
 
     def result(spin, lead=5.0):
         a, poses = lead_screw_assembly(spin, lead)
@@ -482,18 +482,18 @@ def lead_screw():
         "sweep": {"param": "spin", "from": 0.0, "to": 3600.0, "steps": 4,
                   "results": [{"value": 900.0 * k, **result(900.0 * k)} for k in range(5)]},
     }
-    bundle(case, {"parts/base.tcad": BASE, "parts/nut.tcad": NUT, f"assemblies/{case}.tcad": LEAD_SCREW},
-           f"assemblies/{case}.tcad", expected)
+    bundle(case, {"parts/base.pdlprt": BASE, "parts/nut.pdlprt": NUT, f"assemblies/{case}.pdlasm": LEAD_SCREW},
+           f"assemblies/{case}.pdlasm", expected)
 
 
 # --- 4. asm_gear_free: a free gear pair, and a coupling it already has --------------------------------
 
-GEAR_FREE = f"""tcad 0.2
+GEAR_FREE = f"""pardl 0.2
 
 assembly asm_gear_free "A free gear pair" {{
-  instance plate = part("../parts/plate.tcad")
-  instance a = part("../parts/gear.tcad") at=(0 mm, 0 mm, 5 mm) rotate=[(+Z, 10 deg)]
-  instance b = part("../parts/gear.tcad") at=(60 mm, 0 mm, 5 mm) rotate=[(+Z, -5 deg)] {{ r = 40 mm }}
+  instance plate = part("../parts/plate.pdlprt")
+  instance a = part("../parts/gear.pdlprt") at=(0 mm, 0 mm, 5 mm) rotate=[(+Z, 10 deg)]
+  instance b = part("../parts/gear.pdlprt") at=(60 mm, 0 mm, 5 mm) rotate=[(+Z, -5 deg)] {{ r = 40 mm }}
 
   ground plate
 
@@ -534,12 +534,12 @@ def gear_free():
         "fails": False,
         "dof": dof,
         "free": per,
-        "instances": instances_json(a, poses, {"plate": "parts/plate.tcad", "a": "parts/gear.tcad",
-                                               "b": "parts/gear.tcad"}),
+        "instances": instances_json(a, poses, {"plate": "parts/plate.pdlprt", "a": "parts/gear.pdlprt",
+                                               "b": "parts/gear.pdlprt"}),
         "joints": joints_json(a, poses),
     }
-    bundle(case, {"parts/plate.tcad": PLATE, "parts/gear.tcad": GEAR, f"assemblies/{case}.tcad": GEAR_FREE},
-           f"assemblies/{case}.tcad", expected)
+    bundle(case, {"parts/plate.pdlprt": PLATE, "parts/gear.pdlprt": GEAR, f"assemblies/{case}.pdlasm": GEAR_FREE},
+           f"assemblies/{case}.pdlasm", expected)
 
 
 # --- 5. errors -------------------------------------------------------------------------------------------
@@ -553,10 +553,10 @@ JOINT_LINES = {
 
 
 def three_slabs(name, body):
-    return (f"tcad 0.2\n\nassembly {name} \"Invalid\" {{\n"
-            "  instance base = part(\"../parts/slab.tcad\")\n"
-            "  instance a = part(\"../parts/slab.tcad\") at=(0 mm, 0 mm, 10 mm)\n"
-            "  instance b = part(\"../parts/slab.tcad\") at=(0 mm, 0 mm, 10 mm)\n\n  ground base\n\n"
+    return (f"pardl 0.2\n\nassembly {name} \"Invalid\" {{\n"
+            "  instance base = part(\"../parts/slab.pdlprt\")\n"
+            "  instance a = part(\"../parts/slab.pdlprt\") at=(0 mm, 0 mm, 10 mm)\n"
+            "  instance b = part(\"../parts/slab.pdlprt\") at=(0 mm, 0 mm, 10 mm)\n\n  ground base\n\n"
             + body + "}\n")
 
 
@@ -601,8 +601,8 @@ def diagnostics():
         expected = {"codes": codes, "fails": True, "note": note}
         if name == "asm_err_coupling_conflict":
             expected["conflict"] = ["ja", "jb", "g"]
-        bundle(name, {SLAB_FILE: SLAB, f"assemblies/{name}.tcad": three_slabs(name, body)},
-               f"assemblies/{name}.tcad", expected)
+        bundle(name, {SLAB_FILE: SLAB, f"assemblies/{name}.pdlasm": three_slabs(name, body)},
+               f"assemblies/{name}.pdlasm", expected)
 
 
 def main():

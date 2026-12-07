@@ -7,7 +7,7 @@
   "dof": 0,
   "instances": {
     "base": {
-      "file": "parts/slab.tcad",
+      "file": "parts/slab.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,

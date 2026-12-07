@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "W2702"
+  ],
+  "fails": false,
+  "note": "`parts/box.pdlasm` holds a part: it is read as a part, and W2702 says its extension should be `.pdlprt`. The assembly builds."
+}

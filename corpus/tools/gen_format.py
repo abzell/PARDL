@@ -20,12 +20,12 @@ SKETCH = (
 
 
 def part(name, title, body, version="0.2"):
-    return f'tcad {version}\n\npart {name} "{title}" {{\n{body}}}\n'
+    return f'pardl {version}\n\npart {name} "{title}" {{\n{body}}}\n'
 
 
 def emit(name, title, body, expected, version="0.2"):
     d = os.path.join(ROOT, name)
-    write(os.path.join(d, "parts", f"{name}.tcad"), part(name, title, body, version))
+    write(os.path.join(d, "parts", f"{name}.pdlprt"), part(name, title, body, version))
     write(os.path.join(d, "expected.json"), json.dumps(expected, indent=2) + "\n")
     print("wrote", name)
 
@@ -124,9 +124,9 @@ def migration(name, before, after=None, refused=None):
     d = os.path.join(ROOT, name)
     if os.path.isdir(d):
         shutil.rmtree(d)
-    write(os.path.join(d, "before.tcad"), before)
+    write(os.path.join(d, "before.pdlprt"), before)
     if after is not None:
-        write(os.path.join(d, "after.tcad"), after)
+        write(os.path.join(d, "after.pdlprt"), after)
     else:
         write(os.path.join(d, "refused"), refused + "\n")
     print("wrote", name)
@@ -134,7 +134,7 @@ def migration(name, before, after=None, refused=None):
 
 migration(
     "mig_rename",
-    "tcad 0.1\n\n"
+    "pardl 0.1\n\n"
     'part mig_rename "Names that are keywords of format 0.2" {\n'
     "  param meta = 4 mm\n"
     "  param meta_1 = 2 * meta\n"
@@ -147,7 +147,7 @@ migration(
     "  config big { meta = 6 mm; suppress connector }\n"
     "  config default small { }\n"
     "}\n",
-    after="tcad 0.2\n\n"
+    after="pardl 0.2\n\n"
     'part mig_rename "Names that are keywords of format 0.2" {\n'
     "  param meta_2 = 4 mm\n"
     "  param meta_1 = 2 * meta_2\n"
@@ -163,7 +163,7 @@ migration(
 )
 
 CURRENT = (
-    "tcad 0.2\n\n"
+    "pardl 0.2\n\n"
     'part mig_current "Already at format 0.2" {\n'
     '  meta number="HC-1"\n'
     + SKETCH +
@@ -173,7 +173,7 @@ migration("mig_current", CURRENT, after=CURRENT)
 
 migration(
     "mig_refused_entity",
-    "tcad 0.1\n\n"
+    "pardl 0.1\n\n"
     'part mig_refused_entity "A clashing name that is also a sketch entity" {\n'
     "  param meta = 4 mm\n"
     "  sketch s on plane.XY {\n"
@@ -188,7 +188,7 @@ migration(
 
 migration(
     "mig_refused_errors",
-    "tcad 0.1\n\n"
+    "pardl 0.1\n\n"
     'part mig_refused_errors "A file with errors" {\n'
     "  param meta = 4 mm\n"
     "  param a = 2 * nope\n"

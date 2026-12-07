@@ -1,0 +1,6 @@
+pardl 0.2
+
+assembly asm_err_config "Invalid" {
+  instance a = part("../parts/box.pdlprt") config=small
+  ground a
+}

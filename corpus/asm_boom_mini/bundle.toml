@@ -1,5 +1,5 @@
 format = "0.1"
 name = "asm_boom_mini"
-entry = "assemblies/asm_boom_mini.tcad"
+entry = "assemblies/asm_boom_mini.pdlasm"
 units = "mm"
 license = "Apache-2.0"

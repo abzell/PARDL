@@ -1,5 +1,5 @@
 format = "0.1"
 name = "feat_extrude_ends"
-entry = "parts/feat_extrude_ends.tcad"
+entry = "parts/feat_extrude_ends.pdlprt"
 units = "mm"
 license = "Apache-2.0"

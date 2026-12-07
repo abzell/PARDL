@@ -1,6 +1,6 @@
 # Changelog
 
-Changes to the TextCAD format, its specification and its conformance corpus. Format follows
+Changes to the PARDL format, its specification and its conformance corpus. Format follows
 [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
@@ -88,8 +88,8 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
 - Conformance cases for part metadata (#9): `meta_config` and `meta_none` list the resolved metadata
   (new `meta` key, also under `configs`), and ten `meta_err_*` cases cover E2303, E5001, E2202,
   E2301, E2501 and E2401. For keyword gating (#13), `ver_name_01`, `ver_err_name` (E1104) and
-  `ver_err_statement` (E0103). For migration (#13), four `mig_*` cases with `before.tcad` and
-  `after.tcad` or `refused`, a layout defined in `corpus/README.md`. All come from
+  `ver_err_statement` (E0103). For migration (#13), four `mig_*` cases with `before.pdlprt` and
+  `after.pdlprt` or `refused`, a layout defined in `corpus/README.md`. All come from
   `tools/gen_format.py`.
 - Rules for an instance's `@hint` (spec/assembly.md § Placement): it follows the override block
   (`instance_decl` in grammar.ebnf, canonical order), is the start of a mated instance without `at=`
@@ -105,7 +105,7 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
   the nearest solution, degrees of freedom split into translations and rotations, `I6201`, `W6103`,
   `E6102`, `E6301`, `I6202`. 18 conformance cases from `tools/gen_mates.py`.
 - Rules for `bundle.lock` (#30): which files it lists (everything reachable from the entry),
-  their hashes (the source hash of `.tcad` files, a plain SHA-256 of other files), its exact bytes,
+  their hashes (the source hash of PARDL source files, a plain SHA-256 of other files), its exact bytes,
   `W6003`/`E6003` and strict mode, `rev=` against the configured `meta revision` (`E6005`), and notes
   on storage (no particular version control assumed) and locking after a release. `spec/bundle.md`
   defines the source hash byte for byte. Conformance cases `asm_lock*` and `asm_err_rev`.
@@ -128,6 +128,17 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
   parts with connectors (on pattern instances, tagged faces, mirrored holes, chamfered bore walls),
   whose frames are listed for every swept parameter set (#28).
 
+### Changed
+- The format is named **PARDL**, the Parametric Assembly & Representation Design Language
+  (ADR 0026, `spec/name.md`). The header is `pardl <major>.<minor>`; no other header keyword is read
+  (`E1101`). Each file kind has its own extension: `.pdlprt` for parts (also skeletons and library
+  parts), `.pdlasm` for assemblies, `.pdldrw` for drawings (Phase 4); archived bundles are `.pdlz`.
+  The content decides a file's kind; a file whose extension does not match it gets the new warning
+  `W2702` (case `asm_warn_extension`). The source-hash label is `pardl-source-v1`. Version numbers
+  are unchanged. Every corpus file is renamed and its header changed, so the source hashes in
+  `bundle.lock` and `expected.json` files change. The requirements document is now
+  `docs/PARDL-Requirements.md`. Earlier entries in this file use the new name and extensions too.
+
 ### Fixed
 - Topology counts no longer follow one modeller's storage (#119, ADR 0025). The primitives' expected
   `faces`, `edges` and `vertices` were the counts of a kernel that cuts periodic surfaces at a seam
@@ -146,7 +157,7 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
   form. Both now say syntax errors only, and `canonical-form.md` defines them: the `E1xxx` codes,
   `E0101`, `E0103`, and `E0001` for a statement that starts with a reserved word.
   `corpus/README.md` says which cases are exempt from canonical form.
-- `hyd_rod_clevis` (and `spec/examples/rod_clevis.tcad`): `pin_dia` ranges from 10 to 36 mm instead
+- `hyd_rod_clevis` (and `spec/examples/rod_clevis.pdlprt`): `pin_dia` ranges from 10 to 36 mm instead
   of 60 mm (#96): from 37 mm the bore's rim chamfer reaches the faces of the 40 mm jaw, and from 40 mm
   the bore leaves it. `expected.json` has a sweep over 10, 15, 20, 25 and 28 mm, where the topology
   stays the same, and a new `builds` list for 30, 34 and 36 mm, where it changes (the chamfer meets

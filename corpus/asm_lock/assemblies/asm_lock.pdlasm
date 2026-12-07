@@ -1,0 +1,8 @@
+pardl 0.2
+
+assembly asm_lock "Two rods pinned by revision" {
+  instance a = part("../parts/rod.pdlprt") rev="A"
+  instance b = part("../parts/rod.pdlprt") config=long rev="B" at=(20 mm, 0 mm, 0 mm)
+
+  ground a
+}

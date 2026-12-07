@@ -4,12 +4,14 @@ Status: **normative** (format 0.2). Source requirements: 4.1. Decisions: ADR 001
 
 ## Header
 
-- Line 1 of a file (after optional comment-only lines) is `tcad <major>.<minor>`, both decimal
+- Line 1 of a file (after optional comment-only lines) is `pardl <major>.<minor>`, both decimal
   integers. This document describes format versions `0.1` and `0.2`; the newest is `0.2`.
 - A reader rejects a different **major** version with `E0101`.
 - A reader accepts a newer **minor** version of the same major version with warning `W0102`.
   Unknown constructs in it are reported as ordinary syntax errors.
-- A missing or malformed header is `E1101`; its fix hint inserts the newest version.
+- A missing or malformed header is `E1101`; its fix hint inserts the newest version. The keyword is
+  always `pardl` (spec/name.md); a file with any other first word, such as a header of a format this
+  one was developed from, is `E1101` too, and no reader is required to accept it.
 - A file is read with the rules of the version its header declares (below). Tools never change the
   header on their own: formatting keeps it; only the author or a migration (below) changes it. Tools
   that create new files write the newest version.

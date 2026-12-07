@@ -20,7 +20,7 @@
   },
   "instances": {
     "plate": {
-      "file": "parts/plate.tcad",
+      "file": "parts/plate.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,
@@ -44,7 +44,7 @@
       ]
     },
     "a": {
-      "file": "parts/gear.tcad",
+      "file": "parts/gear.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,
@@ -68,7 +68,7 @@
       ]
     },
     "b": {
-      "file": "parts/gear.tcad",
+      "file": "parts/gear.pdlprt",
       "config": null,
       "origin_mm": [
         60.0,

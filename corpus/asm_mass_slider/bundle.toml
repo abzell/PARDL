@@ -1,5 +1,5 @@
 format = "0.1"
 name = "asm_mass_slider"
-entry = "assemblies/asm_mass_slider.tcad"
+entry = "assemblies/asm_mass_slider.pdlasm"
 units = "mm"
 license = "Apache-2.0"

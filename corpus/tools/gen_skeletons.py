@@ -36,7 +36,7 @@ GAP = 300.0
 RAIL_W, RAIL_H = 40.0, 30.0
 BAR_R = 10.0
 
-LAYOUT = """tcad 0.2
+LAYOUT = """pardl 0.2
 
 part frame_layout "Frame layout" {
   param span = 800 mm range(400 mm, 1600 mm)
@@ -64,10 +64,10 @@ part frame_layout "Frame layout" {
 }
 """
 
-RAIL = """tcad 0.2
+RAIL = """pardl 0.2
 
 part rail "Rail, as long as the layout's span" {
-  uses layout = skeleton("../skeletons/frame_layout.tcad")
+  uses layout = skeleton("../skeletons/frame_layout.pdlprt")
   param len = layout.span
 
   extrude body from layout.rail_profile.r distance=len
@@ -80,10 +80,10 @@ part rail "Rail, as long as the layout's span" {
 }
 """
 
-CROSSBAR = """tcad 0.2
+CROSSBAR = """pardl 0.2
 
 part crossbar "Crossbar along the layout's spine" {
-  uses layout = skeleton("../skeletons/frame_layout.tcad")
+  uses layout = skeleton("../skeletons/frame_layout.pdlprt")
 
   sketch profile on layout.bar_plane {
     circle c center=(layout.span / 2, 0 mm) r=10 mm
@@ -97,13 +97,13 @@ part crossbar "Crossbar along the layout's spine" {
 }
 """
 
-ASM = """tcad 0.2
+ASM = """pardl 0.2
 
 assembly asm_skeleton_frame "Frame laid out by a skeleton" {
-  instance layout = skeleton("../skeletons/frame_layout.tcad") at=(100 mm, 50 mm, 0 mm) rotate=[(+Z, 30 deg)]
-  instance rail_a = part("../parts/rail.tcad")
-  instance rail_b = part("../parts/rail.tcad")
-  instance crossbar = part("../parts/crossbar.tcad")
+  instance layout = skeleton("../skeletons/frame_layout.pdlprt") at=(100 mm, 50 mm, 0 mm) rotate=[(+Z, 30 deg)]
+  instance rail_a = part("../parts/rail.pdlprt")
+  instance rail_b = part("../parts/rail.pdlprt")
+  instance crossbar = part("../parts/crossbar.pdlprt")
 
   ground layout
 
@@ -125,7 +125,7 @@ assembly asm_skeleton_frame "Frame laid out by a skeleton" {
 }
 """
 
-FILES = {"skeletons/frame_layout.tcad": LAYOUT, "parts/rail.tcad": RAIL, "parts/crossbar.tcad": CROSSBAR}
+FILES = {"skeletons/frame_layout.pdlprt": LAYOUT, "parts/rail.pdlprt": RAIL, "parts/crossbar.pdlprt": CROSSBAR}
 
 
 # --- frames of each file, in its own frame, for a span ---------------------------------------------
@@ -156,7 +156,7 @@ def source_hash(text, config="", uses=()):
         label = label.encode()
         h.update(struct.pack("<Q", len(label)) + label + struct.pack("<Q", len(data)) + data)
 
-    piece("tcad-source-v1", b"")
+    piece("pardl-source-v1", b"")
     piece("text", text.encode())
     piece("config", config.encode())
     for alias, digest in uses:
@@ -223,8 +223,8 @@ def results(case, config, file_config=None):
     if spans["crossbar"] == spans["layout"]:
         same_frame(case, place(poses["crossbar"], frames["crossbar"]["center"]),
                    place(LAYOUT_POSE, lf["center"]))
-    files = {"layout": "skeletons/frame_layout.tcad", "rail_a": "parts/rail.tcad", "rail_b": "parts/rail.tcad",
-             "crossbar": "parts/crossbar.tcad"}
+    files = {"layout": "skeletons/frame_layout.pdlprt", "rail_a": "parts/rail.pdlprt", "rail_b": "parts/rail.pdlprt",
+             "crossbar": "parts/crossbar.pdlprt"}
     # `config`: the configuration each instance builds, resolved (the file's default by name)
     inst = {n: {"file": files[n], "config": cfg[n], **as_json(poses[n])} for n in files}
     volumes = {n: RAIL_W * RAIL_H * spans[n] for n in ("rail_a", "rail_b")}
@@ -239,7 +239,7 @@ def frame_case():
     case = "asm_skeleton_frame"
     inst, refs, vol = results(case, "narrow")
     winst, wrefs, wvol = results(case, "wide")
-    files = {**FILES, f"assemblies/{case}.tcad": ASM}
+    files = {**FILES, f"assemblies/{case}.pdlasm": ASM}
     lock_text = lock(files)
     expected = {
         "note": "A skeleton with no solid lays out a frame. Two rails read its span and extrude its "
@@ -263,11 +263,11 @@ def frame_case():
                                "active": []},
                     "wide": {"instances": winst, "references": wrefs, "volumes_mm3": wvol, "joints": {},
                              "active": []}},
-        "source_hashes": {"parts/rail.tcad": part_hashes(RAIL), "parts/crossbar.tcad": part_hashes(CROSSBAR),
-                          "skeletons/frame_layout.tcad": {c: source_hash(LAYOUT, c) for c in SPANS}},
+        "source_hashes": {"parts/rail.pdlprt": part_hashes(RAIL), "parts/crossbar.pdlprt": part_hashes(CROSSBAR),
+                          "skeletons/frame_layout.pdlprt": {c: source_hash(LAYOUT, c) for c in SPANS}},
         "lock_written": True,
     }
-    bundle(case, {**files, "bundle.lock": lock_text}, f"assemblies/{case}.tcad", expected)
+    bundle(case, {**files, "bundle.lock": lock_text}, f"assemblies/{case}.pdlasm", expected)
 
 
 def mismatch_case():
@@ -299,13 +299,13 @@ def mismatch_case():
                     "wide": {"instances": winst, "references": wrefs, "volumes_mm3": wvol, "joints": {},
                              "active": []}},
     }
-    bundle(case, {**FILES, f"assemblies/{case}.tcad": text}, f"assemblies/{case}.tcad", expected)
+    bundle(case, {**FILES, f"assemblies/{case}.pdlasm": text}, f"assemblies/{case}.pdlasm", expected)
 
 
-HOLDER = """tcad 0.2
+HOLDER = """pardl 0.2
 
 assembly holder "Holder" {
-  instance bar = part("../parts/crossbar.tcad")
+  instance bar = part("../parts/crossbar.pdlprt")
 
   ground bar
 }
@@ -315,30 +315,30 @@ assembly holder "Holder" {
 def diagnostics():
     # (case, codes, file, old, new, note)
     cases = [
-        ("asm_err_skeleton_cycle", ["E6004"], "skeletons/frame_layout.tcad", "  param span",
-         "  uses rail = skeleton(\"../parts/rail.tcad\")\n  param span",
+        ("asm_err_skeleton_cycle", ["E6004"], "skeletons/frame_layout.pdlprt", "  param span",
+         "  uses rail = skeleton(\"../parts/rail.pdlprt\")\n  param span",
          "The layout uses the rail, which uses the layout."),
-        ("asm_err_skeleton_missing", ["E6002"], "parts/rail.tcad", "skeletons/frame_layout.tcad",
-         "skeletons/frame_layot.tcad", "The rail uses a skeleton file that does not exist."),
-        ("asm_err_skeleton_not_part", ["E6002"], "parts/rail.tcad", "../skeletons/frame_layout.tcad",
-         "../assemblies/holder.tcad", "`skeleton(...)` names an assembly."),
-        ("asm_err_skeleton_unknown_name", ["E2102"], "parts/rail.tcad", "param len = layout.span",
+        ("asm_err_skeleton_missing", ["E6002"], "parts/rail.pdlprt", "skeletons/frame_layout.pdlprt",
+         "skeletons/frame_layot.pdlprt", "The rail uses a skeleton file that does not exist."),
+        ("asm_err_skeleton_not_part", ["E6002"], "parts/rail.pdlprt", "../skeletons/frame_layout.pdlprt",
+         "../assemblies/holder.pdlasm", "`skeleton(...)` names an assembly."),
+        ("asm_err_skeleton_unknown_name", ["E2102"], "parts/rail.pdlprt", "param len = layout.span",
          "param len = layout.spam", "The layout has no parameter `spam` (the message suggests `span`)."),
-        ("asm_err_skeleton_feature", ["E2102"], "skeletons/frame_layout.tcad", "  sketch spine",
+        ("asm_err_skeleton_feature", ["E2102"], "skeletons/frame_layout.pdlprt", "  sketch spine",
          "  extrude pad from rail_profile.r distance=5 mm\n\n  sketch spine",
          None),
-        ("asm_err_skeleton_config", ["E6006"], "parts/rail.tcad", "skeleton(\"../skeletons/frame_layout.tcad\")",
-         "skeleton(\"../skeletons/frame_layout.tcad\") config=wider",
+        ("asm_err_skeleton_config", ["E6006"], "parts/rail.pdlprt", "skeleton(\"../skeletons/frame_layout.pdlprt\")",
+         "skeleton(\"../skeletons/frame_layout.pdlprt\") config=wider",
          "The layout has no configuration `wider`."),
-        ("asm_err_skeleton_alias_config", ["E6006"], "parts/rail.tcad", "{ layout.config = wide }",
+        ("asm_err_skeleton_alias_config", ["E6006"], "parts/rail.pdlprt", "{ layout.config = wide }",
          "{ layout.config = wider }", "The rail's configuration chooses a layout configuration that does not exist."),
-        ("asm_err_skeleton_write", ["E2401"], "parts/rail.tcad", "{ layout.config = wide }",
+        ("asm_err_skeleton_write", ["E2401"], "parts/rail.pdlprt", "{ layout.config = wide }",
          "{ layout.span = 1200 mm }", "A part cannot override a skeleton's parameter."),
-        ("asm_err_skeleton_before", ["E2103"], "parts/rail.tcad",
-         "  uses layout = skeleton(\"../skeletons/frame_layout.tcad\")\n  param len = layout.span\n",
-         "  param len = layout.span\n  uses layout = skeleton(\"../skeletons/frame_layout.tcad\")\n",
+        ("asm_err_skeleton_before", ["E2103"], "parts/rail.pdlprt",
+         "  uses layout = skeleton(\"../skeletons/frame_layout.pdlprt\")\n  param len = layout.span\n",
+         "  param len = layout.span\n  uses layout = skeleton(\"../skeletons/frame_layout.pdlprt\")\n",
          "The alias is used before the `uses` that declares it."),
-        ("asm_err_skeleton_clash", ["E2101"], "parts/rail.tcad", "  uses layout",
+        ("asm_err_skeleton_clash", ["E2101"], "parts/rail.pdlprt", "  uses layout",
          "  param layout = 3 mm\n  uses layout", "The alias clashes with a parameter."),
         ("asm_err_skeleton_override", ["E5001"], "asm", "rotate=[(+Z, 30 deg)]\n",
          "rotate=[(+Z, 30 deg)] {\n    span = 900 mm\n  }\n",
@@ -352,20 +352,20 @@ def diagnostics():
     for name, codes, path, old, new, note in cases:
         files = dict(FILES)
         asm = ASM.replace("asm_skeleton_frame \"Frame laid out by a skeleton\"", f"{name} \"Invalid\"")
-        key = f"assemblies/{name}.tcad" if path == "asm" else path
-        files[f"assemblies/{name}.tcad"] = asm
+        key = f"assemblies/{name}.pdlasm" if path == "asm" else path
+        files[f"assemblies/{name}.pdlasm"] = asm
         assert old in files[key], (name, old)
         files[key] = files[key].replace(old, new, 1)
         if name == "asm_err_skeleton_not_part":
-            files["assemblies/holder.tcad"] = HOLDER
+            files["assemblies/holder.pdlasm"] = HOLDER
         if name == "asm_err_skeleton_feature":
             # the crossbar refers to a face of the layout's solid, which `uses` does not make visible
             old2 = "  connector center csys=layout.center\n"
-            files["parts/crossbar.tcad"] = files["parts/crossbar.tcad"].replace(
+            files["parts/crossbar.pdlprt"] = files["parts/crossbar.pdlprt"].replace(
                 old2, old2 + "  connector top origin=layout.pad.cap_end z=+X\n")
             note = ("The layout has a solid `pad`; the crossbar names its face `layout.pad.cap_end`. A part "
                     "sees only a skeleton's parameters, datums, sketches and connectors.")
-        bundle(name, files, f"assemblies/{name}.tcad", {"codes": codes, "fails": True, "note": note})
+        bundle(name, files, f"assemblies/{name}.pdlasm", {"codes": codes, "fails": True, "note": note})
 
 
 def main():

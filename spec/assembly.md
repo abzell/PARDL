@@ -45,25 +45,26 @@ a draft (#46): until it is normative a tool may reject `lib:` paths with `E6002`
 
 ```
 excavator_boom/
-  bundle.toml                 entry = "assemblies/boom.tcad"
+  bundle.toml                 entry = "assemblies/boom.pdlasm"
   bundle.lock                 source hashes of every referenced file (written by tools)
-  parts/        *.tcad         one part per file
-  assemblies/   *.tcad         one assembly per file
-  skeletons/    *.tcad         layout parts (optional)
+  parts/        *.pdlprt      one part per file
+  assemblies/   *.pdlasm      one assembly per file
+  skeletons/    *.pdlprt      layout parts (optional)
   library/                    standard parts, or a path to a shared library bundle (see "Libraries")
 ```
 
-- A `.tcad` file holds exactly one `part` **or** one `assembly` (`E2701`).
-- Files that use any construct of this chapter declare `tcad 0.2` (spec/versioning.md). Under a
-  `tcad 0.1` header, `assembly` and `instance` are reserved words (`E0001`, spec/reserved.md).
-- `bundle.toml` gains `[libraries]`: a table of name to path (a directory or a `.tcadz` archive),
-  so `part("lib:iso4762.tcad")` resolves without relative paths.
+- A source file holds exactly one `part` **or** one `assembly` (`E2701`): a part in a `.pdlprt` file,
+  an assembly in a `.pdlasm` file (spec/name.md; a mismatch is `W2702`).
+- Files that use any construct of this chapter declare `pardl 0.2` (spec/versioning.md). Under a
+  `pardl 0.1` header, `assembly` and `instance` are reserved words (`E0001`, spec/reserved.md).
+- `bundle.toml` gains `[libraries]`: a table of name to path (a directory or a `.pdlz` archive),
+  so `part("lib:iso4762.pdlprt")` resolves without relative paths.
 
 **Resolving a file.** The string in `part("...")`, `assembly("...")` and `skeleton("...")` is a path
 with `/` separators:
 
 - relative to the directory of the file that contains it (an assembly in `assemblies/` refers to
-  `"../parts/rod.tcad"`); `..` is allowed, but the resolved path must stay inside the bundle root
+  `"../parts/rod.pdlprt"`); `..` is allowed, but the resolved path must stay inside the bundle root
   (the directory of `bundle.toml`, or of the entry file for a loose file);
 - or `lib:<name>/<path>`, resolved inside the library `<name>` of `[libraries]`; nothing else reaches
   files outside the bundle.
@@ -71,7 +72,7 @@ with `/` separators:
 A path that leaves the bundle, a file that does not exist, a library that is not declared, and a file
 whose content is not what the call says (`part(...)` naming an assembly, `assembly(...)` naming a
 part) are `E6002`. A file that refers back to itself, directly or through other files, is `E6004`;
-the message lists the cycle (`assemblies/a.tcad -> assemblies/b.tcad -> assemblies/a.tcad`).
+the message lists the cycle (`assemblies/a.pdlasm -> assemblies/b.pdlasm -> assemblies/a.pdlasm`).
 Referenced files are checked as files of their own: their diagnostics are reported against them,
 and an assembly whose referenced file has errors does not build.
 
@@ -86,9 +87,9 @@ after a review or a release) and check it on every build.
 format = "0.1"
 
 [files]
-"assemblies/boom.tcad" = "sha256:9ab0..."
+"assemblies/boom.pdlasm" = "sha256:9ab0..."
 "imports/seal.step" = "sha256:41c7..."
-"parts/rod.tcad" = "sha256:2f1c..."
+"parts/rod.pdlprt" = "sha256:2f1c..."
 ```
 
 **Content.** `bundle.lock` lies next to `bundle.toml`. It lists every file reachable from the bundle's
@@ -97,7 +98,7 @@ entry: the entry itself, every file named by `part(...)`, `assembly(...)` or `sk
 are not listed. Each key is the file's path relative to the bundle root with `/` separators (a library
 file: `lib:<name>/<path>`); each value is
 
-- for a `.tcad` file: its source hash (spec/bundle.md) with no configuration (an empty `config`
+- for a PARDL source file: its source hash (spec/bundle.md) with no configuration (an empty `config`
   piece), no imports and no skeletons (no `import:` and no `uses:` pieces). It
   covers the canonical text, so reformatting a file (spacing, line breaks, argument order) does not
   change it; comments are part of the canonical text, so editing one does;
@@ -121,7 +122,7 @@ anything else, including a part without a revision, is `E6005`.
 Notes:
 
 - The lock assumes no particular version control. It is an ordinary file of the bundle; Git, a PDM
-  system or plain directories store and version it like the `.tcad` files. Rebuilding an older state is
+  system or plain directories store and version it like the source files. Rebuilding an older state is
   the job of that storage (an older commit, a PDM "as stored" retrieval); the lock tells whether the
   files at hand are the ones that were verified together.
 - Write the lock after any step that changes the files. A document management system that writes the
@@ -197,7 +198,7 @@ Status: **normative** (format 0.2) for the statements `meta`, `param`, `instance
 not support one yet reports `E0001`.
 
 ```
-tcad 0.2
+pardl 0.2
 
 assembly boom_cylinder "Boom cylinder, 110 bore, 900 stroke" {
   meta number="HC-110-900" revision="A"
@@ -205,11 +206,11 @@ assembly boom_cylinder "Boom cylinder, 110 bore, 900 stroke" {
   param stroke    = 900 mm
   param extension = 450 mm range(0 mm, 900 mm) doc "Rod extension, the driving value"
 
-  instance barrel = part("parts/barrel.tcad")
-  instance gland  = part("parts/gland.tcad")
-  instance rod    = part("parts/rod.tcad") config=chromed
-  instance eye    = part("parts/rod_eye.tcad")
-  instance piston = part("parts/piston.tcad") { bore = 110 mm }
+  instance barrel = part("parts/barrel.pdlprt")
+  instance gland  = part("parts/gland.pdlprt")
+  instance rod    = part("parts/rod.pdlprt") config=chromed
+  instance eye    = part("parts/rod_eye.pdlprt")
+  instance piston = part("parts/piston.pdlprt") { bore = 110 mm }
 
   ground barrel
 
@@ -675,8 +676,8 @@ configuration is reported once.
 Status: **normative** (format 0.2, #38).
 
 ```
-instance cyl   = assembly("cylinder.tcad") flexible { extension = lift }
-instance spare = assembly("cylinder.tcad") at=(0 mm, -200 mm, 0 mm) { extension = 40 mm }
+instance cyl   = assembly("cylinder.pdlasm") flexible { extension = lift }
+instance spare = assembly("cylinder.pdlasm") at=(0 mm, -200 mm, 0 mm) { extension = 40 mm }
 mate cyl_base revolute(cyl.barrel.pin, base.cyl_pin)
 ```
 
@@ -726,7 +727,7 @@ pattern bolts of=[bolt, washer] follow=flange.seat                 # one copy pe
 pattern rails of=[rail] dir=+X count=4 spacing=250 mm skip=[3]
 pattern spokes of=[spoke] axis=hub.bore count=6
 mirror_instance right_arm of=left_arm plane=frame.mid.yz
-mirror_instance right_bracket of=left_bracket plane=frame.mid.yz part=part("parts/bracket_rh.tcad")
+mirror_instance right_bracket of=left_bracket plane=frame.mid.yz part=part("parts/bracket_rh.pdlprt")
 ```
 
 Patterns and mirrors repeat **solved** instances. The assembly is solved first (§ Solving) without
@@ -805,7 +806,7 @@ config default long {
   rod.config = long
   suppress guard, bolts.i4, guard_mate
 }
-instance guard = part("parts/guard.tcad") suppress if not with_guard
+instance guard = part("parts/guard.pdlprt") suppress if not with_guard
 ```
 
 Configurations work as in parts (spec/parameters.md): at most one is `default` (`E2404`), `W2405`
@@ -836,7 +837,7 @@ changing the layout changes every part that reads it. In an assembly, the skelet
 that other instances mate to.
 
 ```
-tcad 0.2
+pardl 0.2
 
 part boom_layout "Boom layout" {
   param boom_len = 5600 mm
@@ -851,10 +852,10 @@ part boom_layout "Boom layout" {
 ```
 
 ```
-tcad 0.2
+pardl 0.2
 
 part boom_web "Boom web plate" {
-  uses layout = skeleton("../skeletons/boom_layout.tcad")
+  uses layout = skeleton("../skeletons/boom_layout.pdlprt")
   param pin_span = layout.boom_len - 2 * 80 mm
   sketch outline on layout.tip_plane { ... }
   extrude web from layout.side.web distance=12 mm symmetric
@@ -950,8 +951,8 @@ extrude relief from=asm_sketch.r op=subtract through_all affects=[weldment]
 ## Fastener stacks
 
 ```
-fastener m8_stack at=plate.bolt_seat through=[plate, bracket] bolt="lib:iso4762.tcad" size=M8
-                  washer="lib:iso7089.tcad" nut="lib:iso4032.tcad" length=auto engage=1.5 thread_pitch
+fastener m8_stack at=plate.bolt_seat through=[plate, bracket] bolt="lib:iso4762.pdlprt" size=M8
+                  washer="lib:iso7089.pdlprt" nut="lib:iso4032.pdlprt" length=auto engage=1.5 thread_pitch
 ```
 
 Places, for each connector instance reached by `at=` (a single connector or a patterned one), a bolt,
@@ -998,9 +999,9 @@ assembly frame "Frame with posts and a motor" {
   meta number="FR-1" revision="A"
   bom numbering=first_appearance structure=indented columns=[item, number, description, quantity, mass]
 
-  instance base = part("../parts/plate.tcad")
-  instance motor = assembly("motor.tcad") at=(100 mm, 60 mm, 10 mm) item=7
-  instance shim = part("../parts/label.tcad") bom=exclude
+  instance base = part("../parts/plate.pdlprt")
+  instance motor = assembly("motor.pdlasm") at=(100 mm, 60 mm, 10 mm) item=7
+  instance shim = part("../parts/label.pdlprt") bom=exclude
   ...
 }
 ```
@@ -1120,13 +1121,13 @@ metadata), when the BOM is made.
 ```json
 {
   "format": "0.2",
-  "assembly": "assemblies/frame.tcad",
+  "assembly": "assemblies/frame.pdlasm",
   "config": "full",
   "structure": "indented",
   "numbering": "first_appearance",
   "columns": ["item", "number", "description", "quantity", "mass"],
   "lines": [
-    {"item": 1, "quantity": 1, "kind": "made", "file": "parts/plate.tcad", "config": null,
+    {"item": 1, "quantity": 1, "kind": "made", "file": "parts/plate.pdlprt", "config": null,
      "overrides": {}, "mirrored": false, "number": "BP-200", "revision": "B",
      "description": "Base plate", "material": "S235", "mass_kg": 1.57, "vendor": null,
      "vendor_number": null}

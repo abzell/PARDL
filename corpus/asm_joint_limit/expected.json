@@ -27,7 +27,7 @@
   },
   "instances": {
     "base": {
-      "file": "parts/slab.tcad",
+      "file": "parts/slab.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,
@@ -51,7 +51,7 @@
       ]
     },
     "hinge": {
-      "file": "parts/slab.tcad",
+      "file": "parts/slab.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,
@@ -75,7 +75,7 @@
       ]
     },
     "slide": {
-      "file": "parts/slab.tcad",
+      "file": "parts/slab.pdlprt",
       "config": null,
       "origin_mm": [
         25.0,
@@ -99,7 +99,7 @@
       ]
     },
     "turn": {
-      "file": "parts/slab.tcad",
+      "file": "parts/slab.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,
@@ -123,7 +123,7 @@
       ]
     },
     "inner": {
-      "file": "parts/slab.tcad",
+      "file": "parts/slab.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,

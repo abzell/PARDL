@@ -20,7 +20,7 @@ def write(path, text):
 
 
 def part_source(name, title, body):
-    return f'tcad 0.1\n\npart {name} "{title}" {{\n{body}}}\n'
+    return f'pardl 0.1\n\npart {name} "{title}" {{\n{body}}}\n'
 
 
 def reference(body):
@@ -45,8 +45,8 @@ def emit(name, title, body, expected, ref):
     f, e, v = TOPOLOGY[name]
     expected["topology"] = {"solids": 1, "faces": f, "edges": e, "vertices": v}
     d = os.path.join(ROOT, name)
-    write(os.path.join(d, "bundle.toml"), f'format = "0.1"\nname = "{name}"\nentry = "parts/{name}.tcad"\nunits = "mm"\nlicense = "Apache-2.0"\n')
-    write(os.path.join(d, "parts", f"{name}.tcad"), part_source(name, title, body))
+    write(os.path.join(d, "bundle.toml"), f'format = "0.1"\nname = "{name}"\nentry = "parts/{name}.pdlprt"\nunits = "mm"\nlicense = "Apache-2.0"\n')
+    write(os.path.join(d, "parts", f"{name}.pdlprt"), part_source(name, title, body))
     write(os.path.join(d, "expected.json"), json.dumps(expected, indent=2) + "\n")
     write(os.path.join(d, "reference.py"), reference(ref))
 

@@ -1,5 +1,5 @@
 format = "0.1"
 name = "asm_err_coupling_lead"
-entry = "assemblies/asm_err_coupling_lead.tcad"
+entry = "assemblies/asm_err_coupling_lead.pdlasm"
 units = "mm"
 license = "Apache-2.0"

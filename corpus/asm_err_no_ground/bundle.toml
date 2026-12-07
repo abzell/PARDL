@@ -1,5 +1,5 @@
 format = "0.1"
 name = "asm_err_no_ground"
-entry = "assemblies/asm_err_no_ground.tcad"
+entry = "assemblies/asm_err_no_ground.pdlasm"
 units = "mm"
 license = "Apache-2.0"

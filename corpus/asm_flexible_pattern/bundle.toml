@@ -1,5 +1,5 @@
 format = "0.1"
 name = "asm_flexible_pattern"
-entry = "assemblies/asm_flexible_pattern.tcad"
+entry = "assemblies/asm_flexible_pattern.pdlasm"
 units = "mm"
 license = "Apache-2.0"

@@ -1,5 +1,5 @@
 format = "0.1"
 name = "asm_lock_missing"
-entry = "assemblies/asm_lock_missing.tcad"
+entry = "assemblies/asm_lock_missing.pdlasm"
 units = "mm"
 license = "Apache-2.0"

@@ -36,7 +36,7 @@ BOOM_PIN = 400.0
 ROD_LEN = 250.0
 STROKE = 300.0
 
-BASE = f"""tcad 0.2
+BASE = f"""pardl 0.2
 
 part base "Base" {{
   sketch s on plane.XY {{
@@ -50,7 +50,7 @@ part base "Base" {{
 """
 BASE_FRAMES = {"origin": ORIGIN_Z, "boom_pin": ORIGIN_Z, "cyl_pin": frame(PIN_A, [0, 0, 1])}
 
-BOOM = f"""tcad 0.2
+BOOM = f"""pardl 0.2
 
 part boom "Boom" {{
   sketch s on plane.XY {{
@@ -65,7 +65,7 @@ part boom "Boom" {{
 BOOM_FRAMES = {"origin": ORIGIN_Z, "p": ORIGIN_Z, "cyl_pin": frame([BOOM_PIN, 0, 0], [0, 0, 1])}
 
 # the cylinder's own parts: the bore along +Z, the pins across it (along +X)
-CBARREL = """tcad 0.2
+CBARREL = """pardl 0.2
 
 part barrel "Cylinder barrel" {
   sketch s on plane.XY {
@@ -79,7 +79,7 @@ part barrel "Cylinder barrel" {
 """
 CBARREL_FRAMES = {"origin": ORIGIN_Z, "bore": ORIGIN_Z, "pin": frame([0, 0, 0], [1, 0, 0])}
 
-CROD = f"""tcad 0.2
+CROD = f"""pardl 0.2
 
 part rod "Cylinder rod" {{
   sketch s on plane.XY {{
@@ -93,14 +93,14 @@ part rod "Cylinder rod" {{
 """
 CROD_FRAMES = {"origin": ORIGIN_Z, "foot": ORIGIN_Z, "eye": frame([0, 0, ROD_LEN], [1, 0, 0])}
 
-CYLINDER = f"""tcad 0.2
+CYLINDER = f"""pardl 0.2
 
 assembly cylinder "Hydraulic cylinder" {{
   param stroke = {fmt(STROKE)} mm
   param extension = 100 mm doc "Rod extension, the driving value"
 
-  instance barrel = part("../parts/barrel.tcad")
-  instance rod = part("../parts/rod.tcad")
+  instance barrel = part("../parts/barrel.pdlprt")
+  instance rod = part("../parts/rod.pdlprt")
 
   ground barrel
 
@@ -127,17 +127,17 @@ CYL_START = ([((0, 1, 0), -90), ((0, 0, 1), -90)], tuple(PIN_A))
 SPARE_AT = ([((0, 1, 0), 90)], (0, -200, 0))
 SPARE_EXTENSION = 40.0
 
-BOOM_MINI = f"""tcad 0.2
+BOOM_MINI = f"""pardl 0.2
 
 assembly asm_boom_mini "Boom raised by a flexible cylinder" {{
   param lift = 100 mm doc "The cylinder's extension, passed to it"
 
-  instance base = part("../parts/base.tcad")
-  instance boom = part("../parts/boom.tcad") rotate=[(+Z, 50 deg)]
-  instance cyl = assembly("cylinder.tcad") at=({fmt(PIN_A[0])} mm, {fmt(PIN_A[1])} mm, 0 mm) rotate=[(+Y, -90 deg), (+Z, -90 deg)] flexible {{
+  instance base = part("../parts/base.pdlprt")
+  instance boom = part("../parts/boom.pdlprt") rotate=[(+Z, 50 deg)]
+  instance cyl = assembly("cylinder.pdlasm") at=({fmt(PIN_A[0])} mm, {fmt(PIN_A[1])} mm, 0 mm) rotate=[(+Y, -90 deg), (+Z, -90 deg)] flexible {{
     extension = lift
   }}
-  instance spare = assembly("cylinder.tcad") at=(0 mm, -200 mm, 0 mm) rotate=[(+Y, 90 deg)] {{
+  instance spare = assembly("cylinder.pdlasm") at=(0 mm, -200 mm, 0 mm) rotate=[(+Y, 90 deg)] {{
     extension = {fmt(SPARE_EXTENSION)} mm
   }}
 
@@ -195,8 +195,8 @@ def boom_assembly(extension):
 
 
 PATHS = {"base": "base", "boom": "boom", "cyl_barrel": "cyl.barrel", "cyl_rod": "cyl.rod"}
-BOOM_FILES = {"base": "parts/base.tcad", "boom": "parts/boom.tcad", "cyl_barrel": "parts/barrel.tcad",
-              "cyl_rod": "parts/rod.tcad"}
+BOOM_FILES = {"base": "parts/base.pdlprt", "boom": "parts/boom.pdlprt", "cyl_barrel": "parts/barrel.pdlprt",
+              "cyl_rod": "parts/rod.pdlprt"}
 
 
 def boom_result(extension):
@@ -211,11 +211,11 @@ def boom_result(extension):
         sys.exit("boom: the hinge's angle is not the law of cosines'")
     inst = {PATHS[n]: {"file": BOOM_FILES[n], "config": None, **as_json(poses[n])} for n in a.inst}
     cyl = placement(*CYL_START)
-    inst["cyl"] = {"file": "assemblies/cylinder.tcad", "config": None, **as_json(cyl)}
+    inst["cyl"] = {"file": "assemblies/cylinder.pdlasm", "config": None, **as_json(cyl)}
     spare = placement(*SPARE_AT)
-    inst["spare"] = {"file": "assemblies/cylinder.tcad", "config": None, **as_json(spare)}
+    inst["spare"] = {"file": "assemblies/cylinder.pdlasm", "config": None, **as_json(spare)}
     for n, p in cylinder_alone(SPARE_EXTENSION).items():
-        inst[f"spare.{n}"] = {"file": f"parts/{n}.tcad", "config": None, **as_json(compose(spare, p))}
+        inst[f"spare.{n}"] = {"file": f"parts/{n}.pdlprt", "config": None, **as_json(compose(spare, p))}
     return {"instances": inst, "joints": joints, "active": a.active(poses)}
 
 
@@ -244,14 +244,14 @@ def boom_mini():
         "configs": {"low": base, "high": boom_result(250.0)},
         "sweep": sweep,
     }
-    bundle(case, {"parts/base.tcad": BASE, "parts/boom.tcad": BOOM, "parts/barrel.tcad": CBARREL,
-                  "parts/rod.tcad": CROD, "assemblies/cylinder.tcad": CYLINDER,
-                  f"assemblies/{case}.tcad": BOOM_MINI}, f"assemblies/{case}.tcad", expected)
+    bundle(case, {"parts/base.pdlprt": BASE, "parts/boom.pdlprt": BOOM, "parts/barrel.pdlprt": CBARREL,
+                  "parts/rod.pdlprt": CROD, "assemblies/cylinder.pdlasm": CYLINDER,
+                  f"assemblies/{case}.pdlasm": BOOM_MINI}, f"assemblies/{case}.pdlasm", expected)
 
 
 # --- 2. asm_config_options: instance configurations and suppression per configuration ------------
 
-CFG_ROD = """tcad 0.2
+CFG_ROD = """pardl 0.2
 
 part rod "Rod" {
   param len = 250 mm
@@ -269,16 +269,16 @@ part rod "Rod" {
 }
 """
 
-CONFIG_OPTIONS = """tcad 0.2
+CONFIG_OPTIONS = """pardl 0.2
 
 assembly asm_config_options "A cylinder in four variants" {
   param extension = 100 mm
   param with_guard = true
 
-  instance barrel = part("../parts/barrel.tcad")
-  instance rod = part("../parts/rod.tcad") config=short at=(0 mm, 0 mm, 50 mm)
-  instance eye = part("../parts/eye.tcad") at=(0 mm, 0 mm, 360 mm)
-  instance guard = part("../parts/slab.tcad") at=(40 mm, 0 mm, 0 mm) suppress if not with_guard
+  instance barrel = part("../parts/barrel.pdlprt")
+  instance rod = part("../parts/rod.pdlprt") config=short at=(0 mm, 0 mm, 50 mm)
+  instance eye = part("../parts/eye.pdlprt") at=(0 mm, 0 mm, 360 mm)
+  instance guard = part("../parts/slab.pdlprt") at=(40 mm, 0 mm, 0 mm) suppress if not with_guard
 
   ground barrel
 
@@ -304,18 +304,18 @@ def config_result(extension=100.0, rod_len=250.0, guard=True, eye=True, rod_conf
                                                              {"distance": extension}))}
     a.mate("rod_in", "slider", "rod.foot", "barrel.bore", drive={"distance": extension},
            limits={"distance": (0.0, 300.0)})
-    files = {"barrel": "parts/barrel.tcad", "rod": "parts/rod.tcad"}
+    files = {"barrel": "parts/barrel.pdlprt", "rod": "parts/rod.pdlprt"}
     configs = {"rod": rod_config}
     if eye:
         a.add("eye", EYE_FRAMES, placement(at=(0, 0, 360)))
         a.mate("eye_on", "fastened", "eye.thread", "rod.tip")
         poses["eye"] = pose_for(EYE_FRAMES["thread"], place(poses["rod"], rod_frames["tip"]))
-        files["eye"] = "parts/eye.tcad"
+        files["eye"] = "parts/eye.pdlprt"
     if guard:
         a.add("guard", SLAB_FRAMES, placement(at=(40, 0, 0)))
         a.mate("guard_on", "fastened", "guard.origin", "barrel.bore", offset=(40, 0, 0))
         poses["guard"] = placement(at=(40, 0, 0))
-        files["guard"] = "parts/slab.tcad"
+        files["guard"] = "parts/slab.pdlprt"
     a.check("asm_config_options", poses)
     dof, per = a.freedom(poses)
     assert dof == 0 and not per and not a.redundant(poses), (dof, per)
@@ -348,24 +348,24 @@ def config_options():
         "poses": ["standard"],
         "configs": configs,
     }
-    bundle(case, {"parts/barrel.tcad": BARREL, "parts/rod.tcad": CFG_ROD, "parts/eye.tcad": EYE,
-                  "parts/slab.tcad": SLAB, f"assemblies/{case}.tcad": CONFIG_OPTIONS},
-           f"assemblies/{case}.tcad", expected)
+    bundle(case, {"parts/barrel.pdlprt": BARREL, "parts/rod.pdlprt": CFG_ROD, "parts/eye.pdlprt": EYE,
+                  "parts/slab.pdlprt": SLAB, f"assemblies/{case}.pdlasm": CONFIG_OPTIONS},
+           f"assemblies/{case}.pdlasm", expected)
 
 
 # --- 3. invalid assemblies ---------------------------------------------------------------------
 
 def boom_variant(name, instances, mates, configs=""):
-    return (f"tcad 0.2\n\nassembly {name} \"Invalid\" {{\n  param lift = 100 mm\n\n"
-            "  instance base = part(\"../parts/base.tcad\")\n"
-            "  instance boom = part(\"../parts/boom.tcad\") rotate=[(+Z, 50 deg)]\n"
+    return (f"pardl 0.2\n\nassembly {name} \"Invalid\" {{\n  param lift = 100 mm\n\n"
+            "  instance base = part(\"../parts/base.pdlprt\")\n"
+            "  instance boom = part(\"../parts/boom.pdlprt\") rotate=[(+Z, 50 deg)]\n"
             + instances + "\n  ground base\n\n"
             "  mate hinge revolute(boom.p, base.boom_pin) min=0 deg max=110 deg\n" + mates + configs + "}\n")
 
 
-FLEX = ("  instance cyl = assembly(\"cylinder.tcad\") at=(250 mm, -60 mm, 0 mm) "
+FLEX = ("  instance cyl = assembly(\"cylinder.pdlasm\") at=(250 mm, -60 mm, 0 mm) "
         "rotate=[(+Y, -90 deg), (+Z, -90 deg)] flexible {\n    extension = lift\n  }\n")
-RIGID = "  instance cyl = assembly(\"cylinder.tcad\") at=(250 mm, -60 mm, 0 mm) rotate=[(+Y, -90 deg), (+Z, -90 deg)]\n"
+RIGID = "  instance cyl = assembly(\"cylinder.pdlasm\") at=(250 mm, -60 mm, 0 mm) rotate=[(+Y, -90 deg), (+Z, -90 deg)]\n"
 LOOP = "  mate cyl_base revolute(cyl.barrel.pin, base.cyl_pin)\n  mate cyl_top revolute(cyl.rod.eye, boom.cyl_pin)\n"
 
 
@@ -379,10 +379,10 @@ def config_variant(name, extra="", configs=""):
 
 
 def diagnostics():
-    boom_files = {"parts/base.tcad": BASE, "parts/boom.tcad": BOOM, "parts/barrel.tcad": CBARREL,
-                  "parts/rod.tcad": CROD, "assemblies/cylinder.tcad": CYLINDER}
-    cfg_files = {"parts/barrel.tcad": BARREL, "parts/rod.tcad": CFG_ROD, "parts/eye.tcad": EYE,
-                 "parts/slab.tcad": SLAB}
+    boom_files = {"parts/base.pdlprt": BASE, "parts/boom.pdlprt": BOOM, "parts/barrel.pdlprt": CBARREL,
+                  "parts/rod.pdlprt": CROD, "assemblies/cylinder.pdlasm": CYLINDER}
+    cfg_files = {"parts/barrel.pdlprt": BARREL, "parts/rod.pdlprt": CFG_ROD, "parts/eye.pdlprt": EYE,
+                 "parts/slab.pdlprt": SLAB}
     cases = [
         ("asm_err_sub_rigid_joint", ["E6001"], boom_files,
          boom_variant("asm_err_sub_rigid_joint", RIGID, "  mate cyl_base revolute(cyl.barrel.pin, base.cyl_pin)\n"
@@ -391,7 +391,7 @@ def diagnostics():
          "(the message suggests `flexible`)."),
         ("asm_err_sub_flexible_part", ["E5001"], boom_files,
          boom_variant("asm_err_sub_flexible_part", FLEX.replace("instance cyl", "instance spare_boom = "
-                      "part(\"../parts/boom.tcad\") flexible\n  instance cyl"), LOOP),
+                      "part(\"../parts/boom.pdlprt\") flexible\n  instance cyl"), LOOP),
          "`flexible` belongs to sub-assemblies; a part is always one body."),
         ("asm_err_sub_flexible_value", ["E5001"], boom_files,
          boom_variant("asm_err_sub_flexible_value", FLEX.replace("flexible", "flexible=true"), LOOP),
@@ -414,7 +414,7 @@ def diagnostics():
          "A `suppress if` condition must be boolean."),
     ]
     for name, codes, files, text, note in cases:
-        bundle(name, {**files, f"assemblies/{name}.tcad": text}, f"assemblies/{name}.tcad",
+        bundle(name, {**files, f"assemblies/{name}.pdlasm": text}, f"assemblies/{name}.pdlasm",
                {"codes": codes, "fails": True, "note": note})
 
 

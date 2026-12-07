@@ -1,5 +1,5 @@
 format = "0.1"
 name = "pub_torus"
-entry = "parts/pub_torus.tcad"
+entry = "parts/pub_torus.pdlprt"
 units = "mm"
 license = "Apache-2.0"
