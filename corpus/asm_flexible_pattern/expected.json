@@ -7,7 +7,7 @@
   "info": [],
   "instances": {
     "hub": {
-      "file": "parts/hub.tcad",
+      "file": "parts/hub.pdlprt",
       "config": null,
       "origin_mm": [
         100.0,
@@ -31,7 +31,7 @@
       ]
     },
     "arm.plate": {
-      "file": "parts/flange.tcad",
+      "file": "parts/flange.pdlprt",
       "config": null,
       "origin_mm": [
         100.0,
@@ -55,7 +55,7 @@
       ]
     },
     "arm.pin": {
-      "file": "parts/pin.tcad",
+      "file": "parts/pin.pdlprt",
       "config": null,
       "origin_mm": [
         135.81328540093963,
@@ -79,7 +79,7 @@
       ]
     },
     "arm.knob": {
-      "file": "parts/knob.tcad",
+      "file": "parts/knob.pdlprt",
       "config": null,
       "origin_mm": [
         96.07728543076263,
@@ -103,7 +103,7 @@
       ]
     },
     "arm": {
-      "file": "assemblies/arm.tcad",
+      "file": "assemblies/arm.pdlasm",
       "config": null,
       "origin_mm": [
         0.0,
@@ -127,7 +127,7 @@
       ]
     },
     "arm.pins.i2.pin": {
-      "file": "parts/pin.tcad",
+      "file": "parts/pin.pdlprt",
       "config": null,
       "origin_mm": [
         96.07728543076263,
@@ -151,7 +151,7 @@
       ]
     },
     "arm.pins.i3.pin": {
-      "file": "parts/pin.tcad",
+      "file": "parts/pin.pdlprt",
       "config": null,
       "origin_mm": [
         63.68420146307969,
@@ -175,7 +175,7 @@
       ]
     },
     "arm.pins.i4.pin": {
-      "file": "parts/pin.tcad",
+      "file": "parts/pin.pdlprt",
       "config": null,
       "origin_mm": [
         71.02711746557375,
@@ -199,7 +199,7 @@
       ]
     },
     "arm.pins.i5.pin": {
-      "file": "parts/pin.tcad",
+      "file": "parts/pin.pdlprt",
       "config": null,
       "origin_mm": [
         110.76311743575073,
@@ -223,7 +223,7 @@
       ]
     },
     "arm.pins.i6.pin": {
-      "file": "parts/pin.tcad",
+      "file": "parts/pin.pdlprt",
       "config": null,
       "origin_mm": [
         143.1562014034337,
@@ -247,7 +247,7 @@
       ]
     },
     "arm.knob_rh": {
-      "file": "parts/knob.tcad",
+      "file": "parts/knob.pdlprt",
       "config": null,
       "origin_mm": [
         63.684201463079674,

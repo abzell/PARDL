@@ -1,5 +1,5 @@
 format = "0.1"
 name = "asm_cylinder_basic"
-entry = "assemblies/asm_cylinder_basic.tcad"
+entry = "assemblies/asm_cylinder_basic.pdlasm"
 units = "mm"
 license = "Apache-2.0"

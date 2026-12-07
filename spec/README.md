@@ -1,8 +1,8 @@
-# TextCAD specification
+# PARDL specification
 
-Normative. This directory defines the TextCAD format: how a part (and, in Phase 2, an assembly) is
+Normative. This directory defines the PARDL format: how a part (and, in Phase 2, an assembly) is
 written as text, what every statement means, and what geometry it describes. It says nothing about any
-particular program; any tool that reads, checks, regenerates or exports TextCAD files follows it.
+particular program; any tool that reads, checks, regenerates or exports PARDL files follows it.
 
 If a tool and this specification disagree, the specification is right. Changes to the format are made
 here first, recorded as ADRs in [`../docs/adr/`](../docs/adr/), and covered by conformance cases in

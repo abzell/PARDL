@@ -4,7 +4,7 @@
   "fails": false,
   "instances": {
     "rail": {
-      "file": "parts/rail.tcad",
+      "file": "parts/rail.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,
@@ -28,7 +28,7 @@
       ]
     },
     "carriage": {
-      "file": "parts/carriage.tcad",
+      "file": "parts/carriage.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,
@@ -62,7 +62,7 @@
     "home": {
       "instances": {
         "rail": {
-          "file": "parts/rail.tcad",
+          "file": "parts/rail.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -86,7 +86,7 @@
           ]
         },
         "carriage": {
-          "file": "parts/carriage.tcad",
+          "file": "parts/carriage.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -120,7 +120,7 @@
     "out": {
       "instances": {
         "rail": {
-          "file": "parts/rail.tcad",
+          "file": "parts/rail.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -144,7 +144,7 @@
           ]
         },
         "carriage": {
-          "file": "parts/carriage.tcad",
+          "file": "parts/carriage.pdlprt",
           "config": null,
           "origin_mm": [
             240.0,
@@ -284,7 +284,7 @@
         "value": 0.0,
         "instances": {
           "rail": {
-            "file": "parts/rail.tcad",
+            "file": "parts/rail.pdlprt",
             "config": null,
             "origin_mm": [
               0.0,
@@ -308,7 +308,7 @@
             ]
           },
           "carriage": {
-            "file": "parts/carriage.tcad",
+            "file": "parts/carriage.pdlprt",
             "config": null,
             "origin_mm": [
               0.0,
@@ -391,7 +391,7 @@
         "value": 60.0,
         "instances": {
           "rail": {
-            "file": "parts/rail.tcad",
+            "file": "parts/rail.pdlprt",
             "config": null,
             "origin_mm": [
               0.0,
@@ -415,7 +415,7 @@
             ]
           },
           "carriage": {
-            "file": "parts/carriage.tcad",
+            "file": "parts/carriage.pdlprt",
             "config": null,
             "origin_mm": [
               60.0,
@@ -498,7 +498,7 @@
         "value": 120.0,
         "instances": {
           "rail": {
-            "file": "parts/rail.tcad",
+            "file": "parts/rail.pdlprt",
             "config": null,
             "origin_mm": [
               0.0,
@@ -522,7 +522,7 @@
             ]
           },
           "carriage": {
-            "file": "parts/carriage.tcad",
+            "file": "parts/carriage.pdlprt",
             "config": null,
             "origin_mm": [
               120.0,
@@ -605,7 +605,7 @@
         "value": 180.0,
         "instances": {
           "rail": {
-            "file": "parts/rail.tcad",
+            "file": "parts/rail.pdlprt",
             "config": null,
             "origin_mm": [
               0.0,
@@ -629,7 +629,7 @@
             ]
           },
           "carriage": {
-            "file": "parts/carriage.tcad",
+            "file": "parts/carriage.pdlprt",
             "config": null,
             "origin_mm": [
               180.0,
@@ -712,7 +712,7 @@
         "value": 240.0,
         "instances": {
           "rail": {
-            "file": "parts/rail.tcad",
+            "file": "parts/rail.pdlprt",
             "config": null,
             "origin_mm": [
               0.0,
@@ -736,7 +736,7 @@
             ]
           },
           "carriage": {
-            "file": "parts/carriage.tcad",
+            "file": "parts/carriage.pdlprt",
             "config": null,
             "origin_mm": [
               240.0,

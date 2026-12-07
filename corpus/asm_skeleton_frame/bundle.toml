@@ -1,5 +1,5 @@
 format = "0.1"
 name = "asm_skeleton_frame"
-entry = "assemblies/asm_skeleton_frame.tcad"
+entry = "assemblies/asm_skeleton_frame.pdlasm"
 units = "mm"
 license = "Apache-2.0"

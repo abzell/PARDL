@@ -9,7 +9,7 @@
   "info": [],
   "instances": {
     "frame": {
-      "file": "parts/frame.tcad",
+      "file": "parts/frame.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,
@@ -33,7 +33,7 @@
       ]
     },
     "left_bracket": {
-      "file": "parts/bracket_lh.tcad",
+      "file": "parts/bracket_lh.pdlprt",
       "config": null,
       "origin_mm": [
         -59.088465180732484,
@@ -57,7 +57,7 @@
       ]
     },
     "left_arm": {
-      "file": "parts/knob.tcad",
+      "file": "parts/knob.pdlprt",
       "config": null,
       "origin_mm": [
         -78.78462024097664,
@@ -81,7 +81,7 @@
       ]
     },
     "right_arm": {
-      "file": "parts/knob.tcad",
+      "file": "parts/knob.pdlprt",
       "config": null,
       "origin_mm": [
         78.78462024097665,
@@ -106,7 +106,7 @@
       "mirrored": true
     },
     "right_bracket": {
-      "file": "parts/bracket_rh.tcad",
+      "file": "parts/bracket_rh.pdlprt",
       "config": null,
       "origin_mm": [
         59.0884651807325,

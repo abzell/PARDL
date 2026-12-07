@@ -1,5 +1,5 @@
 format = "0.1"
 name = "asm_err_pattern_axis_kind"
-entry = "assemblies/asm_err_pattern_axis_kind.tcad"
+entry = "assemblies/asm_err_pattern_axis_kind.pdlasm"
 units = "mm"
 license = "Apache-2.0"

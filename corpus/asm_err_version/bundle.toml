@@ -1,5 +1,5 @@
 format = "0.1"
 name = "asm_err_version"
-entry = "assemblies/asm_err_version.tcad"
+entry = "assemblies/asm_err_version.pdlasm"
 units = "mm"
 license = "Apache-2.0"

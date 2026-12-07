@@ -1,5 +1,5 @@
 format = "0.1"
 name = "asm_mate_pairs"
-entry = "assemblies/asm_mate_pairs.tcad"
+entry = "assemblies/asm_mate_pairs.pdlasm"
 units = "mm"
 license = "Apache-2.0"

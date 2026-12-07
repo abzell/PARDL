@@ -67,8 +67,8 @@ def emit_connectors(name, title, body, note, volume, lo, hi, ref, frames_code, c
         expected["sweeps"] = sweeps
     d = os.path.join(ROOT, name)
     write(os.path.join(d, "bundle.toml"),
-          f'format = "0.1"\nname = "{name}"\nentry = "parts/{name}.tcad"\nunits = "mm"\nlicense = "Apache-2.0"\n')
-    write(os.path.join(d, "parts", f"{name}.tcad"), f'tcad 0.2\n\npart {name} "{title}" {{\n{body}}}\n')
+          f'format = "0.1"\nname = "{name}"\nentry = "parts/{name}.pdlprt"\nunits = "mm"\nlicense = "Apache-2.0"\n')
+    write(os.path.join(d, "parts", f"{name}.pdlprt"), f'pardl 0.2\n\npart {name} "{title}" {{\n{body}}}\n')
     write(os.path.join(d, "expected.json"), json.dumps(expected, indent=2) + "\n")
     write(os.path.join(d, "reference.py"), code)
     print("wrote", name)
@@ -76,7 +76,7 @@ def emit_connectors(name, title, body, note, volume, lo, hi, ref, frames_code, c
 
 def emit_invalid(name, title, body, code, note, version="0.2"):
     d = os.path.join(ROOT, name)
-    write(os.path.join(d, "parts", f"{name}.tcad"), f'tcad {version}\n\npart {name} "{title}" {{\n{body}}}\n')
+    write(os.path.join(d, "parts", f"{name}.pdlprt"), f'pardl {version}\n\npart {name} "{title}" {{\n{body}}}\n')
     write(os.path.join(d, "expected.json"),
           json.dumps({"codes": [code], "fails": True, "note": note}, indent=2) + "\n")
     print("wrote", name)

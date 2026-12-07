@@ -1,0 +1,6 @@
+pardl 0.2
+
+assembly asm_err_ground_at "Invalid" {
+  instance a = part("../parts/box.pdlprt")
+  ground a at=(0 mm, 0 mm, 0 mm)
+}

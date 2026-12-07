@@ -1,5 +1,5 @@
 format = "0.1"
 name = "hyd_end_cap"
-entry = "parts/hyd_end_cap.tcad"
+entry = "parts/hyd_end_cap.pdlprt"
 units = "mm"
 license = "Apache-2.0"

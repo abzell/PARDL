@@ -1,5 +1,5 @@
 format = "0.1"
 name = "asm_err_joint_coordinate"
-entry = "assemblies/asm_err_joint_coordinate.tcad"
+entry = "assemblies/asm_err_joint_coordinate.pdlasm"
 units = "mm"
 license = "Apache-2.0"

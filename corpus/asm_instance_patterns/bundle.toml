@@ -1,5 +1,5 @@
 format = "0.1"
 name = "asm_instance_patterns"
-entry = "assemblies/asm_instance_patterns.tcad"
+entry = "assemblies/asm_instance_patterns.pdlasm"
 units = "mm"
 license = "Apache-2.0"

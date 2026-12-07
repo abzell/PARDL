@@ -1,4 +1,4 @@
-(* TextCAD grammar. Normative (format 0.2).
+(* PARDL grammar. Normative (format 0.2).
 
    Notation: ISO 14977-style EBNF.
      =  definition        ,  concatenation     |  alternation
@@ -15,7 +15,7 @@
 (* ---------- file ---------- *)
 
 file            = header , { top_item } ;
-header          = "tcad" , VERSION , NEWLINE ;                  (* VERSION = INT "." INT, e.g. 0.2 *)
+header          = "pardl" , VERSION , NEWLINE ;                  (* VERSION = INT "." INT, e.g. 0.2 *)
 (* The header's version selects the keyword set: keywords added in a later minor version are
    ordinary identifiers in older files (spec/versioning.md). *)
 top_item        = part_decl | assembly_decl | reserved_stmt ;       (* assembly_decl: format 0.2 *)

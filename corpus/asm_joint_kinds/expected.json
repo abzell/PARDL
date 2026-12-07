@@ -38,7 +38,7 @@
   },
   "instances": {
     "base": {
-      "file": "parts/slab.tcad",
+      "file": "parts/slab.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,
@@ -62,7 +62,7 @@
       ]
     },
     "rev_d": {
-      "file": "parts/slab.tcad",
+      "file": "parts/slab.pdlprt",
       "config": null,
       "origin_mm": [
         20.0,
@@ -86,7 +86,7 @@
       ]
     },
     "rev_d_op": {
-      "file": "parts/slab.tcad",
+      "file": "parts/slab.pdlprt",
       "config": null,
       "origin_mm": [
         20.0,
@@ -110,7 +110,7 @@
       ]
     },
     "sld_d": {
-      "file": "parts/slab.tcad",
+      "file": "parts/slab.pdlprt",
       "config": null,
       "origin_mm": [
         32.5,
@@ -134,7 +134,7 @@
       ]
     },
     "cyl_d": {
-      "file": "parts/slab.tcad",
+      "file": "parts/slab.pdlprt",
       "config": null,
       "origin_mm": [
         12.0,
@@ -158,7 +158,7 @@
       ]
     },
     "pln_d": {
-      "file": "parts/slab.tcad",
+      "file": "parts/slab.pdlprt",
       "config": null,
       "origin_mm": [
         20.0,
@@ -182,7 +182,7 @@
       ]
     },
     "bal_d": {
-      "file": "parts/slab.tcad",
+      "file": "parts/slab.pdlprt",
       "config": null,
       "origin_mm": [
         20.0,
@@ -206,7 +206,7 @@
       ]
     },
     "uni_d": {
-      "file": "parts/slab.tcad",
+      "file": "parts/slab.pdlprt",
       "config": null,
       "origin_mm": [
         20.0,
@@ -230,7 +230,7 @@
       ]
     },
     "pin_d": {
-      "file": "parts/slab.tcad",
+      "file": "parts/slab.pdlprt",
       "config": null,
       "origin_mm": [
         20.0,
@@ -254,7 +254,7 @@
       ]
     },
     "rev_f": {
-      "file": "parts/slab.tcad",
+      "file": "parts/slab.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,
@@ -278,7 +278,7 @@
       ]
     },
     "sld_f_op": {
-      "file": "parts/slab.tcad",
+      "file": "parts/slab.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,
@@ -302,7 +302,7 @@
       ]
     },
     "cyl_f": {
-      "file": "parts/slab.tcad",
+      "file": "parts/slab.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,
@@ -326,7 +326,7 @@
       ]
     },
     "pln_f": {
-      "file": "parts/slab.tcad",
+      "file": "parts/slab.pdlprt",
       "config": null,
       "origin_mm": [
         9.0,
@@ -350,7 +350,7 @@
       ]
     },
     "bal_f": {
-      "file": "parts/slab.tcad",
+      "file": "parts/slab.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,
@@ -374,7 +374,7 @@
       ]
     },
     "uni_f": {
-      "file": "parts/slab.tcad",
+      "file": "parts/slab.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,
@@ -398,7 +398,7 @@
       ]
     },
     "pin_f": {
-      "file": "parts/slab.tcad",
+      "file": "parts/slab.pdlprt",
       "config": null,
       "origin_mm": [
         -11.0,

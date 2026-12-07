@@ -1,0 +1,12 @@
+pardl 0.2
+
+assembly post "Post" {
+  meta number="PA-1"
+
+  instance block = part("../parts/block.pdlprt")
+  instance bolt = part("../parts/bolt.pdlprt") at=(5 mm, 10 mm, 40 mm)
+
+  ground block
+
+  pattern bolts of=[bolt] dir=+X count=2 spacing=10 mm
+}

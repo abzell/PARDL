@@ -3,7 +3,7 @@
 Read `DEVELOPMENT.md` (the working method: draft, corpus, promote, merge) and `CONTRIBUTING.md` (the
 rules) before changing anything. In short:
 
-- This repository is the TextCAD format only: spec, ADRs and conformance corpus. Never add
+- This repository is the PARDL format only: spec, ADRs and conformance corpus. Never add
   implementation code or mention particular implementations.
 - Corpus cases come from `corpus/tools/gen_*.py`; change the generator and re-run it, never edit a case.
   Expected values are computed independently of any CAD kernel and asserted inside the generator.

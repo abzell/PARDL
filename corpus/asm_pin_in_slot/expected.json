@@ -6,7 +6,7 @@
   "dof": 0,
   "instances": {
     "plate": {
-      "file": "parts/plate.tcad",
+      "file": "parts/plate.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,
@@ -30,7 +30,7 @@
       ]
     },
     "pin": {
-      "file": "parts/pin.tcad",
+      "file": "parts/pin.pdlprt",
       "config": null,
       "origin_mm": [
         40.62823512115044,
@@ -68,7 +68,7 @@
     "start": {
       "instances": {
         "plate": {
-          "file": "parts/plate.tcad",
+          "file": "parts/plate.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -92,7 +92,7 @@
           ]
         },
         "pin": {
-          "file": "parts/pin.tcad",
+          "file": "parts/pin.pdlprt",
           "config": null,
           "origin_mm": [
             40.62823512115044,
@@ -126,7 +126,7 @@
     "end": {
       "instances": {
         "plate": {
-          "file": "parts/plate.tcad",
+          "file": "parts/plate.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -150,7 +150,7 @@
           ]
         },
         "pin": {
-          "file": "parts/pin.tcad",
+          "file": "parts/pin.pdlprt",
           "config": null,
           "origin_mm": [
             0.685808155004487,
@@ -192,7 +192,7 @@
         "value": 0.0,
         "instances": {
           "plate": {
-            "file": "parts/plate.tcad",
+            "file": "parts/plate.pdlprt",
             "config": null,
             "origin_mm": [
               0.0,
@@ -216,7 +216,7 @@
             ]
           },
           "pin": {
-            "file": "parts/pin.tcad",
+            "file": "parts/pin.pdlprt",
             "config": null,
             "origin_mm": [
               45.0,
@@ -253,7 +253,7 @@
         "value": 10.0,
         "instances": {
           "plate": {
-            "file": "parts/plate.tcad",
+            "file": "parts/plate.pdlprt",
             "config": null,
             "origin_mm": [
               0.0,
@@ -277,7 +277,7 @@
             ]
           },
           "pin": {
-            "file": "parts/pin.tcad",
+            "file": "parts/pin.pdlprt",
             "config": null,
             "origin_mm": [
               43.89345384252514,
@@ -312,7 +312,7 @@
         "value": 20.0,
         "instances": {
           "plate": {
-            "file": "parts/plate.tcad",
+            "file": "parts/plate.pdlprt",
             "config": null,
             "origin_mm": [
               0.0,
@@ -336,7 +336,7 @@
             ]
           },
           "pin": {
-            "file": "parts/pin.tcad",
+            "file": "parts/pin.pdlprt",
             "config": null,
             "origin_mm": [
               40.62823512115044,
@@ -371,7 +371,7 @@
         "value": 30.0,
         "instances": {
           "plate": {
-            "file": "parts/plate.tcad",
+            "file": "parts/plate.pdlprt",
             "config": null,
             "origin_mm": [
               0.0,
@@ -395,7 +395,7 @@
             ]
           },
           "pin": {
-            "file": "parts/pin.tcad",
+            "file": "parts/pin.pdlprt",
             "config": null,
             "origin_mm": [
               35.36492673496266,
@@ -430,7 +430,7 @@
         "value": 40.0,
         "instances": {
           "plate": {
-            "file": "parts/plate.tcad",
+            "file": "parts/plate.pdlprt",
             "config": null,
             "origin_mm": [
               0.0,
@@ -454,7 +454,7 @@
             ]
           },
           "pin": {
-            "file": "parts/pin.tcad",
+            "file": "parts/pin.pdlprt",
             "config": null,
             "origin_mm": [
               28.362377291532532,
@@ -489,7 +489,7 @@
         "value": 50.0,
         "instances": {
           "plate": {
-            "file": "parts/plate.tcad",
+            "file": "parts/plate.pdlprt",
             "config": null,
             "origin_mm": [
               0.0,
@@ -513,7 +513,7 @@
             ]
           },
           "pin": {
-            "file": "parts/pin.tcad",
+            "file": "parts/pin.pdlprt",
             "config": null,
             "origin_mm": [
               19.964970976600284,
@@ -548,7 +548,7 @@
         "value": 60.0,
         "instances": {
           "plate": {
-            "file": "parts/plate.tcad",
+            "file": "parts/plate.pdlprt",
             "config": null,
             "origin_mm": [
               0.0,
@@ -572,7 +572,7 @@
             ]
           },
           "pin": {
-            "file": "parts/pin.tcad",
+            "file": "parts/pin.pdlprt",
             "config": null,
             "origin_mm": [
               10.585690798634523,
@@ -607,7 +607,7 @@
         "value": 70.0,
         "instances": {
           "plate": {
-            "file": "parts/plate.tcad",
+            "file": "parts/plate.pdlprt",
             "config": null,
             "origin_mm": [
               0.0,
@@ -631,7 +631,7 @@
             ]
           },
           "pin": {
-            "file": "parts/pin.tcad",
+            "file": "parts/pin.pdlprt",
             "config": null,
             "origin_mm": [
               0.685808155004487,

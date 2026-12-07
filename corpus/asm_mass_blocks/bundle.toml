@@ -1,5 +1,5 @@
 format = "0.1"
 name = "asm_mass_blocks"
-entry = "assemblies/asm_mass_blocks.tcad"
+entry = "assemblies/asm_mass_blocks.pdlasm"
 units = "mm"
 license = "Apache-2.0"

@@ -1,5 +1,5 @@
 format = "0.1"
 name = "feat_chamfer"
-entry = "parts/feat_chamfer.tcad"
+entry = "parts/feat_chamfer.pdlprt"
 units = "mm"
 license = "Apache-2.0"

@@ -1,5 +1,5 @@
 format = "0.1"
 name = "con_split_axis"
-entry = "parts/con_split_axis.tcad"
+entry = "parts/con_split_axis.pdlprt"
 units = "mm"
 license = "Apache-2.0"

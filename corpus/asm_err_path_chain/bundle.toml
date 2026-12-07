@@ -1,5 +1,5 @@
 format = "0.1"
 name = "asm_err_path_chain"
-entry = "assemblies/asm_err_path_chain.tcad"
+entry = "assemblies/asm_err_path_chain.pdlasm"
 units = "mm"
 license = "Apache-2.0"

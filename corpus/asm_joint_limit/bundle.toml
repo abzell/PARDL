@@ -1,5 +1,5 @@
 format = "0.1"
 name = "asm_joint_limit"
-entry = "assemblies/asm_joint_limit.tcad"
+entry = "assemblies/asm_joint_limit.pdlasm"
 units = "mm"
 license = "Apache-2.0"

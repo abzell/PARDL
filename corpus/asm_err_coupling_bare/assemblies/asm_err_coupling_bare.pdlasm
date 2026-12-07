@@ -1,0 +1,13 @@
+pardl 0.2
+
+assembly asm_err_coupling_bare "Invalid" {
+  instance base = part("../parts/slab.pdlprt")
+  instance a = part("../parts/slab.pdlprt") at=(0 mm, 0 mm, 10 mm)
+  instance b = part("../parts/slab.pdlprt") at=(0 mm, 0 mm, 10 mm)
+
+  ground base
+
+  mate ja revolute(a.origin, base.top)
+  mate jc cylindrical(b.origin, base.top)
+  mate c couple(jc, ja) ratio=2
+}

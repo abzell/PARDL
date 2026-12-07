@@ -4,7 +4,7 @@
   "fails": false,
   "instances": {
     "base": {
-      "file": "parts/plate.tcad",
+      "file": "parts/plate.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,
@@ -28,7 +28,7 @@
       ]
     },
     "post_a": {
-      "file": "assemblies/post.tcad",
+      "file": "assemblies/post.pdlasm",
       "config": null,
       "origin_mm": [
         20.0,
@@ -52,7 +52,7 @@
       ]
     },
     "post_a.block": {
-      "file": "parts/block.tcad",
+      "file": "parts/block.pdlprt",
       "config": null,
       "origin_mm": [
         20.0,
@@ -76,7 +76,7 @@
       ]
     },
     "post_a.bolt": {
-      "file": "parts/bolt.tcad",
+      "file": "parts/bolt.pdlprt",
       "config": null,
       "origin_mm": [
         25.0,
@@ -100,7 +100,7 @@
       ]
     },
     "post_a.bolts.i2.bolt": {
-      "file": "parts/bolt.tcad",
+      "file": "parts/bolt.pdlprt",
       "config": null,
       "origin_mm": [
         35.0,
@@ -124,7 +124,7 @@
       ]
     },
     "post_b": {
-      "file": "assemblies/post.tcad",
+      "file": "assemblies/post.pdlasm",
       "config": null,
       "origin_mm": [
         160.0,
@@ -148,7 +148,7 @@
       ]
     },
     "post_b.block": {
-      "file": "parts/block.tcad",
+      "file": "parts/block.pdlprt",
       "config": null,
       "origin_mm": [
         160.0,
@@ -172,7 +172,7 @@
       ]
     },
     "post_b.bolt": {
-      "file": "parts/bolt.tcad",
+      "file": "parts/bolt.pdlprt",
       "config": null,
       "origin_mm": [
         165.0,
@@ -196,7 +196,7 @@
       ]
     },
     "post_b.bolts.i2.bolt": {
-      "file": "parts/bolt.tcad",
+      "file": "parts/bolt.pdlprt",
       "config": null,
       "origin_mm": [
         175.0,
@@ -220,7 +220,7 @@
       ]
     },
     "motor": {
-      "file": "assemblies/motor.tcad",
+      "file": "assemblies/motor.pdlasm",
       "config": null,
       "origin_mm": [
         100.0,
@@ -244,7 +244,7 @@
       ]
     },
     "motor.housing": {
-      "file": "parts/housing.tcad",
+      "file": "parts/housing.pdlprt",
       "config": null,
       "origin_mm": [
         100.0,
@@ -268,7 +268,7 @@
       ]
     },
     "motor.shaft": {
-      "file": "parts/shaft.tcad",
+      "file": "parts/shaft.pdlprt",
       "config": null,
       "origin_mm": [
         130.0,
@@ -292,7 +292,7 @@
       ]
     },
     "kit": {
-      "file": "assemblies/kit.tcad",
+      "file": "assemblies/kit.pdlasm",
       "config": null,
       "origin_mm": [
         60.0,
@@ -316,7 +316,7 @@
       ]
     },
     "kit.s1": {
-      "file": "parts/spacer.tcad",
+      "file": "parts/spacer.pdlprt",
       "config": null,
       "origin_mm": [
         60.0,
@@ -340,7 +340,7 @@
       ]
     },
     "kit.s2": {
-      "file": "parts/spacer.tcad",
+      "file": "parts/spacer.pdlprt",
       "config": null,
       "origin_mm": [
         80.0,
@@ -364,7 +364,7 @@
       ]
     },
     "kit.label": {
-      "file": "parts/label.tcad",
+      "file": "parts/label.pdlprt",
       "config": null,
       "origin_mm": [
         60.0,
@@ -388,7 +388,7 @@
       ]
     },
     "spacer": {
-      "file": "parts/spacer.tcad",
+      "file": "parts/spacer.pdlprt",
       "config": null,
       "origin_mm": [
         110.0,
@@ -412,7 +412,7 @@
       ]
     },
     "tall": {
-      "file": "parts/spacer.tcad",
+      "file": "parts/spacer.pdlprt",
       "config": null,
       "origin_mm": [
         180.0,
@@ -436,7 +436,7 @@
       ]
     },
     "shim": {
-      "file": "parts/label.tcad",
+      "file": "parts/label.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,
@@ -460,7 +460,7 @@
       ]
     },
     "tag_plate": {
-      "file": "parts/label.tcad",
+      "file": "parts/label.pdlprt",
       "config": null,
       "origin_mm": [
         85.0,
@@ -484,7 +484,7 @@
       ]
     },
     "spacers.i2.spacer": {
-      "file": "parts/spacer.tcad",
+      "file": "parts/spacer.pdlprt",
       "config": null,
       "origin_mm": [
         130.0,
@@ -508,7 +508,7 @@
       ]
     },
     "spacers.i3.spacer": {
-      "file": "parts/spacer.tcad",
+      "file": "parts/spacer.pdlprt",
       "config": null,
       "origin_mm": [
         150.0,
@@ -538,7 +538,7 @@
     "full": {
       "instances": {
         "base": {
-          "file": "parts/plate.tcad",
+          "file": "parts/plate.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -562,7 +562,7 @@
           ]
         },
         "post_a": {
-          "file": "assemblies/post.tcad",
+          "file": "assemblies/post.pdlasm",
           "config": null,
           "origin_mm": [
             20.0,
@@ -586,7 +586,7 @@
           ]
         },
         "post_a.block": {
-          "file": "parts/block.tcad",
+          "file": "parts/block.pdlprt",
           "config": null,
           "origin_mm": [
             20.0,
@@ -610,7 +610,7 @@
           ]
         },
         "post_a.bolt": {
-          "file": "parts/bolt.tcad",
+          "file": "parts/bolt.pdlprt",
           "config": null,
           "origin_mm": [
             25.0,
@@ -634,7 +634,7 @@
           ]
         },
         "post_a.bolts.i2.bolt": {
-          "file": "parts/bolt.tcad",
+          "file": "parts/bolt.pdlprt",
           "config": null,
           "origin_mm": [
             35.0,
@@ -658,7 +658,7 @@
           ]
         },
         "post_b": {
-          "file": "assemblies/post.tcad",
+          "file": "assemblies/post.pdlasm",
           "config": null,
           "origin_mm": [
             160.0,
@@ -682,7 +682,7 @@
           ]
         },
         "post_b.block": {
-          "file": "parts/block.tcad",
+          "file": "parts/block.pdlprt",
           "config": null,
           "origin_mm": [
             160.0,
@@ -706,7 +706,7 @@
           ]
         },
         "post_b.bolt": {
-          "file": "parts/bolt.tcad",
+          "file": "parts/bolt.pdlprt",
           "config": null,
           "origin_mm": [
             165.0,
@@ -730,7 +730,7 @@
           ]
         },
         "post_b.bolts.i2.bolt": {
-          "file": "parts/bolt.tcad",
+          "file": "parts/bolt.pdlprt",
           "config": null,
           "origin_mm": [
             175.0,
@@ -754,7 +754,7 @@
           ]
         },
         "motor": {
-          "file": "assemblies/motor.tcad",
+          "file": "assemblies/motor.pdlasm",
           "config": null,
           "origin_mm": [
             100.0,
@@ -778,7 +778,7 @@
           ]
         },
         "motor.housing": {
-          "file": "parts/housing.tcad",
+          "file": "parts/housing.pdlprt",
           "config": null,
           "origin_mm": [
             100.0,
@@ -802,7 +802,7 @@
           ]
         },
         "motor.shaft": {
-          "file": "parts/shaft.tcad",
+          "file": "parts/shaft.pdlprt",
           "config": null,
           "origin_mm": [
             130.0,
@@ -826,7 +826,7 @@
           ]
         },
         "kit": {
-          "file": "assemblies/kit.tcad",
+          "file": "assemblies/kit.pdlasm",
           "config": null,
           "origin_mm": [
             60.0,
@@ -850,7 +850,7 @@
           ]
         },
         "kit.s1": {
-          "file": "parts/spacer.tcad",
+          "file": "parts/spacer.pdlprt",
           "config": null,
           "origin_mm": [
             60.0,
@@ -874,7 +874,7 @@
           ]
         },
         "kit.s2": {
-          "file": "parts/spacer.tcad",
+          "file": "parts/spacer.pdlprt",
           "config": null,
           "origin_mm": [
             80.0,
@@ -898,7 +898,7 @@
           ]
         },
         "kit.label": {
-          "file": "parts/label.tcad",
+          "file": "parts/label.pdlprt",
           "config": null,
           "origin_mm": [
             60.0,
@@ -922,7 +922,7 @@
           ]
         },
         "spacer": {
-          "file": "parts/spacer.tcad",
+          "file": "parts/spacer.pdlprt",
           "config": null,
           "origin_mm": [
             110.0,
@@ -946,7 +946,7 @@
           ]
         },
         "tall": {
-          "file": "parts/spacer.tcad",
+          "file": "parts/spacer.pdlprt",
           "config": null,
           "origin_mm": [
             180.0,
@@ -970,7 +970,7 @@
           ]
         },
         "shim": {
-          "file": "parts/label.tcad",
+          "file": "parts/label.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -994,7 +994,7 @@
           ]
         },
         "tag_plate": {
-          "file": "parts/label.tcad",
+          "file": "parts/label.pdlprt",
           "config": null,
           "origin_mm": [
             85.0,
@@ -1018,7 +1018,7 @@
           ]
         },
         "spacers.i2.spacer": {
-          "file": "parts/spacer.tcad",
+          "file": "parts/spacer.pdlprt",
           "config": null,
           "origin_mm": [
             130.0,
@@ -1042,7 +1042,7 @@
           ]
         },
         "spacers.i3.spacer": {
-          "file": "parts/spacer.tcad",
+          "file": "parts/spacer.pdlprt",
           "config": null,
           "origin_mm": [
             150.0,
@@ -1072,7 +1072,7 @@
     "lite": {
       "instances": {
         "base": {
-          "file": "parts/plate.tcad",
+          "file": "parts/plate.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -1096,7 +1096,7 @@
           ]
         },
         "post_a": {
-          "file": "assemblies/post.tcad",
+          "file": "assemblies/post.pdlasm",
           "config": null,
           "origin_mm": [
             20.0,
@@ -1120,7 +1120,7 @@
           ]
         },
         "post_a.block": {
-          "file": "parts/block.tcad",
+          "file": "parts/block.pdlprt",
           "config": null,
           "origin_mm": [
             20.0,
@@ -1144,7 +1144,7 @@
           ]
         },
         "post_a.bolt": {
-          "file": "parts/bolt.tcad",
+          "file": "parts/bolt.pdlprt",
           "config": null,
           "origin_mm": [
             25.0,
@@ -1168,7 +1168,7 @@
           ]
         },
         "post_a.bolts.i2.bolt": {
-          "file": "parts/bolt.tcad",
+          "file": "parts/bolt.pdlprt",
           "config": null,
           "origin_mm": [
             35.0,
@@ -1192,7 +1192,7 @@
           ]
         },
         "motor": {
-          "file": "assemblies/motor.tcad",
+          "file": "assemblies/motor.pdlasm",
           "config": null,
           "origin_mm": [
             100.0,
@@ -1216,7 +1216,7 @@
           ]
         },
         "motor.housing": {
-          "file": "parts/housing.tcad",
+          "file": "parts/housing.pdlprt",
           "config": null,
           "origin_mm": [
             100.0,
@@ -1240,7 +1240,7 @@
           ]
         },
         "motor.shaft": {
-          "file": "parts/shaft.tcad",
+          "file": "parts/shaft.pdlprt",
           "config": null,
           "origin_mm": [
             130.0,
@@ -1264,7 +1264,7 @@
           ]
         },
         "kit": {
-          "file": "assemblies/kit.tcad",
+          "file": "assemblies/kit.pdlasm",
           "config": null,
           "origin_mm": [
             60.0,
@@ -1288,7 +1288,7 @@
           ]
         },
         "kit.s1": {
-          "file": "parts/spacer.tcad",
+          "file": "parts/spacer.pdlprt",
           "config": null,
           "origin_mm": [
             60.0,
@@ -1312,7 +1312,7 @@
           ]
         },
         "kit.s2": {
-          "file": "parts/spacer.tcad",
+          "file": "parts/spacer.pdlprt",
           "config": null,
           "origin_mm": [
             80.0,
@@ -1336,7 +1336,7 @@
           ]
         },
         "kit.label": {
-          "file": "parts/label.tcad",
+          "file": "parts/label.pdlprt",
           "config": null,
           "origin_mm": [
             60.0,
@@ -1360,7 +1360,7 @@
           ]
         },
         "spacer": {
-          "file": "parts/spacer.tcad",
+          "file": "parts/spacer.pdlprt",
           "config": null,
           "origin_mm": [
             110.0,
@@ -1384,7 +1384,7 @@
           ]
         },
         "tall": {
-          "file": "parts/spacer.tcad",
+          "file": "parts/spacer.pdlprt",
           "config": null,
           "origin_mm": [
             180.0,
@@ -1408,7 +1408,7 @@
           ]
         },
         "shim": {
-          "file": "parts/label.tcad",
+          "file": "parts/label.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -1432,7 +1432,7 @@
           ]
         },
         "tag_plate": {
-          "file": "parts/label.tcad",
+          "file": "parts/label.pdlprt",
           "config": null,
           "origin_mm": [
             85.0,
@@ -1456,7 +1456,7 @@
           ]
         },
         "spacers.i2.spacer": {
-          "file": "parts/spacer.tcad",
+          "file": "parts/spacer.pdlprt",
           "config": null,
           "origin_mm": [
             130.0,
@@ -1488,7 +1488,7 @@
     "full": {
       "indented": {
         "format": "0.2",
-        "assembly": "assemblies/asm_bom_sorted.tcad",
+        "assembly": "assemblies/asm_bom_sorted.pdlasm",
         "config": "full",
         "structure": "indented",
         "numbering": "sorted_by_number",
@@ -1504,7 +1504,7 @@
             "item": 1,
             "quantity": 1,
             "kind": "made",
-            "file": "parts/plate.tcad",
+            "file": "parts/plate.pdlprt",
             "config": null,
             "overrides": {},
             "mirrored": false,
@@ -1520,7 +1520,7 @@
             "item": 2,
             "quantity": 2,
             "kind": "made",
-            "file": "parts/label.tcad",
+            "file": "parts/label.pdlprt",
             "config": null,
             "overrides": {},
             "mirrored": false,
@@ -1536,7 +1536,7 @@
             "item": 3,
             "quantity": 2,
             "kind": "made",
-            "file": "assemblies/post.tcad",
+            "file": "assemblies/post.pdlasm",
             "config": null,
             "overrides": {},
             "mirrored": false,
@@ -1552,7 +1552,7 @@
                 "item": 1,
                 "quantity": 2,
                 "kind": "purchased",
-                "file": "parts/bolt.tcad",
+                "file": "parts/bolt.pdlprt",
                 "config": null,
                 "overrides": {},
                 "mirrored": false,
@@ -1568,7 +1568,7 @@
                 "item": 2,
                 "quantity": 1,
                 "kind": "made",
-                "file": "parts/block.tcad",
+                "file": "parts/block.pdlprt",
                 "config": null,
                 "overrides": {},
                 "mirrored": false,
@@ -1586,7 +1586,7 @@
             "item": 4,
             "quantity": 5,
             "kind": "made",
-            "file": "parts/spacer.tcad",
+            "file": "parts/spacer.pdlprt",
             "config": null,
             "overrides": {},
             "mirrored": false,
@@ -1602,7 +1602,7 @@
             "item": 5,
             "quantity": 1,
             "kind": "made",
-            "file": "parts/spacer.tcad",
+            "file": "parts/spacer.pdlprt",
             "config": null,
             "overrides": {
               "h": 25.0
@@ -1620,7 +1620,7 @@
             "item": 7,
             "quantity": 1,
             "kind": "purchased",
-            "file": "assemblies/motor.tcad",
+            "file": "assemblies/motor.pdlasm",
             "config": null,
             "overrides": {},
             "mirrored": false,
@@ -1636,7 +1636,7 @@
       },
       "flat": {
         "format": "0.2",
-        "assembly": "assemblies/asm_bom_sorted.tcad",
+        "assembly": "assemblies/asm_bom_sorted.pdlasm",
         "config": "full",
         "structure": "flat",
         "numbering": "sorted_by_number",
@@ -1652,7 +1652,7 @@
             "item": 1,
             "quantity": 1,
             "kind": "made",
-            "file": "parts/plate.tcad",
+            "file": "parts/plate.pdlprt",
             "config": null,
             "overrides": {},
             "mirrored": false,
@@ -1668,7 +1668,7 @@
             "item": 2,
             "quantity": 4,
             "kind": "purchased",
-            "file": "parts/bolt.tcad",
+            "file": "parts/bolt.pdlprt",
             "config": null,
             "overrides": {},
             "mirrored": false,
@@ -1684,7 +1684,7 @@
             "item": 3,
             "quantity": 2,
             "kind": "made",
-            "file": "parts/label.tcad",
+            "file": "parts/label.pdlprt",
             "config": null,
             "overrides": {},
             "mirrored": false,
@@ -1700,7 +1700,7 @@
             "item": 4,
             "quantity": 2,
             "kind": "made",
-            "file": "parts/block.tcad",
+            "file": "parts/block.pdlprt",
             "config": null,
             "overrides": {},
             "mirrored": false,
@@ -1716,7 +1716,7 @@
             "item": 5,
             "quantity": 5,
             "kind": "made",
-            "file": "parts/spacer.tcad",
+            "file": "parts/spacer.pdlprt",
             "config": null,
             "overrides": {},
             "mirrored": false,
@@ -1732,7 +1732,7 @@
             "item": 6,
             "quantity": 1,
             "kind": "made",
-            "file": "parts/spacer.tcad",
+            "file": "parts/spacer.pdlprt",
             "config": null,
             "overrides": {
               "h": 25.0
@@ -1750,7 +1750,7 @@
             "item": 7,
             "quantity": 1,
             "kind": "purchased",
-            "file": "assemblies/motor.tcad",
+            "file": "assemblies/motor.pdlasm",
             "config": null,
             "overrides": {},
             "mirrored": false,
@@ -1768,7 +1768,7 @@
     "lite": {
       "indented": {
         "format": "0.2",
-        "assembly": "assemblies/asm_bom_sorted.tcad",
+        "assembly": "assemblies/asm_bom_sorted.pdlasm",
         "config": "lite",
         "structure": "indented",
         "numbering": "sorted_by_number",
@@ -1784,7 +1784,7 @@
             "item": 1,
             "quantity": 1,
             "kind": "made",
-            "file": "parts/plate.tcad",
+            "file": "parts/plate.pdlprt",
             "config": null,
             "overrides": {},
             "mirrored": false,
@@ -1800,7 +1800,7 @@
             "item": 2,
             "quantity": 2,
             "kind": "made",
-            "file": "parts/label.tcad",
+            "file": "parts/label.pdlprt",
             "config": null,
             "overrides": {},
             "mirrored": false,
@@ -1816,7 +1816,7 @@
             "item": 3,
             "quantity": 1,
             "kind": "made",
-            "file": "assemblies/post.tcad",
+            "file": "assemblies/post.pdlasm",
             "config": null,
             "overrides": {},
             "mirrored": false,
@@ -1832,7 +1832,7 @@
                 "item": 1,
                 "quantity": 2,
                 "kind": "purchased",
-                "file": "parts/bolt.tcad",
+                "file": "parts/bolt.pdlprt",
                 "config": null,
                 "overrides": {},
                 "mirrored": false,
@@ -1848,7 +1848,7 @@
                 "item": 2,
                 "quantity": 1,
                 "kind": "made",
-                "file": "parts/block.tcad",
+                "file": "parts/block.pdlprt",
                 "config": null,
                 "overrides": {},
                 "mirrored": false,
@@ -1866,7 +1866,7 @@
             "item": 4,
             "quantity": 4,
             "kind": "made",
-            "file": "parts/spacer.tcad",
+            "file": "parts/spacer.pdlprt",
             "config": null,
             "overrides": {},
             "mirrored": false,
@@ -1882,7 +1882,7 @@
             "item": 5,
             "quantity": 1,
             "kind": "made",
-            "file": "parts/spacer.tcad",
+            "file": "parts/spacer.pdlprt",
             "config": null,
             "overrides": {
               "h": 25.0
@@ -1900,7 +1900,7 @@
             "item": 7,
             "quantity": 1,
             "kind": "purchased",
-            "file": "assemblies/motor.tcad",
+            "file": "assemblies/motor.pdlasm",
             "config": null,
             "overrides": {},
             "mirrored": false,
@@ -1916,7 +1916,7 @@
       },
       "flat": {
         "format": "0.2",
-        "assembly": "assemblies/asm_bom_sorted.tcad",
+        "assembly": "assemblies/asm_bom_sorted.pdlasm",
         "config": "lite",
         "structure": "flat",
         "numbering": "sorted_by_number",
@@ -1932,7 +1932,7 @@
             "item": 1,
             "quantity": 1,
             "kind": "made",
-            "file": "parts/plate.tcad",
+            "file": "parts/plate.pdlprt",
             "config": null,
             "overrides": {},
             "mirrored": false,
@@ -1948,7 +1948,7 @@
             "item": 2,
             "quantity": 2,
             "kind": "purchased",
-            "file": "parts/bolt.tcad",
+            "file": "parts/bolt.pdlprt",
             "config": null,
             "overrides": {},
             "mirrored": false,
@@ -1964,7 +1964,7 @@
             "item": 3,
             "quantity": 2,
             "kind": "made",
-            "file": "parts/label.tcad",
+            "file": "parts/label.pdlprt",
             "config": null,
             "overrides": {},
             "mirrored": false,
@@ -1980,7 +1980,7 @@
             "item": 4,
             "quantity": 1,
             "kind": "made",
-            "file": "parts/block.tcad",
+            "file": "parts/block.pdlprt",
             "config": null,
             "overrides": {},
             "mirrored": false,
@@ -1996,7 +1996,7 @@
             "item": 5,
             "quantity": 4,
             "kind": "made",
-            "file": "parts/spacer.tcad",
+            "file": "parts/spacer.pdlprt",
             "config": null,
             "overrides": {},
             "mirrored": false,
@@ -2012,7 +2012,7 @@
             "item": 6,
             "quantity": 1,
             "kind": "made",
-            "file": "parts/spacer.tcad",
+            "file": "parts/spacer.pdlprt",
             "config": null,
             "overrides": {
               "h": 25.0
@@ -2030,7 +2030,7 @@
             "item": 7,
             "quantity": 1,
             "kind": "purchased",
-            "file": "assemblies/motor.tcad",
+            "file": "assemblies/motor.pdlasm",
             "config": null,
             "overrides": {},
             "mirrored": false,

@@ -1,5 +1,5 @@
 format = "0.1"
 name = "asm_err_mate_same_body"
-entry = "assemblies/asm_err_mate_same_body.tcad"
+entry = "assemblies/asm_err_mate_same_body.pdlasm"
 units = "mm"
 license = "Apache-2.0"

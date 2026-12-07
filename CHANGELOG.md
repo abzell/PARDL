@@ -1,6 +1,6 @@
 # Changelog
 
-Changes to the TextCAD format, its specification and its conformance corpus. Format follows
+Changes to the PARDL format, its specification and its conformance corpus. Format follows
 [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
@@ -127,6 +127,18 @@ Changes to the TextCAD format, its specification and its conformance corpus. For
 - `con_sweep_flange`, `con_sweep_pocket`, `con_sweep_shell`, `con_sweep_mirror`: the naming-robustness
   parts with connectors (on pattern instances, tagged faces, mirrored holes, chamfered bore walls),
   whose frames are listed for every swept parameter set (#28).
+
+### Changed
+- The format is named **PARDL**, the Parametric Assembly & Representation Design Language
+  (ADR 0026, `spec/name.md`). The header is `pardl <major>.<minor>`; no other header keyword is read
+  (`E1101`). Each file kind has its own extension: `.pdlprt` for parts (also skeletons and library
+  parts), `.pdlasm` for assemblies, `.pdldrw` for drawings (Phase 4); archived bundles are `.pdlz`.
+  The content decides a file's kind; a file whose extension does not match it gets the new warning
+  `W2702` (case `asm_warn_extension`). The source-hash label is `pardl-source-v1`. Version numbers
+  are unchanged. Every corpus file is renamed and its header changed, so the source hashes in
+  `bundle.lock` and `expected.json` files change. `docs/TextCAD-Requirements.md` is now
+  `docs/PARDL-Requirements.md`. A file of the earlier working name converts by renaming it to the
+  extension of its kind and changing the first word of its header to `pardl`.
 
 ### Fixed
 - Topology counts no longer follow one modeller's storage (#119, ADR 0025). The primitives' expected

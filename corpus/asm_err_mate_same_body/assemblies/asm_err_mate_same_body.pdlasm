@@ -1,0 +1,10 @@
+pardl 0.2
+
+assembly asm_err_mate_same_body "Invalid" {
+  instance base = part("../parts/slab.pdlprt")
+  instance a = part("../parts/slab.pdlprt") at=(0 mm, 0 mm, 10 mm)
+
+  ground base
+
+  mate m coincident(a.top, a.bottom)
+}

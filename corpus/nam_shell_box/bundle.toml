@@ -1,5 +1,5 @@
 format = "0.1"
 name = "nam_shell_box"
-entry = "parts/nam_shell_box.tcad"
+entry = "parts/nam_shell_box.pdlprt"
 units = "mm"
 license = "Apache-2.0"

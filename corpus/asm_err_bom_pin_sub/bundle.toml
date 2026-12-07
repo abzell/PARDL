@@ -1,5 +1,5 @@
 format = "0.1"
 name = "asm_err_bom_pin_sub"
-entry = "assemblies/asm_err_bom_pin_sub.tcad"
+entry = "assemblies/asm_err_bom_pin_sub.pdlasm"
 units = "mm"
 license = "Apache-2.0"

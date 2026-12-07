@@ -1,0 +1,7 @@
+pardl 0.2
+
+assembly holder "Holder" {
+  instance bar = part("../parts/crossbar.pdlprt")
+
+  ground bar
+}

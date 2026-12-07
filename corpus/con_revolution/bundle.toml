@@ -1,5 +1,5 @@
 format = "0.1"
 name = "con_revolution"
-entry = "parts/con_revolution.tcad"
+entry = "parts/con_revolution.pdlprt"
 units = "mm"
 license = "Apache-2.0"

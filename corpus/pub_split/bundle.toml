@@ -1,5 +1,5 @@
 format = "0.1"
 name = "pub_split"
-entry = "parts/pub_split.tcad"
+entry = "parts/pub_split.pdlprt"
 units = "mm"
 license = "Apache-2.0"

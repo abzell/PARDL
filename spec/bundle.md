@@ -2,13 +2,14 @@
 
 Status: **normative** (format 0.1). Source requirements: 5.
 
-A design is a directory, the **bundle**. Its `.tcad` text files are the source of truth.
+A design is a directory, the **bundle**. Its PARDL text files (`.pdlprt`, `.pdlasm`, spec/name.md) are the
+source of truth.
 
 ```
 rod_clevis/                 bundle directory
   bundle.toml               bundle layout version, entry part, units, license, metadata
   parts/
-    rod_clevis.tcad         one part per file
+    rod_clevis.pdlprt       one part per file
   imports/                  STEP files brought in with `import` (spec/io.md)
 ```
 
@@ -22,12 +23,12 @@ Phase 2 adds `assemblies/`, `skeletons/`, `library/` and `bundle.lock` (spec/ass
 | `entry` | the entry part, relative to the bundle directory |
 | `name`, `units`, `license` | optional metadata |
 
-A lone `.tcad` file without a `bundle.toml` is a bundle whose root is the file's directory and whose
+A lone source file without a `bundle.toml` is a bundle whose root is the file's directory and whose
 entry is that file.
 
 ## Archive
 
-A bundle may be archived as a single `.tcadz` file: a ZIP of the bundle directory with `bundle.toml` at
+A bundle may be archived as a single `.pdlz` file: a ZIP of the bundle directory with `bundle.toml` at
 the root of the archive. Paths in the archive are relative, use `/`, and never contain `..`.
 
 ## Source hash
@@ -45,7 +46,7 @@ encoding) and the byte string. The pieces, in order:
 
 | Label | Bytes |
 | --- | --- |
-| `tcad-source-v1` | none (length 0) |
+| `pardl-source-v1` | none (length 0) |
 | `text` | the canonical text of the file, UTF-8 |
 | `config` | the resolved configuration's name, UTF-8; empty for the base part |
 | `uses:<alias>` | format 0.2 (spec/assembly.md § Skeleton): for each `uses`, in the order of the statements, the source hash of the skeleton under the configuration the part reads in this configuration, as written below (`sha256:` and 64 hexadecimal digits), UTF-8 |

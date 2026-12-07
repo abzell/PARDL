@@ -1,5 +1,5 @@
 format = "0.1"
 name = "hyd_rod_eye"
-entry = "parts/hyd_rod_eye.tcad"
+entry = "parts/hyd_rod_eye.pdlprt"
 units = "mm"
 license = "Apache-2.0"

@@ -95,7 +95,7 @@ def as_json(pose):
 
 # --- the parts ---------------------------------------------------------------------------------
 
-SLAB = """tcad 0.2
+SLAB = """pardl 0.2
 
 part slab "Slab, 40 x 30 x 10" {
   sketch s on plane.XY {
@@ -118,7 +118,7 @@ SLAB_FRAMES = {
     "north": frame([0, 15, 5], [0, 1, 0]),
 }
 
-KNOB = """tcad 0.2
+KNOB = """pardl 0.2
 
 part knob "Knob" {
   sketch s on plane.XY {
@@ -352,17 +352,17 @@ def instances_json(a, poses, files, configs=None, nested=None):
 
 # --- 1. asm_pin_clevis ---------------------------------------------------------------------------
 
-PIN_CLEVIS = """tcad 0.2
+PIN_CLEVIS = """pardl 0.2
 
 assembly asm_pin_clevis "Rod clevis, pin and rod eye" {
   param tilt = 150 deg
 
-  instance clevis = part("../parts/rod_clevis.tcad") { pin_dia = 30 mm }
-  instance pin = part("../parts/grease_pin.tcad") at=(45 mm, 5 mm, 3 mm) rotate=[(+X, -80 deg)] {
+  instance clevis = part("../parts/rod_clevis.pdlprt") { pin_dia = 30 mm }
+  instance pin = part("../parts/grease_pin.pdlprt") at=(45 mm, 5 mm, 3 mm) rotate=[(+X, -80 deg)] {
     pin_d = 30 mm
     pin_len = 100 mm
   }
-  instance eye = part("../parts/rod_eye.tcad") at=(60 mm, 2 mm, -20 mm) rotate=[(+Y, -20 deg)] {
+  instance eye = part("../parts/rod_eye.pdlprt") at=(60 mm, 2 mm, -20 mm) rotate=[(+Y, -20 deg)] {
     bore = 30 mm
   }
 
@@ -403,7 +403,7 @@ def pin_clevis():
     a.check("asm_pin_clevis", poses)
     dof, per = a.freedom(poses)
     assert dof == 0 and not per, (dof, per)
-    files = {"clevis": "parts/rod_clevis.tcad", "pin": "parts/grease_pin.tcad", "eye": "parts/rod_eye.tcad"}
+    files = {"clevis": "parts/rod_clevis.pdlprt", "pin": "parts/grease_pin.pdlprt", "eye": "parts/rod_eye.pdlprt"}
     expected = {
         "note": "The rod clevis, a grease pin and a rod eye from the hydraulic parts (with overrides that make "
                 "them fit). The pin is fastened in the clevis's bore, turned 90 deg; the eye turns on the pin "
@@ -415,18 +415,18 @@ def pin_clevis():
         "instances": instances_json(a, poses, files),
     }
     bundle("asm_pin_clevis",
-           {"parts/rod_clevis.tcad": hyd("rod_clevis.tcad"), "parts/grease_pin.tcad": hyd("grease_pin.tcad"),
-            "parts/rod_eye.tcad": hyd("rod_eye.tcad"), "assemblies/asm_pin_clevis.tcad": PIN_CLEVIS},
-           "assemblies/asm_pin_clevis.tcad", expected)
+           {"parts/rod_clevis.pdlprt": hyd("rod_clevis.pdlprt"), "parts/grease_pin.pdlprt": hyd("grease_pin.pdlprt"),
+            "parts/rod_eye.pdlprt": hyd("rod_eye.pdlprt"), "assemblies/asm_pin_clevis.pdlasm": PIN_CLEVIS},
+           "assemblies/asm_pin_clevis.pdlasm", expected)
 
 
 # --- 2. asm_plate_stack ----------------------------------------------------------------------------
 
-CAPPED = """tcad 0.2
+CAPPED = """pardl 0.2
 
 assembly capped "Slab with a knob" {
-  instance plate = part("../parts/slab.tcad")
-  instance knob = part("../parts/knob.tcad") at=(3 mm, -2 mm, 14 mm) rotate=[(+X, 10 deg)]
+  instance plate = part("../parts/slab.pdlprt")
+  instance knob = part("../parts/knob.pdlprt") at=(3 mm, -2 mm, 14 mm) rotate=[(+X, 10 deg)]
 
   ground plate
 
@@ -434,15 +434,15 @@ assembly capped "Slab with a knob" {
 }
 """
 
-PLATE_STACK = """tcad 0.2
+PLATE_STACK = """pardl 0.2
 
 assembly asm_plate_stack "Three slabs and a capped slab, stacked" {
   param gap = 4 mm
 
-  instance base = part("../parts/slab.tcad")
-  instance mid = part("../parts/slab.tcad") at=(3 mm, -4 mm, 12 mm) rotate=[(+Z, 5 deg)]
-  instance top = part("../parts/slab.tcad") at=(-2 mm, 1 mm, 23 mm) rotate=[(+Z, 25 deg), (+X, 3 deg)]
-  instance cap = assembly("capped.tcad") at=(0 mm, 0 mm, 35 mm) rotate=[(+Z, -80 deg)]
+  instance base = part("../parts/slab.pdlprt")
+  instance mid = part("../parts/slab.pdlprt") at=(3 mm, -4 mm, 12 mm) rotate=[(+Z, 5 deg)]
+  instance top = part("../parts/slab.pdlprt") at=(-2 mm, 1 mm, 23 mm) rotate=[(+Z, 25 deg), (+X, 3 deg)]
+  instance cap = assembly("capped.pdlasm") at=(0 mm, 0 mm, 35 mm) rotate=[(+Z, -80 deg)]
 
   ground base
 
@@ -488,11 +488,11 @@ def plate_stack():
     a.check("asm_plate_stack", poses)
     dof, per = a.freedom(poses)
     assert dof == 0 and not per, (dof, per)
-    files = {"base": "parts/slab.tcad", "mid": "parts/slab.tcad", "top": "parts/slab.tcad",
-             "cap": "assemblies/capped.tcad"}
+    files = {"base": "parts/slab.pdlprt", "mid": "parts/slab.pdlprt", "top": "parts/slab.pdlprt",
+             "cap": "assemblies/capped.pdlasm"}
     nested = {
-        "cap.plate": ("parts/slab.tcad", poses["cap"]),
-        "cap.knob": ("parts/knob.tcad", (poses["cap"][0] @ knob_in_cap[0],
+        "cap.plate": ("parts/slab.pdlprt", poses["cap"]),
+        "cap.knob": ("parts/knob.pdlprt", (poses["cap"][0] @ knob_in_cap[0],
                                          poses["cap"][0] @ knob_in_cap[1] + poses["cap"][1])),
     }
     expected = {
@@ -506,9 +506,9 @@ def plate_stack():
         "instances": instances_json(a, poses, files, nested=nested),
     }
     bundle("asm_plate_stack",
-           {"parts/slab.tcad": SLAB, "parts/knob.tcad": KNOB, "assemblies/capped.tcad": CAPPED,
-            "assemblies/asm_plate_stack.tcad": PLATE_STACK},
-           "assemblies/asm_plate_stack.tcad", expected)
+           {"parts/slab.pdlprt": SLAB, "parts/knob.pdlprt": KNOB, "assemblies/capped.pdlasm": CAPPED,
+            "assemblies/asm_plate_stack.pdlasm": PLATE_STACK},
+           "assemblies/asm_plate_stack.pdlasm", expected)
 
 
 # --- 3. asm_mate_pairs: every pair of every classic kind, one block each -----------------------------
@@ -711,13 +711,13 @@ def check_nearest(case, a, name, poses, kind, kw):
 def mate_pairs():
     a = Asm()
     a.add("base", SLAB_FRAMES, placement(), grounded=True)
-    lines = ["  instance base = part(\"../parts/slab.tcad\")\n"]
+    lines = ["  instance base = part(\"../parts/slab.pdlprt\")\n"]
     mates = []
     for name, text, kind, ra, rb, kw, (rotate, at) in PAIRS:
         a.add(name, SLAB_FRAMES, placement(rotate, at))
         a.mate(name, kind, ra, rb, **kw)
         rot_txt = ", ".join(f"({axis_text(ax)}, {fmt(deg)} deg)" for ax, deg in rotate)
-        lines.append(f"  instance {name} = part(\"../parts/slab.tcad\") at=({', '.join(fmt(c) + ' mm' for c in at)})"
+        lines.append(f"  instance {name} = part(\"../parts/slab.pdlprt\") at=({', '.join(fmt(c) + ' mm' for c in at)})"
                      f" rotate=[{rot_txt}]\n")
         mates.append(f"  mate {name}_m {text}\n")
     poses = {n: v[1] for n, v in a.inst.items()}
@@ -728,9 +728,9 @@ def mate_pairs():
     for name, text, kind, ra, rb, kw, _ in PAIRS:
         if name != "fast":
             check_nearest("asm_mate_pairs", a, name, poses, kind, kw)
-    src = ("tcad 0.2\n\nassembly asm_mate_pairs \"Every pair of every classic mate\" {\n" + "".join(lines)
+    src = ("pardl 0.2\n\nassembly asm_mate_pairs \"Every pair of every classic mate\" {\n" + "".join(lines)
            + "\n  ground base\n\n" + "".join(mates) + "}\n")
-    files = {n: "parts/slab.tcad" for n in a.inst}
+    files = {n: "parts/slab.pdlprt" for n in a.inst}
     expected = {
         "note": "One block per pair of primitives of every classic mate kind (and both orders of the mixed "
                 "pairs, and the orientation flags), each mated to the grounded base by that mate alone. Each "
@@ -745,8 +745,8 @@ def mate_pairs():
         "free": per,
         "instances": instances_json(a, poses, files),
     }
-    bundle("asm_mate_pairs", {"parts/slab.tcad": SLAB, "assemblies/asm_mate_pairs.tcad": src},
-           "assemblies/asm_mate_pairs.tcad", expected)
+    bundle("asm_mate_pairs", {"parts/slab.pdlprt": SLAB, "assemblies/asm_mate_pairs.pdlasm": src},
+           "assemblies/asm_mate_pairs.pdlasm", expected)
 
 
 def fmt(v):
@@ -763,8 +763,8 @@ def axis_text(ax):
 # --- 4. diagnostics -----------------------------------------------------------------------------
 
 def slab_asm(name, body, title="Invalid"):
-    return asm(name, "  instance base = part(\"../parts/slab.tcad\")\n"
-                     "  instance a = part(\"../parts/slab.tcad\") at=(0 mm, 0 mm, 10 mm)\n\n  ground base\n\n"
+    return asm(name, "  instance base = part(\"../parts/slab.pdlprt\")\n"
+                     "  instance a = part(\"../parts/slab.pdlprt\") at=(0 mm, 0 mm, 10 mm)\n\n  ground base\n\n"
                + body).replace('"Invalid"', f'"{title}"')
 
 
@@ -795,7 +795,7 @@ def diagnostics():
         ("asm_err_mate_name", ["E2101"], "  mate a coincident(a.bottom, base.top)\n",
          "A mate with the name of an instance."),
         ("asm_err_mate_conflict", ["E6102"],
-         "  instance other = part(\"../parts/slab.tcad\") at=(80 mm, 0 mm, 0 mm)\n\n"
+         "  instance other = part(\"../parts/slab.pdlprt\") at=(80 mm, 0 mm, 0 mm)\n\n"
          "  mate seat coincident(a.bottom, base.top)\n"
          "  mate d1 distance(a.east, base.east) = 4 mm aligned\n"
          "  mate other_on coincident(other.bottom, base.top)\n"
@@ -804,16 +804,16 @@ def diagnostics():
          "d2 (d2 the primary location); `seat` and the other block's mate are innocent."),
     ]
     for name, codes, body, note in cases:
-        files = {"parts/slab.tcad": SLAB, f"assemblies/{name}.tcad": slab_asm(name, body)}
+        files = {"parts/slab.pdlprt": SLAB, f"assemblies/{name}.pdlasm": slab_asm(name, body)}
         expected = {"codes": codes, "fails": True, "note": note}
         if name == "asm_err_mate_conflict":
             expected["conflict"] = ["d1", "d2"]
             expected["not_named"] = ["seat", "other_on"]
             # move the extra instance line above `ground`
-            files[f"assemblies/{name}.tcad"] = files[f"assemblies/{name}.tcad"].replace(
-                "\n  ground base\n\n  instance other = part(\"../parts/slab.tcad\") at=(80 mm, 0 mm, 0 mm)\n",
-                "\n  instance other = part(\"../parts/slab.tcad\") at=(80 mm, 0 mm, 0 mm)\n\n  ground base\n")
-        bundle(name, files, f"assemblies/{name}.tcad", expected)
+            files[f"assemblies/{name}.pdlasm"] = files[f"assemblies/{name}.pdlasm"].replace(
+                "\n  ground base\n\n  instance other = part(\"../parts/slab.pdlprt\") at=(80 mm, 0 mm, 0 mm)\n",
+                "\n  instance other = part(\"../parts/slab.pdlprt\") at=(80 mm, 0 mm, 0 mm)\n\n  ground base\n")
+        bundle(name, files, f"assemblies/{name}.pdlasm", expected)
 
     # a redundant mate: solved, with a warning
     name = "asm_mate_redundant"
@@ -825,24 +825,24 @@ def diagnostics():
     poses = {"base": a.inst["base"][1], "a": pose_for(SLAB_FRAMES["origin"], SLAB_FRAMES["top"])}
     a.check(name, poses)
     body = "  mate seat fastened(a.origin, base.top)\n  mate again concentric(a.origin, base.origin)\n"
-    bundle(name, {"parts/slab.tcad": SLAB, f"assemblies/{name}.tcad": slab_asm(name, body, "A redundant mate")},
-           f"assemblies/{name}.tcad",
+    bundle(name, {"parts/slab.pdlprt": SLAB, f"assemblies/{name}.pdlasm": slab_asm(name, body, "A redundant mate")},
+           f"assemblies/{name}.pdlasm",
            {"codes": ["W6103"], "fails": False, "dof": 0,
-            "instances": instances_json(a, poses, {"base": "parts/slab.tcad", "a": "parts/slab.tcad"}),
+            "instances": instances_json(a, poses, {"base": "parts/slab.pdlprt", "a": "parts/slab.pdlprt"}),
             "note": "`again` removes nothing that `seat` has not removed and is consistent with it (the block "
                     "is fastened on the base's top, on the base's axis): W6103, and the assembly solves."})
 
     # a mate suppressed with its instance
     name = "asm_mate_suppressed"
-    src = ("tcad 0.2\n\nassembly asm_mate_suppressed \"A mate on a suppressed instance\" {\n"
+    src = ("pardl 0.2\n\nassembly asm_mate_suppressed \"A mate on a suppressed instance\" {\n"
            "  param with_a = false\n\n"
-           "  instance base = part(\"../parts/slab.tcad\")\n"
-           "  instance a = part(\"../parts/slab.tcad\") at=(0 mm, 0 mm, 10 mm) suppress if not with_a\n\n"
+           "  instance base = part(\"../parts/slab.pdlprt\")\n"
+           "  instance a = part(\"../parts/slab.pdlprt\") at=(0 mm, 0 mm, 10 mm) suppress if not with_a\n\n"
            "  ground base\n\n"
            "  mate seat coincident(a.bottom, base.top)\n}\n")
-    bundle(name, {"parts/slab.tcad": SLAB, f"assemblies/{name}.tcad": src}, f"assemblies/{name}.tcad",
+    bundle(name, {"parts/slab.pdlprt": SLAB, f"assemblies/{name}.pdlasm": src}, f"assemblies/{name}.pdlasm",
            {"codes": [], "info": ["I6202"], "fails": False, "dof": 0,
-            "instances": {"base": {"file": "parts/slab.tcad", "config": None, **as_json(placement())}},
+            "instances": {"base": {"file": "parts/slab.pdlprt", "config": None, **as_json(placement())}},
             "note": "The instance is suppressed, so its mate is suppressed with it (I6202) and only the base "
                     "remains."})
 
@@ -884,18 +884,18 @@ def hint_case():
     dof, per = a.freedom(poses)
     for n in ("hinted", "placed"):
         check_nearest(name, a, n, poses, "coincident", kw)
-    src = (f"tcad 0.2\n\nassembly {name} \"Where a solved pose starts\" {{\n"
-           "  instance base = part(\"../parts/slab.tcad\")\n"
-           "  instance hinted = part(\"../parts/slab.tcad\") rotate=[(+Z, 40 deg)] "
+    src = (f"pardl 0.2\n\nassembly {name} \"Where a solved pose starts\" {{\n"
+           "  instance base = part(\"../parts/slab.pdlprt\")\n"
+           "  instance hinted = part(\"../parts/slab.pdlprt\") rotate=[(+Z, 40 deg)] "
            + hint_text(h_t, h_q) + "\n"
-           "  instance placed = part(\"../parts/slab.tcad\") at=(60 mm, 10 mm, 25 mm) rotate=[(+X, 20 deg)] "
+           "  instance placed = part(\"../parts/slab.pdlprt\") at=(60 mm, 10 mm, 25 mm) rotate=[(+X, 20 deg)] "
            + hint_text((-50, 5, 5), (0.6, 0, 0.8, 0)) + "\n"
-           "  instance loose = part(\"../parts/slab.tcad\") rotate=[(+Z, 15 deg)] "
+           "  instance loose = part(\"../parts/slab.pdlprt\") rotate=[(+Z, 15 deg)] "
            + hint_text((30, 30, 30), (0.6, 0.8, 0, 0)) + "\n\n"
            "  ground base\n\n"
            "  mate hinted_on coincident(hinted.origin, base.top) aligned\n"
            "  mate placed_on coincident(placed.origin, base.top) aligned\n}\n")
-    files = {n: "parts/slab.tcad" for n in a.inst}
+    files = {n: "parts/slab.pdlprt" for n in a.inst}
     expected = {
         "note": "`@hint` is the start of a mated instance without `at=` (it replaces `rotate=` too; the "
                 "quaternion is normalized when read), `at=` and `rotate=` are the start when `at=` is given "
@@ -908,7 +908,7 @@ def hint_case():
         "free": per,
         "instances": instances_json(a, poses, files),
     }
-    bundle(name, {"parts/slab.tcad": SLAB, f"assemblies/{name}.tcad": src}, f"assemblies/{name}.tcad", expected)
+    bundle(name, {"parts/slab.pdlprt": SLAB, f"assemblies/{name}.pdlasm": src}, f"assemblies/{name}.pdlasm", expected)
 
     for err, text, note in [
         ("asm_err_hint_arity", "@hint(1 mm, 2 mm, 3 mm)", "An instance's `@hint` with three values instead of seven."),
@@ -919,7 +919,7 @@ def hint_case():
     ]:
         body = "" if err == "asm_err_hint_unit" else "  mate m coincident(a.bottom, base.top)\n"
         text_src = slab_asm(err, body).replace("at=(0 mm, 0 mm, 10 mm)", text).replace("base\n\n}", "base\n}")
-        bundle(err, {"parts/slab.tcad": SLAB, f"assemblies/{err}.tcad": text_src}, f"assemblies/{err}.tcad",
+        bundle(err, {"parts/slab.pdlprt": SLAB, f"assemblies/{err}.pdlasm": text_src}, f"assemblies/{err}.pdlasm",
                {"codes": ["E5001"], "fails": True, "note": note})
 
 

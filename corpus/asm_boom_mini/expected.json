@@ -5,7 +5,7 @@
   "dof": 0,
   "instances": {
     "base": {
-      "file": "parts/base.tcad",
+      "file": "parts/base.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,
@@ -29,7 +29,7 @@
       ]
     },
     "boom": {
-      "file": "parts/boom.tcad",
+      "file": "parts/boom.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,
@@ -53,7 +53,7 @@
       ]
     },
     "cyl.barrel": {
-      "file": "parts/barrel.tcad",
+      "file": "parts/barrel.pdlprt",
       "config": null,
       "origin_mm": [
         250.0,
@@ -77,7 +77,7 @@
       ]
     },
     "cyl.rod": {
-      "file": "parts/rod.tcad",
+      "file": "parts/rod.pdlprt",
       "config": null,
       "origin_mm": [
         262.89411601131036,
@@ -101,7 +101,7 @@
       ]
     },
     "cyl": {
-      "file": "assemblies/cylinder.tcad",
+      "file": "assemblies/cylinder.pdlasm",
       "config": null,
       "origin_mm": [
         250.0,
@@ -125,7 +125,7 @@
       ]
     },
     "spare": {
-      "file": "assemblies/cylinder.tcad",
+      "file": "assemblies/cylinder.pdlasm",
       "config": null,
       "origin_mm": [
         0.0,
@@ -149,7 +149,7 @@
       ]
     },
     "spare.barrel": {
-      "file": "parts/barrel.tcad",
+      "file": "parts/barrel.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,
@@ -173,7 +173,7 @@
       ]
     },
     "spare.rod": {
-      "file": "parts/rod.tcad",
+      "file": "parts/rod.pdlprt",
       "config": null,
       "origin_mm": [
         40.0,
@@ -220,7 +220,7 @@
     "low": {
       "instances": {
         "base": {
-          "file": "parts/base.tcad",
+          "file": "parts/base.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -244,7 +244,7 @@
           ]
         },
         "boom": {
-          "file": "parts/boom.tcad",
+          "file": "parts/boom.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -268,7 +268,7 @@
           ]
         },
         "cyl.barrel": {
-          "file": "parts/barrel.tcad",
+          "file": "parts/barrel.pdlprt",
           "config": null,
           "origin_mm": [
             250.0,
@@ -292,7 +292,7 @@
           ]
         },
         "cyl.rod": {
-          "file": "parts/rod.tcad",
+          "file": "parts/rod.pdlprt",
           "config": null,
           "origin_mm": [
             262.89411601131036,
@@ -316,7 +316,7 @@
           ]
         },
         "cyl": {
-          "file": "assemblies/cylinder.tcad",
+          "file": "assemblies/cylinder.pdlasm",
           "config": null,
           "origin_mm": [
             250.0,
@@ -340,7 +340,7 @@
           ]
         },
         "spare": {
-          "file": "assemblies/cylinder.tcad",
+          "file": "assemblies/cylinder.pdlasm",
           "config": null,
           "origin_mm": [
             0.0,
@@ -364,7 +364,7 @@
           ]
         },
         "spare.barrel": {
-          "file": "parts/barrel.tcad",
+          "file": "parts/barrel.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -388,7 +388,7 @@
           ]
         },
         "spare.rod": {
-          "file": "parts/rod.tcad",
+          "file": "parts/rod.pdlprt",
           "config": null,
           "origin_mm": [
             40.0,
@@ -431,7 +431,7 @@
     "high": {
       "instances": {
         "base": {
-          "file": "parts/base.tcad",
+          "file": "parts/base.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -455,7 +455,7 @@
           ]
         },
         "boom": {
-          "file": "parts/boom.tcad",
+          "file": "parts/boom.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -479,7 +479,7 @@
           ]
         },
         "cyl.barrel": {
-          "file": "parts/barrel.tcad",
+          "file": "parts/barrel.pdlprt",
           "config": null,
           "origin_mm": [
             250.0,
@@ -503,7 +503,7 @@
           ]
         },
         "cyl.rod": {
-          "file": "parts/rod.tcad",
+          "file": "parts/rod.pdlprt",
           "config": null,
           "origin_mm": [
             148.7600717360683,
@@ -527,7 +527,7 @@
           ]
         },
         "cyl": {
-          "file": "assemblies/cylinder.tcad",
+          "file": "assemblies/cylinder.pdlasm",
           "config": null,
           "origin_mm": [
             250.0,
@@ -551,7 +551,7 @@
           ]
         },
         "spare": {
-          "file": "assemblies/cylinder.tcad",
+          "file": "assemblies/cylinder.pdlasm",
           "config": null,
           "origin_mm": [
             0.0,
@@ -575,7 +575,7 @@
           ]
         },
         "spare.barrel": {
-          "file": "parts/barrel.tcad",
+          "file": "parts/barrel.pdlprt",
           "config": null,
           "origin_mm": [
             0.0,
@@ -599,7 +599,7 @@
           ]
         },
         "spare.rod": {
-          "file": "parts/rod.tcad",
+          "file": "parts/rod.pdlprt",
           "config": null,
           "origin_mm": [
             40.0,
@@ -650,7 +650,7 @@
         "value": 50.0,
         "instances": {
           "base": {
-            "file": "parts/base.tcad",
+            "file": "parts/base.pdlprt",
             "config": null,
             "origin_mm": [
               0.0,
@@ -674,7 +674,7 @@
             ]
           },
           "boom": {
-            "file": "parts/boom.tcad",
+            "file": "parts/boom.pdlprt",
             "config": null,
             "origin_mm": [
               0.0,
@@ -698,7 +698,7 @@
             ]
           },
           "cyl.barrel": {
-            "file": "parts/barrel.tcad",
+            "file": "parts/barrel.pdlprt",
             "config": null,
             "origin_mm": [
               250.0,
@@ -722,7 +722,7 @@
             ]
           },
           "cyl.rod": {
-            "file": "parts/rod.tcad",
+            "file": "parts/rod.pdlprt",
             "config": null,
             "origin_mm": [
               262.89411601131036,
@@ -746,7 +746,7 @@
             ]
           },
           "cyl": {
-            "file": "assemblies/cylinder.tcad",
+            "file": "assemblies/cylinder.pdlasm",
             "config": null,
             "origin_mm": [
               250.0,
@@ -770,7 +770,7 @@
             ]
           },
           "spare": {
-            "file": "assemblies/cylinder.tcad",
+            "file": "assemblies/cylinder.pdlasm",
             "config": null,
             "origin_mm": [
               0.0,
@@ -794,7 +794,7 @@
             ]
           },
           "spare.barrel": {
-            "file": "parts/barrel.tcad",
+            "file": "parts/barrel.pdlprt",
             "config": null,
             "origin_mm": [
               0.0,
@@ -818,7 +818,7 @@
             ]
           },
           "spare.rod": {
-            "file": "parts/rod.tcad",
+            "file": "parts/rod.pdlprt",
             "config": null,
             "origin_mm": [
               40.0,
@@ -862,7 +862,7 @@
         "value": 100.0,
         "instances": {
           "base": {
-            "file": "parts/base.tcad",
+            "file": "parts/base.pdlprt",
             "config": null,
             "origin_mm": [
               0.0,
@@ -886,7 +886,7 @@
             ]
           },
           "boom": {
-            "file": "parts/boom.tcad",
+            "file": "parts/boom.pdlprt",
             "config": null,
             "origin_mm": [
               0.0,
@@ -910,7 +910,7 @@
             ]
           },
           "cyl.barrel": {
-            "file": "parts/barrel.tcad",
+            "file": "parts/barrel.pdlprt",
             "config": null,
             "origin_mm": [
               250.0,
@@ -934,7 +934,7 @@
             ]
           },
           "cyl.rod": {
-            "file": "parts/rod.tcad",
+            "file": "parts/rod.pdlprt",
             "config": null,
             "origin_mm": [
               257.5879507211075,
@@ -958,7 +958,7 @@
             ]
           },
           "cyl": {
-            "file": "assemblies/cylinder.tcad",
+            "file": "assemblies/cylinder.pdlasm",
             "config": null,
             "origin_mm": [
               250.0,
@@ -982,7 +982,7 @@
             ]
           },
           "spare": {
-            "file": "assemblies/cylinder.tcad",
+            "file": "assemblies/cylinder.pdlasm",
             "config": null,
             "origin_mm": [
               0.0,
@@ -1006,7 +1006,7 @@
             ]
           },
           "spare.barrel": {
-            "file": "parts/barrel.tcad",
+            "file": "parts/barrel.pdlprt",
             "config": null,
             "origin_mm": [
               0.0,
@@ -1030,7 +1030,7 @@
             ]
           },
           "spare.rod": {
-            "file": "parts/rod.tcad",
+            "file": "parts/rod.pdlprt",
             "config": null,
             "origin_mm": [
               40.0,
@@ -1074,7 +1074,7 @@
         "value": 150.0,
         "instances": {
           "base": {
-            "file": "parts/base.tcad",
+            "file": "parts/base.pdlprt",
             "config": null,
             "origin_mm": [
               0.0,
@@ -1098,7 +1098,7 @@
             ]
           },
           "boom": {
-            "file": "parts/boom.tcad",
+            "file": "parts/boom.pdlprt",
             "config": null,
             "origin_mm": [
               0.0,
@@ -1122,7 +1122,7 @@
             ]
           },
           "cyl.barrel": {
-            "file": "parts/barrel.tcad",
+            "file": "parts/barrel.pdlprt",
             "config": null,
             "origin_mm": [
               250.0,
@@ -1146,7 +1146,7 @@
             ]
           },
           "cyl.rod": {
-            "file": "parts/rod.tcad",
+            "file": "parts/rod.pdlprt",
             "config": null,
             "origin_mm": [
               236.2739598073397,
@@ -1170,7 +1170,7 @@
             ]
           },
           "cyl": {
-            "file": "assemblies/cylinder.tcad",
+            "file": "assemblies/cylinder.pdlasm",
             "config": null,
             "origin_mm": [
               250.0,
@@ -1194,7 +1194,7 @@
             ]
           },
           "spare": {
-            "file": "assemblies/cylinder.tcad",
+            "file": "assemblies/cylinder.pdlasm",
             "config": null,
             "origin_mm": [
               0.0,
@@ -1218,7 +1218,7 @@
             ]
           },
           "spare.barrel": {
-            "file": "parts/barrel.tcad",
+            "file": "parts/barrel.pdlprt",
             "config": null,
             "origin_mm": [
               0.0,
@@ -1242,7 +1242,7 @@
             ]
           },
           "spare.rod": {
-            "file": "parts/rod.tcad",
+            "file": "parts/rod.pdlprt",
             "config": null,
             "origin_mm": [
               40.0,
@@ -1286,7 +1286,7 @@
         "value": 200.0,
         "instances": {
           "base": {
-            "file": "parts/base.tcad",
+            "file": "parts/base.pdlprt",
             "config": null,
             "origin_mm": [
               0.0,
@@ -1310,7 +1310,7 @@
             ]
           },
           "boom": {
-            "file": "parts/boom.tcad",
+            "file": "parts/boom.pdlprt",
             "config": null,
             "origin_mm": [
               0.0,
@@ -1334,7 +1334,7 @@
             ]
           },
           "cyl.barrel": {
-            "file": "parts/barrel.tcad",
+            "file": "parts/barrel.pdlprt",
             "config": null,
             "origin_mm": [
               250.0,
@@ -1358,7 +1358,7 @@
             ]
           },
           "cyl.rod": {
-            "file": "parts/rod.tcad",
+            "file": "parts/rod.pdlprt",
             "config": null,
             "origin_mm": [
               199.93866344702593,
@@ -1382,7 +1382,7 @@
             ]
           },
           "cyl": {
-            "file": "assemblies/cylinder.tcad",
+            "file": "assemblies/cylinder.pdlasm",
             "config": null,
             "origin_mm": [
               250.0,
@@ -1406,7 +1406,7 @@
             ]
           },
           "spare": {
-            "file": "assemblies/cylinder.tcad",
+            "file": "assemblies/cylinder.pdlasm",
             "config": null,
             "origin_mm": [
               0.0,
@@ -1430,7 +1430,7 @@
             ]
           },
           "spare.barrel": {
-            "file": "parts/barrel.tcad",
+            "file": "parts/barrel.pdlprt",
             "config": null,
             "origin_mm": [
               0.0,
@@ -1454,7 +1454,7 @@
             ]
           },
           "spare.rod": {
-            "file": "parts/rod.tcad",
+            "file": "parts/rod.pdlprt",
             "config": null,
             "origin_mm": [
               40.0,
@@ -1498,7 +1498,7 @@
         "value": 250.0,
         "instances": {
           "base": {
-            "file": "parts/base.tcad",
+            "file": "parts/base.pdlprt",
             "config": null,
             "origin_mm": [
               0.0,
@@ -1522,7 +1522,7 @@
             ]
           },
           "boom": {
-            "file": "parts/boom.tcad",
+            "file": "parts/boom.pdlprt",
             "config": null,
             "origin_mm": [
               0.0,
@@ -1546,7 +1546,7 @@
             ]
           },
           "cyl.barrel": {
-            "file": "parts/barrel.tcad",
+            "file": "parts/barrel.pdlprt",
             "config": null,
             "origin_mm": [
               250.0,
@@ -1570,7 +1570,7 @@
             ]
           },
           "cyl.rod": {
-            "file": "parts/rod.tcad",
+            "file": "parts/rod.pdlprt",
             "config": null,
             "origin_mm": [
               148.7600717360683,
@@ -1594,7 +1594,7 @@
             ]
           },
           "cyl": {
-            "file": "assemblies/cylinder.tcad",
+            "file": "assemblies/cylinder.pdlasm",
             "config": null,
             "origin_mm": [
               250.0,
@@ -1618,7 +1618,7 @@
             ]
           },
           "spare": {
-            "file": "assemblies/cylinder.tcad",
+            "file": "assemblies/cylinder.pdlasm",
             "config": null,
             "origin_mm": [
               0.0,
@@ -1642,7 +1642,7 @@
             ]
           },
           "spare.barrel": {
-            "file": "parts/barrel.tcad",
+            "file": "parts/barrel.pdlprt",
             "config": null,
             "origin_mm": [
               0.0,
@@ -1666,7 +1666,7 @@
             ]
           },
           "spare.rod": {
-            "file": "parts/rod.tcad",
+            "file": "parts/rod.pdlprt",
             "config": null,
             "origin_mm": [
               40.0,

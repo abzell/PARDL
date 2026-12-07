@@ -3,7 +3,7 @@
 
 Their expected values (volume, area, center of mass, box) come from the independent build123d model
 of each part: there is no short closed form for fillets, cross drills and threads' tap drills.
-`spec/examples/rod_clevis.tcad` is the same text as `corpus/hyd_rod_clevis`.
+`spec/examples/rod_clevis.pdlprt` is the same text as `corpus/hyd_rod_clevis`.
 
 Usage: B123_PYTHON=/path/to/python-with-build123d python3 corpus/tools/gen_hydraulic.py
        (then bring the files into canonical form, spec/canonical-form.md)
@@ -25,7 +25,7 @@ def emit(name, *args, **kw):  # noqa: F811  keeps each part's build123d model fo
 
 
 def source(name):
-    with open(os.path.join(SRC, name + ".tcad")) as f:
+    with open(os.path.join(SRC, name + ".pdlprt")) as f:
         return f.read()
 
 
@@ -84,7 +84,7 @@ emit(
     None, None, None, clevis_ref(20), sweeps=values_at((10, 15, 20, 25, 28)), builds=values_at((30, 34, 36)),
     source=text,
 )
-with open(os.path.join(os.path.dirname(__file__), "..", "..", "spec", "examples", "rod_clevis.tcad"), "w") as f:
+with open(os.path.join(os.path.dirname(__file__), "..", "..", "spec", "examples", "rod_clevis.pdlprt"), "w") as f:
     f.write(text)
 
 # 2. rod eye with a spherical bearing bore

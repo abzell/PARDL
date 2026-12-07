@@ -1,5 +1,5 @@
 format = "0.1"
 name = "feat_fillet_variable"
-entry = "parts/feat_fillet_variable.tcad"
+entry = "parts/feat_fillet_variable.pdlprt"
 units = "mm"
 license = "Apache-2.0"

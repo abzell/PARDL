@@ -1,5 +1,5 @@
 format = "0.1"
 name = "hyd_manifold_4port"
-entry = "parts/hyd_manifold_4port.tcad"
+entry = "parts/hyd_manifold_4port.pdlprt"
 units = "mm"
 license = "Apache-2.0"

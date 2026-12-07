@@ -1,5 +1,5 @@
 format = "0.1"
 name = "asm_config_options"
-entry = "assemblies/asm_config_options.tcad"
+entry = "assemblies/asm_config_options.pdlasm"
 units = "mm"
 license = "Apache-2.0"

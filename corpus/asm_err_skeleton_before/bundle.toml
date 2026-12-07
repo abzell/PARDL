@@ -1,5 +1,5 @@
 format = "0.1"
 name = "asm_err_skeleton_before"
-entry = "assemblies/asm_err_skeleton_before.tcad"
+entry = "assemblies/asm_err_skeleton_before.pdlasm"
 units = "mm"
 license = "Apache-2.0"

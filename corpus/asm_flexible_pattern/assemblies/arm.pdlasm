@@ -1,0 +1,15 @@
+pardl 0.2
+
+assembly arm "A plate with pins in its holes and a mirrored knob" {
+  instance plate = part("../parts/flange.pdlprt")
+  instance pin = part("../parts/pin.pdlprt")
+  instance knob = part("../parts/knob.pdlprt")
+
+  ground plate
+
+  mate pin_in fastened(pin.end, plate.seat.i1)
+  mate knob_on fastened(knob.origin, plate.seat.i2) rotate=30 deg
+
+  pattern pins of=[pin] follow=plate.seat
+  mirror_instance knob_rh of=knob plane=plate.origin.yz
+}

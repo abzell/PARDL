@@ -32,7 +32,7 @@ G_CM3 = 1e-6  # kg per mm^3 for 1 g/cm^3
 
 def box(name, title, w, d, h, material=None, meta="", extra=""):
     mat = f"  material \"{material[0]}\" density={material[1]:g} g/cm^3\n" if material else ""
-    return f"""tcad 0.2
+    return f"""pardl 0.2
 
 part {name} "{title}" {{
 {mat}  meta {meta}
@@ -47,7 +47,7 @@ part {name} "{title}" {{
 
 def cylinder(name, title, r, h, material, meta, param=""):
     height = "h" if param else f"{h:g} mm"
-    return f"""tcad 0.2
+    return f"""pardl 0.2
 
 part {name} "{title}" {{
   material "{material[0]}" density={material[1]:g} g/cm^3
@@ -80,13 +80,13 @@ SHAFT = cylinder("shaft", "Motor shaft", 4, 30, STEEL, 'number="GM-24-S"')
 SPACER = cylinder("spacer", "Spacer", 8, None, PA6, 'number="SP-16"',
                   "  param h = 10 mm range(5 mm, 40 mm)\n")
 
-POST = """tcad 0.2
+POST = """pardl 0.2
 
 assembly post "Post" {
   meta number="PA-1"
 
-  instance block = part("../parts/block.tcad")
-  instance bolt = part("../parts/bolt.tcad") at=(5 mm, 10 mm, 40 mm)
+  instance block = part("../parts/block.pdlprt")
+  instance bolt = part("../parts/bolt.pdlprt") at=(5 mm, 10 mm, 40 mm)
 
   ground block
 
@@ -94,26 +94,26 @@ assembly post "Post" {
 }
 """
 
-MOTOR = """tcad 0.2
+MOTOR = """pardl 0.2
 
 assembly motor "Gear motor 24 V" {
   meta number="GM-24" kind=purchased vendor="Drives Ltd" vendor_number="DL-24-50" mass=1.2 kg
 
-  instance housing = part("../parts/housing.tcad")
-  instance shaft = part("../parts/shaft.tcad") at=(30 mm, 20 mm, 40 mm)
+  instance housing = part("../parts/housing.pdlprt")
+  instance shaft = part("../parts/shaft.pdlprt") at=(30 mm, 20 mm, 40 mm)
 
   ground housing
 }
 """
 
-KIT = """tcad 0.2
+KIT = """pardl 0.2
 
 assembly kit "Spacer kit" {
   meta kind=phantom
 
-  instance s1 = part("../parts/spacer.tcad")
-  instance s2 = part("../parts/spacer.tcad") at=(20 mm, 0 mm, 0 mm)
-  instance label = part("../parts/label.tcad") at=(0 mm, 15 mm, 0 mm)
+  instance s1 = part("../parts/spacer.pdlprt")
+  instance s2 = part("../parts/spacer.pdlprt") at=(20 mm, 0 mm, 0 mm)
+  instance label = part("../parts/label.pdlprt") at=(0 mm, 15 mm, 0 mm)
 
   ground s1
 }
@@ -121,21 +121,21 @@ assembly kit "Spacer kit" {
 
 
 def frame_asm(name, title, bom):
-    return f"""tcad 0.2
+    return f"""pardl 0.2
 
 assembly {name} "{title}" {{
   meta number="FR-1" revision="A"
   {bom}
 
-  instance base = part("../parts/plate.tcad")
-  instance post_a = assembly("post.tcad") at=(20 mm, 20 mm, 10 mm)
-  instance post_b = assembly("post.tcad") at=(160 mm, 20 mm, 10 mm)
-  instance motor = assembly("motor.tcad") at=(100 mm, 10 mm, 10 mm) item=7
-  instance kit = assembly("kit.tcad") at=(60 mm, 70 mm, 10 mm)
-  instance spacer = part("../parts/spacer.tcad") at=(110 mm, 80 mm, 10 mm)
-  instance tall = part("../parts/spacer.tcad") at=(180 mm, 80 mm, 10 mm) {{ h = 25 mm }}
-  instance shim = part("../parts/label.tcad") at=(0 mm, 0 mm, -1 mm) bom=exclude
-  instance tag_plate = part("../parts/label.tcad") at=(85 mm, 85 mm, 10 mm)
+  instance base = part("../parts/plate.pdlprt")
+  instance post_a = assembly("post.pdlasm") at=(20 mm, 20 mm, 10 mm)
+  instance post_b = assembly("post.pdlasm") at=(160 mm, 20 mm, 10 mm)
+  instance motor = assembly("motor.pdlasm") at=(100 mm, 10 mm, 10 mm) item=7
+  instance kit = assembly("kit.pdlasm") at=(60 mm, 70 mm, 10 mm)
+  instance spacer = part("../parts/spacer.pdlprt") at=(110 mm, 80 mm, 10 mm)
+  instance tall = part("../parts/spacer.pdlprt") at=(180 mm, 80 mm, 10 mm) {{ h = 25 mm }}
+  instance shim = part("../parts/label.pdlprt") at=(0 mm, 0 mm, -1 mm) bom=exclude
+  instance tag_plate = part("../parts/label.pdlprt") at=(85 mm, 85 mm, 10 mm)
 
   ground base
 
@@ -147,14 +147,14 @@ assembly {name} "{title}" {{
 """
 
 
-MIRROR = """tcad 0.2
+MIRROR = """pardl 0.2
 
 assembly asm_bom_mirror "Mirrored bracket and tab" {
   bom
 
-  instance base = part("../parts/plate.tcad")
-  instance left = part("../parts/bracket.tcad") at=(20 mm, 20 mm, 10 mm)
-  instance left_tab = part("../parts/tab.tcad") at=(40 mm, 60 mm, 10 mm)
+  instance base = part("../parts/plate.pdlprt")
+  instance left = part("../parts/bracket.pdlprt") at=(20 mm, 20 mm, 10 mm)
+  instance left_tab = part("../parts/tab.pdlprt") at=(40 mm, 60 mm, 10 mm)
 
   ground base
 
@@ -165,10 +165,10 @@ assembly asm_bom_mirror "Mirrored bracket and tab" {
 }
 """
 
-PART_FILES = {"parts/plate.tcad": PLATE, "parts/block.tcad": BLOCK, "parts/label.tcad": LABEL,
-              "parts/housing.tcad": HOUSING, "parts/bracket.tcad": BRACKET, "parts/tab.tcad": TAB,
-              "parts/bolt.tcad": BOLT, "parts/shaft.tcad": SHAFT, "parts/spacer.tcad": SPACER}
-SUB_FILES = {"assemblies/post.tcad": POST, "assemblies/motor.tcad": MOTOR, "assemblies/kit.tcad": KIT}
+PART_FILES = {"parts/plate.pdlprt": PLATE, "parts/block.pdlprt": BLOCK, "parts/label.pdlprt": LABEL,
+              "parts/housing.pdlprt": HOUSING, "parts/bracket.pdlprt": BRACKET, "parts/tab.pdlprt": TAB,
+              "parts/bolt.pdlprt": BOLT, "parts/shaft.pdlprt": SHAFT, "parts/spacer.pdlprt": SPACER}
+SUB_FILES = {"assemblies/post.pdlasm": POST, "assemblies/motor.pdlasm": MOTOR, "assemblies/kit.pdlasm": KIT}
 
 
 # --- the files, described --------------------------------------------------------------------------
@@ -183,16 +183,16 @@ def cyl(r, h):
 
 
 FILES = {
-    "parts/plate.tcad": part("Base plate", "BP-200", S235, lambda o: 200 * 100 * 10, revision="B"),
-    "parts/block.tcad": part("Post block", "PB-40", AL, lambda o: 20 * 20 * 40),
-    "parts/label.tcad": part("Label", "LB-1", None, lambda o: 30 * 10 * 1),
-    "parts/housing.tcad": part("Motor housing", "GM-24-H", CAST, lambda o: 60 * 40 * 40),
-    "parts/bracket.tcad": part("Bracket", "BK-1", AL, lambda o: 40 * 20 * 5, mirrored_number="BK-1-R"),
-    "parts/tab.tcad": part("Tab", "TB-1", S235, lambda o: 10 * 10 * 2),
-    "parts/bolt.tcad": part("Hex bolt M6 x 20", "ISO4017-M6x20", STEEL, lambda o: cyl(3, 20),
+    "parts/plate.pdlprt": part("Base plate", "BP-200", S235, lambda o: 200 * 100 * 10, revision="B"),
+    "parts/block.pdlprt": part("Post block", "PB-40", AL, lambda o: 20 * 20 * 40),
+    "parts/label.pdlprt": part("Label", "LB-1", None, lambda o: 30 * 10 * 1),
+    "parts/housing.pdlprt": part("Motor housing", "GM-24-H", CAST, lambda o: 60 * 40 * 40),
+    "parts/bracket.pdlprt": part("Bracket", "BK-1", AL, lambda o: 40 * 20 * 5, mirrored_number="BK-1-R"),
+    "parts/tab.pdlprt": part("Tab", "TB-1", S235, lambda o: 10 * 10 * 2),
+    "parts/bolt.pdlprt": part("Hex bolt M6 x 20", "ISO4017-M6x20", STEEL, lambda o: cyl(3, 20),
                             kind="purchased", mass=0.006, vendor="Fastco", vendor_number="FC-6020"),
-    "parts/shaft.tcad": part("Motor shaft", "GM-24-S", STEEL, lambda o: cyl(4, 30)),
-    "parts/spacer.tcad": part("Spacer", "SP-16", PA6, lambda o: cyl(8, dict(o).get("h", 10.0))),
+    "parts/shaft.pdlprt": part("Motor shaft", "GM-24-S", STEEL, lambda o: cyl(4, 30)),
+    "parts/spacer.pdlprt": part("Spacer", "SP-16", PA6, lambda o: cyl(8, dict(o).get("h", 10.0))),
 }
 
 
@@ -202,33 +202,33 @@ def inst(name, file, at=(0, 0, 0), bom=None, item=None, overrides=(), mirror=Fal
 
 
 # members of each assembly in statement order; a pattern's copies follow its statement
-FILES["assemblies/post.tcad"] = {
+FILES["assemblies/post.pdlasm"] = {
     "type": "assembly", "description": "Post", "meta": {"number": "PA-1", "kind": "made"},
-    "members": [inst("block", "parts/block.tcad"), inst("bolt", "parts/bolt.tcad", (5, 10, 40)),
-                inst("bolts.i2.bolt", "parts/bolt.tcad", (15, 10, 40))]}
-FILES["assemblies/motor.tcad"] = {
+    "members": [inst("block", "parts/block.pdlprt"), inst("bolt", "parts/bolt.pdlprt", (5, 10, 40)),
+                inst("bolts.i2.bolt", "parts/bolt.pdlprt", (15, 10, 40))]}
+FILES["assemblies/motor.pdlasm"] = {
     "type": "assembly", "description": "Gear motor 24 V",
     "meta": {"number": "GM-24", "kind": "purchased", "vendor": "Drives Ltd", "vendor_number": "DL-24-50",
              "mass": 1.2},
-    "members": [inst("housing", "parts/housing.tcad"), inst("shaft", "parts/shaft.tcad", (30, 20, 40))]}
-FILES["assemblies/kit.tcad"] = {
+    "members": [inst("housing", "parts/housing.pdlprt"), inst("shaft", "parts/shaft.pdlprt", (30, 20, 40))]}
+FILES["assemblies/kit.pdlasm"] = {
     "type": "assembly", "description": "Spacer kit", "meta": {"kind": "phantom"},
-    "members": [inst("s1", "parts/spacer.tcad"), inst("s2", "parts/spacer.tcad", (20, 0, 0)),
-                inst("label", "parts/label.tcad", (0, 15, 0))]}
+    "members": [inst("s1", "parts/spacer.pdlprt"), inst("s2", "parts/spacer.pdlprt", (20, 0, 0)),
+                inst("label", "parts/label.pdlprt", (0, 15, 0))]}
 
 
 def frame_members(suppressed):
-    m = [inst("base", "parts/plate.tcad"),
-         inst("post_a", "assemblies/post.tcad", (20, 20, 10)),
-         inst("post_b", "assemblies/post.tcad", (160, 20, 10)),
-         inst("motor", "assemblies/motor.tcad", (100, 10, 10), item=7),
-         inst("kit", "assemblies/kit.tcad", (60, 70, 10)),
-         inst("spacer", "parts/spacer.tcad", (110, 80, 10)),
-         inst("tall", "parts/spacer.tcad", (180, 80, 10), overrides=(("h", 25.0),)),
-         inst("shim", "parts/label.tcad", (0, 0, -1), bom="exclude"),
-         inst("tag_plate", "parts/label.tcad", (85, 85, 10)),
-         inst("spacers.i2.spacer", "parts/spacer.tcad", (130, 80, 10)),
-         inst("spacers.i3.spacer", "parts/spacer.tcad", (150, 80, 10))]
+    m = [inst("base", "parts/plate.pdlprt"),
+         inst("post_a", "assemblies/post.pdlasm", (20, 20, 10)),
+         inst("post_b", "assemblies/post.pdlasm", (160, 20, 10)),
+         inst("motor", "assemblies/motor.pdlasm", (100, 10, 10), item=7),
+         inst("kit", "assemblies/kit.pdlasm", (60, 70, 10)),
+         inst("spacer", "parts/spacer.pdlprt", (110, 80, 10)),
+         inst("tall", "parts/spacer.pdlprt", (180, 80, 10), overrides=(("h", 25.0),)),
+         inst("shim", "parts/label.pdlprt", (0, 0, -1), bom="exclude"),
+         inst("tag_plate", "parts/label.pdlprt", (85, 85, 10)),
+         inst("spacers.i2.spacer", "parts/spacer.pdlprt", (130, 80, 10)),
+         inst("spacers.i3.spacer", "parts/spacer.pdlprt", (150, 80, 10))]
     return [x for x in m if x["name"] not in suppressed]
 
 
@@ -406,7 +406,7 @@ def tree(level, pose, prefix, out):
 
 FRAME_COLUMNS = ["item", "number", "description", "quantity", "mass"]
 DEFAULT_COLUMNS = ["item", "number", "description", "quantity"]
-ASM = "assemblies/{}.tcad"
+ASM = "assemblies/{}.pdlasm"
 
 
 def frame_case(case, title, numbering, structure, note):
@@ -451,17 +451,17 @@ def mirror_case():
     m = reflect(mid[0], mid[1])
     left = placement((), [20, 20, 10])
     left_tab = placement((), [40, 60, 10])
-    inst_ = {"base": entry("parts/plate.tcad", base), "left": entry("parts/bracket.tcad", left),
-             "left_tab": entry("parts/tab.tcad", left_tab),
-             "right": entry("parts/bracket.tcad", compose(m, left), mirrored=True),
-             "right_tab": entry("parts/tab.tcad", compose(m, left_tab), mirrored=True)}
-    level = [inst("base", "parts/plate.tcad"), inst("left", "parts/bracket.tcad"),
-             inst("left_tab", "parts/tab.tcad"), inst("right", "parts/bracket.tcad", mirror=True),
-             inst("right_tab", "parts/tab.tcad", mirror=True)]
+    inst_ = {"base": entry("parts/plate.pdlprt", base), "left": entry("parts/bracket.pdlprt", left),
+             "left_tab": entry("parts/tab.pdlprt", left_tab),
+             "right": entry("parts/bracket.pdlprt", compose(m, left), mirrored=True),
+             "right_tab": entry("parts/tab.pdlprt", compose(m, left_tab), mirrored=True)}
+    level = [inst("base", "parts/plate.pdlprt"), inst("left", "parts/bracket.pdlprt"),
+             inst("left_tab", "parts/tab.pdlprt"), inst("right", "parts/bracket.pdlprt", mirror=True),
+             inst("right_tab", "parts/tab.pdlprt", mirror=True)]
     warnings = []
     ind = indented(level, "first_appearance", case, warnings)
     fl = flat(level, "first_appearance", case)
-    assert warnings == [("W6503", "parts/tab.tcad")], warnings
+    assert warnings == [("W6503", "parts/tab.pdlprt")], warnings
     check_numbers(case, ind)
     expected = {
         "note": "A bracket and a tab are mirrored in the plate's mid plane. Each mirror copy is a line "
@@ -477,7 +477,7 @@ def mirror_case():
             "indented": doc(ASM.format(case), "std", "indented", "first_appearance", DEFAULT_COLUMNS, ind),
             "flat": doc(ASM.format(case), "std", "flat", "first_appearance", DEFAULT_COLUMNS, fl)}},
     }
-    files = {p: PART_FILES[p] for p in ("parts/plate.tcad", "parts/bracket.tcad", "parts/tab.tcad")}
+    files = {p: PART_FILES[p] for p in ("parts/plate.pdlprt", "parts/bracket.pdlprt", "parts/tab.pdlprt")}
     bundle(case, {**files, ASM.format(case): MIRROR}, ASM.format(case), expected)
 
 
@@ -485,18 +485,18 @@ def diagnostics():
     # (case, codes, file ("asm" or a path), [(old, new), ...], note)
     pin = "at=(100 mm, 10 mm, 10 mm) item=7"
     spacer = "at=(110 mm, 80 mm, 10 mm)"
-    tag = "  instance tag_plate = part(\"../parts/label.tcad\") at=(85 mm, 85 mm, 10 mm)\n"
-    post = ("  instance block = part(\"../parts/block.tcad\")\n"
-            "  instance bolt = part(\"../parts/bolt.tcad\") at=(5 mm, 10 mm, 40 mm)\n")
+    tag = "  instance tag_plate = part(\"../parts/label.pdlprt\") at=(85 mm, 85 mm, 10 mm)\n"
+    post = ("  instance block = part(\"../parts/block.pdlprt\")\n"
+            "  instance bolt = part(\"../parts/bolt.pdlprt\") at=(5 mm, 10 mm, 40 mm)\n")
     cases = [
         ("asm_err_bom_pin_twice", ["E6501"], "asm", [(spacer, spacer + " item=7")],
          "The motor's line and the spacers' line are both pinned to item 7."),
         ("asm_err_bom_pin_conflict", ["E6501"], "asm",
          [(spacer, spacer + " item=2"),
-          (tag, tag + "  instance extra = part(\"../parts/spacer.tcad\") at=(110 mm, 60 mm, 10 mm) item=3\n")],
+          (tag, tag + "  instance extra = part(\"../parts/spacer.pdlprt\") at=(110 mm, 60 mm, 10 mm) item=3\n")],
          "`spacer` pins the spacers' line to 2, and `extra`, another spacer on the same line, pins it to 3."),
-        ("asm_err_bom_pin_sub", ["E6501"], "assemblies/post.tcad",
-         [(post, post.replace("block.tcad\")", "block.tcad\") item=1").replace("40 mm)", "40 mm) item=1"))],
+        ("asm_err_bom_pin_sub", ["E6501"], "assemblies/post.pdlasm",
+         [(post, post.replace("block.pdlprt\")", "block.pdlprt\") item=1").replace("40 mm)", "40 mm) item=1"))],
          "Inside the post, the block's and the bolts' lines are both pinned to item 1."),
         ("asm_err_bom_twice", ["E2303"], "asm", [("\n  instance base", "  bom structure=flat\n\n  instance base")],
          "An assembly has two `bom` statements."),
@@ -521,7 +521,7 @@ def diagnostics():
          "The kit is a phantom: it has no line to pin."),
         ("asm_err_bom_item_exclude", ["E5001"], "asm", [("bom=exclude", "bom=exclude item=4")],
          "An excluded instance has no line to pin."),
-        ("asm_err_bom_mirrored_number", ["E2202"], "parts/label.tcad",
+        ("asm_err_bom_mirrored_number", ["E2202"], "parts/label.pdlprt",
          [('meta number="LB-1"', 'meta number="LB-1" mirrored_number=5')], "`mirrored_number` is a string."),
     ]
     bom = "bom numbering=first_appearance structure=indented columns=[item, number, description, quantity, mass]"

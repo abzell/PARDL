@@ -1,5 +1,5 @@
 format = "0.1"
 name = "pub_sphere"
-entry = "parts/pub_sphere.tcad"
+entry = "parts/pub_sphere.pdlprt"
 units = "mm"
 license = "Apache-2.0"

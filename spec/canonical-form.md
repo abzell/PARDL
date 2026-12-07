@@ -15,7 +15,7 @@ a formatter formats such a file like a valid one.
 
 ## Rules
 
-1. **Header.** `tcad <major>.<minor>`, then one blank line before anything else.
+1. **Header.** `pardl <major>.<minor>`, then one blank line before anything else.
 2. **Indentation.** 2 spaces per block level, no tabs. One statement per line.
 3. **Spacing.** One space between the words of a statement. `=` has no spaces in `key=value`
    arguments and one space on each side in declarations (`param a = 1 mm`, `tag t = x.y`). No space

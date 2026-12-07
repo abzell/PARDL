@@ -1,5 +1,5 @@
 format = "0.1"
 name = "con_explicit"
-entry = "parts/con_explicit.tcad"
+entry = "parts/con_explicit.pdlprt"
 units = "mm"
 license = "Apache-2.0"

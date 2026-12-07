@@ -1,5 +1,5 @@
 format = "0.1"
 name = "feat_draft_faces"
-entry = "parts/feat_draft_faces.tcad"
+entry = "parts/feat_draft_faces.pdlprt"
 units = "mm"
 license = "Apache-2.0"

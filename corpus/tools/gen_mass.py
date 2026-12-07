@@ -41,7 +41,7 @@ def box_text(name, title, w, d, h, material=None, meta="", extra=""):
     mat = f"  material \"{material[0]}\" density={material[1]:g} g/cm^3\n" if material else ""
     meta = f"  meta {meta}\n" if meta else ""
     head = mat + meta + "\n" if mat or meta else ""   # no blank line straight after the brace
-    return f"""tcad 0.2
+    return f"""pardl 0.2
 
 part {name} "{title}" {{
 {head}  sketch s on plane.XY {{
@@ -53,7 +53,7 @@ part {name} "{title}" {{
 
 
 def cylinder_text(name, title, r, h, material):
-    return f"""tcad 0.2
+    return f"""pardl 0.2
 
 part {name} "{title}" {{
   material "{material[0]}" density={material[1]:g} g/cm^3
@@ -88,56 +88,56 @@ def part(props, material=None, mass=None, com=None, shape=None):
 # --- files -----------------------------------------------------------------------------------------
 
 PARTS = {
-    "parts/plate.tcad": (box_text("plate", "Base plate", 100, 60, 10, S235,
+    "parts/plate.pdlprt": (box_text("plate", "Base plate", 100, 60, 10, S235,
                                   extra="\n  connector mid origin=(50 mm, 30 mm, 10 mm) z=+Z\n"),
                          part(box_props(100, 60, 10), S235, shape=("box", 100, 60, 10))),
-    "parts/block.tcad": (box_text("block", "Block", 40, 20, 30, AL),
+    "parts/block.pdlprt": (box_text("block", "Block", 40, 20, 30, AL),
                          part(box_props(40, 20, 30), AL, shape=("box", 40, 20, 30))),
-    "parts/rod.tcad": (cylinder_text("rod", "Rod", 10, 80, STEEL),
+    "parts/rod.pdlprt": (cylinder_text("rod", "Rod", 10, 80, STEEL),
                        part(cylinder_props(10, 80), STEEL, shape=("cyl", 10, 80))),
-    "parts/weight.tcad": (box_text("weight", "Weight", 20, 20, 10, S235,
+    "parts/weight.pdlprt": (box_text("weight", "Weight", 20, 20, 10, S235,
                                    'kind=purchased mass=2 kg com=(10 mm, 10 mm, 2 mm)'),
                           part(box_props(20, 20, 10), S235, mass=2.0, com=(10, 10, 2))),
-    "parts/label.tcad": (box_text("label", "Label", 30, 10, 1),
+    "parts/label.pdlprt": (box_text("label", "Label", 30, 10, 1),
                          part(box_props(30, 10, 1))),
-    "parts/shim.tcad": (box_text("shim", "Shim", 50, 50, 1, PA6),
+    "parts/shim.pdlprt": (box_text("shim", "Shim", 50, 50, 1, PA6),
                         part(box_props(50, 50, 1), PA6, shape=("box", 50, 50, 1))),
 }
 
-PACK = """tcad 0.2
+PACK = """pardl 0.2
 
 assembly pack "Lumped pack" {
   meta kind=purchased mass=0.5 kg com=(10 mm, 0 mm, 5 mm)
 
-  instance a = part("../parts/block.tcad")
-  instance b = part("../parts/rod.tcad") at=(60 mm, 10 mm, 0 mm)
-  instance c = part("../parts/label.tcad") at=(0 mm, 30 mm, 0 mm)
+  instance a = part("../parts/block.pdlprt")
+  instance b = part("../parts/rod.pdlprt") at=(60 mm, 10 mm, 0 mm)
+  instance c = part("../parts/label.pdlprt") at=(0 mm, 30 mm, 0 mm)
 
   ground a
 }
 """
 
-PAIR = """tcad 0.2
+PAIR = """pardl 0.2
 
 assembly pair "Pair of blocks" {
-  instance a = part("../parts/block.tcad")
-  instance b = part("../parts/block.tcad") at=(0 mm, 30 mm, 0 mm) rotate=[(+X, 90 deg)]
+  instance a = part("../parts/block.pdlprt")
+  instance b = part("../parts/block.pdlprt") at=(0 mm, 30 mm, 0 mm) rotate=[(+X, 90 deg)]
 
   ground a
 }
 """
 
-BLOCKS = """tcad 0.2
+BLOCKS = """pardl 0.2
 
 assembly asm_mass_blocks "Blocks, cylinders and sub-assemblies on a plate" {
-  instance base = part("../parts/plate.tcad")
-  instance blk = part("../parts/block.tcad") at=(10 mm, 5 mm, 10 mm) rotate=[(+Z, 30 deg)]
-  instance cyl = part("../parts/rod.tcad") at=(80 mm, 45 mm, 25 mm) rotate=[(+X, 90 deg)]
-  instance wt = part("../parts/weight.tcad") at=(60 mm, 5 mm, 10 mm)
-  instance lbl = part("../parts/label.tcad") at=(5 mm, 50 mm, 10 mm)
-  instance shim = part("../parts/shim.tcad") at=(0 mm, 0 mm, -1 mm) bom=exclude
-  instance pk = assembly("pack.tcad") at=(0 mm, 70 mm, 0 mm) rotate=[(+Z, 90 deg)]
-  instance pr = assembly("pair.tcad") at=(120 mm, 0 mm, 0 mm)
+  instance base = part("../parts/plate.pdlprt")
+  instance blk = part("../parts/block.pdlprt") at=(10 mm, 5 mm, 10 mm) rotate=[(+Z, 30 deg)]
+  instance cyl = part("../parts/rod.pdlprt") at=(80 mm, 45 mm, 25 mm) rotate=[(+X, 90 deg)]
+  instance wt = part("../parts/weight.pdlprt") at=(60 mm, 5 mm, 10 mm)
+  instance lbl = part("../parts/label.pdlprt") at=(5 mm, 50 mm, 10 mm)
+  instance shim = part("../parts/shim.pdlprt") at=(0 mm, 0 mm, -1 mm) bom=exclude
+  instance pk = assembly("pack.pdlasm") at=(0 mm, 70 mm, 0 mm) rotate=[(+Z, 90 deg)]
+  instance pr = assembly("pair.pdlasm") at=(120 mm, 0 mm, 0 mm)
 
   ground base
 
@@ -150,15 +150,15 @@ assembly asm_mass_blocks "Blocks, cylinders and sub-assemblies on a plate" {
 """
 
 FILES = {p: v[1] for p, v in PARTS.items()}
-FILES["assemblies/pack.tcad"] = {
+FILES["assemblies/pack.pdlasm"] = {
     "type": "assembly", "mass": 0.5, "com": np.array([10.0, 0.0, 5.0]),
-    "members": [("a", "parts/block.tcad", placement()),
-                ("b", "parts/rod.tcad", placement((), (60, 10, 0))),
-                ("c", "parts/label.tcad", placement((), (0, 30, 0)))]}
-FILES["assemblies/pair.tcad"] = {
+    "members": [("a", "parts/block.pdlprt", placement()),
+                ("b", "parts/rod.pdlprt", placement((), (60, 10, 0))),
+                ("c", "parts/label.pdlprt", placement((), (0, 30, 0)))]}
+FILES["assemblies/pair.pdlasm"] = {
     "type": "assembly", "mass": None, "com": None,
-    "members": [("a", "parts/block.tcad", placement()),
-                ("b", "parts/block.tcad", placement([((1, 0, 0), 90)], (0, 30, 0)))]}
+    "members": [("a", "parts/block.pdlprt", placement()),
+                ("b", "parts/block.pdlprt", placement([((1, 0, 0), 90)], (0, 30, 0)))]}
 
 
 def body_props(file, warnings, path):
@@ -321,18 +321,18 @@ def blocks_members(config):
     blk = placement([((0, 0, 1), 30)], (10, 5, 10))
     cyl = placement([((1, 0, 0), 90)], (80, 45, 25))
     mirror = reflect(np.array([50.0, 30.0, 10.0]), np.array([1.0, 0.0, 0.0]))
-    out = [("base", "parts/plate.tcad", base), ("blk", "parts/block.tcad", blk)]
+    out = [("base", "parts/plate.pdlprt", base), ("blk", "parts/block.pdlprt", blk)]
     if config != "lite":
-        out.append(("cyl", "parts/rod.tcad", cyl))
-    out += [("wt", "parts/weight.tcad", placement((), (60, 5, 10))),
-            ("lbl", "parts/label.tcad", placement((), (5, 50, 10))),
-            ("shim", "parts/shim.tcad", placement((), (0, 0, -1)))]
+        out.append(("cyl", "parts/rod.pdlprt", cyl))
+    out += [("wt", "parts/weight.pdlprt", placement((), (60, 5, 10))),
+            ("lbl", "parts/label.pdlprt", placement((), (5, 50, 10))),
+            ("shim", "parts/shim.pdlprt", placement((), (0, 0, -1)))]
     if config != "lite":
-        out.append(("pk", "assemblies/pack.tcad", placement([((0, 0, 1), 90)], (0, 70, 0))))
-    out.append(("pr", "assemblies/pair.tcad", placement((), (120, 0, 0))))
+        out.append(("pk", "assemblies/pack.pdlasm", placement([((0, 0, 1), 90)], (0, 70, 0))))
+    out.append(("pr", "assemblies/pair.pdlasm", placement((), (120, 0, 0))))
     if config != "lite":
-        out.append(("rods.i2.cyl", "parts/rod.tcad", compose(placement((), (0, 30, 0)), cyl)))
-    out.append(("blk_r", "parts/block.tcad", compose(mirror, blk)))
+        out.append(("rods.i2.cyl", "parts/rod.pdlprt", compose(placement((), (0, 30, 0)), cyl)))
+    out.append(("blk_r", "parts/block.pdlprt", compose(mirror, blk)))
     return out
 
 
@@ -373,9 +373,9 @@ def blocks_case():
         "mass_properties": mass,
     }
     files = {p: v[0] for p, v in PARTS.items()}
-    files.update({"assemblies/pack.tcad": PACK, "assemblies/pair.tcad": PAIR,
-                  f"assemblies/{case}.tcad": BLOCKS})
-    bundle(case, files, f"assemblies/{case}.tcad", expected)
+    files.update({"assemblies/pack.pdlasm": PACK, "assemblies/pair.pdlasm": PAIR,
+                  f"assemblies/{case}.pdlasm": BLOCKS})
+    bundle(case, files, f"assemblies/{case}.pdlasm", expected)
     return mass
 
 
@@ -385,16 +385,16 @@ RAIL = box_text("rail", "Rail", 300, 40, 20, S235,
                 extra="\n  connector track origin=(0 mm, 20 mm, 20 mm) z=+X\n")
 CARRIAGE = box_text("carriage", "Carriage", 60, 40, 30, AL,
                     extra="\n  connector shoe origin=(0 mm, 20 mm, 0 mm) z=+X\n")
-FILES["parts/rail.tcad"] = part(box_props(300, 40, 20), S235, shape=("box", 300, 40, 20))
-FILES["parts/carriage.tcad"] = part(box_props(60, 40, 30), AL, shape=("box", 60, 40, 30))
+FILES["parts/rail.pdlprt"] = part(box_props(300, 40, 20), S235, shape=("box", 300, 40, 20))
+FILES["parts/carriage.pdlprt"] = part(box_props(60, 40, 30), AL, shape=("box", 60, 40, 30))
 
-SLIDER = """tcad 0.2
+SLIDER = """pardl 0.2
 
 assembly asm_mass_slider "Carriage on a rail" {
   param pos = 100 mm doc "Carriage position, the driving value"
 
-  instance rail = part("../parts/rail.tcad")
-  instance carriage = part("../parts/carriage.tcad") at=(50 mm, 0 mm, 20 mm)
+  instance rail = part("../parts/rail.pdlprt")
+  instance carriage = part("../parts/carriage.pdlprt") at=(50 mm, 0 mm, 20 mm)
 
   ground rail
 
@@ -407,8 +407,8 @@ assembly asm_mass_slider "Carriage on a rail" {
 
 
 def slider_members(pos):
-    return [("rail", "parts/rail.tcad", placement()),
-            ("carriage", "parts/carriage.tcad", placement((), (pos, 0, 20)))]
+    return [("rail", "parts/rail.pdlprt", placement()),
+            ("carriage", "parts/carriage.pdlprt", placement((), (pos, 0, 20)))]
 
 
 def slider_result(pos):
@@ -424,7 +424,7 @@ def slider_case():
     sweep = {"param": "pos", "from": 0.0, "to": 240.0, "steps": 4,
              "results": [{"value": p, **slider_result(p)} for p in steps]}
     # the centre moves linearly: x = x0 + m_carriage / M * pos, y and z fixed
-    m_c = FILES["parts/carriage.tcad"]["rho"] * 60 * 40 * 30
+    m_c = FILES["parts/carriage.pdlprt"]["rho"] * 60 * 40 * 30
     total = sweep["results"][0]["mass_properties"]["mass_kg"]
     x0 = sweep["results"][0]["mass_properties"]["center_of_mass_mm"][0]
     for r in sweep["results"]:
@@ -443,8 +443,8 @@ def slider_case():
         "mass_properties": {k: v["mass_properties"] for k, v in configs.items()},
         "sweep": sweep,
     }
-    bundle(case, {"parts/rail.tcad": RAIL, "parts/carriage.tcad": CARRIAGE,
-                  f"assemblies/{case}.tcad": SLIDER}, f"assemblies/{case}.tcad", expected)
+    bundle(case, {"parts/rail.pdlprt": RAIL, "parts/carriage.pdlprt": CARRIAGE,
+                  f"assemblies/{case}.pdlasm": SLIDER}, f"assemblies/{case}.pdlasm", expected)
 
 
 def main():

@@ -11,7 +11,7 @@ rules (licence, sign-off, what may change); this file has the working method.
 | `docs/adr/` | Decisions (`0000-template.md`). A draft section's ADR is *proposed*; it becomes *accepted* when the section is promoted. |
 | `corpus/` | The conformance corpus: one directory per case with its files and `expected.json`. `corpus/README.md` defines the expected-results keys of every group and counts the cases. |
 | `corpus/tools/` | The generators (`gen_*.py`) that write the cases, and `compare_reference.py`, which checks part cases against independent build123d models. |
-| `docs/roadmap.md`, `docs/TextCAD-Requirements.md` | Phases and the locked decisions. |
+| `docs/roadmap.md`, `docs/PARDL-Requirements.md` | Phases and the locked decisions. |
 
 ## The cycle for a feature
 
