@@ -1,0 +1,5 @@
+format = "0.1"
+name = "asm_err_explode_no_move"
+entry = "assemblies/asm_err_explode_no_move.pdlasm"
+units = "mm"
+license = "Apache-2.0"

@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E6011"
+  ],
+  "fails": true,
+  "note": "`along=` is a zero vector."
+}

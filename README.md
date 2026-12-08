@@ -32,7 +32,7 @@ by following it.
 | --- | --- |
 | [`spec/`](spec/README.md) | The normative specification: grammar, statements, units, naming, geometric semantics, diagnostics |
 | [`spec/examples/`](spec/examples/) | Example parts |
-| [`corpus/`](corpus/README.md) | The conformance corpus: 244 cases with expected results (computed independently of any CAD kernel; parts also checked against build123d models) and 4 migration cases |
+| [`corpus/`](corpus/README.md) | The conformance corpus: 257 cases with expected results (computed independently of any CAD kernel; parts also checked against build123d models) and 4 migration cases |
 | [`docs/PARDL-Requirements.md`](docs/PARDL-Requirements.md) | What the format must achieve |
 | [`docs/roadmap.md`](docs/roadmap.md) | Phases and open work |
 | [`docs/adr/`](docs/adr/) | Decisions about the format |
