@@ -1,0 +1,9 @@
+pardl 0.2
+
+assembly lib_iso4762 "Three sizes of Socket head cap screw ISO 4762 from the standard library" {
+  instance a = part("lib:std/iso4762.pdlprt") config=m3x10
+  instance b = part("lib:std/iso4762.pdlprt") config=m8x30 at=(19.25 mm, 0 mm, 0 mm)
+  instance c = part("lib:std/iso4762.pdlprt") config=m24x100 at=(53.75 mm, 0 mm, 0 mm)
+
+  ground a
+}

@@ -1,0 +1,9 @@
+pardl 0.2
+
+assembly lib_iso4017 "Three sizes of Hex head screw ISO 4017 from the standard library" {
+  instance a = part("lib:std/iso4017.pdlprt") config=m5x20
+  instance b = part("lib:std/iso4017.pdlprt") config=m12x50 at=(25.01110699893027 mm, 0 mm, 0 mm)
+  instance c = part("lib:std/iso4017.pdlprt") config=m30x120 at=(71.96152422706632 mm, 0 mm, 0 mm)
+
+  ground a
+}

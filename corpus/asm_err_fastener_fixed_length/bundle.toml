@@ -1,0 +1,5 @@
+format = "0.1"
+name = "asm_err_fastener_fixed_length"
+entry = "assemblies/asm_err_fastener_fixed_length.pdlasm"
+units = "mm"
+license = "Apache-2.0"

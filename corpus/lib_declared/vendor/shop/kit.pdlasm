@@ -1,0 +1,10 @@
+pardl 0.2
+
+assembly kit "Bracket with its screw" {
+  instance bracket = part("parts/bracket.pdlprt")
+  instance screw = part("lib:std/iso4762.pdlprt") config=m6x20
+
+  ground bracket
+
+  mate screw_on fastened(screw.head_seat, bracket.top)
+}

@@ -1,0 +1,122 @@
+{
+  "note": "Three items of din127b.pdlprt, reached through the standard library `std`, which the bundle does not declare. Closed-form volume, area, centre of mass and box of the three simplified solids, checked against build123d.",
+  "codes": [],
+  "fails": false,
+  "volume_mm3": 7961.907907995907,
+  "area_mm2": 5064.027446100996,
+  "center_of_mass_mm": [
+    67.51299640855224,
+    0.0,
+    2.772599407975366
+  ],
+  "bbox_min_mm": [
+    -4.6,
+    -24.1,
+    0
+  ],
+  "bbox_max_mm": [
+    100.19999999999999,
+    24.1,
+    6
+  ],
+  "topology": {
+    "solids": 3
+  },
+  "instances": {
+    "a": {
+      "file": "lib:std/din127b.pdlprt",
+      "config": "m5",
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "b": {
+      "file": "lib:std/din127b.pdlprt",
+      "config": "m16",
+      "origin_mm": [
+        28.299999999999997,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "c": {
+      "file": "lib:std/din127b.pdlprt",
+      "config": "m30",
+      "origin_mm": [
+        76.1,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "parts": {
+    "a": {
+      "config": "m5",
+      "number": "DIN 127 B M5",
+      "kind": "purchased",
+      "volume_mm3": 55.257473183990854,
+      "mass_kg": 0.00043377116449432816
+    },
+    "b": {
+      "config": "m16",
+      "number": "DIN 127 B M16",
+      "kind": "purchased",
+      "volume_mm3": 1342.3397090258466,
+      "mass_kg": 0.010537366715852895
+    },
+    "c": {
+      "config": "m30",
+      "number": "DIN 127 B M30",
+      "kind": "purchased",
+      "volume_mm3": 6564.31072578607,
+      "mass_kg": 0.05152983919742064
+    }
+  }
+}

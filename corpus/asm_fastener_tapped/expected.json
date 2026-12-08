@@ -1,0 +1,193 @@
+{
+  "note": "Tapped stacks. The lid's M8 cap screw seats on the floor of the counterbore (near side 8 mm, found by the probes), grip 12 mm; the blind hole leaves 20 mm, and 1.2 diameters of engagement need M8x25 (13 mm). The bracket's M6 hex screw with one washer goes into a through tapped hole: M6x16, 9.4 mm of engagement, no depth limit.",
+  "codes": [],
+  "fails": false,
+  "dof": 0,
+  "instances": {
+    "housing": {
+      "file": "parts/housing.pdlprt",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "lid": {
+      "file": "parts/lid.pdlprt",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        40.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "bracket": {
+      "file": "parts/bracket.pdlprt",
+      "config": null,
+      "origin_mm": [
+        40.0,
+        0.0,
+        40.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "lid_screw.i1.bolt": {
+      "file": "lib:std/iso4762.pdlprt",
+      "config": "m8x25",
+      "origin_mm": [
+        0.0,
+        0.0,
+        52.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "bracket_screw.i1.bolt": {
+      "file": "lib:std/iso4017.pdlprt",
+      "config": "m6x16",
+      "origin_mm": [
+        40.0,
+        0.0,
+        46.6
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "bracket_screw.i1.washer1": {
+      "file": "lib:std/iso7089.pdlprt",
+      "config": "m6",
+      "origin_mm": [
+        40.0,
+        0.0,
+        45.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "fasteners": {
+    "default": [
+      {
+        "name": "lid_screw",
+        "instance": "lid_screw.i1",
+        "seat": "lid.seat",
+        "bolt": {
+          "file": "lib:std/iso4762.pdlprt",
+          "config": "m8x25"
+        },
+        "washer": null,
+        "nut": null,
+        "near_mm": 8.0,
+        "far_mm": 20.0,
+        "grip_mm": 12.0,
+        "length_mm": 25.0,
+        "engagement_mm": 13.0,
+        "depth_mm": 20.0
+      },
+      {
+        "name": "bracket_screw",
+        "instance": "bracket_screw.i1",
+        "seat": "bracket.seat",
+        "bolt": {
+          "file": "lib:std/iso4017.pdlprt",
+          "config": "m6x16"
+        },
+        "washer": {
+          "file": "lib:std/iso7089.pdlprt",
+          "config": "m6"
+        },
+        "nut": null,
+        "near_mm": 0.0,
+        "far_mm": 5.0,
+        "grip_mm": 5.0,
+        "length_mm": 16.0,
+        "engagement_mm": 9.4,
+        "depth_mm": null
+      }
+    ]
+  }
+}

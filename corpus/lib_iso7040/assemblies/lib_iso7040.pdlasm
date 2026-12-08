@@ -1,0 +1,9 @@
+pardl 0.2
+
+assembly lib_iso7040 "Three sizes of Prevailing torque hex nut with nylon insert ISO 7040 from the standard library" {
+  instance a = part("lib:std/iso7040.pdlprt") config=m4
+  instance b = part("lib:std/iso7040.pdlprt") config=m12 at=(24.433756729740644 mm, 0 mm, 0 mm)
+  instance c = part("lib:std/iso7040.pdlprt") config=m24 at=(65.61067126598044 mm, 0 mm, 0 mm)
+
+  ground a
+}

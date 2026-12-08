@@ -1,0 +1,122 @@
+{
+  "note": "Three items of iso7040.pdlprt, reached through the standard library `std`, which the bundle does not declare. Closed-form volume, area, centre of mass and box of the three simplified solids, checked against build123d.",
+  "codes": [],
+  "fails": false,
+  "volume_mm3": 20613.590471251384,
+  "area_mm2": 8759.177175091236,
+  "center_of_mass_mm": [
+    60.3561173200498,
+    0.0,
+    12.669296849635208
+  ],
+  "bbox_min_mm": [
+    -4.041451884327381,
+    -18.0,
+    0
+  ],
+  "bbox_max_mm": [
+    86.39528095680697,
+    18.0,
+    27
+  ],
+  "topology": {
+    "solids": 3
+  },
+  "instances": {
+    "a": {
+      "file": "lib:std/iso7040.pdlprt",
+      "config": "m4",
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "b": {
+      "file": "lib:std/iso7040.pdlprt",
+      "config": "m12",
+      "origin_mm": [
+        24.433756729740644,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "c": {
+      "file": "lib:std/iso7040.pdlprt",
+      "config": "m24",
+      "origin_mm": [
+        65.61067126598044,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "parts": {
+    "a": {
+      "config": "m4",
+      "number": "ISO 7040 M4",
+      "kind": "purchased",
+      "volume_mm3": 179.2132450264699,
+      "mass_kg": 0.0014068239734577887
+    },
+    "b": {
+      "config": "m12",
+      "number": "ISO 7040 M12",
+      "kind": "purchased",
+      "volume_mm3": 2344.928534156957,
+      "mass_kg": 0.018407688993132113
+    },
+    "c": {
+      "config": "m24",
+      "number": "ISO 7040 M24",
+      "kind": "purchased",
+      "volume_mm3": 18089.448692067956,
+      "mass_kg": 0.14200217223273345
+    }
+  }
+}

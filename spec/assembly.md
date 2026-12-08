@@ -39,8 +39,9 @@ a part, it is a recipe: the resolved transforms are derived from it and are not 
 
 ## Files and bundles
 
-Status: **normative** (format 0.2), including § Version lock, except the `[libraries]` table, which is
-a draft (#46): until it is normative a tool may reject `lib:` paths with `E6002`.
+Status: **normative** (format 0.2), including § Version lock, except the `[libraries]` table and `lib:`
+paths, which are a draft (#46, spec/library.md): until they are normative a tool may reject `lib:` paths
+with `E6002`.
 
 ```
 excavator_boom/
@@ -56,8 +57,8 @@ excavator_boom/
   an assembly in a `.pdlasm` file (spec/name.md; a mismatch is `W2702`).
 - Files that use any construct of this chapter declare `pardl 0.2` (spec/versioning.md). Under a
   `pardl 0.1` header, `assembly` and `instance` are reserved words (`E0001`, spec/reserved.md).
-- `bundle.toml` gains `[libraries]`: a table of name to path (a directory or a `.pdlz` archive),
-  so `part("lib:iso4762.pdlprt")` resolves without relative paths.
+- `bundle.toml` gains `[libraries]`: a table of name to path (spec/library.md), so
+  `part("lib:std/iso4762.pdlprt")` resolves without relative paths.
 
 **Resolving a file.** The string in `part("...")`, `assembly("...")` and `skeleton("...")` is a path
 with `/` separators:
@@ -65,8 +66,8 @@ with `/` separators:
 - relative to the directory of the file that contains it (an assembly in `assemblies/` refers to
   `"../parts/rod.pdlprt"`); `..` is allowed, but the resolved path must stay inside the bundle root
   (the directory of `bundle.toml`, or of the entry file for a loose file);
-- or `lib:<name>/<path>`, resolved inside the library `<name>` of `[libraries]`; nothing else reaches
-  files outside the bundle.
+- or `lib:<name>/<path>`, resolved inside the library `<name>` (spec/library.md § Resolving `lib:`
+  paths; `std` need not be declared); nothing else reaches files outside the bundle.
 
 A path that leaves the bundle, a file that does not exist, a library that is not declared, and a file
 whose content is not what the call says (`part(...)` naming an assembly, `assembly(...)` naming a
@@ -949,19 +950,115 @@ extrude relief from=asm_sketch.r op=subtract through_all affects=[weldment]
 
 ## Fastener stacks
 
+Status: **draft** (format 0.2, #47). Decisions: ADR 0029. The library parts a stack uses follow
+spec/library.md § Standard parts.
+
 ```
-fastener m8_stack at=plate.bolt_seat through=[plate, bracket] bolt="lib:iso4762.pdlprt" size=M8
-                  washer="lib:iso7089.pdlprt" nut="lib:iso4032.pdlprt" length=auto engage=1.5 thread_pitch
+fastener cover_bolts at=cover.bolt_seat through=[cover, frame] bolt="lib:std/iso4762.pdlprt"
+                     size="M8" washer="lib:std/iso7089.pdlprt" nut="lib:std/iso4032.pdlprt" engage=1.5
+fastener lid_screws  at=lid.screw_seat through=[lid] into=housing bolt="lib:std/iso4017.pdlprt"
+                     size="M6" washer="lib:std/iso7089.pdlprt" engage_depth=1.2
+fastener clamp       at=jaw.bolt_seat far=jaw.nut_face bolt="lib:std/iso4762.pdlprt" size="M10"
+                     nut="lib:std/iso7040.pdlprt" length=60 mm
 ```
 
-Places, for each connector instance reached by `at=` (a single connector or a patterned one), a bolt,
-the washers and the nut, mated along the connector's z axis, through the listed instances. `length=auto`
-picks the shortest standard length (from the library part's configurations) that gives the requested
-thread protrusion (`engage`, default 1.5 pitches past the nut) or, for tapped holes, thread engagement
-of at least `engage_depth` (default 1.0 times the nominal diameter). The grip is measured along the
-axis through the `through` instances. If no standard length fits, `E6401` gives the grip and the
-nearest lengths. The stack expands to ordinary instances named `<fastener>.i<k>.bolt`, `.washer1`,
-`.nut`, which the BOM counts as purchased.
+A stack places a bolt (or screw), its washers and its nut at every connector instance that `at=` reaches,
+and picks the bolt's length from the grip.
+
+### Arguments
+
+| Argument | Value | |
+| --- | --- | --- |
+| `at=` | a connector of an instance (`plate.seat`), or a patterned one, which gives one stack per connector instance (spec/features.md § Connectors: `seat.i1`, `seat.m2.i3.p1`, ...) | required |
+| `bolt=` | a string, the path of the bolt or screw part (as in `part(...)`) | required |
+| `size=` | a string, matched with the parts' `size` parameter | required |
+| `washer=` | a string, the path of a washer part | optional |
+| `nut=` | a string, the path of a nut part: the stack is **through-bolted** | one of `nut=` and `into=` |
+| `into=` | an instance: the stack is **tapped** into it | one of `nut=` and `into=` |
+| `through=` | a list of instances: the parts the bolt passes through (for a tapped stack, not the `into` instance) | one of `through=` and `far=` |
+| `far=` | a connector: the far side given by hand, without geometry | one of `through=` and `far=` |
+| `length=` | `auto` (the default) or a length: a fixed length, which must be one of the bolt's configurations | optional |
+| `engage=` | a number, the thread protrusion past the nut in pitches (default 1.5) | through-bolted only |
+| `engage_depth=` | a number, the thread engagement in the `into` instance in nominal diameters (default 1.0) | tapped only |
+| `depth=` | a length: the usable depth of the tapped hole, from the far side | tapped only, optional |
+
+A missing required argument, both or neither of a pair, an argument of the other kind of stack and a
+value of the wrong type are `E5001`. An unknown instance or connector is `E6001`; a path is resolved
+as in § Files and bundles (`E6002`).
+
+### Picking the parts
+
+For each of `bolt=`, `washer=` and `nut=`, the configurations of the part whose `size` parameter equals
+`size=` are candidates. A washer or nut must have exactly one; a bolt must have at least one, and the
+lengths of its candidates (their `length` parameter) are the **standard lengths**. A part that lacks
+one of the parameters spec/library.md § Standard parts requires of it (`size`, `d`, `pitch` and `length`
+for the bolt; `size` and `h` for a washer; `size` and `m` for a nut), or that has no candidate, or a
+washer or nut with several, is `E6404`; the message lists the sizes the part offers. The values are
+read in each configuration, in canonical units: `d` and `pitch` (the bolt's), `h` (the
+washer's thickness, 0 without `washer=`) and `m` (the nut's height).
+
+### The axis and the grip
+
+Each stack works in the frame of its connector instance, the **seat**, after solving: a hole
+connector's z points out of the material (spec/features.md § Connectors), so the bolt goes in along
+-z. A point on the axis is given by its depth `t` along -z from the seat's origin.
+
+**With `far=`** the near side is `n = 0` and the far side `f` is the depth of the `far` connector's
+origin (its projection on the axis). The geometry is not needed.
+
+**With `through=`** the near and far sides are measured on the regenerated solids. Four **probe lines**
+run parallel to the axis at the distance `0.75 d` from it, in the directions +x, +y, -x, -y of the
+seat's frame. Each line is intersected with the solid of every `through` instance; each intersection
+is a set of segments of depth `[t0, t1]`. Then `n` is the smallest `t0` and `f` the largest `t1` over
+all of them. (The probes pass through the material around a clearance hole, which is narrower than
+`1.5 d`, and they meet a counterbore's floor, which is wider, so a head sunk in a counterbore seats
+on its floor.) A `through` instance that no probe meets is `E6405`.
+
+The **grip** is `g = f - n`, the thickness the stack clamps. Intersections are computed to the
+modelling tolerance; a tool computes them with an exact line–solid intersection, not by sampling.
+
+### The length
+
+Through-bolted, the bolt's tip lies at depth `n - h + L` for a length `L`, the nut's outer face at
+`f + h + m`, so the **protrusion** is
+
+    p(L) = L - g - 2 h - m
+
+and a length fits if `p(L) >= engage * pitch`. Tapped, there is one washer and the **engagement** is
+
+    e(L) = L - g - h
+
+and a length fits if `e(L) >= engage_depth * d` and, if the hole's depth is limited, `e(L) <= depth`.
+The usable depth is `depth=` if given; else, with `through=`, it is measured: the axis line itself
+(not a probe) is intersected with the `into` instance's solid, and the depth is `t0 - f` of the first
+segment with `t0 > f` (plus the modelling tolerance); a tapped hole through the part, which the axis
+never meets beyond `f`, does not limit it. With `far=` and no `depth=` it does not limit the length.
+
+`length=auto` picks the shortest standard length that fits; a fixed `length=` must be a standard length
+(`E6404` otherwise) and fit. If none fits, `E6401` gives the grip, the required range and the
+nearest standard lengths below and above it.
+
+### The instances
+
+A stack at the seat `k`-th in connector order (1 for a single connector) adds the instances
+`<fastener>.i<k>.bolt`, `.washer1`, `.washer2` (through-bolted with a washer) and `.nut`
+(through-bolted), each in the configuration picked for it. In the seat's frame, as rigid placements
+of their files' frames:
+
+| Instance | Origin | Axes |
+| --- | --- | --- |
+| `washer1` | `(0, 0, -n)` | the seat's |
+| `bolt` | `(0, 0, -n + h)` | the seat's |
+| `washer2` | `(0, 0, -f)` | the seat's turned a half turn about its x axis |
+| `nut` | `(0, 0, -f - h)` | the seat's turned a half turn about its x axis |
+
+They are placed after solving, rigidly with the instance that owns the seat, and add no degrees of
+freedom. Mates and patterns cannot refer to them (`E6001`); tags, exploded views, checks and the BOM
+can. The BOM counts them as instances of their files (purchased, by their `meta`). `suppress if` on
+the statement removes the whole stack.
+
+Tools report, for each stack, the parts and configurations picked, `n`, `f`, the grip, the length and
+the protrusion or engagement (and the usable depth, when limited).
 
 ## Routed parts
 
@@ -1299,9 +1396,11 @@ reserved for drawings in Phase 4.)
 | E6301 | the solver found no solution near the start (normative) |
 | I6203 | joint coordinates at a limit (normative) |
 | E6302 | a driving value is outside the joint's limits (normative) |
-| E6401 | no standard fastener length fits the grip |
+| E6401 | no standard fastener length fits the grip (the message gives the grip, the required range and the nearest lengths) |
 | E6402 | a route cannot keep its minimum bend radius |
 | E6403 | an interference or clearance check fails |
+| E6404 | a fastener part lacks a required parameter or has no configuration of the size (one for a washer or nut), or a fixed `length=` is not a standard length |
+| E6405 | a `through=` instance of a fastener stack is not met by its probe lines |
 | E6501 | a BOM item number pinned twice in one list of lines, or one line pinned to two numbers |
 | W6503 | a mirrored BOM line whose file has no `meta mirrored_number` |
 | W6601 | a part instance without a mass (no `meta mass`, no material density): counted as zero |

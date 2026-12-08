@@ -1,0 +1,7 @@
+{
+  "note": "A `lib:` path names a library the bundle does not declare (only `std` needs no declaration).",
+  "codes": [
+    "E6002"
+  ],
+  "fails": true
+}

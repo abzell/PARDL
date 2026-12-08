@@ -1,0 +1,12 @@
+pardl 0.2
+
+part bracket "Shop bracket" {
+  meta number="SHOP-12" kind=purchased
+
+  sketch s on plane.XY {
+    rect r corner=(-20 mm, -10 mm) w=40 mm h=20 mm
+  }
+  extrude body from s.r distance=6 mm
+
+  connector top origin=(0 mm, 0 mm, 6 mm) z=+Z
+}

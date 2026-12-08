@@ -1,0 +1,103 @@
+{
+  "note": "`far=` gives the far side by hand (40 mm), so no geometry is needed; `length=60 mm` fixes the length, which fits with 8.5 mm past the nylon insert nut.",
+  "codes": [],
+  "fails": false,
+  "dof": 0,
+  "instances": {
+    "jaw": {
+      "file": "parts/jaw.pdlprt",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "z": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    "clamp.i1.bolt": {
+      "file": "lib:std/iso4762.pdlprt",
+      "config": "m10x60",
+      "origin_mm": [
+        0.0,
+        -40.0,
+        4e-15
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "z": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    "clamp.i1.nut": {
+      "file": "lib:std/iso7040.pdlprt",
+      "config": "m10",
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "z": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  },
+  "fasteners": {
+    "default": [
+      {
+        "name": "clamp",
+        "instance": "clamp.i1",
+        "seat": "jaw.bolt_seat",
+        "bolt": {
+          "file": "lib:std/iso4762.pdlprt",
+          "config": "m10x60"
+        },
+        "washer": null,
+        "nut": {
+          "file": "lib:std/iso7040.pdlprt",
+          "config": "m10"
+        },
+        "near_mm": 0.0,
+        "far_mm": 40.0,
+        "grip_mm": 40.0,
+        "length_mm": 60.0,
+        "protrusion_mm": 8.5
+      }
+    ]
+  }
+}

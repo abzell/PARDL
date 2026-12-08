@@ -1,0 +1,153 @@
+{
+  "note": "`[libraries]` declares `shop` (a directory inside the bundle here; it may lie anywhere). The library's assembly reaches its bracket by a relative path and a screw by `lib:std/`, which resolves to the shipped standard library. bundle.lock lists the library files under `lib:` keys and must be written byte for byte.",
+  "codes": [],
+  "fails": false,
+  "dof": 0,
+  "instances": {
+    "kit": {
+      "file": "lib:shop/kit.pdlasm",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "kit.bracket": {
+      "file": "lib:shop/parts/bracket.pdlprt",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "kit.screw": {
+      "file": "lib:std/iso4762.pdlprt",
+      "config": "m6x20",
+      "origin_mm": [
+        0.0,
+        0.0,
+        6.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "kit2": {
+      "file": "lib:shop/kit.pdlasm",
+      "config": null,
+      "origin_mm": [
+        60.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "kit2.bracket": {
+      "file": "lib:shop/parts/bracket.pdlprt",
+      "config": null,
+      "origin_mm": [
+        60.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "kit2.screw": {
+      "file": "lib:std/iso4762.pdlprt",
+      "config": "m6x20",
+      "origin_mm": [
+        60.0,
+        0.0,
+        6.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "lock_written": true
+}

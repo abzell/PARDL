@@ -1,0 +1,7 @@
+{
+  "note": "A `through` instance that lies 200 mm off the stack's axis: no probe meets it.",
+  "codes": [
+    "E6405"
+  ],
+  "fails": true
+}

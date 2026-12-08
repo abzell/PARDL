@@ -1,0 +1,11 @@
+pardl 0.2
+
+part bracket "Bracket with one hole" {
+  sketch profile on plane.XY {
+    rect r center=(0 mm, 0 mm) w=30 mm h=30 mm
+  }
+  extrude body from profile.r distance=5 mm
+  hole bolt on=body.cap_end at=(0 mm, 0 mm) d=6.6 mm
+
+  connector seat from=bolt
+}

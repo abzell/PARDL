@@ -1,0 +1,32 @@
+pardl 0.2
+
+part iso4032 "Hex nut ISO 4032" {
+  material "Steel" density=7.85 g/cm^3
+  meta number="ISO 4032 M8" kind=purchased
+
+  param size = "M8"
+  param d = 8 mm
+  param s = 13 mm
+  param m = 6.8 mm
+
+  sketch profile on plane.XY {
+    polygon g center=(0 mm, 0 mm) sides=6 r=s / sqrt(3)
+  }
+  extrude body from profile.g distance=m
+  hole bore on=body.cap_end at=(0 mm, 0 mm) d=d end=through_all
+
+  connector seat_a origin=(0 mm, 0 mm, 0 mm) z=-Z
+  connector seat_b origin=(0 mm, 0 mm, m) z=+Z
+
+  config m3 { size = "M3"; d = 3 mm; s = 5.5 mm; m = 2.4 mm; meta.number = "ISO 4032 M3" }
+  config m4 { size = "M4"; d = 4 mm; s = 7 mm; m = 3.2 mm; meta.number = "ISO 4032 M4" }
+  config m5 { size = "M5"; d = 5 mm; s = 8 mm; m = 4.7 mm; meta.number = "ISO 4032 M5" }
+  config m6 { size = "M6"; d = 6 mm; s = 10 mm; m = 5.2 mm; meta.number = "ISO 4032 M6" }
+  config default m8 { size = "M8"; d = 8 mm; s = 13 mm; m = 6.8 mm; meta.number = "ISO 4032 M8" }
+  config m10 { size = "M10"; d = 10 mm; s = 16 mm; m = 8.4 mm; meta.number = "ISO 4032 M10" }
+  config m12 { size = "M12"; d = 12 mm; s = 18 mm; m = 10.8 mm; meta.number = "ISO 4032 M12" }
+  config m16 { size = "M16"; d = 16 mm; s = 24 mm; m = 14.8 mm; meta.number = "ISO 4032 M16" }
+  config m20 { size = "M20"; d = 20 mm; s = 30 mm; m = 18 mm; meta.number = "ISO 4032 M20" }
+  config m24 { size = "M24"; d = 24 mm; s = 36 mm; m = 21.5 mm; meta.number = "ISO 4032 M24" }
+  config m30 { size = "M30"; d = 30 mm; s = 46 mm; m = 25.6 mm; meta.number = "ISO 4032 M30" }
+}

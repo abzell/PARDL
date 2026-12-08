@@ -1,0 +1,7 @@
+{
+  "note": "A `lib:` path leaves the library's root.",
+  "codes": [
+    "E6002"
+  ],
+  "fails": true
+}

@@ -1,0 +1,9 @@
+pardl 0.2
+
+assembly asm_err_fastener_kind "Invalid" {
+  instance jaw = part("../parts/jaw.pdlprt")
+
+  ground jaw
+
+  fastener clamp at=jaw.bolt_seat into=jaw far=jaw.nut_face bolt="lib:std/iso4762.pdlprt" size="M10" nut="lib:std/iso4032.pdlprt"
+}

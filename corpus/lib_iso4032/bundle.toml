@@ -1,0 +1,5 @@
+format = "0.1"
+name = "lib_iso4032"
+entry = "assemblies/lib_iso4032.pdlasm"
+units = "mm"
+license = "Apache-2.0"

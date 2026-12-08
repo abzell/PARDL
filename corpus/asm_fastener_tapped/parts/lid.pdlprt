@@ -1,0 +1,11 @@
+pardl 0.2
+
+part lid "Lid with a counterbored hole" {
+  sketch profile on plane.XY {
+    rect r center=(0 mm, 0 mm) w=60 mm h=40 mm
+  }
+  extrude body from profile.r distance=20 mm
+  hole bolt on=body.cap_end at=(0 mm, 0 mm) d=9 mm cbore_d=15 mm cbore_depth=8 mm
+
+  connector seat from=bolt
+}

@@ -1,0 +1,10 @@
+pardl 0.2
+
+part housing "Housing with a blind and a through tapped hole" {
+  sketch profile on plane.XY {
+    rect r center=(0 mm, 0 mm) w=100 mm h=40 mm
+  }
+  extrude body from profile.r distance=40 mm
+  hole blind on=body.cap_end at=(0 mm, 0 mm) d=6.8 mm depth=20 mm
+  hole through on=body.cap_end at=(40 mm, 0 mm) d=5 mm
+}

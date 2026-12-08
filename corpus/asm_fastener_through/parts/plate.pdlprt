@@ -1,0 +1,15 @@
+pardl 0.2
+
+part plate "Plate with two clearance holes" {
+  param t = 10 mm
+
+  sketch profile on plane.XY {
+    rect r center=(0 mm, 0 mm) w=80 mm h=40 mm
+  }
+  extrude body from profile.r distance=t
+  hole bolt on=body.cap_end at=[(-25 mm, 0 mm), (25 mm, 0 mm)] d=9 mm
+
+  connector seat from=bolt
+  connector under origin=(0 mm, 0 mm, 0 mm) z=+Z
+  connector top origin=(0 mm, 0 mm, t) z=+Z
+}

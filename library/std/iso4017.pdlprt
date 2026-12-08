@@ -1,0 +1,1124 @@
+pardl 0.2
+
+part iso4017 "Hex head screw ISO 4017" {
+  material "Steel" density=7.85 g/cm^3
+  meta number="ISO 4017 M8x30" kind=purchased
+
+  param size = "M8"
+  param d = 8 mm
+  param pitch = 1.25 mm
+  param length = 30 mm
+  param s = 13 mm
+  param k = 5.3 mm
+
+  sketch shank_s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=d / 2
+  }
+  extrude shank from shank_s.c distance=-length
+  sketch head_s on plane.XY {
+    polygon g center=(0 mm, 0 mm) sides=6 r=s / sqrt(3)
+  }
+  extrude head from head_s.g distance=k
+
+  connector head_seat origin=(0 mm, 0 mm, 0 mm) z=+Z
+  connector tip origin=(0 mm, 0 mm, -length) z=-Z
+
+  config m5x10 {
+    size = "M5"
+    d = 5 mm
+    pitch = 0.8 mm
+    length = 10 mm
+    s = 8 mm
+    k = 3.5 mm
+    meta.number = "ISO 4017 M5x10"
+  }
+  config m5x12 {
+    size = "M5"
+    d = 5 mm
+    pitch = 0.8 mm
+    length = 12 mm
+    s = 8 mm
+    k = 3.5 mm
+    meta.number = "ISO 4017 M5x12"
+  }
+  config m5x16 {
+    size = "M5"
+    d = 5 mm
+    pitch = 0.8 mm
+    length = 16 mm
+    s = 8 mm
+    k = 3.5 mm
+    meta.number = "ISO 4017 M5x16"
+  }
+  config m5x20 {
+    size = "M5"
+    d = 5 mm
+    pitch = 0.8 mm
+    length = 20 mm
+    s = 8 mm
+    k = 3.5 mm
+    meta.number = "ISO 4017 M5x20"
+  }
+  config m5x25 {
+    size = "M5"
+    d = 5 mm
+    pitch = 0.8 mm
+    length = 25 mm
+    s = 8 mm
+    k = 3.5 mm
+    meta.number = "ISO 4017 M5x25"
+  }
+  config m5x30 {
+    size = "M5"
+    d = 5 mm
+    pitch = 0.8 mm
+    length = 30 mm
+    s = 8 mm
+    k = 3.5 mm
+    meta.number = "ISO 4017 M5x30"
+  }
+  config m5x35 {
+    size = "M5"
+    d = 5 mm
+    pitch = 0.8 mm
+    length = 35 mm
+    s = 8 mm
+    k = 3.5 mm
+    meta.number = "ISO 4017 M5x35"
+  }
+  config m5x40 {
+    size = "M5"
+    d = 5 mm
+    pitch = 0.8 mm
+    length = 40 mm
+    s = 8 mm
+    k = 3.5 mm
+    meta.number = "ISO 4017 M5x40"
+  }
+  config m5x45 {
+    size = "M5"
+    d = 5 mm
+    pitch = 0.8 mm
+    length = 45 mm
+    s = 8 mm
+    k = 3.5 mm
+    meta.number = "ISO 4017 M5x45"
+  }
+  config m5x50 {
+    size = "M5"
+    d = 5 mm
+    pitch = 0.8 mm
+    length = 50 mm
+    s = 8 mm
+    k = 3.5 mm
+    meta.number = "ISO 4017 M5x50"
+  }
+  config m6x12 {
+    size = "M6"
+    d = 6 mm
+    pitch = 1 mm
+    length = 12 mm
+    s = 10 mm
+    k = 4 mm
+    meta.number = "ISO 4017 M6x12"
+  }
+  config m6x16 {
+    size = "M6"
+    d = 6 mm
+    pitch = 1 mm
+    length = 16 mm
+    s = 10 mm
+    k = 4 mm
+    meta.number = "ISO 4017 M6x16"
+  }
+  config m6x20 {
+    size = "M6"
+    d = 6 mm
+    pitch = 1 mm
+    length = 20 mm
+    s = 10 mm
+    k = 4 mm
+    meta.number = "ISO 4017 M6x20"
+  }
+  config m6x25 {
+    size = "M6"
+    d = 6 mm
+    pitch = 1 mm
+    length = 25 mm
+    s = 10 mm
+    k = 4 mm
+    meta.number = "ISO 4017 M6x25"
+  }
+  config m6x30 {
+    size = "M6"
+    d = 6 mm
+    pitch = 1 mm
+    length = 30 mm
+    s = 10 mm
+    k = 4 mm
+    meta.number = "ISO 4017 M6x30"
+  }
+  config m6x35 {
+    size = "M6"
+    d = 6 mm
+    pitch = 1 mm
+    length = 35 mm
+    s = 10 mm
+    k = 4 mm
+    meta.number = "ISO 4017 M6x35"
+  }
+  config m6x40 {
+    size = "M6"
+    d = 6 mm
+    pitch = 1 mm
+    length = 40 mm
+    s = 10 mm
+    k = 4 mm
+    meta.number = "ISO 4017 M6x40"
+  }
+  config m6x45 {
+    size = "M6"
+    d = 6 mm
+    pitch = 1 mm
+    length = 45 mm
+    s = 10 mm
+    k = 4 mm
+    meta.number = "ISO 4017 M6x45"
+  }
+  config m6x50 {
+    size = "M6"
+    d = 6 mm
+    pitch = 1 mm
+    length = 50 mm
+    s = 10 mm
+    k = 4 mm
+    meta.number = "ISO 4017 M6x50"
+  }
+  config m6x55 {
+    size = "M6"
+    d = 6 mm
+    pitch = 1 mm
+    length = 55 mm
+    s = 10 mm
+    k = 4 mm
+    meta.number = "ISO 4017 M6x55"
+  }
+  config m6x60 {
+    size = "M6"
+    d = 6 mm
+    pitch = 1 mm
+    length = 60 mm
+    s = 10 mm
+    k = 4 mm
+    meta.number = "ISO 4017 M6x60"
+  }
+  config m8x16 {
+    size = "M8"
+    d = 8 mm
+    pitch = 1.25 mm
+    length = 16 mm
+    s = 13 mm
+    k = 5.3 mm
+    meta.number = "ISO 4017 M8x16"
+  }
+  config m8x20 {
+    size = "M8"
+    d = 8 mm
+    pitch = 1.25 mm
+    length = 20 mm
+    s = 13 mm
+    k = 5.3 mm
+    meta.number = "ISO 4017 M8x20"
+  }
+  config m8x25 {
+    size = "M8"
+    d = 8 mm
+    pitch = 1.25 mm
+    length = 25 mm
+    s = 13 mm
+    k = 5.3 mm
+    meta.number = "ISO 4017 M8x25"
+  }
+  config default m8x30 {
+    size = "M8"
+    d = 8 mm
+    pitch = 1.25 mm
+    length = 30 mm
+    s = 13 mm
+    k = 5.3 mm
+    meta.number = "ISO 4017 M8x30"
+  }
+  config m8x35 {
+    size = "M8"
+    d = 8 mm
+    pitch = 1.25 mm
+    length = 35 mm
+    s = 13 mm
+    k = 5.3 mm
+    meta.number = "ISO 4017 M8x35"
+  }
+  config m8x40 {
+    size = "M8"
+    d = 8 mm
+    pitch = 1.25 mm
+    length = 40 mm
+    s = 13 mm
+    k = 5.3 mm
+    meta.number = "ISO 4017 M8x40"
+  }
+  config m8x45 {
+    size = "M8"
+    d = 8 mm
+    pitch = 1.25 mm
+    length = 45 mm
+    s = 13 mm
+    k = 5.3 mm
+    meta.number = "ISO 4017 M8x45"
+  }
+  config m8x50 {
+    size = "M8"
+    d = 8 mm
+    pitch = 1.25 mm
+    length = 50 mm
+    s = 13 mm
+    k = 5.3 mm
+    meta.number = "ISO 4017 M8x50"
+  }
+  config m8x55 {
+    size = "M8"
+    d = 8 mm
+    pitch = 1.25 mm
+    length = 55 mm
+    s = 13 mm
+    k = 5.3 mm
+    meta.number = "ISO 4017 M8x55"
+  }
+  config m8x60 {
+    size = "M8"
+    d = 8 mm
+    pitch = 1.25 mm
+    length = 60 mm
+    s = 13 mm
+    k = 5.3 mm
+    meta.number = "ISO 4017 M8x60"
+  }
+  config m8x65 {
+    size = "M8"
+    d = 8 mm
+    pitch = 1.25 mm
+    length = 65 mm
+    s = 13 mm
+    k = 5.3 mm
+    meta.number = "ISO 4017 M8x65"
+  }
+  config m8x70 {
+    size = "M8"
+    d = 8 mm
+    pitch = 1.25 mm
+    length = 70 mm
+    s = 13 mm
+    k = 5.3 mm
+    meta.number = "ISO 4017 M8x70"
+  }
+  config m8x80 {
+    size = "M8"
+    d = 8 mm
+    pitch = 1.25 mm
+    length = 80 mm
+    s = 13 mm
+    k = 5.3 mm
+    meta.number = "ISO 4017 M8x80"
+  }
+  config m10x20 {
+    size = "M10"
+    d = 10 mm
+    pitch = 1.5 mm
+    length = 20 mm
+    s = 16 mm
+    k = 6.4 mm
+    meta.number = "ISO 4017 M10x20"
+  }
+  config m10x25 {
+    size = "M10"
+    d = 10 mm
+    pitch = 1.5 mm
+    length = 25 mm
+    s = 16 mm
+    k = 6.4 mm
+    meta.number = "ISO 4017 M10x25"
+  }
+  config m10x30 {
+    size = "M10"
+    d = 10 mm
+    pitch = 1.5 mm
+    length = 30 mm
+    s = 16 mm
+    k = 6.4 mm
+    meta.number = "ISO 4017 M10x30"
+  }
+  config m10x35 {
+    size = "M10"
+    d = 10 mm
+    pitch = 1.5 mm
+    length = 35 mm
+    s = 16 mm
+    k = 6.4 mm
+    meta.number = "ISO 4017 M10x35"
+  }
+  config m10x40 {
+    size = "M10"
+    d = 10 mm
+    pitch = 1.5 mm
+    length = 40 mm
+    s = 16 mm
+    k = 6.4 mm
+    meta.number = "ISO 4017 M10x40"
+  }
+  config m10x45 {
+    size = "M10"
+    d = 10 mm
+    pitch = 1.5 mm
+    length = 45 mm
+    s = 16 mm
+    k = 6.4 mm
+    meta.number = "ISO 4017 M10x45"
+  }
+  config m10x50 {
+    size = "M10"
+    d = 10 mm
+    pitch = 1.5 mm
+    length = 50 mm
+    s = 16 mm
+    k = 6.4 mm
+    meta.number = "ISO 4017 M10x50"
+  }
+  config m10x55 {
+    size = "M10"
+    d = 10 mm
+    pitch = 1.5 mm
+    length = 55 mm
+    s = 16 mm
+    k = 6.4 mm
+    meta.number = "ISO 4017 M10x55"
+  }
+  config m10x60 {
+    size = "M10"
+    d = 10 mm
+    pitch = 1.5 mm
+    length = 60 mm
+    s = 16 mm
+    k = 6.4 mm
+    meta.number = "ISO 4017 M10x60"
+  }
+  config m10x65 {
+    size = "M10"
+    d = 10 mm
+    pitch = 1.5 mm
+    length = 65 mm
+    s = 16 mm
+    k = 6.4 mm
+    meta.number = "ISO 4017 M10x65"
+  }
+  config m10x70 {
+    size = "M10"
+    d = 10 mm
+    pitch = 1.5 mm
+    length = 70 mm
+    s = 16 mm
+    k = 6.4 mm
+    meta.number = "ISO 4017 M10x70"
+  }
+  config m10x80 {
+    size = "M10"
+    d = 10 mm
+    pitch = 1.5 mm
+    length = 80 mm
+    s = 16 mm
+    k = 6.4 mm
+    meta.number = "ISO 4017 M10x80"
+  }
+  config m10x90 {
+    size = "M10"
+    d = 10 mm
+    pitch = 1.5 mm
+    length = 90 mm
+    s = 16 mm
+    k = 6.4 mm
+    meta.number = "ISO 4017 M10x90"
+  }
+  config m10x100 {
+    size = "M10"
+    d = 10 mm
+    pitch = 1.5 mm
+    length = 100 mm
+    s = 16 mm
+    k = 6.4 mm
+    meta.number = "ISO 4017 M10x100"
+  }
+  config m12x25 {
+    size = "M12"
+    d = 12 mm
+    pitch = 1.75 mm
+    length = 25 mm
+    s = 18 mm
+    k = 7.5 mm
+    meta.number = "ISO 4017 M12x25"
+  }
+  config m12x30 {
+    size = "M12"
+    d = 12 mm
+    pitch = 1.75 mm
+    length = 30 mm
+    s = 18 mm
+    k = 7.5 mm
+    meta.number = "ISO 4017 M12x30"
+  }
+  config m12x35 {
+    size = "M12"
+    d = 12 mm
+    pitch = 1.75 mm
+    length = 35 mm
+    s = 18 mm
+    k = 7.5 mm
+    meta.number = "ISO 4017 M12x35"
+  }
+  config m12x40 {
+    size = "M12"
+    d = 12 mm
+    pitch = 1.75 mm
+    length = 40 mm
+    s = 18 mm
+    k = 7.5 mm
+    meta.number = "ISO 4017 M12x40"
+  }
+  config m12x45 {
+    size = "M12"
+    d = 12 mm
+    pitch = 1.75 mm
+    length = 45 mm
+    s = 18 mm
+    k = 7.5 mm
+    meta.number = "ISO 4017 M12x45"
+  }
+  config m12x50 {
+    size = "M12"
+    d = 12 mm
+    pitch = 1.75 mm
+    length = 50 mm
+    s = 18 mm
+    k = 7.5 mm
+    meta.number = "ISO 4017 M12x50"
+  }
+  config m12x55 {
+    size = "M12"
+    d = 12 mm
+    pitch = 1.75 mm
+    length = 55 mm
+    s = 18 mm
+    k = 7.5 mm
+    meta.number = "ISO 4017 M12x55"
+  }
+  config m12x60 {
+    size = "M12"
+    d = 12 mm
+    pitch = 1.75 mm
+    length = 60 mm
+    s = 18 mm
+    k = 7.5 mm
+    meta.number = "ISO 4017 M12x60"
+  }
+  config m12x65 {
+    size = "M12"
+    d = 12 mm
+    pitch = 1.75 mm
+    length = 65 mm
+    s = 18 mm
+    k = 7.5 mm
+    meta.number = "ISO 4017 M12x65"
+  }
+  config m12x70 {
+    size = "M12"
+    d = 12 mm
+    pitch = 1.75 mm
+    length = 70 mm
+    s = 18 mm
+    k = 7.5 mm
+    meta.number = "ISO 4017 M12x70"
+  }
+  config m12x80 {
+    size = "M12"
+    d = 12 mm
+    pitch = 1.75 mm
+    length = 80 mm
+    s = 18 mm
+    k = 7.5 mm
+    meta.number = "ISO 4017 M12x80"
+  }
+  config m12x90 {
+    size = "M12"
+    d = 12 mm
+    pitch = 1.75 mm
+    length = 90 mm
+    s = 18 mm
+    k = 7.5 mm
+    meta.number = "ISO 4017 M12x90"
+  }
+  config m12x100 {
+    size = "M12"
+    d = 12 mm
+    pitch = 1.75 mm
+    length = 100 mm
+    s = 18 mm
+    k = 7.5 mm
+    meta.number = "ISO 4017 M12x100"
+  }
+  config m12x110 {
+    size = "M12"
+    d = 12 mm
+    pitch = 1.75 mm
+    length = 110 mm
+    s = 18 mm
+    k = 7.5 mm
+    meta.number = "ISO 4017 M12x110"
+  }
+  config m12x120 {
+    size = "M12"
+    d = 12 mm
+    pitch = 1.75 mm
+    length = 120 mm
+    s = 18 mm
+    k = 7.5 mm
+    meta.number = "ISO 4017 M12x120"
+  }
+  config m16x30 {
+    size = "M16"
+    d = 16 mm
+    pitch = 2 mm
+    length = 30 mm
+    s = 24 mm
+    k = 10 mm
+    meta.number = "ISO 4017 M16x30"
+  }
+  config m16x35 {
+    size = "M16"
+    d = 16 mm
+    pitch = 2 mm
+    length = 35 mm
+    s = 24 mm
+    k = 10 mm
+    meta.number = "ISO 4017 M16x35"
+  }
+  config m16x40 {
+    size = "M16"
+    d = 16 mm
+    pitch = 2 mm
+    length = 40 mm
+    s = 24 mm
+    k = 10 mm
+    meta.number = "ISO 4017 M16x40"
+  }
+  config m16x45 {
+    size = "M16"
+    d = 16 mm
+    pitch = 2 mm
+    length = 45 mm
+    s = 24 mm
+    k = 10 mm
+    meta.number = "ISO 4017 M16x45"
+  }
+  config m16x50 {
+    size = "M16"
+    d = 16 mm
+    pitch = 2 mm
+    length = 50 mm
+    s = 24 mm
+    k = 10 mm
+    meta.number = "ISO 4017 M16x50"
+  }
+  config m16x55 {
+    size = "M16"
+    d = 16 mm
+    pitch = 2 mm
+    length = 55 mm
+    s = 24 mm
+    k = 10 mm
+    meta.number = "ISO 4017 M16x55"
+  }
+  config m16x60 {
+    size = "M16"
+    d = 16 mm
+    pitch = 2 mm
+    length = 60 mm
+    s = 24 mm
+    k = 10 mm
+    meta.number = "ISO 4017 M16x60"
+  }
+  config m16x65 {
+    size = "M16"
+    d = 16 mm
+    pitch = 2 mm
+    length = 65 mm
+    s = 24 mm
+    k = 10 mm
+    meta.number = "ISO 4017 M16x65"
+  }
+  config m16x70 {
+    size = "M16"
+    d = 16 mm
+    pitch = 2 mm
+    length = 70 mm
+    s = 24 mm
+    k = 10 mm
+    meta.number = "ISO 4017 M16x70"
+  }
+  config m16x80 {
+    size = "M16"
+    d = 16 mm
+    pitch = 2 mm
+    length = 80 mm
+    s = 24 mm
+    k = 10 mm
+    meta.number = "ISO 4017 M16x80"
+  }
+  config m16x90 {
+    size = "M16"
+    d = 16 mm
+    pitch = 2 mm
+    length = 90 mm
+    s = 24 mm
+    k = 10 mm
+    meta.number = "ISO 4017 M16x90"
+  }
+  config m16x100 {
+    size = "M16"
+    d = 16 mm
+    pitch = 2 mm
+    length = 100 mm
+    s = 24 mm
+    k = 10 mm
+    meta.number = "ISO 4017 M16x100"
+  }
+  config m16x110 {
+    size = "M16"
+    d = 16 mm
+    pitch = 2 mm
+    length = 110 mm
+    s = 24 mm
+    k = 10 mm
+    meta.number = "ISO 4017 M16x110"
+  }
+  config m16x120 {
+    size = "M16"
+    d = 16 mm
+    pitch = 2 mm
+    length = 120 mm
+    s = 24 mm
+    k = 10 mm
+    meta.number = "ISO 4017 M16x120"
+  }
+  config m16x130 {
+    size = "M16"
+    d = 16 mm
+    pitch = 2 mm
+    length = 130 mm
+    s = 24 mm
+    k = 10 mm
+    meta.number = "ISO 4017 M16x130"
+  }
+  config m16x140 {
+    size = "M16"
+    d = 16 mm
+    pitch = 2 mm
+    length = 140 mm
+    s = 24 mm
+    k = 10 mm
+    meta.number = "ISO 4017 M16x140"
+  }
+  config m16x150 {
+    size = "M16"
+    d = 16 mm
+    pitch = 2 mm
+    length = 150 mm
+    s = 24 mm
+    k = 10 mm
+    meta.number = "ISO 4017 M16x150"
+  }
+  config m20x40 {
+    size = "M20"
+    d = 20 mm
+    pitch = 2.5 mm
+    length = 40 mm
+    s = 30 mm
+    k = 12.5 mm
+    meta.number = "ISO 4017 M20x40"
+  }
+  config m20x45 {
+    size = "M20"
+    d = 20 mm
+    pitch = 2.5 mm
+    length = 45 mm
+    s = 30 mm
+    k = 12.5 mm
+    meta.number = "ISO 4017 M20x45"
+  }
+  config m20x50 {
+    size = "M20"
+    d = 20 mm
+    pitch = 2.5 mm
+    length = 50 mm
+    s = 30 mm
+    k = 12.5 mm
+    meta.number = "ISO 4017 M20x50"
+  }
+  config m20x55 {
+    size = "M20"
+    d = 20 mm
+    pitch = 2.5 mm
+    length = 55 mm
+    s = 30 mm
+    k = 12.5 mm
+    meta.number = "ISO 4017 M20x55"
+  }
+  config m20x60 {
+    size = "M20"
+    d = 20 mm
+    pitch = 2.5 mm
+    length = 60 mm
+    s = 30 mm
+    k = 12.5 mm
+    meta.number = "ISO 4017 M20x60"
+  }
+  config m20x65 {
+    size = "M20"
+    d = 20 mm
+    pitch = 2.5 mm
+    length = 65 mm
+    s = 30 mm
+    k = 12.5 mm
+    meta.number = "ISO 4017 M20x65"
+  }
+  config m20x70 {
+    size = "M20"
+    d = 20 mm
+    pitch = 2.5 mm
+    length = 70 mm
+    s = 30 mm
+    k = 12.5 mm
+    meta.number = "ISO 4017 M20x70"
+  }
+  config m20x80 {
+    size = "M20"
+    d = 20 mm
+    pitch = 2.5 mm
+    length = 80 mm
+    s = 30 mm
+    k = 12.5 mm
+    meta.number = "ISO 4017 M20x80"
+  }
+  config m20x90 {
+    size = "M20"
+    d = 20 mm
+    pitch = 2.5 mm
+    length = 90 mm
+    s = 30 mm
+    k = 12.5 mm
+    meta.number = "ISO 4017 M20x90"
+  }
+  config m20x100 {
+    size = "M20"
+    d = 20 mm
+    pitch = 2.5 mm
+    length = 100 mm
+    s = 30 mm
+    k = 12.5 mm
+    meta.number = "ISO 4017 M20x100"
+  }
+  config m20x110 {
+    size = "M20"
+    d = 20 mm
+    pitch = 2.5 mm
+    length = 110 mm
+    s = 30 mm
+    k = 12.5 mm
+    meta.number = "ISO 4017 M20x110"
+  }
+  config m20x120 {
+    size = "M20"
+    d = 20 mm
+    pitch = 2.5 mm
+    length = 120 mm
+    s = 30 mm
+    k = 12.5 mm
+    meta.number = "ISO 4017 M20x120"
+  }
+  config m20x130 {
+    size = "M20"
+    d = 20 mm
+    pitch = 2.5 mm
+    length = 130 mm
+    s = 30 mm
+    k = 12.5 mm
+    meta.number = "ISO 4017 M20x130"
+  }
+  config m20x140 {
+    size = "M20"
+    d = 20 mm
+    pitch = 2.5 mm
+    length = 140 mm
+    s = 30 mm
+    k = 12.5 mm
+    meta.number = "ISO 4017 M20x140"
+  }
+  config m20x150 {
+    size = "M20"
+    d = 20 mm
+    pitch = 2.5 mm
+    length = 150 mm
+    s = 30 mm
+    k = 12.5 mm
+    meta.number = "ISO 4017 M20x150"
+  }
+  config m24x50 {
+    size = "M24"
+    d = 24 mm
+    pitch = 3 mm
+    length = 50 mm
+    s = 36 mm
+    k = 15 mm
+    meta.number = "ISO 4017 M24x50"
+  }
+  config m24x55 {
+    size = "M24"
+    d = 24 mm
+    pitch = 3 mm
+    length = 55 mm
+    s = 36 mm
+    k = 15 mm
+    meta.number = "ISO 4017 M24x55"
+  }
+  config m24x60 {
+    size = "M24"
+    d = 24 mm
+    pitch = 3 mm
+    length = 60 mm
+    s = 36 mm
+    k = 15 mm
+    meta.number = "ISO 4017 M24x60"
+  }
+  config m24x65 {
+    size = "M24"
+    d = 24 mm
+    pitch = 3 mm
+    length = 65 mm
+    s = 36 mm
+    k = 15 mm
+    meta.number = "ISO 4017 M24x65"
+  }
+  config m24x70 {
+    size = "M24"
+    d = 24 mm
+    pitch = 3 mm
+    length = 70 mm
+    s = 36 mm
+    k = 15 mm
+    meta.number = "ISO 4017 M24x70"
+  }
+  config m24x80 {
+    size = "M24"
+    d = 24 mm
+    pitch = 3 mm
+    length = 80 mm
+    s = 36 mm
+    k = 15 mm
+    meta.number = "ISO 4017 M24x80"
+  }
+  config m24x90 {
+    size = "M24"
+    d = 24 mm
+    pitch = 3 mm
+    length = 90 mm
+    s = 36 mm
+    k = 15 mm
+    meta.number = "ISO 4017 M24x90"
+  }
+  config m24x100 {
+    size = "M24"
+    d = 24 mm
+    pitch = 3 mm
+    length = 100 mm
+    s = 36 mm
+    k = 15 mm
+    meta.number = "ISO 4017 M24x100"
+  }
+  config m24x110 {
+    size = "M24"
+    d = 24 mm
+    pitch = 3 mm
+    length = 110 mm
+    s = 36 mm
+    k = 15 mm
+    meta.number = "ISO 4017 M24x110"
+  }
+  config m24x120 {
+    size = "M24"
+    d = 24 mm
+    pitch = 3 mm
+    length = 120 mm
+    s = 36 mm
+    k = 15 mm
+    meta.number = "ISO 4017 M24x120"
+  }
+  config m24x130 {
+    size = "M24"
+    d = 24 mm
+    pitch = 3 mm
+    length = 130 mm
+    s = 36 mm
+    k = 15 mm
+    meta.number = "ISO 4017 M24x130"
+  }
+  config m24x140 {
+    size = "M24"
+    d = 24 mm
+    pitch = 3 mm
+    length = 140 mm
+    s = 36 mm
+    k = 15 mm
+    meta.number = "ISO 4017 M24x140"
+  }
+  config m24x150 {
+    size = "M24"
+    d = 24 mm
+    pitch = 3 mm
+    length = 150 mm
+    s = 36 mm
+    k = 15 mm
+    meta.number = "ISO 4017 M24x150"
+  }
+  config m30x60 {
+    size = "M30"
+    d = 30 mm
+    pitch = 3.5 mm
+    length = 60 mm
+    s = 46 mm
+    k = 18.7 mm
+    meta.number = "ISO 4017 M30x60"
+  }
+  config m30x65 {
+    size = "M30"
+    d = 30 mm
+    pitch = 3.5 mm
+    length = 65 mm
+    s = 46 mm
+    k = 18.7 mm
+    meta.number = "ISO 4017 M30x65"
+  }
+  config m30x70 {
+    size = "M30"
+    d = 30 mm
+    pitch = 3.5 mm
+    length = 70 mm
+    s = 46 mm
+    k = 18.7 mm
+    meta.number = "ISO 4017 M30x70"
+  }
+  config m30x80 {
+    size = "M30"
+    d = 30 mm
+    pitch = 3.5 mm
+    length = 80 mm
+    s = 46 mm
+    k = 18.7 mm
+    meta.number = "ISO 4017 M30x80"
+  }
+  config m30x90 {
+    size = "M30"
+    d = 30 mm
+    pitch = 3.5 mm
+    length = 90 mm
+    s = 46 mm
+    k = 18.7 mm
+    meta.number = "ISO 4017 M30x90"
+  }
+  config m30x100 {
+    size = "M30"
+    d = 30 mm
+    pitch = 3.5 mm
+    length = 100 mm
+    s = 46 mm
+    k = 18.7 mm
+    meta.number = "ISO 4017 M30x100"
+  }
+  config m30x110 {
+    size = "M30"
+    d = 30 mm
+    pitch = 3.5 mm
+    length = 110 mm
+    s = 46 mm
+    k = 18.7 mm
+    meta.number = "ISO 4017 M30x110"
+  }
+  config m30x120 {
+    size = "M30"
+    d = 30 mm
+    pitch = 3.5 mm
+    length = 120 mm
+    s = 46 mm
+    k = 18.7 mm
+    meta.number = "ISO 4017 M30x120"
+  }
+  config m30x130 {
+    size = "M30"
+    d = 30 mm
+    pitch = 3.5 mm
+    length = 130 mm
+    s = 46 mm
+    k = 18.7 mm
+    meta.number = "ISO 4017 M30x130"
+  }
+  config m30x140 {
+    size = "M30"
+    d = 30 mm
+    pitch = 3.5 mm
+    length = 140 mm
+    s = 46 mm
+    k = 18.7 mm
+    meta.number = "ISO 4017 M30x140"
+  }
+  config m30x150 {
+    size = "M30"
+    d = 30 mm
+    pitch = 3.5 mm
+    length = 150 mm
+    s = 46 mm
+    k = 18.7 mm
+    meta.number = "ISO 4017 M30x150"
+  }
+  config m30x160 {
+    size = "M30"
+    d = 30 mm
+    pitch = 3.5 mm
+    length = 160 mm
+    s = 46 mm
+    k = 18.7 mm
+    meta.number = "ISO 4017 M30x160"
+  }
+  config m30x180 {
+    size = "M30"
+    d = 30 mm
+    pitch = 3.5 mm
+    length = 180 mm
+    s = 46 mm
+    k = 18.7 mm
+    meta.number = "ISO 4017 M30x180"
+  }
+  config m30x200 {
+    size = "M30"
+    d = 30 mm
+    pitch = 3.5 mm
+    length = 200 mm
+    s = 46 mm
+    k = 18.7 mm
+    meta.number = "ISO 4017 M30x200"
+  }
+}
