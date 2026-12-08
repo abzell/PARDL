@@ -1,0 +1,7 @@
+{
+  "note": "A bead is built only along the whole path (`length=all`).",
+  "codes": [
+    "E5001"
+  ],
+  "fails": true
+}

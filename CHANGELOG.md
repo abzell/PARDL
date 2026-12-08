@@ -6,6 +6,15 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
+- Draft rules for welds (#50): `spec/assembly.md` § Welds defines `weld` with `between=`, `type=`,
+  `size=` or `throat=`, `length=` (all, or per common edge with `pitch=`), `side=`, `density=` and the
+  flags `all_around`, `field` and `bead`; the common edges of two instances (the edges of their union
+  where a face of each meets at a concave corner); the bead (a triangle with legs `s` on the two
+  faces, swept along each edge) as an excluded part instance whose mass counts; `weldment=` on
+  instances, which makes them one BOM line with its members as a cut list; and the weld table.
+  `E6403` is defined; `weld` is in `spec/grammar.ebnf` and the argument order, `weldment` in the
+  instance's. ADR 0032 (proposed). Eleven conformance cases `asm_welded_bracket`, `asm_weld_tube`
+  and `asm_err_weld_*`, from `tools/gen_welds.py`.
 - Draft rules for routed parts (#49): `spec/assembly.md` § Routed parts defines `route` with `from=`,
   `to=`, `via=` (connectors and points), `d=`, `wall=`, `bend=`, `lead=` and BOM fields: straight
   leads along the end connectors' z axes, every corner rounded to the bend radius, the centreline

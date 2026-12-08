@@ -240,7 +240,7 @@ assembly boom_cylinder "Boom cylinder, 110 bore, 900 stroke" {
 | `check` | interference and clearance checks (below) |
 | `fastener` | fastener stacks (below) |
 | `route` | routed tubes, hoses and cables (§ Routed parts, draft) |
-| `weld` | welds between components (below) |
+| `weld` | welds between components, and `weldment=` on instances (§ Welds, draft) |
 | `explode` | `explode <name> { step move=[<ref>, ...] along=<direction> \| radial=<line> distance=<length> ... }`: an exploded view (§ Exploded views) |
 | assembly features | `sketch`, `hole`, `extrude ... op=subtract` with `affects=[...]`, and patterns of them (§ Assembly-level features, draft) |
 | `tag` | `tag <name> = <reference>`: a local name for an instance path |
@@ -1177,15 +1177,92 @@ not more than `d / 2`.
 
 ## Welds
 
+Status: **draft** (#50, ADR 0032).
+
 ```
-weld w1 between=[gusset, base_plate] type=fillet size=6 mm length=all side=both
+weld w1 between=[gusset, base] type=fillet size=6 mm side=both bead
+weld w2 between=[tube, flange] type=fillet throat=4 mm all_around bead
+weld w3 between=[lug, top] type=fillet size=8 mm length=60 mm pitch=150 mm field
 ```
 
-A weld records a callout between two instances along their common edges (`length=all` or a length with
-`pitch=` for intermittent welds); with the flag `bead` it also adds a simplified bead solid (a swept
-triangle) to the assembly. `type` is `fillet`, `butt`, `plug`, `spot`. Welds appear in the BOM's weld
-table and, from Phase 3, as PMI items of the assembly. The parts welded into one item are listed with
-`weldment=<name>` on the instances; the weldment is one BOM line with its members as a cut list.
+A weld records a weld callout (after ISO 2553 and AWS A2.4) between two instances, along the edges
+where they meet; with the flag `bead` it also adds a simplified bead solid to the assembly. It is
+placed after the solve, after patterns, mirrors, fastener stacks, assembly features and routes, and is
+no body of any solve.
+
+| argument | value | default |
+|---|---|---|
+| `between=` | a list of two different part instances of the assembly (paths, copies included) | required |
+| `type=` | `fillet`, `butt`, `plug` or `spot` | required |
+| `size=` | a length: the leg of a fillet weld, the depth of a butt weld, the diameter of a plug or spot weld | required, except a fillet weld with `throat=` |
+| `throat=` | a length: the throat of a fillet weld (`size = throat · √2`); not with `size=` | none |
+| `length=` | `all`, or a length: the welded length on each common edge | `all` |
+| `pitch=` | a length, not less than `length=`: an intermittent weld, with `length=` a length | none |
+| `side=` | `arrow`, `other` or `both`: the side of the joint the callout's symbol stands for | `arrow` |
+| `density=` | the bead's density | the density of the first instance's material |
+| flags | `all_around` (the callout's circle), `field` (welded on site), `bead` | off |
+
+`throat=` on any other type, `pitch=` without a length in `length=` or less than it, `bead` on a type
+other than `fillet` or with `length=` other than `all`, a missing `size=`, and `between=` naming one
+instance twice are `E5001`; an unknown instance is `E6001`. `side=`, `all_around` and `field` are
+recorded for drawings and do not change the geometry.
+
+### The common edges
+
+The **common edges** of two instances `A` and `B` (their solids where the solve put them) are the
+edges of the boundary of `A ∪ B` along which a face that lies on the boundary of `A` meets a face that
+lies on the boundary of `B` at a **corner**: at each point of the edge, with `n_A`, `n_B` the outward
+normals of the two faces and `d_A`, `d_B` the unit directions in each face perpendicular to the edge
+and pointing into the face, `n_A ≠ n_B` (the faces are not tangent: two coplanar faces of a flush
+joint have no corner) and `(d_A + d_B) · (n_A + n_B) > 0` (the corner is concave, an empty wedge of
+angle `φ = angle(d_A, d_B)` below 180° that a fillet can fill). Where two solids touch on a face, these
+are the edges of the contact area at which both solids continue; where a solid ends flush with the
+other, that edge is not common. A weld whose instances have no common edge is `E6403`.
+
+The **path length** `P` is the sum of the lengths of the common edges. The **welded length** is:
+
+- `length=all`: `P`;
+- `length=l` without `pitch=`: `l` on each common edge at least `l` long, `n · l` for `n` such edges;
+- `length=l pitch=p`: on each common edge of length `E ≥ l`, `floor((E − l) / p) + 1` segments of
+  length `l` (with `1e-9` mm of tolerance in the floor), and none on a shorter edge.
+
+### The bead
+
+With `bead`, every common edge gets a bead: the triangle with its corner on the edge and its two legs
+of length `s` (`size=`, or `throat · √2`) along `d_A` and `d_B`, swept along the edge in the plane normal
+to it. On a straight edge of length `E` it is a prism of volume `½ s² sin φ · E`; on a circular edge
+(arc angle `α`), a ring of volume `½ s² sin φ · α · ρ`, where `ρ` is the distance of the triangle's
+centroid from the arc's axis (Pappus). Beads of the edges of one weld are united; tools may build them
+on any edge, and conformance cases use straight and circular edges with corners `φ` constant along
+each edge.
+
+A weld with a bead is a part instance of the assembly like a route (§ Routed parts): its path is the
+weld's name (with the path of the sub-assembly it is in), its file the assembly, `config` `null`, the
+assembly's frame as its placement, and its solid the united beads. Its BOM kind is `exclude`: it is
+no member of the BOM, but its mass (density times volume) counts in the mass of the assembly and of a
+weldment that holds both its instances. It is not checked for interference with the instances it
+joins.
+
+### Weldments
+
+`weldment=<name>` on `instance` statements (an identifier; per assembly file) makes the instances
+that carry the same name one welded item. In the BOM (§ BOM) the members of a level with the same
+`weldment=` are replaced, where the first of them stands, by one **weldment member**: its line has
+kind `made`, the assembly's file, `config` `null`, no overrides, not mirrored, `machined` the union of
+its members' (in order of first appearance), `number`, `revision` and `material` `null`, the weldment's
+name as `description`, the mass of its members (as their lines give it, a member without one counting
+zero) plus the beads of the welds between two of them, and `length_mm` `null`. It is a line of its own,
+and its **children** are the lines its members form (the **cut list**); in a flat BOM it is dissolved
+into them, like any line with children. `weldment=` on an instance that has `bom=exclude` or
+`bom=phantom` is `E5001`.
+
+### The weld table
+
+Every weld, sub-assemblies' included, in build order, is a row of the assembly's **weld table**
+(part of its result, like the fastener stacks): `name` (with the sub-assembly's path), `type`,
+`size_mm` (`s`), `throat_mm` (`s / √2` for a fillet weld, else `null`), `length_mm` (the welded
+length), `path_mm` (`P`), `pitch_mm` (or `null`), `side`, `all_around`, `field`, `bead`, the bead's
+`bead_volume_mm3` (or `null`) and `between` (the two instances' paths from the top assembly).
 
 ## BOM
 
@@ -1244,7 +1321,8 @@ A BOM is made for an assembly file in one of its configurations. Each assembly i
   statements.
 
 A member whose kind is `phantom` is replaced, where it stands, by the members of its own file's level
-(none for a part), recursively: a phantom sub-assembly is dissolved into its parent.
+(none for a part), recursively: a phantom sub-assembly is dissolved into its parent. Members with
+the same `weldment=` are replaced by their weldment (§ Welds, draft).
 
 Members with the same **key** form one **line**, ordered by their first member; the line's
 **quantity** is the number of its members. The key is:
@@ -1301,7 +1379,7 @@ Each line has these fields, from its file under the line's configuration and ove
 | --- | --- |
 | `item` | the item number |
 | `quantity` | the quantity |
-| `kind` | `made` or `purchased` |
+| `kind` | `made` or `purchased` (a weldment's line: `made`, § Welds, draft) |
 | `file` | the file's path relative to the bundle root |
 | `config` | the configuration's name, or `null` |
 | `overrides` | the override block's values, by parameter name in code point order: numbers in base units (mm, rad, kg) or strings; `{}` without one |
@@ -1314,7 +1392,7 @@ Each line has these fields, from its file under the line's configuration and ove
 | `mass_kg` | the mass of one: `meta mass` if set; for a part, its density times its volume (as cut, for a machined line), `null` without a material; for an assembly, the sum of the masses of its part instances that are not suppressed and not skeletons (excluded and phantom ones included, a part without a mass counting zero), each sub-assembly's `meta mass` taking the place of its contents |
 | `length_mm` | for a route (§ Routed parts, draft), the centreline length in mm; `null` on every other line |
 | `vendor`, `vendor_number` | `meta vendor` and `meta vendor_number`, or `null` |
-| `lines` | the children, in an indented BOM, for a `made` assembly only |
+| `lines` | the children, in an indented BOM, for a `made` assembly and a weldment (§ Welds, draft) only |
 
 `W6503` is reported once per mirrored line without a mirrored number (spec/features.md § Part
 metadata), when the BOM is made.
@@ -1505,6 +1583,7 @@ reserved for drawings in Phase 4.)
 | E6302 | a driving value is outside the joint's limits (normative) |
 | E6401 | no standard fastener length fits the grip (the message gives the grip, the required range and the nearest lengths) (normative) |
 | E6402 | a route cannot keep its bend radius (draft) |
+| E6403 | the instances of a weld have no common edge (draft) |
 | E6403 | an interference or clearance check fails |
 | E6404 | a fastener part lacks a required parameter or has no configuration of the size (one for a washer or nut), or a fixed `length=` is not a standard length (normative) |
 | E6405 | a `through=` instance of a fastener stack is not met by its probe lines (normative) |

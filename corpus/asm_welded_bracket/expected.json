@@ -1,0 +1,335 @@
+{
+  "note": "Two gussets stand on a base plate. Their common edges are the four sides of each footprint (176 mm): `w1` welds them all and adds a bead of 1/2 s^2 L; `w2` lays 30 mm segments at a 50 mm pitch, two on each 80 mm side and none on the 8 mm ends. The base and the gussets are the weldment `frame`, one BOM line with its cut list and the bead's mass; a flat BOM dissolves it into its members.",
+  "codes": [],
+  "fails": false,
+  "dof": 0,
+  "instances": {
+    "base": {
+      "file": "parts/base.pdlprt",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "g1": {
+      "file": "parts/gusset.pdlprt",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        30.0,
+        10.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "g2": {
+      "file": "parts/gusset.pdlprt",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        -30.0,
+        10.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "clip": {
+      "file": "parts/clip.pdlprt",
+      "config": null,
+      "origin_mm": [
+        300.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "w1": {
+      "file": "assemblies/asm_welded_bracket.pdlasm",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "volumes_mm3": {
+    "base": 200000.0,
+    "g1": 38400.0,
+    "g2": 38400.0,
+    "clip": 4000.0,
+    "w1": 3168.0
+  },
+  "welds": [
+    {
+      "name": "w1",
+      "type": "fillet",
+      "size_mm": 6.0,
+      "throat_mm": 4.242640687119285,
+      "length_mm": 176,
+      "path_mm": 176,
+      "pitch_mm": null,
+      "side": "both",
+      "all_around": false,
+      "field": false,
+      "bead": true,
+      "bead_volume_mm3": 3168.0,
+      "between": [
+        "g1",
+        "base"
+      ]
+    },
+    {
+      "name": "w2",
+      "type": "fillet",
+      "size_mm": 5.656854249492381,
+      "throat_mm": 4.0,
+      "length_mm": 120.0,
+      "path_mm": 176,
+      "pitch_mm": 50.0,
+      "side": "arrow",
+      "all_around": false,
+      "field": true,
+      "bead": false,
+      "bead_volume_mm3": null,
+      "between": [
+        "g2",
+        "base"
+      ]
+    }
+  ],
+  "bom": {
+    "default": {
+      "indented": {
+        "format": "0.2",
+        "assembly": "assemblies/asm_welded_bracket.pdlasm",
+        "config": null,
+        "structure": "indented",
+        "numbering": "first_appearance",
+        "columns": [
+          "item",
+          "number",
+          "description",
+          "quantity"
+        ],
+        "lines": [
+          {
+            "item": 1,
+            "quantity": 1,
+            "kind": "made",
+            "file": "assemblies/asm_welded_bracket.pdlasm",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "machined": [],
+            "number": null,
+            "revision": null,
+            "description": "frame",
+            "material": null,
+            "mass_kg": 2.1977488,
+            "length_mm": null,
+            "vendor": null,
+            "vendor_number": null,
+            "lines": [
+              {
+                "item": 1,
+                "quantity": 1,
+                "kind": "made",
+                "file": "parts/base.pdlprt",
+                "config": null,
+                "overrides": {},
+                "mirrored": false,
+                "machined": [],
+                "number": "BP-1",
+                "revision": null,
+                "description": "Base plate 200 x 100 x 10",
+                "material": "S235",
+                "mass_kg": 1.5699999999999998,
+                "length_mm": null,
+                "vendor": null,
+                "vendor_number": null
+              },
+              {
+                "item": 2,
+                "quantity": 2,
+                "kind": "made",
+                "file": "parts/gusset.pdlprt",
+                "config": null,
+                "overrides": {},
+                "mirrored": false,
+                "machined": [],
+                "number": "GU-1",
+                "revision": null,
+                "description": "Gusset 80 x 8 x 60",
+                "material": "S235",
+                "mass_kg": 0.30144,
+                "length_mm": null,
+                "vendor": null,
+                "vendor_number": null
+              }
+            ]
+          },
+          {
+            "item": 2,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/clip.pdlprt",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "machined": [],
+            "number": "CL-1",
+            "revision": null,
+            "description": "Clip 20 x 20 x 10",
+            "material": "S235",
+            "mass_kg": 0.0314,
+            "length_mm": null,
+            "vendor": null,
+            "vendor_number": null
+          }
+        ]
+      },
+      "flat": {
+        "format": "0.2",
+        "assembly": "assemblies/asm_welded_bracket.pdlasm",
+        "config": null,
+        "structure": "flat",
+        "numbering": "first_appearance",
+        "columns": [
+          "item",
+          "number",
+          "description",
+          "quantity"
+        ],
+        "lines": [
+          {
+            "item": 1,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/base.pdlprt",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "machined": [],
+            "number": "BP-1",
+            "revision": null,
+            "description": "Base plate 200 x 100 x 10",
+            "material": "S235",
+            "mass_kg": 1.5699999999999998,
+            "length_mm": null,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 2,
+            "quantity": 2,
+            "kind": "made",
+            "file": "parts/gusset.pdlprt",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "machined": [],
+            "number": "GU-1",
+            "revision": null,
+            "description": "Gusset 80 x 8 x 60",
+            "material": "S235",
+            "mass_kg": 0.30144,
+            "length_mm": null,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 3,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/clip.pdlprt",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "machined": [],
+            "number": "CL-1",
+            "revision": null,
+            "description": "Clip 20 x 20 x 10",
+            "material": "S235",
+            "mass_kg": 0.0314,
+            "length_mm": null,
+            "vendor": null,
+            "vendor_number": null
+          }
+        ]
+      }
+    }
+  }
+}

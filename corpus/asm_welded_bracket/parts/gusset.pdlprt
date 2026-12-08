@@ -1,0 +1,11 @@
+pardl 0.2
+
+part gusset "Gusset 80 x 8 x 60" {
+  material "S235" density=7.85 g/cm^3
+  meta number="GU-1"
+
+  sketch profile on plane.XY {
+    rect r center=(0 mm, 0 mm) w=80 mm h=8 mm
+  }
+  extrude body from profile.r distance=60 mm
+}

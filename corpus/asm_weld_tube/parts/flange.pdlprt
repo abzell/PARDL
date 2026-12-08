@@ -1,0 +1,11 @@
+pardl 0.2
+
+part flange "Flange 120 x 120 x 12" {
+  material "S235" density=7.85 g/cm^3
+  meta number="FL-1"
+
+  sketch profile on plane.XY {
+    rect r center=(0 mm, 0 mm) w=120 mm h=120 mm
+  }
+  extrude body from profile.r distance=12 mm
+}

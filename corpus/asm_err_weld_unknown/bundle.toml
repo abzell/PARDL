@@ -1,0 +1,5 @@
+format = "0.1"
+name = "asm_err_weld_unknown"
+entry = "assemblies/asm_err_weld_unknown.pdlasm"
+units = "mm"
+license = "Apache-2.0"

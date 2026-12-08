@@ -1,0 +1,7 @@
+{
+  "note": "A weld joins two different instances.",
+  "codes": [
+    "E5001"
+  ],
+  "fails": true
+}
