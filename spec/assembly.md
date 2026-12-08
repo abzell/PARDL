@@ -1256,12 +1256,13 @@ reserved for drawings in Phase 4.)
   instances are not moved.
 - `along=<direction>` moves every moved instance by `distance` along a direction: `+X`, `-Y`, ...,
   `(x, y, z)` (as in `rotate=`; a zero vector is `E6011`) in the assembly frame, or a line: a frame
-  (its `.z`) or a frame's `.x`, `.y` or `.z` (§ References). A point or a plane is `E5002`.
+  (its `.z`) or a frame's `.x`, `.y` or `.z` (§ References). A point or a plane is `E6101`, as for
+  a pattern's `axis=`.
 - `radial=<line>` moves each moved instance away from a line (a frame, its `.z`, or a frame's
   `.x`, `.y` or `.z`) by `distance`, along the perpendicular from the line to the instance's
-  **origin** (the origin of its file's frame, placed). An instance whose origin is within 1e-9 mm of
-  the line is `E6701`.
-- `distance=` is a length expression; it must be positive (`E5001` otherwise).
+  **origin** (the origin of its file's frame, placed). Anything but a line is `E6101`. An instance
+  whose origin is within 1e-9 mm of the line is `E6701`.
+- `distance=` is a length expression (`E2202` otherwise); it must be positive (`E5001` otherwise).
 - Directions and lines are evaluated in the **solved** pose of the configuration being shown, and
   never move with earlier steps: a step that moves along `barrel.bore.z` uses the barrel's solved
   axis even if an earlier step moved the barrel.

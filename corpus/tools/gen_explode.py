@@ -302,7 +302,7 @@ def invalid():
          ["E5001"], "`step` has no argument `speed`."),
         ("asm_err_explode_point",
          "  explode service {\n    step move=[rod] along=barrel.bore.origin distance=10 mm\n  }\n",
-         ["E5002"], "`along=` names a point, not a direction or a line."),
+         ["E6101"], "`along=` names a point, not a direction or a line."),
         ("asm_err_explode_zero", "  explode service {\n    step move=[rod] along=(0, 0, 0) distance=10 mm\n  }\n",
          ["E6011"], "`along=` is a zero vector."),
         ("asm_err_explode_on_axis",
