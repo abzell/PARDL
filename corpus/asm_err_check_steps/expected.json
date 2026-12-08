@@ -1,0 +1,7 @@
+{
+  "note": "`from=` and `to=` belong to a sweep, which needs `over=`.",
+  "codes": [
+    "E5001"
+  ],
+  "fails": true
+}

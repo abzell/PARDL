@@ -1,0 +1,7 @@
+{
+  "note": "`overlap` is not a kind of check.",
+  "codes": [
+    "E5001"
+  ],
+  "fails": true
+}

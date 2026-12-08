@@ -1,0 +1,12 @@
+pardl 0.2
+
+part post "Post 20 x 50" {
+  material "S235" density=7.85 g/cm^3
+
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=10 mm
+  }
+  extrude body from s.c distance=50 mm
+
+  connector track origin=(0 mm, 40 mm, 0 mm) z=+X
+}

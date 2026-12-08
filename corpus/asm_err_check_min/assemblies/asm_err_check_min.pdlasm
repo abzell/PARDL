@@ -1,0 +1,11 @@
+pardl 0.2
+
+assembly asm_err_check_min "Invalid" {
+  instance a = part("../parts/blk.pdlprt")
+  instance b = part("../parts/blk.pdlprt") at=(100 mm, 0 mm, 0 mm)
+
+  ground a
+  ground b
+
+  check x clearance(a, b)
+}

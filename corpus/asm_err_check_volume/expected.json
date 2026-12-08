@@ -1,0 +1,7 @@
+{
+  "note": "`min_volume=` is not negative.",
+  "codes": [
+    "E5001"
+  ],
+  "fails": true
+}

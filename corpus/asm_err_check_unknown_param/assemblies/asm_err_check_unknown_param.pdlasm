@@ -1,0 +1,19 @@
+pardl 0.2
+
+assembly asm_err_check_unknown_param "Invalid" {
+  param w = 0 mm doc "The pin's position"
+  param u = 5 mm doc "Not a driving value"
+
+  instance a = part("../parts/blk.pdlprt")
+  instance b = part("../parts/blk.pdlprt") at=(100 mm, 0 mm, 0 mm)
+  instance post = part("../parts/post.pdlprt") at=(300 mm, 0 mm, 0 mm)
+  instance pin = part("../parts/pin.pdlprt") at=(300 mm, 40 mm, 0 mm)
+
+  ground a
+  ground b
+  ground post
+
+  mate slide slider(pin.track, post.track) drive=w
+
+  check x clearance(a, b) min=5 mm over=v from=0 mm to=10 mm
+}

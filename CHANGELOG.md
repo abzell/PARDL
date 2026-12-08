@@ -6,6 +6,15 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
+- Checks are normative (#51): `spec/assembly.md` § Checks defines `check <name> interference` with
+  `among=`, `ignore=` (instances, copies, patterns, fastener stacks, routes, welds and pairs) and
+  `min_volume=` (default `1000 mm² · t`), measured by the volume of each pair's intersection, a weld's
+  bead never paired with its instances; and `check <name> clearance(a, b) min=`, the exact minimum
+  distance between two sets of bodies; both optionally over a sweep (`over=`, `from=`, `to=`,
+  `steps=`) with everything placed after the solve placed again at each step. A failing check is
+  `E6403`, reported with the whole check table while the assembly still builds. `check` is in
+  `spec/grammar.ebnf` and the argument order; `spec/kernel.md` gains `distance`. ADR 0033 (accepted).
+  Sixteen conformance cases `asm_clash` and `asm_err_check_*`, from `tools/gen_checks.py`.
 - Welds are normative (#50): `spec/assembly.md` § Welds defines `weld` with `between=`, `type=`,
   `size=` or `throat=`, `length=` (all, or per common edge with `pitch=`), `side=`, `density=` and the
   flags `all_around`, `field` and `bead`; the common edges of two instances (the edges of their union

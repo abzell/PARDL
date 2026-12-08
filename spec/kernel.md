@@ -32,6 +32,7 @@ format never encodes behaviour specific to one.
 | `shell` | shape, faces to open, thickness, outward flag | The solid hollowed with constant walls, inward unless `outward`. | thickness too large |
 | `draft` | shape, faces, pull direction, angle, neutral plane | The faces tilted about their intersection with the neutral plane; a positive angle narrows the body along the pull direction. | a face cannot be drafted |
 | `transform` | shape, translate / rotate / mirror | A copy moved or reflected. | |
+| `distance` | two shapes | The smallest distance between a point of one and a point of the other (zero where they touch or overlap), and a pair of points at that distance. | |
 
 Every operation must also report, for naming (spec/naming.md), which faces of its result came from
 which faces of its inputs and which faces it created, with their role (cap, side of a profile segment,
