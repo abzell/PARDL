@@ -234,7 +234,7 @@ never edited by hand, and use the keys of the sub-assembly and configuration cas
 
 | Key | Meaning |
 | --- | --- |
-| `bom` | `{ config: { "indented": bom, "flat": bom } }`: the BOM of the assembly in each of its configurations, in both structures (whatever `structure=` the file asks for), each a document in the canonical JSON form of § BOM. Compare as JSON values, `mass_kg` within a relative 1e-9. |
+| `bom` | `{ config: { "indented": bom, "flat": bom } }`: the BOM of the assembly in each of its configurations (`default` for an assembly that declares none), in both structures (whatever `structure=` the file asks for), each a document in the canonical JSON form of § BOM. Compare as JSON values, `mass_kg` within a relative 1e-9. |
 
 The generator computes the BOMs from a description of the files, not from their text, and checks
 that each flat quantity equals the number of placed part instances of that file (excluded ones and
