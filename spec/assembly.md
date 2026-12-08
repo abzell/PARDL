@@ -9,7 +9,8 @@ the row `mate` with § Classic mates and § Solving (#33), § Joints (#34, #35),
 § Surface mates (#37), § Sub-assemblies (#38), § Configurations and suppression (#39), the rows
 `pattern` and `mirror_instance` with § Repetition and variation (#40), § Skeleton (#41), the row `bom`
 with § BOM (#42), § Mass properties (#43), the row `explode` with § Exploded views (#45), the row
-`fastener` with § Fastener stacks (#47), and the part side (§ `meta`, § `connector`, § `publish`, normative in spec/features.md). Every other section is a draft. The roadmap is in [`../docs/roadmap.md`](../docs/roadmap.md).
+`fastener` with § Fastener stacks (#47), § Assembly-level features (#48), the row `route` with
+§ Routed parts (#49), the row `weld` with § Welds (#50), and the part side (§ `meta`, § `connector`, § `publish`, normative in spec/features.md). Every other section is a draft. The roadmap is in [`../docs/roadmap.md`](../docs/roadmap.md).
 
 An assembly places instances of parts and other assemblies relative to each other and records the design
 intent behind the placement: which frames meet, what may still move, which values drive the pose. Like
@@ -239,10 +240,10 @@ assembly boom_cylinder "Boom cylinder, 110 bore, 900 stroke" {
 | `bom` | BOM options (§ BOM) |
 | `check` | interference and clearance checks (below) |
 | `fastener` | fastener stacks (below) |
-| `route` | routed tubes, hoses and cables (§ Routed parts, draft) |
-| `weld` | welds between components, and `weldment=` on instances (§ Welds, draft) |
+| `route` | routed tubes, hoses and cables (§ Routed parts) |
+| `weld` | welds between components, and `weldment=` on instances (§ Welds) |
 | `explode` | `explode <name> { step move=[<ref>, ...] along=<direction> \| radial=<line> distance=<length> ... }`: an exploded view (§ Exploded views) |
-| assembly features | `sketch`, `hole`, `extrude ... op=subtract` with `affects=[...]`, and patterns of them (§ Assembly-level features, draft) |
+| assembly features | `sketch`, `hole`, `extrude ... op=subtract` with `affects=[...]`, and patterns of them (§ Assembly-level features) |
 | `tag` | `tag <name> = <reference>`: a local name for an instance path |
 
 ### Instances
@@ -935,7 +936,7 @@ under the alias:
 
 ## Assembly-level features
 
-Status: **draft** (format 0.2, #48). Decisions: ADR 0030.
+Status: **normative** (format 0.2, #48). Decisions: ADR 0030.
 
 ```
 sketch relief_s on frame.mid.xy {
@@ -1112,7 +1113,7 @@ the protrusion or engagement (and the usable depth, when limited).
 
 ## Routed parts
 
-Status: **draft** (format 0.2, #49). Decisions: ADR 0031.
+Status: **normative** (format 0.2, #49). Decisions: ADR 0031.
 
 ```
 route p_hose from=pump.port_a to=cyl.port_b via=[frame.clip1, (150 mm, 30 mm, 110 mm)] d=12 mm
@@ -1177,7 +1178,7 @@ not more than `d / 2`.
 
 ## Welds
 
-Status: **draft** (#50, ADR 0032).
+Status: **normative** (format 0.2, #50). Decisions: ADR 0032.
 
 ```
 weld w1 between=[gusset, base] type=fillet size=6 mm side=both bead
@@ -1217,7 +1218,7 @@ and pointing into the face, `n_A ≠ n_B` (the faces are not tangent: two coplan
 joint have no corner) and `(d_A + d_B) · (n_A + n_B) > 0` (the corner is concave, an empty wedge of
 angle `φ = angle(d_A, d_B)` below 180° that a fillet can fill). Where two solids touch on a face, these
 are the edges of the contact area at which both solids continue; where a solid ends flush with the
-other, that edge is not common. A weld whose instances have no common edge is `E6403`.
+other, that edge is not common. A weld whose instances have no common edge is `E6406`.
 
 The **path length** `P` is the sum of the lengths of the common edges. The **welded length** is:
 
@@ -1322,7 +1323,7 @@ A BOM is made for an assembly file in one of its configurations. Each assembly i
 
 A member whose kind is `phantom` is replaced, where it stands, by the members of its own file's level
 (none for a part), recursively: a phantom sub-assembly is dissolved into its parent. Members with
-the same `weldment=` are replaced by their weldment (§ Welds, draft).
+the same `weldment=` are replaced by their weldment (§ Welds).
 
 Members with the same **key** form one **line**, ordered by their first member; the line's
 **quantity** is the number of its members. The key is:
@@ -1333,7 +1334,7 @@ Members with the same **key** form one **line**, ordered by their first member; 
 - the values of the instance's override block, as evaluated (none without one);
 - whether the member is **mirrored**: whether an odd number of mirror copies (not opposite-hand parts)
   lie on its path from the level, counting the dissolved phantoms between;
-- for a **machined** member (one cut by assembly features, § Assembly-level features, draft), or a
+- for a **machined** member (one cut by assembly features, § Assembly-level features), or a
   sub-assembly with a machined member anywhere below it: the member itself. A cut depends on where
   the instance stands, so each machined instance, and each sub-assembly holding one, is a line of
   its own;
@@ -1379,20 +1380,20 @@ Each line has these fields, from its file under the line's configuration and ove
 | --- | --- |
 | `item` | the item number |
 | `quantity` | the quantity |
-| `kind` | `made` or `purchased` (a weldment's line: `made`, § Welds, draft) |
+| `kind` | `made` or `purchased` (a weldment's line: `made`, § Welds) |
 | `file` | the file's path relative to the bundle root |
 | `config` | the configuration's name, or `null` |
 | `overrides` | the override block's values, by parameter name in code point order: numbers in base units (mm, rad, kg) or strings; `{}` without one |
 | `mirrored` | `true` for a mirrored line |
-| `machined` | the assembly features that cut its member, in the order they apply, each named from the top assembly (`dowel`, or `frame.dowel` for the feature `dowel` of the sub-assembly `frame`); a pattern's name after the feature it repeats; for a sub-assembly line, those of its machined members in order of first appearance (draft); `[]` for none |
+| `machined` | the assembly features that cut its member, in the order they apply, each named from the top assembly (`dowel`, or `frame.dowel` for the feature `dowel` of the sub-assembly `frame`); a pattern's name after the feature it repeats; for a sub-assembly line, those of its machined members in order of first appearance; `[]` for none |
 | `number` | `meta number`; for a mirrored line `meta mirrored_number`, else `meta number` with `W6503`; `null` if unset |
 | `revision` | `meta revision`, or `null` |
 | `description` | the string after the part's or assembly's name, or `null` |
 | `material` | a part's material name, or `null` (and for assemblies) |
 | `mass_kg` | the mass of one: `meta mass` if set; for a part, its density times its volume (as cut, for a machined line), `null` without a material; for an assembly, the sum of the masses of its part instances that are not suppressed and not skeletons (excluded and phantom ones included, a part without a mass counting zero), each sub-assembly's `meta mass` taking the place of its contents |
-| `length_mm` | for a route (§ Routed parts, draft), the centreline length in mm; `null` on every other line |
+| `length_mm` | for a route (§ Routed parts), the centreline length in mm; `null` on every other line |
 | `vendor`, `vendor_number` | `meta vendor` and `meta vendor_number`, or `null` |
-| `lines` | the children, in an indented BOM, for a `made` assembly and a weldment (§ Welds, draft) only |
+| `lines` | the children, in an indented BOM, for a `made` assembly and a weldment (§ Welds) only |
 
 `W6503` is reported once per mirrored line without a mirrored number (spec/features.md § Part
 metadata), when the BOM is made.
@@ -1582,30 +1583,28 @@ reserved for drawings in Phase 4.)
 | I6203 | joint coordinates at a limit (normative) |
 | E6302 | a driving value is outside the joint's limits (normative) |
 | E6401 | no standard fastener length fits the grip (the message gives the grip, the required range and the nearest lengths) (normative) |
-| E6402 | a route cannot keep its bend radius (draft) |
-| E6403 | the instances of a weld have no common edge (draft) |
+| E6402 | a route cannot keep its bend radius (normative) |
 | E6403 | an interference or clearance check fails |
 | E6404 | a fastener part lacks a required parameter or has no configuration of the size (one for a washer or nut), or a fixed `length=` is not a standard length (normative) |
 | E6405 | a `through=` instance of a fastener stack is not met by its probe lines (normative) |
+| E6406 | the instances of a weld have no common edge (normative) |
 | E6501 | a BOM item number pinned twice in one list of lines, or one line pinned to two numbers |
 | W6503 | a mirrored BOM line whose file has no `meta mirrored_number` |
 | W6601 | a part instance without a mass (no `meta mass`, no material density): counted as zero |
-| W6017 | an assembly feature's tool does not meet an instance it affects (draft) |
+| W6017 | an assembly feature's tool does not meet an instance it affects (normative) |
 | E6701 | an exploded view's `radial=` step moves an instance whose origin lies on the line (normative) |
 
 ## Grammar (draft, to be merged into grammar.ebnf when implemented)
 
 `meta`, `connector` and `publish` are already in [grammar.ebnf](grammar.ebnf), and so are `assembly_decl`
 with `instance`, `ground`, `mate`, `param`, `tag`, `config`, `meta`, `pattern` and `mirror_instance`,
-`skeleton(...)`, `bom`, `explode`, `fastener` and the part statement `uses` (normative). The rules below add the
+`skeleton(...)`, `bom`, `explode`, `fastener`, `route`, `weld`, the assembly features and the part
+statement `uses` (normative). The rules below add the
 draft statements.
 
 ```
-asm_item        = (* the normative ones, plus *) check_decl | route_decl | weld_decl
-                | sketch_decl | feature_stmt ;
+asm_item        = (* the normative ones, plus *) check_decl ;
 check_decl      = "check" , IDENT , IDENT , [ "(" , reference , { "," , reference } , ")" ] , { arg } ;
-route_decl      = "route" , IDENT , { arg } , [ suppress_clause ] ;
-weld_decl       = "weld" , IDENT , { arg } , [ suppress_clause ] ;
 ```
 
 `assembly`, `instance`, `mate`, `skeleton` and `bom` leave the reserved list (spec/reserved.md) in format

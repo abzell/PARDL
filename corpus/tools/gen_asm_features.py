@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Assembly-level feature cases (spec/assembly.md § Assembly-level features, draft; issue #48).
+"""Assembly-level feature cases (spec/assembly.md § Assembly-level features; issue #48).
 Writes `asm_match_drill`, `asm_cut_relief`, `asm_warn_feature_miss` and `asm_err_feature_*`.
 
 The cut volumes are closed forms (boxes minus cylinders and slots that do not overlap), checked

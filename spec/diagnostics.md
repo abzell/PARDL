@@ -114,15 +114,15 @@ Every diagnostic has:
 | I6014 | a connector or published entity is suppressed with the feature it refers to (information) |
 | W6015 | a connector of an opposite-hand part does not land on the seed's reflected connector of that name (the message names the worst one and its distance) |
 | E6401 | no standard length of a fastener stack's bolt fits its grip; the message gives the grip, the required range and the nearest standard lengths (spec/assembly.md § Fastener stacks) |
-| E6402 | a route cannot keep its bend radius: two consecutive points coincide, a corner turns back, the arcs at the ends of a leg need more than its length, or the radius is not more than half the diameter; the message names the corner or leg (spec/assembly.md § Routed parts, draft) |
-| E6403 | the instances of a weld have no common edge: no edge of their union where a face of one meets a face of the other at a concave corner (spec/assembly.md § Welds, draft) |
+| E6402 | a route cannot keep its bend radius: two consecutive points coincide, a corner turns back, the arcs at the ends of a leg need more than its length, or the radius is not more than half the diameter; the message names the corner or leg (spec/assembly.md § Routed parts) |
 | E6404 | a fastener stack's part lacks a parameter spec/library.md § Standard parts requires, has no configuration of the size (or several, for a washer or nut), or a fixed `length=` is not one of its lengths |
 | E6405 | a `through=` instance of a fastener stack is not met by any of its probe lines |
+| E6406 | the instances of a weld have no common edge: no edge of their union where a face of one meets a face of the other at a concave corner (spec/assembly.md § Welds) |
 | E6501 | a BOM item number is pinned (`item=`) twice in one list of lines, or one line's instances pin two numbers |
 | W6503 | a mirrored BOM line whose file has no `meta mirrored_number`; the line uses `meta number` |
 | W6601 | a part instance has no mass (no `meta mass` and no material density); it counts as zero in the mass properties |
 | E6701 | an exploded view's `radial=` step moves an instance whose origin lies on the line (spec/assembly.md § Exploded views) |
-| W6017 | an assembly feature's tool does not meet an instance in its `affects=`; the instance is left uncut (spec/assembly.md § Assembly-level features, draft) |
+| W6017 | an assembly feature's tool does not meet an instance in its `affects=`; the instance is left uncut (spec/assembly.md § Assembly-level features) |
 | W6016 | a part instance reads a skeleton through `uses` in another configuration than the one the same assembly places the skeleton in (the message names the part instance, the skeleton and both configurations) |
 | E6101 | mate arguments are primitives the kind does not take (the message names each argument's primitive and what a frame offers) |
 | E6102 | mates that cannot all hold: a minimal set, the last in source order the primary location, the others related |

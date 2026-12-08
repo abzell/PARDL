@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Routed part cases (spec/assembly.md § Routed parts, draft; issue #49).
+"""Routed part cases (spec/assembly.md § Routed parts; issue #49).
 Writes `asm_hose_route` and `asm_err_route_*`.
 
 The centreline is computed in closed form: legs between the points, every corner rounded by an arc of

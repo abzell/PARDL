@@ -1,6 +1,6 @@
 # 0030. Assembly-level features
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-08
 
 ## Context

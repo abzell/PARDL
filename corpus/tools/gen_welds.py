@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Weld cases (spec/assembly.md § Welds, draft; issue #50).
+"""Weld cases (spec/assembly.md § Welds; issue #50).
 Writes `asm_welded_bracket`, `asm_weld_tube` and `asm_err_weld_*`.
 
 The common edges, path lengths, welded lengths and bead volumes are computed in closed form from the
@@ -280,9 +280,9 @@ def err(case, b_at, stmt, code, note, a_args=""):
 def diagnostics():
     on_top = "(0 mm, 0 mm, 10 mm)"
     err("asm_err_weld_apart", "(100 mm, 0 mm, 0 mm)",
-        "weld w between=[a, b] type=fillet size=4 mm", "E6403",
+        "weld w between=[a, b] type=fillet size=4 mm", "E6406",
         "The plates are 60 mm apart: they have no common edge.")
-    err("asm_err_weld_flush", on_top, "weld w between=[a, b] type=fillet size=4 mm", "E6403",
+    err("asm_err_weld_flush", on_top, "weld w between=[a, b] type=fillet size=4 mm", "E6406",
         "The plates are stacked flush: every side of the contact area is a flat face, no corner.")
     err("asm_err_weld_type", on_top, "weld w between=[a, b] type=braze size=4 mm", "E5001",
         "`braze` is not a weld type.")
