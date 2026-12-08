@@ -2,14 +2,14 @@
 
 Status: **draft** (Phase 2 of the format). Source requirements: 13 (Phase 2). Decisions: ADR 0015.
 Sections become *normative* one by one as they are reviewed and covered by conformance cases; changes
-to this text are recorded in ADRs. **Normative so far:** § Files and bundles (except `[libraries]`) with
-§ Version lock (#30), § Assembly file with § Statements (the rows `meta`, `param`, `instance`, `ground`,
+to this text are recorded in ADRs. **Normative so far:** § Files and bundles with § Version lock (#30) and
+`[libraries]` (#46, spec/library.md), § Assembly file with § Statements (the rows `meta`, `param`, `instance`, `ground`,
 `config` and `tag`), § Instances, § References and § Placement before solving (format 0.2, #29),
 the row `mate` with § Classic mates and § Solving (#33), § Joints (#34, #35), § Couplings (#36),
 § Surface mates (#37), § Sub-assemblies (#38), § Configurations and suppression (#39), the rows
 `pattern` and `mirror_instance` with § Repetition and variation (#40), § Skeleton (#41), the row `bom`
-with § BOM (#42), § Mass properties (#43), the row `explode` with § Exploded views (#45), and the
-part side (§ `meta`, § `connector`, § `publish`, normative in spec/features.md). Every other section is a draft. The roadmap is in [`../docs/roadmap.md`](../docs/roadmap.md).
+with § BOM (#42), § Mass properties (#43), the row `explode` with § Exploded views (#45), the row
+`fastener` with § Fastener stacks (#47), and the part side (§ `meta`, § `connector`, § `publish`, normative in spec/features.md). Every other section is a draft. The roadmap is in [`../docs/roadmap.md`](../docs/roadmap.md).
 
 An assembly places instances of parts and other assemblies relative to each other and records the design
 intent behind the placement: which frames meet, what may still move, which values drive the pose. Like
@@ -39,9 +39,8 @@ a part, it is a recipe: the resolved transforms are derived from it and are not 
 
 ## Files and bundles
 
-Status: **normative** (format 0.2), including § Version lock, except the `[libraries]` table and `lib:`
-paths, which are a draft (#46, spec/library.md): until they are normative a tool may reject `lib:` paths
-with `E6002`.
+Status: **normative** (format 0.2), including § Version lock and the `[libraries]` table with `lib:`
+paths (#46, spec/library.md).
 
 ```
 excavator_boom/
@@ -194,7 +193,8 @@ Status: **normative** (format 0.2) for the statements `meta`, `param`, `instance
 (parameter overrides, `suppress` and `<instance>.config`, § Configurations and suppression), `tag` and
 `mate` (every kind in the table, § Classic mates to § Surface mates), `pattern` and `mirror_instance`
 (§ Repetition and variation), `bom` with the `instance` arguments `bom=` and `item=` (§ BOM),
-`explode` (§ Exploded views) and `skeleton(...)` as an instance source (§ Skeleton). The other
+`explode` (§ Exploded views), `fastener` (§ Fastener stacks) and `skeleton(...)` as an instance
+source (§ Skeleton). The other
 statements are drafts; a tool that does not support one yet reports `E0001`.
 
 ```
@@ -950,8 +950,9 @@ extrude relief from=asm_sketch.r op=subtract through_all affects=[weldment]
 
 ## Fastener stacks
 
-Status: **draft** (format 0.2, #47). Decisions: ADR 0029. The library parts a stack uses follow
-spec/library.md § Standard parts.
+Status: **normative** (format 0.2, #47). This section makes the row `fastener` of § Statements
+normative. Decisions: ADR 0029. The library parts a stack uses follow spec/library.md § Standard
+parts.
 
 ```
 fastener cover_bolts at=cover.bolt_seat through=[cover, frame] bolt="lib:std/iso4762.pdlprt"
@@ -1396,11 +1397,11 @@ reserved for drawings in Phase 4.)
 | E6301 | the solver found no solution near the start (normative) |
 | I6203 | joint coordinates at a limit (normative) |
 | E6302 | a driving value is outside the joint's limits (normative) |
-| E6401 | no standard fastener length fits the grip (the message gives the grip, the required range and the nearest lengths) |
+| E6401 | no standard fastener length fits the grip (the message gives the grip, the required range and the nearest lengths) (normative) |
 | E6402 | a route cannot keep its minimum bend radius |
 | E6403 | an interference or clearance check fails |
-| E6404 | a fastener part lacks a required parameter or has no configuration of the size (one for a washer or nut), or a fixed `length=` is not a standard length |
-| E6405 | a `through=` instance of a fastener stack is not met by its probe lines |
+| E6404 | a fastener part lacks a required parameter or has no configuration of the size (one for a washer or nut), or a fixed `length=` is not a standard length (normative) |
+| E6405 | a `through=` instance of a fastener stack is not met by its probe lines (normative) |
 | E6501 | a BOM item number pinned twice in one list of lines, or one line pinned to two numbers |
 | W6503 | a mirrored BOM line whose file has no `meta mirrored_number` |
 | W6601 | a part instance without a mass (no `meta mass`, no material density): counted as zero |
@@ -1410,14 +1411,13 @@ reserved for drawings in Phase 4.)
 
 `meta`, `connector` and `publish` are already in [grammar.ebnf](grammar.ebnf), and so are `assembly_decl`
 with `instance`, `ground`, `mate`, `param`, `tag`, `config`, `meta`, `pattern` and `mirror_instance`,
-`skeleton(...)`, `bom`, `explode` and the part statement `uses` (normative). The rules below add the
+`skeleton(...)`, `bom`, `explode`, `fastener` and the part statement `uses` (normative). The rules below add the
 draft statements.
 
 ```
-asm_item        = (* the normative ones, plus *) check_decl | fastener_decl | route_decl | weld_decl
+asm_item        = (* the normative ones, plus *) check_decl | route_decl | weld_decl
                 | sketch_decl | feature_stmt ;
 check_decl      = "check" , IDENT , IDENT , [ "(" , reference , { "," , reference } , ")" ] , { arg } ;
-fastener_decl   = "fastener" , IDENT , { arg } , [ suppress_clause ] ;
 route_decl      = "route" , IDENT , { arg } , [ suppress_clause ] ;
 weld_decl       = "weld" , IDENT , { arg } , [ suppress_clause ] ;
 ```

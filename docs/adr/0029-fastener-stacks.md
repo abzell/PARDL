@@ -1,6 +1,6 @@
 # 0029. Fastener stacks
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-08
 
 ## Context

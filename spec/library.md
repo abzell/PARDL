@@ -1,6 +1,6 @@
 # Libraries and the standard library
 
-Status: **draft** (format 0.2, #46). Decisions: ADR 0028.
+Status: **normative** (format 0.2, #46), except a `.pdlz` archive as a library. Decisions: ADR 0028.
 
 A **library** is a directory of PARDL files that bundles share: standard purchased parts, a company's
 catalogue of brackets. A bundle names the libraries it uses in `bundle.toml`; its files reach them

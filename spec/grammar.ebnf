@@ -70,6 +70,7 @@ config_item     = IDENT , "=" , ( expr | STRING )               (* parameter ove
 assembly_decl   = "assembly" , IDENT , [ STRING ] , "{" , { asm_item } , "}" ;
 asm_item        = meta_decl | param_decl | instance_decl | ground_decl | mate_decl | tag_decl
                 | config_decl | pattern_decl | mirror_inst_decl | bom_decl | explode_decl
+                | fastener_decl
                 | reserved_stmt ;                                             (* other statements: draft *)
 instance_decl   = "instance" , IDENT , "=" , source_call , { arg } , [ suppress_clause ] ,
                   [ override_block ] , [ hint ] ;
@@ -89,6 +90,8 @@ opposite_hand   = "part" , "=" , "part" , "(" , STRING , ")" ;
    distance) are checked there *)
 explode_decl    = "explode" , IDENT , "{" , { explode_step } , "}" ;
 explode_step    = "step" , { arg } , [ ";" ] ;
+(* fastener stacks of spec/assembly.md § Fastener stacks; the arguments are checked there *)
+fastener_decl   = "fastener" , IDENT , { arg } , [ suppress_clause ] ;
 
 
 (* ---------- reference geometry and features ---------- *)
