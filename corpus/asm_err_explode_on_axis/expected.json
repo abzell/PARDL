@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E6701"
+  ],
+  "fails": true,
+  "note": "The rod's origin lies on the bore's axis, so a radial step has no direction."
+}

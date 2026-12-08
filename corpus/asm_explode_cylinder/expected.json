@@ -1,0 +1,238 @@
+{
+  "note": "The cylinder of asm_cylinder_basic with three exploded views. `service` moves the eye along its own x axis, then the rod and the eye (named twice, moved once) along the barrel's bore by a distance that depends on `extension`, then the eye along (1, 1, 0); `lift` moves two instances along -Z; `none` has no steps. Directions are taken in the solved pose of each configuration, so `side` (eye_turn = 0) moves the eye along another direction than the default `retracted`.",
+  "codes": [],
+  "info": [
+    "I6203"
+  ],
+  "fails": false,
+  "explode": {
+    "service": {
+      "steps": [
+        {
+          "eye": [
+            0.0,
+            50.0,
+            0.0
+          ]
+        },
+        {
+          "rod": [
+            0.0,
+            0.0,
+            100.0
+          ],
+          "eye": [
+            0.0,
+            0.0,
+            100.0
+          ]
+        },
+        {
+          "eye": [
+            14.14213562373095,
+            14.14213562373095,
+            0.0
+          ]
+        }
+      ],
+      "total": {
+        "eye": [
+          14.142135623730955,
+          64.14213562373095,
+          100.0
+        ],
+        "rod": [
+          0.0,
+          0.0,
+          100.0
+        ]
+      }
+    },
+    "lift": {
+      "steps": [
+        {
+          "eye": [
+            0.0,
+            0.0,
+            -10.0
+          ],
+          "rod": [
+            0.0,
+            0.0,
+            -10.0
+          ]
+        }
+      ],
+      "total": {
+        "eye": [
+          0.0,
+          0.0,
+          -10.0
+        ],
+        "rod": [
+          0.0,
+          0.0,
+          -10.0
+        ]
+      }
+    },
+    "none": {
+      "steps": [],
+      "total": {}
+    }
+  },
+  "explode_configs": {
+    "extended": {
+      "service": {
+        "steps": [
+          {
+            "eye": [
+              0.0,
+              50.0,
+              0.0
+            ]
+          },
+          {
+            "rod": [
+              0.0,
+              0.0,
+              700.0
+            ],
+            "eye": [
+              0.0,
+              0.0,
+              700.0
+            ]
+          },
+          {
+            "eye": [
+              14.14213562373095,
+              14.14213562373095,
+              0.0
+            ]
+          }
+        ],
+        "total": {
+          "eye": [
+            14.142135623730955,
+            64.14213562373095,
+            700.0
+          ],
+          "rod": [
+            0.0,
+            0.0,
+            700.0
+          ]
+        }
+      },
+      "lift": {
+        "steps": [
+          {
+            "eye": [
+              0.0,
+              0.0,
+              -10.0
+            ],
+            "rod": [
+              0.0,
+              0.0,
+              -10.0
+            ]
+          }
+        ],
+        "total": {
+          "eye": [
+            0.0,
+            0.0,
+            -10.0
+          ],
+          "rod": [
+            0.0,
+            0.0,
+            -10.0
+          ]
+        }
+      },
+      "none": {
+        "steps": [],
+        "total": {}
+      }
+    },
+    "side": {
+      "service": {
+        "steps": [
+          {
+            "eye": [
+              50.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "rod": [
+              0.0,
+              0.0,
+              340.0
+            ],
+            "eye": [
+              0.0,
+              0.0,
+              340.0
+            ]
+          },
+          {
+            "eye": [
+              14.14213562373095,
+              14.14213562373095,
+              0.0
+            ]
+          }
+        ],
+        "total": {
+          "eye": [
+            64.14213562373095,
+            14.14213562373095,
+            340.0
+          ],
+          "rod": [
+            0.0,
+            0.0,
+            340.0
+          ]
+        }
+      },
+      "lift": {
+        "steps": [
+          {
+            "eye": [
+              0.0,
+              0.0,
+              -10.0
+            ],
+            "rod": [
+              0.0,
+              0.0,
+              -10.0
+            ]
+          }
+        ],
+        "total": {
+          "eye": [
+            0.0,
+            0.0,
+            -10.0
+          ],
+          "rod": [
+            0.0,
+            0.0,
+            -10.0
+          ]
+        }
+      },
+      "none": {
+        "steps": [],
+        "total": {}
+      }
+    }
+  }
+}

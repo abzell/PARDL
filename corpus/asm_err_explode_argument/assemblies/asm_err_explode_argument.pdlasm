@@ -1,0 +1,14 @@
+pardl 0.2
+
+assembly asm_err_explode_argument "Invalid" {
+  instance barrel = part("../parts/barrel.pdlprt")
+  instance rod = part("../parts/rod.pdlprt") at=(0 mm, 0 mm, 20 mm)
+
+  ground barrel
+
+  mate rod_in fastened(rod.foot, barrel.bore) offset=(0 mm, 0 mm, 20 mm)
+
+  explode service {
+    step move=[rod] along=+Z distance=10 mm speed=2 mm
+  }
+}

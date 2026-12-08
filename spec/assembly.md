@@ -241,7 +241,7 @@ assembly boom_cylinder "Boom cylinder, 110 bore, 900 stroke" {
 | `fastener` | fastener stacks (below) |
 | `route` | routed tubes, hoses and cables (below) |
 | `weld` | welds between components (below) |
-| `explode` | exploded views (below) |
+| `explode` | `explode <name> { step move=[<ref>, ...] along=<direction> \| radial=<line> distance=<length> ... }`: an exploded view (§ Exploded views, draft) |
 | assembly features | `hole`, `extrude ... op=subtract` with `affects=[...]` (below) |
 | `tag` | `tag <name> = <reference>`: a local name for an instance path |
 
@@ -1227,16 +1227,52 @@ check eye_clear  clearance(eye, barrel) min=10 mm over=extension from=0 mm to=st
 
 ## Exploded views
 
+Status: **draft** (format 0.2, #45).
+
 ```
 explode service {
   step move=[cover, cover_bolts] along=+Z distance=120 mm
   step move=[rod, piston, eye] along=barrel.bore_axis.z distance=600 mm
+  step move=[bolts] radial=hub.bore distance=40 mm
 }
 ```
 
-Exploded views are named, ordered lists of displacements applied after solving. They do not change the
-solved transforms, the BOM or the checks; tools use them to show the assembly.
-(`view` is reserved for drawings in Phase 4.)
+An **exploded view** is a named, ordered list of steps, each of which moves some instances by a
+translation. Views are applied after solving and only to show the assembly: they never change the
+solved transforms, the joint coordinates, the BOM, the mass properties or the checks. (`view` is
+reserved for drawings in Phase 4.)
+
+- `explode <name> { step ...; ... }` declares a view. Its name is unique among the assembly's
+  exploded views (`E2101`) and is in a namespace of its own. A view may have no steps (it shows the
+  assembly unmoved).
+- A step has the arguments `move=`, then `along=` or `radial=` (exactly one of them), then
+  `distance=`, in that canonical order. A missing, unknown, repeated or conflicting argument is
+  `E5001`.
+- `move=[<ref>, ...]` names what the step moves: an instance (a sub-assembly instance moves with
+  everything in it), a pattern or mirror copy by its path (`bolts.i3`, `bolts.i3.bolt`), a pattern by
+  its name (all its members: the seeds and every copy), or an instance inside a sub-assembly by its
+  path (`left_cyl.rod`). The **moved instances** of a step are the part instances and the skeleton
+  instances these name, each once however often it is named; an unknown name is `E6001`. Suppressed
+  instances are not moved.
+- `along=<direction>` moves every moved instance by `distance` along a direction: `+X`, `-Y`, ...,
+  `(x, y, z)` (as in `rotate=`; a zero vector is `E6011`) in the assembly frame, or a line: a frame
+  (its `.z`) or a frame's `.x`, `.y` or `.z` (§ References). A point or a plane is `E5002`.
+- `radial=<line>` moves each moved instance away from a line (a frame, its `.z`, or a frame's
+  `.x`, `.y` or `.z`) by `distance`, along the perpendicular from the line to the instance's
+  **origin** (the origin of its file's frame, placed). An instance whose origin is within 1e-9 mm of
+  the line is `E6701`.
+- `distance=` is a length expression; it must be positive (`E5001` otherwise).
+- Directions and lines are evaluated in the **solved** pose of the configuration being shown, and
+  never move with earlier steps: a step that moves along `barrel.bore.z` uses the barrel's solved
+  axis even if an earlier step moved the barrel.
+- Steps accumulate in order. A step's **displacement** of a moved instance is `distance · u`, with `u`
+  the unit direction (for `radial=`, `u = (o − p − ((o − p)·d) d) / |…|`, where `o` is the instance's
+  origin, `p` a point of the line and `d` its unit direction). An instance's **exploded placement** is
+  its solved placement translated by the sum of its displacements over all steps; its rotation is
+  unchanged. Displacements compare within 1e-9 mm.
+- A view is evaluated in every configuration of the assembly (with that configuration's solution).
+  An assembly's views apply only when it is the assembly shown: a sub-assembly's own views are not
+  applied inside its parent.
 
 ## Diagnostics (E6xxx)
 
@@ -1268,6 +1304,7 @@ solved transforms, the BOM or the checks; tools use them to show the assembly.
 | E6501 | a BOM item number pinned twice in one list of lines, or one line pinned to two numbers |
 | W6503 | a mirrored BOM line whose file has no `meta mirrored_number` |
 | W6601 | a part instance without a mass (no `meta mass`, no material density): counted as zero |
+| E6701 | an exploded view's `radial=` step moves an instance whose origin lies on the line |
 
 ## Grammar (draft, to be merged into grammar.ebnf when implemented)
 
@@ -1282,7 +1319,8 @@ check_decl      = "check" , IDENT , IDENT , [ "(" , reference , { "," , referenc
 fastener_decl   = "fastener" , IDENT , { arg } , [ suppress_clause ] ;
 route_decl      = "route" , IDENT , { arg } , [ suppress_clause ] ;
 weld_decl       = "weld" , IDENT , { arg } , [ suppress_clause ] ;
-explode_decl    = "explode" , IDENT , "{" , { "step" , { arg } , [ ";" ] } , "}" ;
+explode_decl    = "explode" , IDENT , "{" , { explode_step } , "}" ;
+explode_step    = "step" , { arg } , [ ";" ] ;  (* arguments: move, along | radial, distance *)
 ```
 
 `assembly`, `instance`, `mate`, `skeleton` and `bom` leave the reserved list (spec/reserved.md) in format
