@@ -186,9 +186,9 @@ def bracket():
                   "parts/clip.pdlprt": CLIP}, asm, expected)
 
 
-# --- 2. a tube welded all around to a flange, outside and inside --------------------------------
+# --- 2. a tube welded all around to a mounting plate, outside and inside --------------------------------
 
-FLANGE = block("flange", "Flange 120 x 120 x 12", 120, 120, 12, "FL-1")
+MOUNT = block("mount", "Mounting plate 120 x 120 x 12", 120, 120, 12, "MP-1")
 TUBE = """pardl 0.2
 
 part tube "Tube 60 x 5" {
@@ -206,14 +206,14 @@ part tube "Tube 60 x 5" {
 
 TUBE_ASM = """pardl 0.2
 
-assembly asm_weld_tube "A tube standing on a flange, welded all around outside and inside" {
-  instance flange = part("../parts/flange.pdlprt")
+assembly asm_weld_tube "A tube standing on a mounting plate, welded all around outside and inside" {
+  instance mount = part("../parts/mount.pdlprt")
   instance tube = part("../parts/tube.pdlprt") at=(0 mm, 0 mm, 12 mm)
 
-  ground flange
+  ground mount
   ground tube
 
-  weld w between=[tube, flange] type=fillet throat=4 mm all_around bead
+  weld w between=[tube, mount] type=fillet throat=4 mm all_around bead
 }
 """
 
@@ -233,33 +233,33 @@ def tube():
     welds = [{"name": "w", "type": "fillet", "size_mm": s, "throat_mm": 4.0, "length_mm": path,
               "path_mm": path, "pitch_mm": None, "side": "arrow", "all_around": True,
               "field": False, "bead": True, "bead_volume_mm3": bead,
-              "between": ["tube", "flange"]}]
-    v_flange = 120 * 120 * 12.0
+              "between": ["tube", "mount"]}]
+    v_mount = 120 * 120 * 12.0
     v_tube = math.pi * (ro * ro - ri * ri) * h
-    lines = [line(1, 1, "made", "parts/flange.pdlprt", "FL-1", "Flange 120 x 120 x 12", "S235",
-                  v_flange * STEEL),
+    lines = [line(1, 1, "made", "parts/mount.pdlprt", "MP-1", "Mounting plate 120 x 120 x 12",
+                  "S235", v_mount * STEEL),
              line(2, 1, "made", "parts/tube.pdlprt", "TU-60", "Tube 60 x 5", "S235",
                   v_tube * STEEL)]
     doc = {"format": "0.2", "assembly": asm, "config": None, "structure": "indented",
            "numbering": "first_appearance", "columns": ["item", "number", "description", "quantity"],
            "lines": lines}
     expected = {
-        "note": "A tube stands on a flange. Its end touches the flange in an annulus whose two "
-                "circles are both common edges, the flange continuing outside and inside the tube; "
+        "note": "A tube stands on a mounting plate. Its end touches the plate in an annulus whose "
+                "two circles are both common edges, the plate continuing outside and inside the tube; "
                 "the weld runs along both, and its bead is two rings (Pappus). The bead is excluded "
                 "from the BOM.",
         "codes": [], "fails": False, "dof": 0,
         "instances": {
-            "flange": {"file": "parts/flange.pdlprt", "config": None, **as_json(placement())},
+            "mount": {"file": "parts/mount.pdlprt", "config": None, **as_json(placement())},
             "tube": {"file": "parts/tube.pdlprt", "config": None,
                      **as_json(placement(at=(0, 0, 12)))},
             "w": {"file": asm, "config": None, **as_json(placement())},
         },
-        "volumes_mm3": {"flange": v_flange, "tube": v_tube, "w": bead},
+        "volumes_mm3": {"mount": v_mount, "tube": v_tube, "w": bead},
         "welds": welds,
         "bom": {"default": {"indented": doc, "flat": dict(doc, structure="flat")}},
     }
-    bundle(case, {asm: TUBE_ASM, "parts/flange.pdlprt": FLANGE, "parts/tube.pdlprt": TUBE}, asm,
+    bundle(case, {asm: TUBE_ASM, "parts/mount.pdlprt": MOUNT, "parts/tube.pdlprt": TUBE}, asm,
            expected)
 
 

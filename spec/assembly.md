@@ -1181,7 +1181,7 @@ Status: **draft** (#50, ADR 0032).
 
 ```
 weld w1 between=[gusset, base] type=fillet size=6 mm side=both bead
-weld w2 between=[tube, flange] type=fillet throat=4 mm all_around bead
+weld w2 between=[tube, plate] type=fillet throat=4 mm all_around bead
 weld w3 between=[lug, top] type=fillet size=8 mm length=60 mm pitch=150 mm field
 ```
 

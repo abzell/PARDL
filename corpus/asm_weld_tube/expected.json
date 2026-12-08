@@ -1,11 +1,11 @@
 {
-  "note": "A tube stands on a flange. Its end touches the flange in an annulus whose two circles are both common edges, the flange continuing outside and inside the tube; the weld runs along both, and its bead is two rings (Pappus). The bead is excluded from the BOM.",
+  "note": "A tube stands on a mounting plate. Its end touches the plate in an annulus whose two circles are both common edges, the plate continuing outside and inside the tube; the weld runs along both, and its bead is two rings (Pappus). The bead is excluded from the BOM.",
   "codes": [],
   "fails": false,
   "dof": 0,
   "instances": {
-    "flange": {
-      "file": "parts/flange.pdlprt",
+    "mount": {
+      "file": "parts/mount.pdlprt",
       "config": null,
       "origin_mm": [
         0.0,
@@ -78,7 +78,7 @@
     }
   },
   "volumes_mm3": {
-    "flange": 172800.0,
+    "mount": 172800.0,
     "tube": 69115.03837897546,
     "w": 5529.203070318037
   },
@@ -98,7 +98,7 @@
       "bead_volume_mm3": 5529.203070318037,
       "between": [
         "tube",
-        "flange"
+        "mount"
       ]
     }
   ],
@@ -121,14 +121,14 @@
             "item": 1,
             "quantity": 1,
             "kind": "made",
-            "file": "parts/flange.pdlprt",
+            "file": "parts/mount.pdlprt",
             "config": null,
             "overrides": {},
             "mirrored": false,
             "machined": [],
-            "number": "FL-1",
+            "number": "MP-1",
             "revision": null,
-            "description": "Flange 120 x 120 x 12",
+            "description": "Mounting plate 120 x 120 x 12",
             "material": "S235",
             "mass_kg": 1.35648,
             "length_mm": null,
@@ -172,14 +172,14 @@
             "item": 1,
             "quantity": 1,
             "kind": "made",
-            "file": "parts/flange.pdlprt",
+            "file": "parts/mount.pdlprt",
             "config": null,
             "overrides": {},
             "mirrored": false,
             "machined": [],
-            "number": "FL-1",
+            "number": "MP-1",
             "revision": null,
-            "description": "Flange 120 x 120 x 12",
+            "description": "Mounting plate 120 x 120 x 12",
             "material": "S235",
             "mass_kg": 1.35648,
             "length_mm": null,
