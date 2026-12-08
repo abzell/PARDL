@@ -1,0 +1,30 @@
+pardl 0.2
+
+assembly cylinder "Hydraulic cylinder 110/70 x 900" {
+  meta number="HC-100"
+  param stroke = 900 mm
+
+  instance barrel = part("../parts/barrel.pdlprt")
+  instance end_cap = part("../parts/end_cap.pdlprt") at=(0 mm, 0 mm, 50 mm)
+  instance gland = part("../parts/gland.pdlprt") at=(0 mm, 0 mm, 1040 mm)
+  instance clevis = part("../parts/clevis.pdlprt")
+  instance clevis_bushing = part("../parts/bushing.pdlprt") rotate=[(+Y, 90 deg)] { len = 80 mm }
+  instance rod = part("../parts/rod.pdlprt") at=(0 mm, 0 mm, 480 mm)
+  instance piston = part("../parts/piston.pdlprt") at=(0 mm, 0 mm, 480 mm)
+  instance rod_eye = part("../parts/rod_eye.pdlprt") at=(0 mm, 0 mm, 1550 mm)
+  instance eye_bushing = part("../parts/bushing.pdlprt") at=(0 mm, 0 mm, 1550 mm) rotate=[(+Y, 90 deg)]
+
+  ground barrel
+
+  mate cap_on fastened(end_cap.inner, barrel.bore)
+  mate gland_on fastened(gland.inner, barrel.head)
+  mate clevis_on fastened(clevis.cap, end_cap.mount)
+  mate clevis_bushing_in fastened(clevis_bushing.center, clevis.pin)
+  mate stroke_j slider(rod.foot, barrel.bore) min=0 mm max=stroke
+  mate piston_on fastened(piston.seat, rod.foot)
+  mate eye_on fastened(rod_eye.rod, rod.tip)
+  mate eye_bushing_in fastened(eye_bushing.center, rod_eye.pin)
+
+  fastener cap_bolts at=end_cap.seat far=barrel.rear_nut bolt="lib:std/iso4017.pdlprt" size="M12" washer="lib:std/iso7089.pdlprt" nut="lib:std/iso4032.pdlprt"
+  fastener gland_bolts at=gland.seat far=barrel.front_nut bolt="lib:std/iso4017.pdlprt" size="M12" washer="lib:std/iso7089.pdlprt" nut="lib:std/iso4032.pdlprt"
+}

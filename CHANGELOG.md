@@ -6,6 +6,14 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
+- The excavator reference model (#55): `asm_excavator`, the large model of spec/assembly.md
+  § Conformance, from `tools/gen_excavator.py`. An original, simplified excavator front laid out by a
+  skeleton: base, boom and stick; two boom cylinders and a stick cylinder as flexible instances of one
+  cylinder sub-assembly, each with library fastener stacks on its end-cap and gland bolt circles;
+  grease pins, lugs, a hose clamp and two hoses; the boom and stick angles as driving parameters.
+  331 leaf instances, three poses with their transforms, joint coordinates, BOM and mass properties,
+  and a clearance sweep of the rod eye against the boom, all computed in closed form and checked
+  against build123d.
 - Checks are normative (#51): `spec/assembly.md` § Checks defines `check <name> interference` with
   `among=`, `ignore=` (instances, copies, patterns, fastener stacks, routes, welds and pairs) and
   `min_volume=` (default `1000 mm² · t`), measured by the volume of each pair's intersection, a weld's

@@ -1,0 +1,27 @@
+pardl 0.2
+
+part excavator_layout "Excavator layout" {
+  param boom_len = 3000 mm
+  param stick_len = 1800 mm
+  param foot_x = 500 mm
+  param foot_y = -900 mm
+  param lift_x = 1300 mm
+  param lift_y = -260 mm
+  param crowd_x = 1700 mm
+  param crowd_y = 300 mm
+  param tail_x = -400 mm
+  param tail_y = 240 mm
+  param cyl_gap = 280 mm
+
+  sketch side on plane.XY {
+    line boom start=(0 mm, 0 mm) end=(boom_len, 0 mm)
+    line stick start=(boom_len, 0 mm) end=(boom_len + stick_len, 0 mm)
+    line lift start=(foot_x, foot_y) end=(lift_x, lift_y)
+    line crowd start=(crowd_x, crowd_y) end=(boom_len + tail_x, tail_y)
+  }
+
+  connector boom_pivot origin=(0 mm, 0 mm, 0 mm) z=+Z
+  connector foot origin=(foot_x, foot_y, 0 mm) z=+Z
+  connector foot_left origin=(foot_x, foot_y, cyl_gap) z=+Z
+  connector foot_right origin=(foot_x, foot_y, -cyl_gap) z=+Z
+}

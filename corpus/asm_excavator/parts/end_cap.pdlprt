@@ -1,0 +1,18 @@
+pardl 0.2
+
+part end_cap "Cylinder end cap 110" {
+  material "S355" density=7.85 g/cm^3
+  meta number="HC-120"
+
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=100 mm
+  }
+  extrude body from s.c distance=30 mm
+  hole bolt on=body.cap_start at=(85 mm, 0 mm) d=13.5 mm
+  circular_pattern bolts of=bolt axis=axis.Z count=12
+
+  connector seat from=bolts
+  connector mount origin=(0 mm, 0 mm, 0 mm) z=+Z
+  connector inner origin=(0 mm, 0 mm, 30 mm) z=+Z
+  connector port origin=(0 mm, -100 mm, 15 mm) z=-Y
+}

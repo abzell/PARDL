@@ -1,0 +1,33 @@
+pardl 0.2
+
+part barrel "Cylinder barrel 110" {
+  material "S355" density=7.85 g/cm^3
+  meta number="HC-110"
+
+  plane rear_p from=plane.XY offset=80 mm
+  plane front_p from=plane.XY offset=1010 mm
+
+  sketch tube_s on rear_p {
+    circle o center=(0 mm, 0 mm) r=70 mm
+    circle i center=(0 mm, 0 mm) r=55 mm
+  }
+  extrude tube from tube_s distance=960 mm
+  sketch rear_s on rear_p {
+    circle o center=(0 mm, 0 mm) r=100 mm
+    circle i center=(0 mm, 0 mm) r=55 mm
+  }
+  extrude rear from rear_s distance=30 mm
+  sketch front_s on front_p {
+    circle o center=(0 mm, 0 mm) r=100 mm
+    circle i center=(0 mm, 0 mm) r=55 mm
+  }
+  extrude front from front_s distance=30 mm
+  hole bolt on=plane.XY at=(85 mm, 0 mm) d=13.5 mm end=through_all flip
+  circular_pattern bolts of=bolt axis=axis.Z count=12
+
+  connector pin origin=(0 mm, 0 mm, 0 mm) z=+X
+  connector bore origin=(0 mm, 0 mm, 80 mm) z=+Z
+  connector head origin=(0 mm, 0 mm, 1040 mm) z=+Z
+  connector rear_nut origin=(0 mm, 0 mm, 110 mm) z=+Z
+  connector front_nut origin=(0 mm, 0 mm, 1010 mm) z=+Z
+}
