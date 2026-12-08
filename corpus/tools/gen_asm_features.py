@@ -129,7 +129,7 @@ def match_drill():
     lines = [line(1, cuts, v_base), line(2, cuts, v_top), line(3, [], PLATE_V)]
     doc = {"format": "0.2", "assembly": "assemblies/asm_match_drill.pdlasm", "config": "standard",
            "structure": "indented", "numbering": "first_appearance",
-           "columns": ["item", "number", "description", "quantity", "mass"], "lines": lines}
+           "columns": ["item", "number", "description", "quantity"], "lines": lines}
     flat = dict(doc, structure="flat")
     expected = {
         "note": "Two plates stacked by a mate, drilled together after the solve: two 8 mm dowel holes "

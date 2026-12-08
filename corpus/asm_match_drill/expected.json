@@ -94,8 +94,7 @@
           "item",
           "number",
           "description",
-          "quantity",
-          "mass"
+          "quantity"
         ],
         "lines": [
           {
@@ -169,8 +168,7 @@
           "item",
           "number",
           "description",
-          "quantity",
-          "mass"
+          "quantity"
         ],
         "lines": [
           {
