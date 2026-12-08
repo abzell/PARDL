@@ -1,0 +1,21 @@
+pardl 0.2
+
+assembly asm_cut_relief "A relief milled across two blocks and vents drilled in one" {
+  param relief_depth = 5 mm
+
+  instance a = part("../parts/block.pdlprt")
+  instance b = part("../parts/block.pdlprt") at=(50 mm, 0 mm, 0 mm)
+
+  ground a
+  ground b
+
+  sketch relief_s on a.top {
+    rect r corner=(-10 mm, -18 mm) w=70 mm h=6 mm
+  }
+  extrude relief from relief_s.r distance=-relief_depth op=subtract affects=[a, b]
+  hole vent on=b.top at=(0 mm, 8 mm) d=4 mm affects=[b]
+  circular_pattern vents of=vent axis=b.top count=4
+
+  config default shallow { }
+  config deep { relief_depth = 8 mm }
+}

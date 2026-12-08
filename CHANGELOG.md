@@ -6,6 +6,14 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
+- Draft rules for assembly-level features (#48): `spec/assembly.md` § Assembly-level features defines
+  `hole`, subtracting `extrude` and linear and circular patterns of them in an assembly, on connector
+  planes, published planar faces and the assembly's planes, cutting the instances in the required
+  `affects=` after the solve. Other features are `E5003`; a listed instance the tool misses is the new
+  `W6017`. A machined instance is a BOM line of its own, with the new field `machined` (`[]` on every
+  other line; the BOM cases are regenerated). `affects` is added to the argument order of `hole` and
+  `extrude`. ADR 0030 (proposed). Seven conformance cases `asm_match_drill`, `asm_cut_relief`,
+  `asm_warn_feature_miss` and `asm_err_feature_*`, from `tools/gen_asm_features.py`.
 - Libraries and the standard library are normative (#46): `spec/library.md` defines `[libraries]`
   in `bundle.toml` (a name to a directory), `lib:<name>/<path>` resolved inside the library's root,
   relative paths inside a library, and `std`, which need not be declared: a tool then uses the

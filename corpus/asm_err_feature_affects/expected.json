@@ -1,0 +1,7 @@
+{
+  "note": "A hole in an assembly needs `affects=`.",
+  "codes": [
+    "E5001"
+  ],
+  "fails": true
+}

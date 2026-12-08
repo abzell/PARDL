@@ -1,0 +1,18 @@
+pardl 0.2
+
+assembly asm_match_drill "Dowel and pin holes drilled through two stacked plates" {
+  instance base = part("../parts/plate.pdlprt")
+  instance top = part("../parts/plate.pdlprt")
+  instance spare = part("../parts/plate.pdlprt") at=(0 mm, 100 mm, 0 mm)
+
+  ground base
+  ground spare
+
+  mate stacked fastened(top.under, base.upper)
+
+  hole dowel on=top.upper at=[(-30 mm, 0 mm), (30 mm, 0 mm)] d=8 mm depth=15 mm affects=[top, base]
+  hole pin on=top.upper_face at=(0 mm, -15 mm) d=6 mm affects=[top, base]
+  linear_pattern pins of=pin dir=+Y count=2 spacing=30 mm
+
+  config default standard { }
+}

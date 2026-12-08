@@ -242,7 +242,7 @@ assembly boom_cylinder "Boom cylinder, 110 bore, 900 stroke" {
 | `route` | routed tubes, hoses and cables (below) |
 | `weld` | welds between components (below) |
 | `explode` | `explode <name> { step move=[<ref>, ...] along=<direction> \| radial=<line> distance=<length> ... }`: an exploded view (§ Exploded views) |
-| assembly features | `hole`, `extrude ... op=subtract` with `affects=[...]` (below) |
+| assembly features | `sketch`, `hole`, `extrude ... op=subtract` with `affects=[...]`, and patterns of them (§ Assembly-level features, draft) |
 | `tag` | `tag <name> = <reference>`: a local name for an instance path |
 
 ### Instances
@@ -933,20 +933,69 @@ under the alias:
   another layout than the one it is mated to: the assembly is still solved and built, and `W6016` names the
   part instance, the skeleton and both configurations.
 
-## Assembly-level features## Assembly-level features
+## Assembly-level features
+
+Status: **draft** (format 0.2, #48). Decisions: ADR 0030.
 
 ```
-hole dowel on=plate.top_face at=[(40 mm, 20 mm), (160 mm, 20 mm)] d=8 mm depth=30 mm affects=[plate, bracket]
-extrude relief from=asm_sketch.r op=subtract through_all affects=[weldment]
+sketch relief_s on frame.mid.xy {
+  rect r corner=(0 mm, -10 mm) w=40 mm h=20 mm
+}
+hole dowel on=top.upper at=[(-30 mm, 0 mm), (30 mm, 0 mm)] d=8 mm depth=15 mm affects=[top, base]
+extrude relief from relief_s.r op=subtract affects=[top, base] through_all
+linear_pattern dowels of=dowel dir=+Y count=2 spacing=20 mm
 ```
 
-- Only `hole` and subtracting `extrude` (and patterns of them) are allowed; `affects=` lists the
-  instances cut. `on=` accepts a frame primitive or a published planar face; sketches in an assembly
-  lie on frame planes (`sketch s on frame.mid.xy { ... }`).
-- The cut applies to those instances **in this assembly only**. Their part files are unchanged; the
-  modified solids exist only in the assembly's regenerated result, and their new faces are named by
-  spec/naming.md with the assembly feature as the creator (`dowel.p1.wall`).
-- The BOM keeps the part number and marks the line "machined in assembly".
+An assembly may machine the instances it places: drill holes or cut pockets through several of them
+at once, where they stand after solving (match drilling). The part files are not changed.
+
+### Statements
+
+| Statement | In an assembly |
+| --- | --- |
+| `sketch s on <plane> { ... }` | as in a part (spec/sketch.md); the plane is an assembly plane (below) |
+| `hole h` | as in a part (spec/features.md § Detail features), with `on=<assembly plane>` (`from=<sketch>` takes the positions from an assembly sketch's points) and the required `affects=` |
+| `extrude e` | as in a part, with `op=subtract` and the required `affects=`; the profile is an assembly sketch (or an inline `rect`/`circle` on an assembly plane); end conditions `distance`, `symmetric`, `distance2`, `through_all` |
+| `linear_pattern p`, `circular_pattern p` | of an assembly `hole`, `extrude` or pattern of them, as in a part; `dir=` and `axis=` take a direction of the assembly's frame (`+Y`, `(1, 1, 0)`) or a connector axis (`frame.mid.x`, a bare connector for its z axis) |
+
+Every other part statement in an assembly (`revolve`, `fillet`, `mirror`, ...), and an `extrude`
+without `op=subtract`, is `E5003`. A pattern takes no `affects=`: its copies cut what the feature it
+repeats cuts.
+
+- **Assembly planes.** A connector plane (spec/assembly.md § References): `frame.mid` or
+  `frame.mid.xy` is the plane with the connector's frame (origin, x, y, normal z); `frame.mid.yz` has
+  the axes (y, z) and normal x; `frame.mid.xz` the axes (z, x) and normal y. Or a published planar
+  face of an instance (`top.upper_face`), whose frame is the hole frame of spec/features.md § Detail
+  features taken in the assembly's frame: origin where the plane is closest to the assembly's origin,
+  z the outward normal, x along `Z cross n` (the assembly's X for a horizontal face), y `n cross x`.
+  Or one of the assembly's own planes `plane.XY`, `plane.YZ`, `plane.XZ`, with the frames they have in
+  a part. Anything else, such as a datum plane inside a part or a cylindrical published face, is
+  `E5002`.
+- **Where the tool is.** Planes, axes and directions are taken in the solved pose of this assembly
+  (in each of its configurations). A hole drills along `-z` of its plane (`flip` reverses it); on a
+  connector plane it starts exactly at the plane, on a published face 0.5 mm above it, as in a part.
+  A hole without `depth=` and `through_all` reach past every instance in `affects=` (twice the
+  diagonal of their common bounding box); `depth` is measured from the plane.
+- **`affects=[...]`** lists what is cut: instances of this assembly, by name or path (`frame.plate`
+  into a sub-assembly), pattern and mirror copies, or a sub-assembly or pattern as a whole (all their
+  part instances). It is required, and every entry must exist (`E6001`; a suppressed one is skipped).
+  Instances added by fastener stacks are not cut.
+- **The cut.** Each affected part instance is regenerated as its own solid minus the tool (every
+  `hole` position and every pattern copy), with the tool taken into the part's frame by the inverse of
+  the instance's placement. Features apply in source order, after the level is solved and its patterns,
+  mirrors and fastener stacks are placed. A feature whose tool does not meet an instance it affects
+  reports `W6017` and leaves it unchanged. New faces are named by spec/naming.md with the assembly
+  feature as the creator (`dowel.p1.wall`).
+- **What does not change.** Placements, mates and connectors are those of the uncut parts: the solve
+  comes first, and a connector of a cut instance (also one made `from=` a hole the cut removed)
+  keeps its frame. A sub-assembly's features cut its own instances; the file that uses it sees the
+  cut solids and may cut them further.
+- **Configurations.** `suppress if` and a configuration's `suppress` remove a feature or a pattern;
+  values are evaluated in the assembly's parameters.
+- **Results.** The assembly's shape, mass properties, exports and interference checks use the cut
+  solids. In the BOM (§ BOM) an instance cut by assembly features is **machined**: it is a line of its
+  own that keeps the file, part number and other fields, its mass is that of the cut solid, and the
+  field `machined` lists the features that cut it.
 
 ## Fastener stacks
 
@@ -1155,6 +1204,9 @@ Members with the same **key** form one **line**, ordered by their first member; 
 - the values of the instance's override block, as evaluated (none without one);
 - whether the member is **mirrored**: whether an odd number of mirror copies (not opposite-hand parts)
   lie on its path from the level, counting the dissolved phantoms between;
+- for a **machined** member (one cut by assembly features, § Assembly-level features, draft): the
+  member itself. A cut depends on where the instance stands, so each machined instance is a line of
+  its own;
 - the kind.
 
 A line whose file is an assembly of kind `made` has the lines of that assembly's own level (built in
@@ -1202,11 +1254,12 @@ Each line has these fields, from its file under the line's configuration and ove
 | `config` | the configuration's name, or `null` |
 | `overrides` | the override block's values, by parameter name in code point order: numbers in base units (mm, rad, kg) or strings; `{}` without one |
 | `mirrored` | `true` for a mirrored line |
+| `machined` | the assembly features that cut its member, in the order they apply, each as `<path>.<feature>` from the level (the feature's name alone for a feature of the level's file), a pattern's copies under the pattern's name after the feature it repeats (draft); `[]` for none |
 | `number` | `meta number`; for a mirrored line `meta mirrored_number`, else `meta number` with `W6503`; `null` if unset |
 | `revision` | `meta revision`, or `null` |
 | `description` | the string after the part's or assembly's name, or `null` |
 | `material` | a part's material name, or `null` (and for assemblies) |
-| `mass_kg` | the mass of one: `meta mass` if set; for a part, its density times its volume, `null` without a material; for an assembly, the sum of the masses of its part instances that are not suppressed and not skeletons (excluded and phantom ones included, a part without a mass counting zero), each sub-assembly's `meta mass` taking the place of its contents |
+| `mass_kg` | the mass of one: `meta mass` if set; for a part, its density times its volume (as cut, for a machined line), `null` without a material; for an assembly, the sum of the masses of its part instances that are not suppressed and not skeletons (excluded and phantom ones included, a part without a mass counting zero), each sub-assembly's `meta mass` taking the place of its contents |
 | `vendor`, `vendor_number` | `meta vendor` and `meta vendor_number`, or `null` |
 | `lines` | the children, in an indented BOM, for a `made` assembly only |
 
@@ -1225,7 +1278,7 @@ metadata), when the BOM is made.
   "columns": ["item", "number", "description", "quantity", "mass"],
   "lines": [
     {"item": 1, "quantity": 1, "kind": "made", "file": "parts/plate.pdlprt", "config": null,
-     "overrides": {}, "mirrored": false, "number": "BP-200", "revision": "B",
+     "overrides": {}, "mirrored": false, "machined": [], "number": "BP-200", "revision": "B",
      "description": "Base plate", "material": "S235", "mass_kg": 1.57, "vendor": null,
      "vendor_number": null}
   ]
@@ -1405,6 +1458,7 @@ reserved for drawings in Phase 4.)
 | E6501 | a BOM item number pinned twice in one list of lines, or one line pinned to two numbers |
 | W6503 | a mirrored BOM line whose file has no `meta mirrored_number` |
 | W6601 | a part instance without a mass (no `meta mass`, no material density): counted as zero |
+| W6017 | an assembly feature's tool does not meet an instance it affects (draft) |
 | E6701 | an exploded view's `radial=` step moves an instance whose origin lies on the line (normative) |
 
 ## Grammar (draft, to be merged into grammar.ebnf when implemented)

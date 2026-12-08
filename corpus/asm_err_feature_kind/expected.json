@@ -1,0 +1,7 @@
+{
+  "note": "Only holes, subtracting extrudes and patterns of them are assembly features; a fillet is not.",
+  "codes": [
+    "E5003"
+  ],
+  "fails": true
+}

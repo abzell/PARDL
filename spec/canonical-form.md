@@ -63,11 +63,11 @@ Formatting is idempotent: `format(format(x)) == format(x)` for every input that 
 | plane | from, offset, angle, about, through |
 | axis | through, from, direction |
 | csys | origin, x, y |
-| extrude | distance, depth, to, draft, op |
+| extrude | distance, depth, to, draft, op, affects (in an assembly, draft) |
 | revolve | axis, angle, op |
 | sweep | path, guide, op |
 | loft | sections, guides, op |
-| hole | on, at, from, type, d, thread, cbore_d, cbore_depth, csk_d, csk_angle, depth, end, flip |
+| hole | on, at, from, type, d, thread, cbore_d, cbore_depth, csk_d, csk_angle, depth, end, flip, affects (in an assembly, draft) |
 | connector | from, csys, origin, z, x, origin_at, rotate, offset, flip |
 | instance | config, rev, at, rotate, bom, item, then the flag `flexible`; then the override block; then `@hint(...)` |
 | pattern | of, follow, dir, axis, count, spacing, angle, skip |
