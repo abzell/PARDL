@@ -19,5 +19,5 @@ assembly asm_clash "Blocks that overlap, and a pin passing a post" {
   check blocks interference
   check spare interference ignore=[[a, b]]
   check gap clearance(pin, post) min=10 mm
-  check sweep clearance(pin, post) min=30 mm over=pos from=-95 mm to=65 mm steps=8
+  check travel clearance(pin, post) min=30 mm over=pos from=-95 mm to=65 mm steps=8
 }

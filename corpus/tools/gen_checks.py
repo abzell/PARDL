@@ -89,7 +89,7 @@ assembly asm_clash "Blocks that overlap, and a pin passing a post" {
   check blocks interference
   check spare interference ignore=[[a, b]]
   check gap clearance(pin, post) min=10 mm
-  check sweep clearance(pin, post) min=30 mm over=pos from=-95 mm to=65 mm steps=8
+  check travel clearance(pin, post) min=30 mm over=pos from=-95 mm to=65 mm steps=8
 }
 """
 
@@ -160,7 +160,7 @@ def clash():
         {"name": "spare", "kind": "interference", "ok": True, "pairs": []},
         {"name": "gap", "kind": "clearance", "ok": True, "min_mm": 10.0, "distance_mm": g0,
          "step": None, "between": ["pin", "post"]},
-        {"name": "sweep", "kind": "clearance", "ok": False, "min_mm": 30.0, "distance_mm": g_min,
+        {"name": "travel", "kind": "clearance", "ok": False, "min_mm": 30.0, "distance_mm": g_min,
          "step": k_min, "between": ["pin", "post"]},
     ]
     v_blk, v_post, v_pin = 40 * 40 * 20.0, math.pi * 100 * 50, math.pi * 25 * 50
@@ -169,7 +169,7 @@ def clash():
                 "`blocks` fails on [a, b] alone, and `spare` ignores that pair. A pin slides past a "
                 "post 40 mm off its axis: 32.17 mm apart at pos = 25 mm (`gap` passes); over the "
                 "sweep from -95 mm to 65 mm in 8 steps the gap is smallest at step 5 (pos = 5 mm), "
-                "sqrt(5^2 + 40^2) - 15 mm, below 30 mm (`sweep` fails). Each failing check is "
+                "sqrt(5^2 + 40^2) - 15 mm, below 30 mm (`travel` fails). Each failing check is "
                 "E6403, and the assembly still builds.",
         "codes": ["E6403", "E6403"], "fails": False, "dof": 0,
         "instances": {

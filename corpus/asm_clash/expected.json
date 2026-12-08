@@ -1,5 +1,5 @@
 {
-  "note": "Blocks `a` and `b` overlap by 10 x 30 x 20 mm, `c` touches `a` face to face: `blocks` fails on [a, b] alone, and `spare` ignores that pair. A pin slides past a post 40 mm off its axis: 32.17 mm apart at pos = 25 mm (`gap` passes); over the sweep from -95 mm to 65 mm in 8 steps the gap is smallest at step 5 (pos = 5 mm), sqrt(5^2 + 40^2) - 15 mm, below 30 mm (`sweep` fails). Each failing check is E6403, and the assembly still builds.",
+  "note": "Blocks `a` and `b` overlap by 10 x 30 x 20 mm, `c` touches `a` face to face: `blocks` fails on [a, b] alone, and `spare` ignores that pair. A pin slides past a post 40 mm off its axis: 32.17 mm apart at pos = 25 mm (`gap` passes); over the sweep from -95 mm to 65 mm in 8 steps the gap is smallest at step 5 (pos = 5 mm), sqrt(5^2 + 40^2) - 15 mm, below 30 mm (`travel` fails). Each failing check is E6403, and the assembly still builds.",
   "codes": [
     "E6403",
     "E6403"
@@ -171,7 +171,7 @@
         ]
       },
       {
-        "name": "sweep",
+        "name": "travel",
         "kind": "clearance",
         "ok": false,
         "min_mm": 30.0,
