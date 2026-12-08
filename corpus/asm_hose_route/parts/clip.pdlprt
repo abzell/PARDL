@@ -1,0 +1,10 @@
+pardl 0.2
+
+part clip "Clip" {
+  sketch profile on plane.XY {
+    rect r center=(0 mm, 0 mm) w=10 mm h=10 mm
+  }
+  extrude body from profile.r distance=10 mm
+
+  connector eye origin=(0 mm, 0 mm, 30 mm) z=+Z
+}

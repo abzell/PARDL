@@ -1,0 +1,7 @@
+{
+  "note": "A route is placed after the solve: a mate cannot name it.",
+  "codes": [
+    "E6001"
+  ],
+  "fails": true
+}

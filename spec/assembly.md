@@ -239,7 +239,7 @@ assembly boom_cylinder "Boom cylinder, 110 bore, 900 stroke" {
 | `bom` | BOM options (§ BOM) |
 | `check` | interference and clearance checks (below) |
 | `fastener` | fastener stacks (below) |
-| `route` | routed tubes, hoses and cables (below) |
+| `route` | routed tubes, hoses and cables (§ Routed parts, draft) |
 | `weld` | welds between components (below) |
 | `explode` | `explode <name> { step move=[<ref>, ...] along=<direction> \| radial=<line> distance=<length> ... }`: an exploded view (§ Exploded views) |
 | assembly features | `sketch`, `hole`, `extrude ... op=subtract` with `affects=[...]`, and patterns of them (§ Assembly-level features, draft) |
@@ -1112,17 +1112,68 @@ the protrusion or engagement (and the usable depth, when limited).
 
 ## Routed parts
 
+Status: **draft** (format 0.2, #49). Decisions: ADR 0031.
+
 ```
-route p_hose from=pump.port_a to=boom_cyl.port_b profile=tube(od=12 mm, wall=1.5 mm)
-             via=[frame.clip1, frame.clip2] min_bend=48 mm material="EN 853 2SN" kind=purchased
+route p_hose from=pump.port_a to=cyl.port_b via=[frame.clip1, (150 mm, 30 mm, 110 mm)] d=12 mm
+             wall=1.5 mm bend=20 mm material="EN 853 2SN" density=1.2 g/cm^3 number="H-12" kind=purchased
 ```
 
-A route generates a part (part of the assembly's regenerated result, not a file) by sweeping a profile along a
-3D path from connector `from` to connector `to` (leaving and entering along their z axes), through
-`via` connectors or points, with every corner rounded to `min_bend` (spec/features.md, 3D paths).
-`profile=` is `tube(od=, wall=)`, `rod(d=)` or a sketch profile. The BOM lists the cut length (the
-centreline length) per route. A route that cannot keep `min_bend` between two consecutive points is
-`E6402`.
+A route is a tube, hose, rod or cable that the assembly generates: a part that has no file, swept
+along a path between two connectors.
+
+### Arguments
+
+| Argument | Value | |
+| --- | --- | --- |
+| `from=`, `to=` | a connector of an instance (`pump.port_a`), by path as in § References | required |
+| `via=` | a list of connectors (their origins) and points (`(x, y, z)` in lengths, in the assembly's frame) the path passes through, in order | optional |
+| `d=` | a length, the outer diameter | required |
+| `wall=` | a length, the wall of a tube; without it the section is solid (a rod or cable) | optional |
+| `bend=` | a length, the radius of every bend of the centreline | required |
+| `lead=` | a length, the straight run along the end connectors' z axes | optional, `2 · bend` |
+| `material=`, `number=`, `description=` | strings, for the BOM | optional |
+| `density=` | a density (`1.2 g/cm^3`), for the mass | optional |
+| `kind=` | `made` or `purchased` | optional, `made` |
+
+A missing required argument, an unknown one and a value of the wrong type are `E5001`, and so are
+`d=` not positive and `wall=` not between zero and half of `d`. An unknown instance or connector is
+`E6001`.
+
+### The path
+
+The connectors and points are taken where the solve puts them (in each configuration). The path
+starts at `from`'s origin `Q0` and leaves along its z axis: `Q1 = Q0 + lead · z_from`. It passes the
+`via` points in order, then `Qn-1 = Q_to + lead · z_to` and ends at `to`'s origin `Qn`, entering
+along `-z_to`. So the route leaves and enters each connector along the connector's z axis, which
+points out of the port.
+
+The **corners** are the points `Q1 ... Qn-1`. At a corner the path turns by the angle `θ` between
+the incoming leg and the outgoing one. A corner with `θ = 0` (collinear legs) is no bend. Otherwise
+the corner is rounded by a circular arc of radius `bend`, tangent to both legs, in their plane. The
+arc starts and ends at distance `t = bend · tan(θ/2)` from the corner. The **centreline** is the
+legs shortened by those distances, joined by the arcs, and its length is
+`L = Σ |legs| − Σ (2 t − bend · θ)`.
+
+A route cannot keep its bend radius, `E6402`, and the message names the corner or leg, when:
+two consecutive points coincide; a corner turns back (`θ = 180°`); the two arcs at the ends of a
+leg need more than its length (`t_i + t_i+1 > |leg|`, with `t = 0` at `Q0` and `Qn`); or `bend` is
+not more than `d / 2`.
+
+### The solid and the results
+
+- The route's solid is its section swept along the centreline, normal to it: a disc of diameter `d`,
+  less a concentric disc of `d − 2 wall` for a tube. Its volume is the section's area times `L`.
+  Sections other than these wait for 3D curves (#14), which fix how a section turns along a path.
+- The route is a part instance of the assembly where it is written, named by the statement (with the
+  path of a sub-assembly before it, as instances are), with that assembly's file, no configuration,
+  and the assembly's frame as its placement. It is placed after the solve, with patterns, mirrors
+  and fastener stacks, and is not a body of any solve: a mate, pattern, mirror or assembly feature
+  that names it is `E6001`. It has no connectors.
+- In the BOM a route is a line of its own: `kind=`, the assembly's file, `config` `null`, no
+  overrides, not mirrored, not machined, `number=`, `revision` `null`, `description=`, `material=`,
+  the mass `density · volume` (`null` without `density=`), no vendor, and the new field `length_mm`,
+  the centreline length `L` (the cut length).
 
 ## Welds
 
@@ -1164,7 +1215,7 @@ shown (a table, CSV, a drawing's parts list) is up to tools.
 | --- | --- | --- |
 | `numbering=` | `first_appearance`, `sorted_by_number` | `first_appearance` |
 | `structure=` | `indented`, `flat` | `indented` |
-| `columns=` | a list of `item`, `quantity`, `number`, `revision`, `description`, `kind`, `material`, `mass`, `vendor`, `vendor_number`, `file`, `config` | `[item, number, description, quantity]` |
+| `columns=` | a list of `item`, `quantity`, `number`, `revision`, `description`, `kind`, `material`, `mass`, `length`, `vendor`, `vendor_number`, `file`, `config` | `[item, number, description, quantity]` |
 
 An unknown value is `E2501`; an unknown argument, a flag or a repeated argument is `E5001`.
 `columns=` says which fields a table shows and in which order; it does not change the lines. The
@@ -1204,8 +1255,9 @@ Members with the same **key** form one **line**, ordered by their first member; 
 - the values of the instance's override block, as evaluated (none without one);
 - whether the member is **mirrored**: whether an odd number of mirror copies (not opposite-hand parts)
   lie on its path from the level, counting the dissolved phantoms between;
-- for a **machined** member (one cut by assembly features, § Assembly-level features, draft): the
-  member itself. A cut depends on where the instance stands, so each machined instance is a line of
+- for a **machined** member (one cut by assembly features, § Assembly-level features, draft), or a
+  sub-assembly with a machined member anywhere below it: the member itself. A cut depends on where
+  the instance stands, so each machined instance, and each sub-assembly holding one, is a line of
   its own;
 - the kind.
 
@@ -1254,12 +1306,13 @@ Each line has these fields, from its file under the line's configuration and ove
 | `config` | the configuration's name, or `null` |
 | `overrides` | the override block's values, by parameter name in code point order: numbers in base units (mm, rad, kg) or strings; `{}` without one |
 | `mirrored` | `true` for a mirrored line |
-| `machined` | the assembly features that cut its member, in the order they apply, each as `<path>.<feature>` from the level (the feature's name alone for a feature of the level's file), a pattern's copies under the pattern's name after the feature it repeats (draft); `[]` for none |
+| `machined` | the assembly features that cut its member, in the order they apply, each named from the top assembly (`dowel`, or `frame.dowel` for the feature `dowel` of the sub-assembly `frame`); a pattern's name after the feature it repeats; for a sub-assembly line, those of its machined members in order of first appearance (draft); `[]` for none |
 | `number` | `meta number`; for a mirrored line `meta mirrored_number`, else `meta number` with `W6503`; `null` if unset |
 | `revision` | `meta revision`, or `null` |
 | `description` | the string after the part's or assembly's name, or `null` |
 | `material` | a part's material name, or `null` (and for assemblies) |
 | `mass_kg` | the mass of one: `meta mass` if set; for a part, its density times its volume (as cut, for a machined line), `null` without a material; for an assembly, the sum of the masses of its part instances that are not suppressed and not skeletons (excluded and phantom ones included, a part without a mass counting zero), each sub-assembly's `meta mass` taking the place of its contents |
+| `length_mm` | for a route (§ Routed parts, draft), the centreline length in mm; `null` on every other line |
 | `vendor`, `vendor_number` | `meta vendor` and `meta vendor_number`, or `null` |
 | `lines` | the children, in an indented BOM, for a `made` assembly only |
 
@@ -1279,8 +1332,8 @@ metadata), when the BOM is made.
   "lines": [
     {"item": 1, "quantity": 1, "kind": "made", "file": "parts/plate.pdlprt", "config": null,
      "overrides": {}, "mirrored": false, "machined": [], "number": "BP-200", "revision": "B",
-     "description": "Base plate", "material": "S235", "mass_kg": 1.57, "vendor": null,
-     "vendor_number": null}
+     "description": "Base plate", "material": "S235", "mass_kg": 1.57, "length_mm": null,
+     "vendor": null, "vendor_number": null}
   ]
 }
 ```
@@ -1451,7 +1504,7 @@ reserved for drawings in Phase 4.)
 | I6203 | joint coordinates at a limit (normative) |
 | E6302 | a driving value is outside the joint's limits (normative) |
 | E6401 | no standard fastener length fits the grip (the message gives the grip, the required range and the nearest lengths) (normative) |
-| E6402 | a route cannot keep its minimum bend radius |
+| E6402 | a route cannot keep its bend radius (draft) |
 | E6403 | an interference or clearance check fails |
 | E6404 | a fastener part lacks a required parameter or has no configuration of the size (one for a washer or nut), or a fixed `length=` is not a standard length (normative) |
 | E6405 | a `through=` instance of a fastener stack is not met by its probe lines (normative) |

@@ -1,0 +1,478 @@
+{
+  "note": "A hose leaves the pump's port along its z axis (a lead of twice the bend radius), passes the clip's eye and a point, and enters the cylinder's port along its z axis; every corner is rounded to the bend radius, 20 mm (15 mm in the configuration `tight`, which also shortens the leads). The hose is a part instance of the assembly with its own BOM line: the centreline length and the mass from `density=`.",
+  "codes": [],
+  "fails": false,
+  "dof": 0,
+  "instances": {
+    "pump": {
+      "file": "parts/port_block.pdlprt",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "cyl": {
+      "file": "parts/port_block.pdlprt",
+      "config": null,
+      "origin_mm": [
+        200.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "clip": {
+      "file": "parts/clip.pdlprt",
+      "config": null,
+      "origin_mm": [
+        100.0,
+        60.0,
+        90.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "p_hose": {
+      "file": "assemblies/asm_hose_route.pdlasm",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "volumes_mm3": {
+    "pump": 64000.0,
+    "cyl": 64000.0,
+    "clip": 1000.0,
+    "p_hose": 15762.889019574752
+  },
+  "volumes_configs": {
+    "tight": {
+      "pump": 64000.0,
+      "cyl": 64000.0,
+      "clip": 1000.0,
+      "p_hose": 15366.573106074347
+    }
+  },
+  "routes": {
+    "standard": [
+      {
+        "name": "p_hose",
+        "length_mm": 318.57037522213096,
+        "points_mm": [
+          [
+            0.0,
+            0.0,
+            40.0
+          ],
+          [
+            0.0,
+            0.0,
+            80.0
+          ],
+          [
+            100.0,
+            60.0,
+            120.0
+          ],
+          [
+            150.0,
+            30.0,
+            110.0
+          ],
+          [
+            200.0,
+            0.0,
+            80.0
+          ],
+          [
+            200.0,
+            0.0,
+            40.0
+          ]
+        ]
+      }
+    ],
+    "tight": [
+      {
+        "name": "p_hose",
+        "length_mm": 310.56077056694755,
+        "points_mm": [
+          [
+            0.0,
+            0.0,
+            40.0
+          ],
+          [
+            0.0,
+            0.0,
+            70.0
+          ],
+          [
+            100.0,
+            60.0,
+            120.0
+          ],
+          [
+            150.0,
+            30.0,
+            110.0
+          ],
+          [
+            200.0,
+            0.0,
+            70.0
+          ],
+          [
+            200.0,
+            0.0,
+            40.0
+          ]
+        ]
+      }
+    ]
+  },
+  "bom": {
+    "standard": {
+      "indented": {
+        "format": "0.2",
+        "assembly": "assemblies/asm_hose_route.pdlasm",
+        "config": "standard",
+        "structure": "indented",
+        "numbering": "first_appearance",
+        "columns": [
+          "item",
+          "number",
+          "description",
+          "quantity"
+        ],
+        "lines": [
+          {
+            "item": 1,
+            "quantity": 2,
+            "kind": "made",
+            "file": "parts/port_block.pdlprt",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "machined": [],
+            "number": null,
+            "revision": null,
+            "description": "Port block 40 x 40 x 40",
+            "material": null,
+            "mass_kg": null,
+            "length_mm": null,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 2,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/clip.pdlprt",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "machined": [],
+            "number": null,
+            "revision": null,
+            "description": "Clip",
+            "material": null,
+            "mass_kg": null,
+            "length_mm": null,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 3,
+            "quantity": 1,
+            "kind": "purchased",
+            "file": "assemblies/asm_hose_route.pdlasm",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "machined": [],
+            "number": "H-12",
+            "revision": null,
+            "description": "Hose DN8",
+            "material": "EN 853 2SN",
+            "mass_kg": 0.018915466823489702,
+            "length_mm": 318.57037522213096,
+            "vendor": null,
+            "vendor_number": null
+          }
+        ]
+      },
+      "flat": {
+        "format": "0.2",
+        "assembly": "assemblies/asm_hose_route.pdlasm",
+        "config": "standard",
+        "structure": "flat",
+        "numbering": "first_appearance",
+        "columns": [
+          "item",
+          "number",
+          "description",
+          "quantity"
+        ],
+        "lines": [
+          {
+            "item": 1,
+            "quantity": 2,
+            "kind": "made",
+            "file": "parts/port_block.pdlprt",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "machined": [],
+            "number": null,
+            "revision": null,
+            "description": "Port block 40 x 40 x 40",
+            "material": null,
+            "mass_kg": null,
+            "length_mm": null,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 2,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/clip.pdlprt",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "machined": [],
+            "number": null,
+            "revision": null,
+            "description": "Clip",
+            "material": null,
+            "mass_kg": null,
+            "length_mm": null,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 3,
+            "quantity": 1,
+            "kind": "purchased",
+            "file": "assemblies/asm_hose_route.pdlasm",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "machined": [],
+            "number": "H-12",
+            "revision": null,
+            "description": "Hose DN8",
+            "material": "EN 853 2SN",
+            "mass_kg": 0.018915466823489702,
+            "length_mm": 318.57037522213096,
+            "vendor": null,
+            "vendor_number": null
+          }
+        ]
+      }
+    },
+    "tight": {
+      "indented": {
+        "format": "0.2",
+        "assembly": "assemblies/asm_hose_route.pdlasm",
+        "config": "tight",
+        "structure": "indented",
+        "numbering": "first_appearance",
+        "columns": [
+          "item",
+          "number",
+          "description",
+          "quantity"
+        ],
+        "lines": [
+          {
+            "item": 1,
+            "quantity": 2,
+            "kind": "made",
+            "file": "parts/port_block.pdlprt",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "machined": [],
+            "number": null,
+            "revision": null,
+            "description": "Port block 40 x 40 x 40",
+            "material": null,
+            "mass_kg": null,
+            "length_mm": null,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 2,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/clip.pdlprt",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "machined": [],
+            "number": null,
+            "revision": null,
+            "description": "Clip",
+            "material": null,
+            "mass_kg": null,
+            "length_mm": null,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 3,
+            "quantity": 1,
+            "kind": "purchased",
+            "file": "assemblies/asm_hose_route.pdlasm",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "machined": [],
+            "number": "H-12",
+            "revision": null,
+            "description": "Hose DN8",
+            "material": "EN 853 2SN",
+            "mass_kg": 0.018439887727289217,
+            "length_mm": 310.56077056694755,
+            "vendor": null,
+            "vendor_number": null
+          }
+        ]
+      },
+      "flat": {
+        "format": "0.2",
+        "assembly": "assemblies/asm_hose_route.pdlasm",
+        "config": "tight",
+        "structure": "flat",
+        "numbering": "first_appearance",
+        "columns": [
+          "item",
+          "number",
+          "description",
+          "quantity"
+        ],
+        "lines": [
+          {
+            "item": 1,
+            "quantity": 2,
+            "kind": "made",
+            "file": "parts/port_block.pdlprt",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "machined": [],
+            "number": null,
+            "revision": null,
+            "description": "Port block 40 x 40 x 40",
+            "material": null,
+            "mass_kg": null,
+            "length_mm": null,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 2,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/clip.pdlprt",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "machined": [],
+            "number": null,
+            "revision": null,
+            "description": "Clip",
+            "material": null,
+            "mass_kg": null,
+            "length_mm": null,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 3,
+            "quantity": 1,
+            "kind": "purchased",
+            "file": "assemblies/asm_hose_route.pdlasm",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "machined": [],
+            "number": "H-12",
+            "revision": null,
+            "description": "Hose DN8",
+            "material": "EN 853 2SN",
+            "mass_kg": 0.018439887727289217,
+            "length_mm": 310.56077056694755,
+            "vendor": null,
+            "vendor_number": null
+          }
+        ]
+      }
+    }
+  }
+}

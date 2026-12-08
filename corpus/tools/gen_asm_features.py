@@ -122,7 +122,7 @@ def match_drill():
         return {"item": item, "quantity": 1, "kind": "made",
                 "file": "parts/plate.pdlprt", "config": None, "overrides": {}, "mirrored": False,
                 "machined": machined, "number": "PL-10", "revision": None,
-                "description": "Plate 100 x 60 x 10", "material": "S235", "mass_kg": v * DENSITY,
+                "description": "Plate 100 x 60 x 10", "material": "S235", "mass_kg": v * DENSITY, "length_mm": None,
                 "vendor": None, "vendor_number": None}
 
     cuts = ["dowel", "pin", "pins"]

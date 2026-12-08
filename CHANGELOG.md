@@ -6,6 +6,14 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
+- Draft rules for routed parts (#49): `spec/assembly.md` § Routed parts defines `route` with `from=`,
+  `to=`, `via=` (connectors and points), `d=`, `wall=`, `bend=`, `lead=` and BOM fields: straight
+  leads along the end connectors' z axes, every corner rounded to the bend radius, the centreline
+  length in closed form, a round section swept along it. The route is a part instance of the
+  assembly with a BOM line of its own and the new field `length_mm` (`null` on every other line; the
+  BOM cases are regenerated). `E6402` is defined; `route` is in `spec/grammar.ebnf` and the argument
+  order. ADR 0031 (proposed). Seven conformance cases `asm_hose_route` and `asm_err_route_*`, from
+  `tools/gen_routes.py`. The grammar also gains the assembly features of #48.
 - Draft rules for assembly-level features (#48): `spec/assembly.md` § Assembly-level features defines
   `hole`, subtracting `extrude` and linear and circular patterns of them in an assembly, on connector
   planes, published planar faces and the assembly's planes, cutting the instances in the required

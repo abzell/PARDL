@@ -241,7 +241,7 @@ that each flat quantity equals the number of placed part instances of that file 
 those inside a purchased sub-assembly left out), that item numbers are distinct and keep their pins,
 and that masses are the closed-form volumes times densities or the `meta mass`. Every line has
 `machined` (draft, issue #48): `[]` except on an instance cut by assembly features
-(see Assembly features below).
+(see Assembly features below), and `length_mm` (draft, issue #49): `null` except on a route's line.
 
 ## Mass properties
 
@@ -323,6 +323,20 @@ The cut volumes are closed forms (boxes less cylinders and slots that do not ove
 checks each against a build123d solid built independently: the part as a box in the assembly frame,
 each tool placed from the solved poses and subtracted from every instance it affects.
 
+## Routed parts
+
+The route cases cover `route` (spec/assembly.md § Routed parts, draft; issue #49). They are generated
+by `tools/gen_routes.py` (needs numpy and build123d), never edited by hand, and use the keys of the
+assembly feature cases (the route is listed in `instances` and `volumes_mm3`) and of the BOM cases,
+plus:
+
+| Key | Meaning |
+| --- | --- |
+| `routes` | `{ config: [ route ] }`: every route, in statement order, with `name`, `length_mm` (the centreline length) and `points_mm` (the points of the path before rounding: the start, the ends of the leads and the via points). Lengths within 1e-6 mm. |
+
+The generator computes the centreline length in closed form and checks it, and the swept volume, against
+build123d: a `FilletPolyline` through the same points with the same radius, and the section swept along it.
+
 ## Part metadata and versions
 
 `meta_*` cases cover `meta` (spec/features.md § Part metadata; issue #9), `ver_*` cases cover keywords
@@ -344,7 +358,7 @@ migration to format 0.2 must produce, or a file `refused`: the migration must re
 `python3 corpus/tools/compare_reference.py corpus` cross-checks every `expected.json` against its
 build123d model at T2 (needs `pip install build123d`).
 
-## The 281 cases
+## The 288 cases
 
 | Group | Parts |
 | --- | --- |
@@ -370,6 +384,7 @@ build123d model at T2 (needs `pip install build123d`).
 | Libraries (9) | `lib_iso4762`, `lib_iso4017`, `lib_iso4032`, `lib_iso7040`, `lib_iso7089`, `lib_din127b` (three items of each standard family from the undeclared `std`), `lib_declared` (a declared library whose assembly reaches its own part by a relative path and a standard part by `lib:std/`; the lock lists `lib:` keys); `asm_err_lib_*`: E6002 (an undeclared library; a path leaving the library) |
 | Fastener stacks (8) | `asm_fastener_through` (cap screw, two washers and a nut at both holes of a patterned seat, through two plates; a configuration that thickens one), `asm_fastener_tapped` (a cap screw seated in a counterbore into a blind tapped hole whose depth is measured; a hex screw with a washer into a through tapped hole), `asm_fastener_far` (`far=` without geometry, a fixed length, a nylon insert nut); `asm_err_fastener_*`: E6401 (no length fits), E6404 (an unknown size; a fixed length that is not standard), E5001 (`nut=` with `into=`), E6405 (a `through` instance off the axis) |
 | Assembly features (7, draft) | `asm_match_drill` (dowel holes from a connector plane and a patterned pin hole from a published face, drilled through two mated plates; a spare plate uncut; the BOM with each machined plate on its own line), `asm_cut_relief` (a relief milled across two blocks from an assembly sketch, its depth from a configuration; a circular pattern of vents about a connector axis), `asm_warn_feature_miss` (W6017); `asm_err_feature_*`: E5003 (a fillet; an adding extrude), E5001 (no `affects=`), E6001 (an unknown instance in `affects=`) |
+| Routed parts (7, draft) | `asm_hose_route` (a tube through a connector and a point, leads along the ports' z axes, the bend radius from a configuration; its BOM line with length and mass); `asm_err_route_*`: E6402 (arcs that need more than a leg; a radius not more than half the diameter), E5001 (a wall of half the diameter; no `bend=`), E6001 (an unknown connector; a mate naming the route) |
 | Part metadata (12) | `meta_config` (every key, one from a string parameter; a configuration overrides some, an empty one none), `meta_none` (only the default kind); `meta_err_*`: E2303, E5001 (unknown key; a key twice; a flag; `com` without `mass`), E2202, E2301 (zero mass; colour above 1), E2501, E2401 |
 | Versions (3) | `ver_name_01` (`meta` is an ordinary name in a 0.1 file), `ver_err_name` (E1104: the same under a 0.2 header), `ver_err_statement` (E0103: `meta` under a 0.1 header) |
 

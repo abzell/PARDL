@@ -1,0 +1,11 @@
+pardl 0.2
+
+assembly asm_err_route_unknown "Invalid" {
+  instance a = part("../parts/port_block.pdlprt")
+  instance b = part("../parts/port_block.pdlprt") at=(100 mm, 0 mm, 0 mm)
+
+  ground a
+  ground b
+
+  route r from=a.port to=b.inlet d=12 mm bend=20 mm
+}

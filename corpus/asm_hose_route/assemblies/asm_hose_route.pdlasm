@@ -1,0 +1,18 @@
+pardl 0.2
+
+assembly asm_hose_route "A hose from a pump to a cylinder through a clip and a point" {
+  param bend_r = 20 mm
+
+  instance pump = part("../parts/port_block.pdlprt")
+  instance cyl = part("../parts/port_block.pdlprt") at=(200 mm, 0 mm, 0 mm)
+  instance clip = part("../parts/clip.pdlprt") at=(100 mm, 60 mm, 90 mm)
+
+  ground pump
+  ground cyl
+  ground clip
+
+  route p_hose from=pump.port to=cyl.port via=[clip.eye, (150 mm, 30 mm, 110 mm)] d=12 mm wall=1.5 mm bend=bend_r material="EN 853 2SN" density=1.2 g/cm^3 number="H-12" description="Hose DN8" kind=purchased
+
+  config default standard { }
+  config tight { bend_r = 15 mm }
+}

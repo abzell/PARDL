@@ -289,6 +289,7 @@
             "description": "Base plate",
             "material": "S235",
             "mass_kg": 1.5699999999999998,
+            "length_mm": null,
             "vendor": null,
             "vendor_number": null
           },
@@ -306,6 +307,7 @@
             "description": "Bracket",
             "material": "6061",
             "mass_kg": 0.010799999999999999,
+            "length_mm": null,
             "vendor": null,
             "vendor_number": null
           },
@@ -323,6 +325,7 @@
             "description": "Tab",
             "material": "S235",
             "mass_kg": 0.00157,
+            "length_mm": null,
             "vendor": null,
             "vendor_number": null
           },
@@ -340,6 +343,7 @@
             "description": "Bracket",
             "material": "6061",
             "mass_kg": 0.010799999999999999,
+            "length_mm": null,
             "vendor": null,
             "vendor_number": null
           },
@@ -357,6 +361,7 @@
             "description": "Tab",
             "material": "S235",
             "mass_kg": 0.00157,
+            "length_mm": null,
             "vendor": null,
             "vendor_number": null
           }
@@ -389,6 +394,7 @@
             "description": "Base plate",
             "material": "S235",
             "mass_kg": 1.5699999999999998,
+            "length_mm": null,
             "vendor": null,
             "vendor_number": null
           },
@@ -406,6 +412,7 @@
             "description": "Bracket",
             "material": "6061",
             "mass_kg": 0.010799999999999999,
+            "length_mm": null,
             "vendor": null,
             "vendor_number": null
           },
@@ -423,6 +430,7 @@
             "description": "Tab",
             "material": "S235",
             "mass_kg": 0.00157,
+            "length_mm": null,
             "vendor": null,
             "vendor_number": null
           },
@@ -440,6 +448,7 @@
             "description": "Bracket",
             "material": "6061",
             "mass_kg": 0.010799999999999999,
+            "length_mm": null,
             "vendor": null,
             "vendor_number": null
           },
@@ -457,6 +466,7 @@
             "description": "Tab",
             "material": "S235",
             "mass_kg": 0.00157,
+            "length_mm": null,
             "vendor": null,
             "vendor_number": null
           }

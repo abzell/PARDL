@@ -1514,6 +1514,7 @@
             "description": "Base plate",
             "material": "S235",
             "mass_kg": 1.5699999999999998,
+            "length_mm": null,
             "vendor": null,
             "vendor_number": null
           },
@@ -1531,6 +1532,7 @@
             "description": "Post",
             "material": null,
             "mass_kg": 0.0552,
+            "length_mm": null,
             "vendor": null,
             "vendor_number": null,
             "lines": [
@@ -1548,6 +1550,7 @@
                 "description": "Post block",
                 "material": "6061",
                 "mass_kg": 0.043199999999999995,
+                "length_mm": null,
                 "vendor": null,
                 "vendor_number": null
               },
@@ -1565,6 +1568,7 @@
                 "description": "Hex bolt M6 x 20",
                 "material": "8.8 steel",
                 "mass_kg": 0.006,
+                "length_mm": null,
                 "vendor": "Fastco",
                 "vendor_number": "FC-6020"
               }
@@ -1584,6 +1588,7 @@
             "description": "Spacer",
             "material": "PA6",
             "mass_kg": 0.002292106000059113,
+            "length_mm": null,
             "vendor": null,
             "vendor_number": null
           },
@@ -1601,6 +1606,7 @@
             "description": "Label",
             "material": null,
             "mass_kg": null,
+            "length_mm": null,
             "vendor": null,
             "vendor_number": null
           },
@@ -1620,6 +1626,7 @@
             "description": "Spacer",
             "material": "PA6",
             "mass_kg": 0.005730265000147782,
+            "length_mm": null,
             "vendor": null,
             "vendor_number": null
           },
@@ -1637,6 +1644,7 @@
             "description": "Gear motor 24 V",
             "material": null,
             "mass_kg": 1.2,
+            "length_mm": null,
             "vendor": "Drives Ltd",
             "vendor_number": "DL-24-50"
           }
@@ -1670,6 +1678,7 @@
             "description": "Base plate",
             "material": "S235",
             "mass_kg": 1.5699999999999998,
+            "length_mm": null,
             "vendor": null,
             "vendor_number": null
           },
@@ -1687,6 +1696,7 @@
             "description": "Post block",
             "material": "6061",
             "mass_kg": 0.043199999999999995,
+            "length_mm": null,
             "vendor": null,
             "vendor_number": null
           },
@@ -1704,6 +1714,7 @@
             "description": "Hex bolt M6 x 20",
             "material": "8.8 steel",
             "mass_kg": 0.006,
+            "length_mm": null,
             "vendor": "Fastco",
             "vendor_number": "FC-6020"
           },
@@ -1721,6 +1732,7 @@
             "description": "Spacer",
             "material": "PA6",
             "mass_kg": 0.002292106000059113,
+            "length_mm": null,
             "vendor": null,
             "vendor_number": null
           },
@@ -1738,6 +1750,7 @@
             "description": "Label",
             "material": null,
             "mass_kg": null,
+            "length_mm": null,
             "vendor": null,
             "vendor_number": null
           },
@@ -1757,6 +1770,7 @@
             "description": "Spacer",
             "material": "PA6",
             "mass_kg": 0.005730265000147782,
+            "length_mm": null,
             "vendor": null,
             "vendor_number": null
           },
@@ -1774,6 +1788,7 @@
             "description": "Gear motor 24 V",
             "material": null,
             "mass_kg": 1.2,
+            "length_mm": null,
             "vendor": "Drives Ltd",
             "vendor_number": "DL-24-50"
           }
@@ -1809,6 +1824,7 @@
             "description": "Base plate",
             "material": "S235",
             "mass_kg": 1.5699999999999998,
+            "length_mm": null,
             "vendor": null,
             "vendor_number": null
           },
@@ -1826,6 +1842,7 @@
             "description": "Post",
             "material": null,
             "mass_kg": 0.0552,
+            "length_mm": null,
             "vendor": null,
             "vendor_number": null,
             "lines": [
@@ -1843,6 +1860,7 @@
                 "description": "Post block",
                 "material": "6061",
                 "mass_kg": 0.043199999999999995,
+                "length_mm": null,
                 "vendor": null,
                 "vendor_number": null
               },
@@ -1860,6 +1878,7 @@
                 "description": "Hex bolt M6 x 20",
                 "material": "8.8 steel",
                 "mass_kg": 0.006,
+                "length_mm": null,
                 "vendor": "Fastco",
                 "vendor_number": "FC-6020"
               }
@@ -1879,6 +1898,7 @@
             "description": "Spacer",
             "material": "PA6",
             "mass_kg": 0.002292106000059113,
+            "length_mm": null,
             "vendor": null,
             "vendor_number": null
           },
@@ -1896,6 +1916,7 @@
             "description": "Label",
             "material": null,
             "mass_kg": null,
+            "length_mm": null,
             "vendor": null,
             "vendor_number": null
           },
@@ -1915,6 +1936,7 @@
             "description": "Spacer",
             "material": "PA6",
             "mass_kg": 0.005730265000147782,
+            "length_mm": null,
             "vendor": null,
             "vendor_number": null
           },
@@ -1932,6 +1954,7 @@
             "description": "Gear motor 24 V",
             "material": null,
             "mass_kg": 1.2,
+            "length_mm": null,
             "vendor": "Drives Ltd",
             "vendor_number": "DL-24-50"
           }
@@ -1965,6 +1988,7 @@
             "description": "Base plate",
             "material": "S235",
             "mass_kg": 1.5699999999999998,
+            "length_mm": null,
             "vendor": null,
             "vendor_number": null
           },
@@ -1982,6 +2006,7 @@
             "description": "Post block",
             "material": "6061",
             "mass_kg": 0.043199999999999995,
+            "length_mm": null,
             "vendor": null,
             "vendor_number": null
           },
@@ -1999,6 +2024,7 @@
             "description": "Hex bolt M6 x 20",
             "material": "8.8 steel",
             "mass_kg": 0.006,
+            "length_mm": null,
             "vendor": "Fastco",
             "vendor_number": "FC-6020"
           },
@@ -2016,6 +2042,7 @@
             "description": "Spacer",
             "material": "PA6",
             "mass_kg": 0.002292106000059113,
+            "length_mm": null,
             "vendor": null,
             "vendor_number": null
           },
@@ -2033,6 +2060,7 @@
             "description": "Label",
             "material": null,
             "mass_kg": null,
+            "length_mm": null,
             "vendor": null,
             "vendor_number": null
           },
@@ -2052,6 +2080,7 @@
             "description": "Spacer",
             "material": "PA6",
             "mass_kg": 0.005730265000147782,
+            "length_mm": null,
             "vendor": null,
             "vendor_number": null
           },
@@ -2069,6 +2098,7 @@
             "description": "Gear motor 24 V",
             "material": null,
             "mass_kg": 1.2,
+            "length_mm": null,
             "vendor": "Drives Ltd",
             "vendor_number": "DL-24-50"
           }

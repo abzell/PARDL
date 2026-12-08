@@ -75,6 +75,7 @@ Formatting is idempotent: `format(format(x)) == format(x)` for every input that 
 | bom | numbering, structure, columns |
 | step (in `explode`) | move, along, radial, distance |
 | fastener | at, through, into, far, bolt, size, washer, nut, length, engage, engage_depth, depth |
+| route (draft) | from, to, via, d, wall, bend, lead, material, density, number, description, kind |
 | mate | the value (`= ...`), then about, rotate, ratio, offset, radius, lead; then `drive` and the `drive_<coordinate>` arguments, `min` and the `min_<coordinate>` arguments, `max` and the `max_<coordinate>` arguments, each group in the joint's coordinate order ([assembly.md § Joints](assembly.md#joints)); then the flags `aligned`, `opposed`, `outside`, `inside`, `tangent` |
 | fillet | edges, r |
 | chamfer | edges, d, d2, angle |

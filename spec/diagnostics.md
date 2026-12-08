@@ -114,6 +114,7 @@ Every diagnostic has:
 | I6014 | a connector or published entity is suppressed with the feature it refers to (information) |
 | W6015 | a connector of an opposite-hand part does not land on the seed's reflected connector of that name (the message names the worst one and its distance) |
 | E6401 | no standard length of a fastener stack's bolt fits its grip; the message gives the grip, the required range and the nearest standard lengths (spec/assembly.md § Fastener stacks) |
+| E6402 | a route cannot keep its bend radius: two consecutive points coincide, a corner turns back, the arcs at the ends of a leg need more than its length, or the radius is not more than half the diameter; the message names the corner or leg (spec/assembly.md § Routed parts, draft) |
 | E6404 | a fastener stack's part lacks a parameter spec/library.md § Standard parts requires, has no configuration of the size (or several, for a washer or nut), or a fixed `length=` is not one of its lengths |
 | E6405 | a `through=` instance of a fastener stack is not met by any of its probe lines |
 | E6501 | a BOM item number is pinned (`item=`) twice in one list of lines, or one line's instances pin two numbers |
