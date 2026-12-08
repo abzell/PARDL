@@ -1,0 +1,187 @@
+{
+  "note": "Blocks `a` and `b` overlap by 10 x 30 x 20 mm, `c` touches `a` face to face: `blocks` fails on [a, b] alone, and `spare` ignores that pair. A pin slides past a post 40 mm off its axis: 32.17 mm apart at pos = 25 mm (`gap` passes); over the sweep from -95 mm to 65 mm in 8 steps the gap is smallest at step 5 (pos = 5 mm), sqrt(5^2 + 40^2) - 15 mm, below 30 mm (`sweep` fails). Each failing check is E6403, and the assembly still builds.",
+  "codes": [
+    "E6403",
+    "E6403"
+  ],
+  "fails": false,
+  "dof": 0,
+  "instances": {
+    "a": {
+      "file": "parts/blk.pdlprt",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "b": {
+      "file": "parts/blk.pdlprt",
+      "config": null,
+      "origin_mm": [
+        30.0,
+        10.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "c": {
+      "file": "parts/blk.pdlprt",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        -40.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "post": {
+      "file": "parts/post.pdlprt",
+      "config": null,
+      "origin_mm": [
+        300.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "pin": {
+      "file": "parts/pin.pdlprt",
+      "config": null,
+      "origin_mm": [
+        325.0,
+        40.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "volumes_mm3": {
+    "a": 32000.0,
+    "b": 32000.0,
+    "c": 32000.0,
+    "post": 15707.963267948966,
+    "pin": 3926.9908169872415
+  },
+  "checks": {
+    "default": [
+      {
+        "name": "blocks",
+        "kind": "interference",
+        "ok": false,
+        "pairs": [
+          {
+            "between": [
+              "a",
+              "b"
+            ],
+            "volume_mm3": 6000.0,
+            "step": null
+          }
+        ]
+      },
+      {
+        "name": "spare",
+        "kind": "interference",
+        "ok": true,
+        "pairs": []
+      },
+      {
+        "name": "gap",
+        "kind": "clearance",
+        "ok": true,
+        "min_mm": 10.0,
+        "distance_mm": 32.16990566028302,
+        "step": null,
+        "between": [
+          "pin",
+          "post"
+        ]
+      },
+      {
+        "name": "sweep",
+        "kind": "clearance",
+        "ok": false,
+        "min_mm": 30.0,
+        "distance_mm": 25.311288741492746,
+        "step": 5,
+        "between": [
+          "pin",
+          "post"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "note": "A clearance check takes two references.",
+  "codes": [
+    "E5001"
+  ],
+  "fails": true
+}

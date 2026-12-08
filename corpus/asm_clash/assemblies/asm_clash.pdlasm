@@ -1,0 +1,23 @@
+pardl 0.2
+
+assembly asm_clash "Blocks that overlap, and a pin passing a post" {
+  param pos = 25 mm doc "The pin's position along the track, the driving value"
+
+  instance a = part("../parts/blk.pdlprt")
+  instance b = part("../parts/blk.pdlprt") at=(30 mm, 10 mm, 0 mm)
+  instance c = part("../parts/blk.pdlprt") at=(0 mm, -40 mm, 0 mm)
+  instance post = part("../parts/post.pdlprt") at=(300 mm, 0 mm, 0 mm)
+  instance pin = part("../parts/pin.pdlprt") at=(320 mm, 40 mm, 0 mm)
+
+  ground a
+  ground b
+  ground c
+  ground post
+
+  mate slide slider(pin.track, post.track) drive=pos
+
+  check blocks interference
+  check spare interference ignore=[[a, b]]
+  check gap clearance(pin, post) min=10 mm
+  check sweep clearance(pin, post) min=30 mm over=pos from=-95 mm to=65 mm steps=8
+}

@@ -1,0 +1,7 @@
+{
+  "note": "A clearance check needs `min=`.",
+  "codes": [
+    "E5001"
+  ],
+  "fails": true
+}

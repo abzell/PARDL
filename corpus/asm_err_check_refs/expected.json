@@ -1,0 +1,7 @@
+{
+  "note": "An interference check takes no references; it takes `among=`.",
+  "codes": [
+    "E5001"
+  ],
+  "fails": true
+}

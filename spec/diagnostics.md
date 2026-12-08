@@ -115,6 +115,7 @@ Every diagnostic has:
 | W6015 | a connector of an opposite-hand part does not land on the seed's reflected connector of that name (the message names the worst one and its distance) |
 | E6401 | no standard length of a fastener stack's bolt fits its grip; the message gives the grip, the required range and the nearest standard lengths (spec/assembly.md § Fastener stacks) |
 | E6402 | a route cannot keep its bend radius: two consecutive points coincide, a corner turns back, the arcs at the ends of a leg need more than its length, or the radius is not more than half the diameter; the message names the corner or leg (spec/assembly.md § Routed parts) |
+| E6403 | an interference or clearance check fails; the message names the check, the configuration, the pair, the step and the measured volume or distance; the assembly still builds (spec/assembly.md § Checks) |
 | E6404 | a fastener stack's part lacks a parameter spec/library.md § Standard parts requires, has no configuration of the size (or several, for a washer or nut), or a fixed `length=` is not one of its lengths |
 | E6405 | a `through=` instance of a fastener stack is not met by any of its probe lines |
 | E6406 | the instances of a weld have no common edge: no edge of their union where a face of one meets a face of the other at a concave corner (spec/assembly.md § Welds) |

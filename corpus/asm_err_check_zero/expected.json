@@ -1,0 +1,7 @@
+{
+  "note": "A sweep has at least one step.",
+  "codes": [
+    "E5001"
+  ],
+  "fails": true
+}

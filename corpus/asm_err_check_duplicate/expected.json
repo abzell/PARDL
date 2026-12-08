@@ -1,0 +1,7 @@
+{
+  "note": "Two checks are named `x`.",
+  "codes": [
+    "E2101"
+  ],
+  "fails": true
+}

@@ -1,0 +1,11 @@
+pardl 0.2
+
+assembly asm_err_check_volume "Invalid" {
+  instance a = part("../parts/blk.pdlprt")
+  instance b = part("../parts/blk.pdlprt") at=(100 mm, 0 mm, 0 mm)
+
+  ground a
+  ground b
+
+  check x interference min_volume=-1 mm^3
+}

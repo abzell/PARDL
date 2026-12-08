@@ -1,0 +1,7 @@
+{
+  "note": "`min=` is a length.",
+  "codes": [
+    "E2202"
+  ],
+  "fails": true
+}

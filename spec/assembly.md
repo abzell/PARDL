@@ -10,7 +10,7 @@ the row `mate` with § Classic mates and § Solving (#33), § Joints (#34, #35),
 `pattern` and `mirror_instance` with § Repetition and variation (#40), § Skeleton (#41), the row `bom`
 with § BOM (#42), § Mass properties (#43), the row `explode` with § Exploded views (#45), the row
 `fastener` with § Fastener stacks (#47), § Assembly-level features (#48), the row `route` with
-§ Routed parts (#49), the row `weld` with § Welds (#50), and the part side (§ `meta`, § `connector`, § `publish`, normative in spec/features.md). Every other section is a draft. The roadmap is in [`../docs/roadmap.md`](../docs/roadmap.md).
+§ Routed parts (#49), the row `weld` with § Welds (#50), the row `check` with § Checks (#51), and the part side (§ `meta`, § `connector`, § `publish`, normative in spec/features.md). Every other section is a draft. The roadmap is in [`../docs/roadmap.md`](../docs/roadmap.md).
 
 An assembly places instances of parts and other assemblies relative to each other and records the design
 intent behind the placement: which frames meet, what may still move, which values drive the pose. Like
@@ -238,7 +238,7 @@ assembly boom_cylinder "Boom cylinder, 110 bore, 900 stroke" {
 | `mirror_instance` | mirrored components (below) |
 | `config` | as for parts, plus instance configuration overrides and instance suppression (below) |
 | `bom` | BOM options (§ BOM) |
-| `check` | interference and clearance checks (below) |
+| `check` | interference and clearance checks (§ Checks) |
 | `fastener` | fastener stacks (below) |
 | `route` | routed tubes, hoses and cables (§ Routed parts) |
 | `weld` | welds between components, and `weldment=` on instances (§ Welds) |
@@ -1493,19 +1493,111 @@ than 1e-6 of the largest moment within 1e-6 (as unit vectors).
 
 ## Checks
 
+Status: **normative** (format 0.2, #51). Decisions: ADR 0033.
+
 ```
-check no_clash   interference among=all ignore=[[rod, gland], fastener]
-check eye_clear  clearance(eye, barrel) min=10 mm over=extension from=0 mm to=stroke steps=50
+check no_clash  interference among=all ignore=[[rod, gland], m8_stack]
+check eye_clear clearance(eye, barrel) min=10 mm over=extension from=0 mm to=stroke steps=50
+check hose_clear clearance(p_hose, boom) min=5 mm
 ```
 
-- `interference` reports every pair of solids that overlap by more than the modeling tolerance; mates
-  that are meant to touch (fastened, coincident planes) are not interference. `ignore=` takes pairs and
-  instances.
-- `clearance(a, b) min=` requires the minimum distance between the bodies to be at least `min`; with
-  `over=<parameter> from= to= steps=` it is evaluated at each step of a sweep of that driving
-  parameter (§ Joints).
-- Checks need the parts' regenerated geometry. A failing check is `E6403`, reported with the pair, the
-  configuration, the step and the measured distance or volume.
+A check states a geometric requirement of the assembly: that its solids do not overlap
+(`interference`), or that two of its components stay a distance apart (`clearance`), in one pose or
+along a sweep (§ Joints). Checks never change the assembly: its poses, BOM, mass properties and
+exports are the same with them or without them. They are evaluated on the regenerated geometry when a
+tool checks an assembly's geometry, in a configuration (the default configuration unless the tool is
+asked for another), and only the checks of the assembly being checked are evaluated (a
+sub-assembly's checks are evaluated when it is checked itself).
+
+The name of a check is unique among the assembly's checks (`E2101`) and is in a namespace of its own.
+After the kind come its arguments in the canonical order of spec/canonical-form.md; an unknown,
+repeated or missing argument, or a flag, is `E5001`.
+
+### Bodies
+
+The **bodies** of an assembly in a configuration are its part instances that are not suppressed and
+have a solid, at every depth, where the solve put them: copies of patterns and mirrors, the parts of
+fastener stacks, routes and weld beads included; skeleton instances, which have no solid, are not
+bodies. A **component reference** in a check names a set of bodies:
+
+- an instance or a copy by its path (`left_cyl.rod`, `bolts.i3`): its body, or for a sub-assembly
+  instance every body in it;
+- a pattern or mirror by its name: the bodies of its seeds and of every copy;
+- a fastener stack, a route or a weld by its name: the bodies it adds (a weld's bead).
+
+An unknown name is `E6001`. A reference to an instance that is suppressed in the configuration names
+no bodies.
+
+### Interference
+
+`check <name> interference [among=<set>] [ignore=[...]] [min_volume=<volume>]`
+
+| argument | value | default |
+|---|---|---|
+| `among=` | `all`, or a list of component references | `all` |
+| `ignore=` | a list whose items are component references and pairs `[<ref>, <ref>]` | none |
+| `min_volume=` | a volume, not negative | `1000 mm² · t`: `1e-3 mm³` at the default tolerance |
+| `over=`, `from=`, `to=`, `steps=` | a sweep (below) | none |
+
+The **pairs** of the check are the unordered pairs of different bodies that both lie in `among=`
+(every body, for `all`), without:
+
+- a pair with a body that an item of `ignore=` names;
+- a pair with one body in each side of a pair of `ignore=`;
+- a weld's bead with either instance of `between=` of the weld (§ Welds).
+
+The **overlap** of a pair is the volume of the intersection of the two solids (`boolean` intersect,
+spec/kernel.md). A pair **interferes** when its overlap is more than `min_volume`. Parts placed to
+touch by design (fastened, coincident or concentric faces) have no common volume: their overlap is zero
+up to the tolerance, which `min_volume` absorbs (`t` is the modeling tolerance, spec/units.md; the
+default is the sliver a contact of 1000 mm² misplaced by `t` would leave). The check fails when a pair
+interferes, at any step.
+
+### Clearance
+
+`check <name> clearance(<a>, <b>) min=<length>`
+
+`a` and `b` are component references whose sets of bodies have no body in common (`E5001`). The
+**distance** of the check is the smallest Euclidean distance between a point of a body of `a` and a
+point of a body of `b`: zero where they touch or overlap. The check fails when the distance is less
+than `min` minus the modeling tolerance, at any step. `min=` is a length, not negative, and required;
+a reference naming no body leaves nothing to measure: the distance is `null` and the check passes.
+
+### Sweeps
+
+`over=<parameter> from=<value> to=<value> steps=<n>` evaluates a check at every step of the sweep of
+that parameter from `from` to `to` in `n` steps (§ Joints, Sweeps): at `n + 1` poses, each solved from
+the one before. The parameter is one of the assembly's parameters that a pose may override: it is used
+only in `drive` arguments and in override blocks of `flexible` instances (§ Joints, Poses), otherwise
+`E5001`. `from=` and `to=` are expressions in the assembly's parameters, of the parameter's dimension
+(`E2202`); `steps=` is a whole number, at least 1, default 10. `from=`, `to=` or `steps=` without
+`over=`, or `over=` without `from=` and `to=`, is `E5001`; an unknown parameter is `E2102`. Without
+`over=` a check is evaluated once, in the configuration's own pose (step `null`).
+
+At each step the assembly is placed as in that pose: patterns, mirrors, fastener stacks, assembly
+features, routes and welds are placed again from the step's solution, so a hose follows the joints
+that move its ends. A step that cannot be solved, or whose driving value is outside its limits
+(`E6302`), stops the sweep with that code.
+
+### Results
+
+Every check evaluated is a row of the assembly's **check table** in that configuration, in the order
+of the statements: `name`, `kind` (`interference` or `clearance`), `ok`, and
+
+- for `interference`: `pairs`, the interfering pairs, each with `between` (the two bodies' paths from
+  the top assembly, in byte order), `volume_mm3` (its largest overlap over the steps) and `step` (the
+  first step with that overlap, `null` without `over=`), sorted by `between`;
+- for `clearance`: `min_mm` (the value of `min=`), `distance_mm` (the smallest distance over the steps,
+  or `null`), `step` (the first step at which it occurs, within the modeling tolerance; `null` without
+  `over=`) and `between` (the paths of a body of `a` and a body of `b` at that distance at that step,
+  the first such pair in byte order; `null` when the distance is `null`).
+
+Paths are compared in the byte order of their UTF-8 text, a list by its first path, then its second.
+
+A failing check is `E6403`, one for each failing check, in the order of the table. Its message names
+the check, the configuration, the pair, the step (and the parameter's value there) and the measured
+volume or distance. `E6403` does not stop the assembly from building: a tool that checks geometry
+reports it and still gives the whole check table.
 
 ## Exploded views
 
@@ -1584,7 +1676,7 @@ reserved for drawings in Phase 4.)
 | E6302 | a driving value is outside the joint's limits (normative) |
 | E6401 | no standard fastener length fits the grip (the message gives the grip, the required range and the nearest lengths) (normative) |
 | E6402 | a route cannot keep its bend radius (normative) |
-| E6403 | an interference or clearance check fails |
+| E6403 | an interference or clearance check fails (normative) |
 | E6404 | a fastener part lacks a required parameter or has no configuration of the size (one for a washer or nut), or a fixed `length=` is not a standard length (normative) |
 | E6405 | a `through=` instance of a fastener stack is not met by its probe lines (normative) |
 | E6406 | the instances of a weld have no common edge (normative) |
@@ -1598,14 +1690,8 @@ reserved for drawings in Phase 4.)
 
 `meta`, `connector` and `publish` are already in [grammar.ebnf](grammar.ebnf), and so are `assembly_decl`
 with `instance`, `ground`, `mate`, `param`, `tag`, `config`, `meta`, `pattern` and `mirror_instance`,
-`skeleton(...)`, `bom`, `explode`, `fastener`, `route`, `weld`, the assembly features and the part
-statement `uses` (normative). The rules below add the
-draft statements.
-
-```
-asm_item        = (* the normative ones, plus *) check_decl ;
-check_decl      = "check" , IDENT , IDENT , [ "(" , reference , { "," , reference } , ")" ] , { arg } ;
-```
+`skeleton(...)`, `bom`, `explode`, `fastener`, `route`, `weld`, `check`, the assembly features and the part
+statement `uses` (normative). Every statement of this file is now in the grammar.
 
 `assembly`, `instance`, `mate`, `skeleton` and `bom` leave the reserved list (spec/reserved.md) in format
 0.2. The new contextual keywords are `meta`, `connector`, `publish`, `uses`, `ground`, `pattern`,

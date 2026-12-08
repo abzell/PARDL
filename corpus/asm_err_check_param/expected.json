@@ -1,0 +1,7 @@
+{
+  "note": "`u` drives no joint, so no pose can change it: a sweep cannot run over it.",
+  "codes": [
+    "E5001"
+  ],
+  "fails": true
+}
