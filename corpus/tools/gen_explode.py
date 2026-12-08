@@ -1,4 +1,4 @@
-"""Exploded-view cases (spec/assembly.md § Exploded views, draft; issue #45). Writes `asm_explode_*`
+"""Exploded-view cases (spec/assembly.md § Exploded views; issue #45). Writes `asm_explode_*`
 and `asm_err_explode_*`. Needs numpy.
 
     python3 corpus/tools/gen_explode.py

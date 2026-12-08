@@ -8,9 +8,8 @@ to this text are recorded in ADRs. **Normative so far:** § Files and bundles (e
 the row `mate` with § Classic mates and § Solving (#33), § Joints (#34, #35), § Couplings (#36),
 § Surface mates (#37), § Sub-assemblies (#38), § Configurations and suppression (#39), the rows
 `pattern` and `mirror_instance` with § Repetition and variation (#40), § Skeleton (#41), the row `bom`
-with § BOM (#42), § Mass properties (#43), and the part
-side (§ `meta`, § `connector`,
-§ `publish`, normative in spec/features.md). Every other section is a draft. The roadmap is in [`../docs/roadmap.md`](../docs/roadmap.md).
+with § BOM (#42), § Mass properties (#43), the row `explode` with § Exploded views (#45), and the
+part side (§ `meta`, § `connector`, § `publish`, normative in spec/features.md). Every other section is a draft. The roadmap is in [`../docs/roadmap.md`](../docs/roadmap.md).
 
 An assembly places instances of parts and other assemblies relative to each other and records the design
 intent behind the placement: which frames meet, what may still move, which values drive the pose. Like
@@ -193,9 +192,9 @@ Status: **normative** (format 0.2) for the statements `meta`, `param`, `instance
 § Version lock, `flexible`, § Sub-assemblies, and `@hint(...)`, § Classic mates), `ground`, `config`
 (parameter overrides, `suppress` and `<instance>.config`, § Configurations and suppression), `tag` and
 `mate` (every kind in the table, § Classic mates to § Surface mates), `pattern` and `mirror_instance`
-(§ Repetition and variation), `bom` with the `instance` arguments `bom=` and `item=` (§ BOM), and
-`skeleton(...)` as an instance source (§ Skeleton). The other statements are drafts; a tool that does
-not support one yet reports `E0001`.
+(§ Repetition and variation), `bom` with the `instance` arguments `bom=` and `item=` (§ BOM),
+`explode` (§ Exploded views) and `skeleton(...)` as an instance source (§ Skeleton). The other
+statements are drafts; a tool that does not support one yet reports `E0001`.
 
 ```
 pardl 0.2
@@ -241,7 +240,7 @@ assembly boom_cylinder "Boom cylinder, 110 bore, 900 stroke" {
 | `fastener` | fastener stacks (below) |
 | `route` | routed tubes, hoses and cables (below) |
 | `weld` | welds between components (below) |
-| `explode` | `explode <name> { step move=[<ref>, ...] along=<direction> \| radial=<line> distance=<length> ... }`: an exploded view (§ Exploded views, draft) |
+| `explode` | `explode <name> { step move=[<ref>, ...] along=<direction> \| radial=<line> distance=<length> ... }`: an exploded view (§ Exploded views) |
 | assembly features | `hole`, `extrude ... op=subtract` with `affects=[...]` (below) |
 | `tag` | `tag <name> = <reference>`: a local name for an instance path |
 
@@ -1227,7 +1226,8 @@ check eye_clear  clearance(eye, barrel) min=10 mm over=extension from=0 mm to=st
 
 ## Exploded views
 
-Status: **draft** (format 0.2, #45).
+Status: **normative** (format 0.2, #45). This section makes the row `explode` of § Statements
+normative.
 
 ```
 explode service {
@@ -1305,23 +1305,22 @@ reserved for drawings in Phase 4.)
 | E6501 | a BOM item number pinned twice in one list of lines, or one line pinned to two numbers |
 | W6503 | a mirrored BOM line whose file has no `meta mirrored_number` |
 | W6601 | a part instance without a mass (no `meta mass`, no material density): counted as zero |
-| E6701 | an exploded view's `radial=` step moves an instance whose origin lies on the line |
+| E6701 | an exploded view's `radial=` step moves an instance whose origin lies on the line (normative) |
 
 ## Grammar (draft, to be merged into grammar.ebnf when implemented)
 
 `meta`, `connector` and `publish` are already in [grammar.ebnf](grammar.ebnf), and so are `assembly_decl`
 with `instance`, `ground`, `mate`, `param`, `tag`, `config`, `meta`, `pattern` and `mirror_instance`,
-`skeleton(...)`, `bom` and the part statement `uses` (normative). The rules below add the draft statements.
+`skeleton(...)`, `bom`, `explode` and the part statement `uses` (normative). The rules below add the
+draft statements.
 
 ```
-asm_item        = (* the normative ones, plus *) check_decl | fastener_decl | route_decl | weld_decl | explode_decl
+asm_item        = (* the normative ones, plus *) check_decl | fastener_decl | route_decl | weld_decl
                 | sketch_decl | feature_stmt ;
 check_decl      = "check" , IDENT , IDENT , [ "(" , reference , { "," , reference } , ")" ] , { arg } ;
 fastener_decl   = "fastener" , IDENT , { arg } , [ suppress_clause ] ;
 route_decl      = "route" , IDENT , { arg } , [ suppress_clause ] ;
 weld_decl       = "weld" , IDENT , { arg } , [ suppress_clause ] ;
-explode_decl    = "explode" , IDENT , "{" , { explode_step } , "}" ;
-explode_step    = "step" , { arg } , [ ";" ] ;  (* arguments: move, along | radial, distance *)
 ```
 
 `assembly`, `instance`, `mate`, `skeleton` and `bom` leave the reserved list (spec/reserved.md) in format

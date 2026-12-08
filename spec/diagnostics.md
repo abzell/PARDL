@@ -116,7 +116,7 @@ Every diagnostic has:
 | E6501 | a BOM item number is pinned (`item=`) twice in one list of lines, or one line's instances pin two numbers |
 | W6503 | a mirrored BOM line whose file has no `meta mirrored_number`; the line uses `meta number` |
 | W6601 | a part instance has no mass (no `meta mass` and no material density); it counts as zero in the mass properties |
-| E6701 | an exploded view's `radial=` step moves an instance whose origin lies on the line (draft, spec/assembly.md § Exploded views) |
+| E6701 | an exploded view's `radial=` step moves an instance whose origin lies on the line (spec/assembly.md § Exploded views) |
 | W6016 | a part instance reads a skeleton through `uses` in another configuration than the one the same assembly places the skeleton in (the message names the part instance, the skeleton and both configurations) |
 | E6101 | mate arguments are primitives the kind does not take (the message names each argument's primitive and what a frame offers) |
 | E6102 | mates that cannot all hold: a minimal set, the last in source order the primary location, the others related |

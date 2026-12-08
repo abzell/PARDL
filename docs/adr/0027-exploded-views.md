@@ -1,6 +1,6 @@
 # 0027. Exploded views
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-08
 
 ## Context

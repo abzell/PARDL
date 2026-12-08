@@ -6,13 +6,14 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
-- Draft rules for exploded views (#45): `spec/assembly.md` § Exploded views defines `explode
+- Exploded views are normative (#45): `spec/assembly.md` § Exploded views defines `explode
   <name> { step ... }`. A step moves instances, sub-assemblies (as a whole), pattern and mirror copies
   and patterns by name (each instance once per step), by `distance=` along a direction or a line, or
   away from a line through each instance's origin (`radial=`); directions are taken in the solved pose
   and do not follow earlier steps; steps add up as translations; suppressed instances stay; a
   sub-assembly's own views do not apply in its parent. New `E6701` (an origin on the radial line);
-  argument order `move, along, radial, distance`. ADR 0027 (proposed) records the choices. Twelve
+  argument order `move, along, radial, distance`; `explode` is in `spec/grammar.ebnf`. ADR 0027
+  records the choices. Twelve
   conformance cases `asm_explode_*` and `asm_err_explode_*`, from `tools/gen_explode.py`.
 - Rules for assembly mass properties (#43): `spec/assembly.md` § Mass properties defines an
   assembly's mass, centre of mass and inertia tensor about it (kg, mm, kg·mm²) in a configuration or a

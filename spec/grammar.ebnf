@@ -69,7 +69,7 @@ config_item     = IDENT , "=" , ( expr | STRING )               (* parameter ove
 
 assembly_decl   = "assembly" , IDENT , [ STRING ] , "{" , { asm_item } , "}" ;
 asm_item        = meta_decl | param_decl | instance_decl | ground_decl | mate_decl | tag_decl
-                | config_decl | pattern_decl | mirror_inst_decl | bom_decl
+                | config_decl | pattern_decl | mirror_inst_decl | bom_decl | explode_decl
                 | reserved_stmt ;                                             (* other statements: draft *)
 instance_decl   = "instance" , IDENT , "=" , source_call , { arg } , [ suppress_clause ] ,
                   [ override_block ] , [ hint ] ;
@@ -85,6 +85,10 @@ mate_decl       = "mate" , IDENT , IDENT , "(" , reference , { "," , reference }
 pattern_decl    = "pattern" , IDENT , { arg } , [ suppress_clause ] ;
 mirror_inst_decl= "mirror_instance" , IDENT , { arg | opposite_hand } , [ suppress_clause ] ;
 opposite_hand   = "part" , "=" , "part" , "(" , STRING , ")" ;
+(* exploded views of spec/assembly.md § Exploded views; a step's arguments (move, along | radial,
+   distance) are checked there *)
+explode_decl    = "explode" , IDENT , "{" , { explode_step } , "}" ;
+explode_step    = "step" , { arg } , [ ";" ] ;
 
 
 (* ---------- reference geometry and features ---------- *)
