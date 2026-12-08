@@ -1,0 +1,62 @@
+{
+  "note": "The hole through block a does not reach block b, 100 mm away: W6017, and b is left uncut.",
+  "codes": [
+    "W6017"
+  ],
+  "fails": false,
+  "dof": 0,
+  "instances": {
+    "a": {
+      "file": "parts/block.pdlprt",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "b": {
+      "file": "parts/block.pdlprt",
+      "config": null,
+      "origin_mm": [
+        100.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "volumes_mm3": {
+    "a": 30429.203673205102,
+    "b": 32000.0
+  }
+}

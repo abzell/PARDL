@@ -1,0 +1,7 @@
+{
+  "note": "`affects=` names an instance `c` the assembly does not have.",
+  "codes": [
+    "E6001"
+  ],
+  "fails": true
+}

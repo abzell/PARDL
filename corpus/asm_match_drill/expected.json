@@ -1,0 +1,243 @@
+{
+  "note": "Two plates stacked by a mate, drilled together after the solve: two 8 mm dowel holes 15 mm deep from the top plate's upper connector plane (through the top plate, 5 mm into the base) and a 6 mm pin hole through both from the top plate's published upper face, repeated by a linear pattern. The spare plate is not affected. In the BOM each machined plate is a line of its own with the features that cut it and the mass of its cut solid.",
+  "codes": [],
+  "fails": false,
+  "dof": 0,
+  "instances": {
+    "base": {
+      "file": "parts/plate.pdlprt",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "top": {
+      "file": "parts/plate.pdlprt",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        10.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "spare": {
+      "file": "parts/plate.pdlprt",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        100.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "volumes_mm3": {
+    "base": 58931.85849777947,
+    "top": 58429.203673205106,
+    "spare": 60000.0
+  },
+  "bom": {
+    "standard": {
+      "indented": {
+        "format": "0.2",
+        "assembly": "assemblies/asm_match_drill.pdlasm",
+        "config": "standard",
+        "structure": "indented",
+        "numbering": "first_appearance",
+        "columns": [
+          "item",
+          "number",
+          "description",
+          "quantity"
+        ],
+        "lines": [
+          {
+            "item": 1,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/plate.pdlprt",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "machined": [
+              "dowel",
+              "pin",
+              "pins"
+            ],
+            "number": "PL-10",
+            "revision": null,
+            "description": "Plate 100 x 60 x 10",
+            "material": "S235",
+            "mass_kg": 0.4626150892075688,
+            "length_mm": null,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 2,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/plate.pdlprt",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "machined": [
+              "dowel",
+              "pin",
+              "pins"
+            ],
+            "number": "PL-10",
+            "revision": null,
+            "description": "Plate 100 x 60 x 10",
+            "material": "S235",
+            "mass_kg": 0.45866924883466004,
+            "length_mm": null,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 3,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/plate.pdlprt",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "machined": [],
+            "number": "PL-10",
+            "revision": null,
+            "description": "Plate 100 x 60 x 10",
+            "material": "S235",
+            "mass_kg": 0.471,
+            "length_mm": null,
+            "vendor": null,
+            "vendor_number": null
+          }
+        ]
+      },
+      "flat": {
+        "format": "0.2",
+        "assembly": "assemblies/asm_match_drill.pdlasm",
+        "config": "standard",
+        "structure": "flat",
+        "numbering": "first_appearance",
+        "columns": [
+          "item",
+          "number",
+          "description",
+          "quantity"
+        ],
+        "lines": [
+          {
+            "item": 1,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/plate.pdlprt",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "machined": [
+              "dowel",
+              "pin",
+              "pins"
+            ],
+            "number": "PL-10",
+            "revision": null,
+            "description": "Plate 100 x 60 x 10",
+            "material": "S235",
+            "mass_kg": 0.4626150892075688,
+            "length_mm": null,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 2,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/plate.pdlprt",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "machined": [
+              "dowel",
+              "pin",
+              "pins"
+            ],
+            "number": "PL-10",
+            "revision": null,
+            "description": "Plate 100 x 60 x 10",
+            "material": "S235",
+            "mass_kg": 0.45866924883466004,
+            "length_mm": null,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 3,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/plate.pdlprt",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "machined": [],
+            "number": "PL-10",
+            "revision": null,
+            "description": "Plate 100 x 60 x 10",
+            "material": "S235",
+            "mass_kg": 0.471,
+            "length_mm": null,
+            "vendor": null,
+            "vendor_number": null
+          }
+        ]
+      }
+    }
+  }
+}

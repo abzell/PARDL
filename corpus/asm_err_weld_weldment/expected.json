@@ -1,0 +1,7 @@
+{
+  "note": "An excluded instance cannot be part of a weldment.",
+  "codes": [
+    "E5001"
+  ],
+  "fails": true
+}

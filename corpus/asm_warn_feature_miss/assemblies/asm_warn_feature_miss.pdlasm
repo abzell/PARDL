@@ -1,0 +1,11 @@
+pardl 0.2
+
+assembly asm_warn_feature_miss "A hole that misses one of the instances it affects" {
+  instance a = part("../parts/block.pdlprt")
+  instance b = part("../parts/block.pdlprt") at=(100 mm, 0 mm, 0 mm)
+
+  ground a
+  ground b
+
+  hole h on=a.top at=(0 mm, 0 mm) d=10 mm affects=[a, b]
+}

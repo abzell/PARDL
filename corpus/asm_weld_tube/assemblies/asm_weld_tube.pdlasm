@@ -1,0 +1,11 @@
+pardl 0.2
+
+assembly asm_weld_tube "A tube standing on a mounting plate, welded all around outside and inside" {
+  instance mount = part("../parts/mount.pdlprt")
+  instance tube = part("../parts/tube.pdlprt") at=(0 mm, 0 mm, 12 mm)
+
+  ground mount
+  ground tube
+
+  weld w between=[tube, mount] type=fillet throat=4 mm all_around bead
+}

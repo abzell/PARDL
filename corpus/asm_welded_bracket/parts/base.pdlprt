@@ -1,0 +1,11 @@
+pardl 0.2
+
+part base "Base plate 200 x 100 x 10" {
+  material "S235" density=7.85 g/cm^3
+  meta number="BP-1"
+
+  sketch profile on plane.XY {
+    rect r center=(0 mm, 0 mm) w=200 mm h=100 mm
+  }
+  extrude body from profile.r distance=10 mm
+}

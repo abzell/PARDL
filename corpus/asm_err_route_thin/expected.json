@@ -1,0 +1,7 @@
+{
+  "note": "A bend radius of 5 mm is not more than half the 12 mm diameter.",
+  "codes": [
+    "E6402"
+  ],
+  "fails": true
+}

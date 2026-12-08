@@ -9,7 +9,8 @@ the row `mate` with § Classic mates and § Solving (#33), § Joints (#34, #35),
 § Surface mates (#37), § Sub-assemblies (#38), § Configurations and suppression (#39), the rows
 `pattern` and `mirror_instance` with § Repetition and variation (#40), § Skeleton (#41), the row `bom`
 with § BOM (#42), § Mass properties (#43), the row `explode` with § Exploded views (#45), the row
-`fastener` with § Fastener stacks (#47), and the part side (§ `meta`, § `connector`, § `publish`, normative in spec/features.md). Every other section is a draft. The roadmap is in [`../docs/roadmap.md`](../docs/roadmap.md).
+`fastener` with § Fastener stacks (#47), § Assembly-level features (#48), the row `route` with
+§ Routed parts (#49), the row `weld` with § Welds (#50), and the part side (§ `meta`, § `connector`, § `publish`, normative in spec/features.md). Every other section is a draft. The roadmap is in [`../docs/roadmap.md`](../docs/roadmap.md).
 
 An assembly places instances of parts and other assemblies relative to each other and records the design
 intent behind the placement: which frames meet, what may still move, which values drive the pose. Like
@@ -239,10 +240,10 @@ assembly boom_cylinder "Boom cylinder, 110 bore, 900 stroke" {
 | `bom` | BOM options (§ BOM) |
 | `check` | interference and clearance checks (below) |
 | `fastener` | fastener stacks (below) |
-| `route` | routed tubes, hoses and cables (below) |
-| `weld` | welds between components (below) |
+| `route` | routed tubes, hoses and cables (§ Routed parts) |
+| `weld` | welds between components, and `weldment=` on instances (§ Welds) |
 | `explode` | `explode <name> { step move=[<ref>, ...] along=<direction> \| radial=<line> distance=<length> ... }`: an exploded view (§ Exploded views) |
-| assembly features | `hole`, `extrude ... op=subtract` with `affects=[...]` (below) |
+| assembly features | `sketch`, `hole`, `extrude ... op=subtract` with `affects=[...]`, and patterns of them (§ Assembly-level features) |
 | `tag` | `tag <name> = <reference>`: a local name for an instance path |
 
 ### Instances
@@ -933,20 +934,69 @@ under the alias:
   another layout than the one it is mated to: the assembly is still solved and built, and `W6016` names the
   part instance, the skeleton and both configurations.
 
-## Assembly-level features## Assembly-level features
+## Assembly-level features
+
+Status: **normative** (format 0.2, #48). Decisions: ADR 0030.
 
 ```
-hole dowel on=plate.top_face at=[(40 mm, 20 mm), (160 mm, 20 mm)] d=8 mm depth=30 mm affects=[plate, bracket]
-extrude relief from=asm_sketch.r op=subtract through_all affects=[weldment]
+sketch relief_s on frame.mid.xy {
+  rect r corner=(0 mm, -10 mm) w=40 mm h=20 mm
+}
+hole dowel on=top.upper at=[(-30 mm, 0 mm), (30 mm, 0 mm)] d=8 mm depth=15 mm affects=[top, base]
+extrude relief from relief_s.r op=subtract affects=[top, base] through_all
+linear_pattern dowels of=dowel dir=+Y count=2 spacing=20 mm
 ```
 
-- Only `hole` and subtracting `extrude` (and patterns of them) are allowed; `affects=` lists the
-  instances cut. `on=` accepts a frame primitive or a published planar face; sketches in an assembly
-  lie on frame planes (`sketch s on frame.mid.xy { ... }`).
-- The cut applies to those instances **in this assembly only**. Their part files are unchanged; the
-  modified solids exist only in the assembly's regenerated result, and their new faces are named by
-  spec/naming.md with the assembly feature as the creator (`dowel.p1.wall`).
-- The BOM keeps the part number and marks the line "machined in assembly".
+An assembly may machine the instances it places: drill holes or cut pockets through several of them
+at once, where they stand after solving (match drilling). The part files are not changed.
+
+### Statements
+
+| Statement | In an assembly |
+| --- | --- |
+| `sketch s on <plane> { ... }` | as in a part (spec/sketch.md); the plane is an assembly plane (below) |
+| `hole h` | as in a part (spec/features.md § Detail features), with `on=<assembly plane>` (`from=<sketch>` takes the positions from an assembly sketch's points) and the required `affects=` |
+| `extrude e` | as in a part, with `op=subtract` and the required `affects=`; the profile is an assembly sketch (or an inline `rect`/`circle` on an assembly plane); end conditions `distance`, `symmetric`, `distance2`, `through_all` |
+| `linear_pattern p`, `circular_pattern p` | of an assembly `hole`, `extrude` or pattern of them, as in a part; `dir=` and `axis=` take a direction of the assembly's frame (`+Y`, `(1, 1, 0)`) or a connector axis (`frame.mid.x`, a bare connector for its z axis) |
+
+Every other part statement in an assembly (`revolve`, `fillet`, `mirror`, ...), and an `extrude`
+without `op=subtract`, is `E5003`. A pattern takes no `affects=`: its copies cut what the feature it
+repeats cuts.
+
+- **Assembly planes.** A connector plane (spec/assembly.md § References): `frame.mid` or
+  `frame.mid.xy` is the plane with the connector's frame (origin, x, y, normal z); `frame.mid.yz` has
+  the axes (y, z) and normal x; `frame.mid.xz` the axes (z, x) and normal y. Or a published planar
+  face of an instance (`top.upper_face`), whose frame is the hole frame of spec/features.md § Detail
+  features taken in the assembly's frame: origin where the plane is closest to the assembly's origin,
+  z the outward normal, x along `Z cross n` (the assembly's X for a horizontal face), y `n cross x`.
+  Or one of the assembly's own planes `plane.XY`, `plane.YZ`, `plane.XZ`, with the frames they have in
+  a part. Anything else, such as a datum plane inside a part or a cylindrical published face, is
+  `E5002`.
+- **Where the tool is.** Planes, axes and directions are taken in the solved pose of this assembly
+  (in each of its configurations). A hole drills along `-z` of its plane (`flip` reverses it); on a
+  connector plane it starts exactly at the plane, on a published face 0.5 mm above it, as in a part.
+  A hole without `depth=` and `through_all` reach past every instance in `affects=` (twice the
+  diagonal of their common bounding box); `depth` is measured from the plane.
+- **`affects=[...]`** lists what is cut: instances of this assembly, by name or path (`frame.plate`
+  into a sub-assembly), pattern and mirror copies, or a sub-assembly or pattern as a whole (all their
+  part instances). It is required, and every entry must exist (`E6001`; a suppressed one is skipped).
+  Instances added by fastener stacks are not cut.
+- **The cut.** Each affected part instance is regenerated as its own solid minus the tool (every
+  `hole` position and every pattern copy), with the tool taken into the part's frame by the inverse of
+  the instance's placement. Features apply in source order, after the level is solved and its patterns,
+  mirrors and fastener stacks are placed. A feature whose tool does not meet an instance it affects
+  reports `W6017` and leaves it unchanged. New faces are named by spec/naming.md with the assembly
+  feature as the creator (`dowel.p1.wall`).
+- **What does not change.** Placements, mates and connectors are those of the uncut parts: the solve
+  comes first, and a connector of a cut instance (also one made `from=` a hole the cut removed)
+  keeps its frame. A sub-assembly's features cut its own instances; the file that uses it sees the
+  cut solids and may cut them further.
+- **Configurations.** `suppress if` and a configuration's `suppress` remove a feature or a pattern;
+  values are evaluated in the assembly's parameters.
+- **Results.** The assembly's shape, mass properties, exports and interference checks use the cut
+  solids. In the BOM (§ BOM) an instance cut by assembly features is **machined**: it is a line of its
+  own that keeps the file, part number and other fields, its mass is that of the cut solid, and the
+  field `machined` lists the features that cut it.
 
 ## Fastener stacks
 
@@ -1063,29 +1113,157 @@ the protrusion or engagement (and the usable depth, when limited).
 
 ## Routed parts
 
+Status: **normative** (format 0.2, #49). Decisions: ADR 0031.
+
 ```
-route p_hose from=pump.port_a to=boom_cyl.port_b profile=tube(od=12 mm, wall=1.5 mm)
-             via=[frame.clip1, frame.clip2] min_bend=48 mm material="EN 853 2SN" kind=purchased
+route p_hose from=pump.port_a to=cyl.port_b via=[frame.clip1, (150 mm, 30 mm, 110 mm)] d=12 mm
+             wall=1.5 mm bend=20 mm material="EN 853 2SN" density=1.2 g/cm^3 number="H-12" kind=purchased
 ```
 
-A route generates a part (part of the assembly's regenerated result, not a file) by sweeping a profile along a
-3D path from connector `from` to connector `to` (leaving and entering along their z axes), through
-`via` connectors or points, with every corner rounded to `min_bend` (spec/features.md, 3D paths).
-`profile=` is `tube(od=, wall=)`, `rod(d=)` or a sketch profile. The BOM lists the cut length (the
-centreline length) per route. A route that cannot keep `min_bend` between two consecutive points is
-`E6402`.
+A route is a tube, hose, rod or cable that the assembly generates: a part that has no file, swept
+along a path between two connectors.
+
+### Arguments
+
+| Argument | Value | |
+| --- | --- | --- |
+| `from=`, `to=` | a connector of an instance (`pump.port_a`), by path as in § References | required |
+| `via=` | a list of connectors (their origins) and points (`(x, y, z)` in lengths, in the assembly's frame) the path passes through, in order | optional |
+| `d=` | a length, the outer diameter | required |
+| `wall=` | a length, the wall of a tube; without it the section is solid (a rod or cable) | optional |
+| `bend=` | a length, the radius of every bend of the centreline | required |
+| `lead=` | a length, the straight run along the end connectors' z axes | optional, `2 · bend` |
+| `material=`, `number=`, `description=` | strings, for the BOM | optional |
+| `density=` | a density (`1.2 g/cm^3`), for the mass | optional |
+| `kind=` | `made` or `purchased` | optional, `made` |
+
+A missing required argument, an unknown one and a value of the wrong type are `E5001`, and so are
+`d=` not positive and `wall=` not between zero and half of `d`. An unknown instance or connector is
+`E6001`.
+
+### The path
+
+The connectors and points are taken where the solve puts them (in each configuration). The path
+starts at `from`'s origin `Q0` and leaves along its z axis: `Q1 = Q0 + lead · z_from`. It passes the
+`via` points in order, then `Qn-1 = Q_to + lead · z_to` and ends at `to`'s origin `Qn`, entering
+along `-z_to`. So the route leaves and enters each connector along the connector's z axis, which
+points out of the port.
+
+The **corners** are the points `Q1 ... Qn-1`. At a corner the path turns by the angle `θ` between
+the incoming leg and the outgoing one. A corner with `θ = 0` (collinear legs) is no bend. Otherwise
+the corner is rounded by a circular arc of radius `bend`, tangent to both legs, in their plane. The
+arc starts and ends at distance `t = bend · tan(θ/2)` from the corner. The **centreline** is the
+legs shortened by those distances, joined by the arcs, and its length is
+`L = Σ |legs| − Σ (2 t − bend · θ)`.
+
+A route cannot keep its bend radius, `E6402`, and the message names the corner or leg, when:
+two consecutive points coincide; a corner turns back (`θ = 180°`); the two arcs at the ends of a
+leg need more than its length (`t_i + t_i+1 > |leg|`, with `t = 0` at `Q0` and `Qn`); or `bend` is
+not more than `d / 2`.
+
+### The solid and the results
+
+- The route's solid is its section swept along the centreline, normal to it: a disc of diameter `d`,
+  less a concentric disc of `d − 2 wall` for a tube. Its volume is the section's area times `L`.
+  Sections other than these wait for 3D curves (#14), which fix how a section turns along a path.
+- The route is a part instance of the assembly where it is written, named by the statement (with the
+  path of a sub-assembly before it, as instances are), with that assembly's file, no configuration,
+  and the assembly's frame as its placement. It is placed after the solve, with patterns, mirrors
+  and fastener stacks, and is not a body of any solve: a mate, pattern, mirror or assembly feature
+  that names it is `E6001`. It has no connectors.
+- In the BOM a route is a line of its own: `kind=`, the assembly's file, `config` `null`, no
+  overrides, not mirrored, not machined, `number=`, `revision` `null`, `description=`, `material=`,
+  the mass `density · volume` (`null` without `density=`), no vendor, and the new field `length_mm`,
+  the centreline length `L` (the cut length).
 
 ## Welds
 
+Status: **normative** (format 0.2, #50). Decisions: ADR 0032.
+
 ```
-weld w1 between=[gusset, base_plate] type=fillet size=6 mm length=all side=both
+weld w1 between=[gusset, base] type=fillet size=6 mm side=both bead
+weld w2 between=[tube, plate] type=fillet throat=4 mm all_around bead
+weld w3 between=[lug, top] type=fillet size=8 mm length=60 mm pitch=150 mm field
 ```
 
-A weld records a callout between two instances along their common edges (`length=all` or a length with
-`pitch=` for intermittent welds); with the flag `bead` it also adds a simplified bead solid (a swept
-triangle) to the assembly. `type` is `fillet`, `butt`, `plug`, `spot`. Welds appear in the BOM's weld
-table and, from Phase 3, as PMI items of the assembly. The parts welded into one item are listed with
-`weldment=<name>` on the instances; the weldment is one BOM line with its members as a cut list.
+A weld records a weld callout (after ISO 2553 and AWS A2.4) between two instances, along the edges
+where they meet; with the flag `bead` it also adds a simplified bead solid to the assembly. It is
+placed after the solve, after patterns, mirrors, fastener stacks, assembly features and routes, and is
+no body of any solve.
+
+| argument | value | default |
+|---|---|---|
+| `between=` | a list of two different part instances of the assembly (paths, copies included) | required |
+| `type=` | `fillet`, `butt`, `plug` or `spot` | required |
+| `size=` | a length: the leg of a fillet weld, the depth of a butt weld, the diameter of a plug or spot weld | required, except a fillet weld with `throat=` |
+| `throat=` | a length: the throat of a fillet weld (`size = throat · √2`); not with `size=` | none |
+| `length=` | `all`, or a length: the welded length on each common edge | `all` |
+| `pitch=` | a length, not less than `length=`: an intermittent weld, with `length=` a length | none |
+| `side=` | `arrow`, `other` or `both`: the side of the joint the callout's symbol stands for | `arrow` |
+| `density=` | the bead's density | the density of the first instance's material |
+| flags | `all_around` (the callout's circle), `field` (welded on site), `bead` | off |
+
+`throat=` on any other type, `pitch=` without a length in `length=` or less than it, `bead` on a type
+other than `fillet` or with `length=` other than `all`, a missing `size=`, and `between=` naming one
+instance twice are `E5001`; an unknown instance is `E6001`. `side=`, `all_around` and `field` are
+recorded for drawings and do not change the geometry.
+
+### The common edges
+
+The **common edges** of two instances `A` and `B` (their solids where the solve put them) are the
+edges of the boundary of `A ∪ B` along which a face that lies on the boundary of `A` meets a face that
+lies on the boundary of `B` at a **corner**: at each point of the edge, with `n_A`, `n_B` the outward
+normals of the two faces and `d_A`, `d_B` the unit directions in each face perpendicular to the edge
+and pointing into the face, `n_A ≠ n_B` (the faces are not tangent: two coplanar faces of a flush
+joint have no corner) and `(d_A + d_B) · (n_A + n_B) > 0` (the corner is concave, an empty wedge of
+angle `φ = angle(d_A, d_B)` below 180° that a fillet can fill). Where two solids touch on a face, these
+are the edges of the contact area at which both solids continue; where a solid ends flush with the
+other, that edge is not common. A weld whose instances have no common edge is `E6406`.
+
+The **path length** `P` is the sum of the lengths of the common edges. The **welded length** is:
+
+- `length=all`: `P`;
+- `length=l` without `pitch=`: `l` on each common edge at least `l` long, `n · l` for `n` such edges;
+- `length=l pitch=p`: on each common edge of length `E ≥ l`, `floor((E − l) / p) + 1` segments of
+  length `l` (with `1e-9` mm of tolerance in the floor), and none on a shorter edge.
+
+### The bead
+
+With `bead`, every common edge gets a bead: the triangle with its corner on the edge and its two legs
+of length `s` (`size=`, or `throat · √2`) along `d_A` and `d_B`, swept along the edge in the plane normal
+to it. On a straight edge of length `E` it is a prism of volume `½ s² sin φ · E`; on a circular edge
+(arc angle `α`), a ring of volume `½ s² sin φ · α · ρ`, where `ρ` is the distance of the triangle's
+centroid from the arc's axis (Pappus). Beads of the edges of one weld are united; tools may build them
+on any edge, and conformance cases use straight and circular edges with corners `φ` constant along
+each edge.
+
+A weld with a bead is a part instance of the assembly like a route (§ Routed parts): its path is the
+weld's name (with the path of the sub-assembly it is in), its file the assembly, `config` `null`, the
+assembly's frame as its placement, and its solid the united beads. Its BOM kind is `exclude`: it is
+no member of the BOM, but its mass (density times volume) counts in the mass of the assembly and of a
+weldment that holds both its instances. It is not checked for interference with the instances it
+joins.
+
+### Weldments
+
+`weldment=<name>` on `instance` statements (an identifier; per assembly file) makes the instances
+that carry the same name one welded item. In the BOM (§ BOM) the members of a level with the same
+`weldment=` are replaced, where the first of them stands, by one **weldment member**: its line has
+kind `made`, the assembly's file, `config` `null`, no overrides, not mirrored, `machined` the union of
+its members' (in order of first appearance), `number`, `revision` and `material` `null`, the weldment's
+name as `description`, the mass of its members (as their lines give it, a member without one counting
+zero) plus the beads of the welds between two of them, and `length_mm` `null`. It is a line of its own,
+and its **children** are the lines its members form (the **cut list**); in a flat BOM it is dissolved
+into them, like any line with children. `weldment=` on an instance that has `bom=exclude` or
+`bom=phantom` is `E5001`.
+
+### The weld table
+
+Every weld, sub-assemblies' included, in build order, is a row of the assembly's **weld table**
+(part of its result, like the fastener stacks): `name` (with the sub-assembly's path), `type`,
+`size_mm` (`s`), `throat_mm` (`s / √2` for a fillet weld, else `null`), `length_mm` (the welded
+length), `path_mm` (`P`), `pitch_mm` (or `null`), `side`, `all_around`, `field`, `bead`, the bead's
+`bead_volume_mm3` (or `null`) and `between` (the two instances' paths from the top assembly).
 
 ## BOM
 
@@ -1115,7 +1293,7 @@ shown (a table, CSV, a drawing's parts list) is up to tools.
 | --- | --- | --- |
 | `numbering=` | `first_appearance`, `sorted_by_number` | `first_appearance` |
 | `structure=` | `indented`, `flat` | `indented` |
-| `columns=` | a list of `item`, `quantity`, `number`, `revision`, `description`, `kind`, `material`, `mass`, `vendor`, `vendor_number`, `file`, `config` | `[item, number, description, quantity]` |
+| `columns=` | a list of `item`, `quantity`, `number`, `revision`, `description`, `kind`, `material`, `mass`, `length`, `vendor`, `vendor_number`, `file`, `config` | `[item, number, description, quantity]` |
 
 An unknown value is `E2501`; an unknown argument, a flag or a repeated argument is `E5001`.
 `columns=` says which fields a table shows and in which order; it does not change the lines. The
@@ -1144,7 +1322,8 @@ A BOM is made for an assembly file in one of its configurations. Each assembly i
   statements.
 
 A member whose kind is `phantom` is replaced, where it stands, by the members of its own file's level
-(none for a part), recursively: a phantom sub-assembly is dissolved into its parent.
+(none for a part), recursively: a phantom sub-assembly is dissolved into its parent. Members with
+the same `weldment=` are replaced by their weldment (§ Welds).
 
 Members with the same **key** form one **line**, ordered by their first member; the line's
 **quantity** is the number of its members. The key is:
@@ -1155,6 +1334,10 @@ Members with the same **key** form one **line**, ordered by their first member; 
 - the values of the instance's override block, as evaluated (none without one);
 - whether the member is **mirrored**: whether an odd number of mirror copies (not opposite-hand parts)
   lie on its path from the level, counting the dissolved phantoms between;
+- for a **machined** member (one cut by assembly features, § Assembly-level features), or a
+  sub-assembly with a machined member anywhere below it: the member itself. A cut depends on where
+  the instance stands, so each machined instance, and each sub-assembly holding one, is a line of
+  its own;
 - the kind.
 
 A line whose file is an assembly of kind `made` has the lines of that assembly's own level (built in
@@ -1197,18 +1380,20 @@ Each line has these fields, from its file under the line's configuration and ove
 | --- | --- |
 | `item` | the item number |
 | `quantity` | the quantity |
-| `kind` | `made` or `purchased` |
+| `kind` | `made` or `purchased` (a weldment's line: `made`, § Welds) |
 | `file` | the file's path relative to the bundle root |
 | `config` | the configuration's name, or `null` |
 | `overrides` | the override block's values, by parameter name in code point order: numbers in base units (mm, rad, kg) or strings; `{}` without one |
 | `mirrored` | `true` for a mirrored line |
+| `machined` | the assembly features that cut its member, in the order they apply, each named from the top assembly (`dowel`, or `frame.dowel` for the feature `dowel` of the sub-assembly `frame`); a pattern's name after the feature it repeats; for a sub-assembly line, those of its machined members in order of first appearance; `[]` for none |
 | `number` | `meta number`; for a mirrored line `meta mirrored_number`, else `meta number` with `W6503`; `null` if unset |
 | `revision` | `meta revision`, or `null` |
 | `description` | the string after the part's or assembly's name, or `null` |
 | `material` | a part's material name, or `null` (and for assemblies) |
-| `mass_kg` | the mass of one: `meta mass` if set; for a part, its density times its volume, `null` without a material; for an assembly, the sum of the masses of its part instances that are not suppressed and not skeletons (excluded and phantom ones included, a part without a mass counting zero), each sub-assembly's `meta mass` taking the place of its contents |
+| `mass_kg` | the mass of one: `meta mass` if set; for a part, its density times its volume (as cut, for a machined line), `null` without a material; for an assembly, the sum of the masses of its part instances that are not suppressed and not skeletons (excluded and phantom ones included, a part without a mass counting zero), each sub-assembly's `meta mass` taking the place of its contents |
+| `length_mm` | for a route (§ Routed parts), the centreline length in mm; `null` on every other line |
 | `vendor`, `vendor_number` | `meta vendor` and `meta vendor_number`, or `null` |
-| `lines` | the children, in an indented BOM, for a `made` assembly only |
+| `lines` | the children, in an indented BOM, for a `made` assembly and a weldment (§ Welds) only |
 
 `W6503` is reported once per mirrored line without a mirrored number (spec/features.md § Part
 metadata), when the BOM is made.
@@ -1225,9 +1410,9 @@ metadata), when the BOM is made.
   "columns": ["item", "number", "description", "quantity", "mass"],
   "lines": [
     {"item": 1, "quantity": 1, "kind": "made", "file": "parts/plate.pdlprt", "config": null,
-     "overrides": {}, "mirrored": false, "number": "BP-200", "revision": "B",
-     "description": "Base plate", "material": "S235", "mass_kg": 1.57, "vendor": null,
-     "vendor_number": null}
+     "overrides": {}, "mirrored": false, "machined": [], "number": "BP-200", "revision": "B",
+     "description": "Base plate", "material": "S235", "mass_kg": 1.57, "length_mm": null,
+     "vendor": null, "vendor_number": null}
   ]
 }
 ```
@@ -1398,28 +1583,28 @@ reserved for drawings in Phase 4.)
 | I6203 | joint coordinates at a limit (normative) |
 | E6302 | a driving value is outside the joint's limits (normative) |
 | E6401 | no standard fastener length fits the grip (the message gives the grip, the required range and the nearest lengths) (normative) |
-| E6402 | a route cannot keep its minimum bend radius |
+| E6402 | a route cannot keep its bend radius (normative) |
 | E6403 | an interference or clearance check fails |
 | E6404 | a fastener part lacks a required parameter or has no configuration of the size (one for a washer or nut), or a fixed `length=` is not a standard length (normative) |
 | E6405 | a `through=` instance of a fastener stack is not met by its probe lines (normative) |
+| E6406 | the instances of a weld have no common edge (normative) |
 | E6501 | a BOM item number pinned twice in one list of lines, or one line pinned to two numbers |
 | W6503 | a mirrored BOM line whose file has no `meta mirrored_number` |
 | W6601 | a part instance without a mass (no `meta mass`, no material density): counted as zero |
+| W6017 | an assembly feature's tool does not meet an instance it affects (normative) |
 | E6701 | an exploded view's `radial=` step moves an instance whose origin lies on the line (normative) |
 
 ## Grammar (draft, to be merged into grammar.ebnf when implemented)
 
 `meta`, `connector` and `publish` are already in [grammar.ebnf](grammar.ebnf), and so are `assembly_decl`
 with `instance`, `ground`, `mate`, `param`, `tag`, `config`, `meta`, `pattern` and `mirror_instance`,
-`skeleton(...)`, `bom`, `explode`, `fastener` and the part statement `uses` (normative). The rules below add the
+`skeleton(...)`, `bom`, `explode`, `fastener`, `route`, `weld`, the assembly features and the part
+statement `uses` (normative). The rules below add the
 draft statements.
 
 ```
-asm_item        = (* the normative ones, plus *) check_decl | route_decl | weld_decl
-                | sketch_decl | feature_stmt ;
+asm_item        = (* the normative ones, plus *) check_decl ;
 check_decl      = "check" , IDENT , IDENT , [ "(" , reference , { "," , reference } , ")" ] , { arg } ;
-route_decl      = "route" , IDENT , { arg } , [ suppress_clause ] ;
-weld_decl       = "weld" , IDENT , { arg } , [ suppress_clause ] ;
 ```
 
 `assembly`, `instance`, `mate`, `skeleton` and `bom` leave the reserved list (spec/reserved.md) in format

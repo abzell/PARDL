@@ -277,10 +277,10 @@ def fields(k, quantity, warnings):
         else:
             warnings.append(("W6503", file))
     return {"item": None, "quantity": quantity, "kind": kind, "file": file, "config": config,
-            "overrides": dict(sorted(overrides)), "mirrored": mirrored, "number": number,
+            "overrides": dict(sorted(overrides)), "mirrored": mirrored, "machined": [], "number": number,
             "revision": meta.get("revision"), "description": f["description"],
             "material": f["material"][0] if f["type"] == "part" and f["material"] else None,
-            "mass_kg": mass_of(file, overrides), "vendor": meta.get("vendor"),
+            "mass_kg": mass_of(file, overrides), "length_mm": None, "vendor": meta.get("vendor"),
             "vendor_number": meta.get("vendor_number")}
 
 

@@ -1,0 +1,7 @@
+{
+  "note": "`braze` is not a weld type.",
+  "codes": [
+    "E5001"
+  ],
+  "fails": true
+}

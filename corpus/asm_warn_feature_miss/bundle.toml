@@ -1,0 +1,5 @@
+format = "0.1"
+name = "asm_warn_feature_miss"
+entry = "assemblies/asm_warn_feature_miss.pdlasm"
+units = "mm"
+license = "Apache-2.0"

@@ -1,0 +1,211 @@
+{
+  "note": "A tube stands on a mounting plate. Its end touches the plate in an annulus whose two circles are both common edges, the plate continuing outside and inside the tube; the weld runs along both, and its bead is two rings (Pappus). The bead is excluded from the BOM.",
+  "codes": [],
+  "fails": false,
+  "dof": 0,
+  "instances": {
+    "mount": {
+      "file": "parts/mount.pdlprt",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "tube": {
+      "file": "parts/tube.pdlprt",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        12.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "w": {
+      "file": "assemblies/asm_weld_tube.pdlasm",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "volumes_mm3": {
+    "mount": 172800.0,
+    "tube": 69115.03837897546,
+    "w": 5529.203070318037
+  },
+  "welds": [
+    {
+      "name": "w",
+      "type": "fillet",
+      "size_mm": 5.656854249492381,
+      "throat_mm": 4.0,
+      "length_mm": 345.57519189487726,
+      "path_mm": 345.57519189487726,
+      "pitch_mm": null,
+      "side": "arrow",
+      "all_around": true,
+      "field": false,
+      "bead": true,
+      "bead_volume_mm3": 5529.203070318037,
+      "between": [
+        "tube",
+        "mount"
+      ]
+    }
+  ],
+  "bom": {
+    "default": {
+      "indented": {
+        "format": "0.2",
+        "assembly": "assemblies/asm_weld_tube.pdlasm",
+        "config": null,
+        "structure": "indented",
+        "numbering": "first_appearance",
+        "columns": [
+          "item",
+          "number",
+          "description",
+          "quantity"
+        ],
+        "lines": [
+          {
+            "item": 1,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/mount.pdlprt",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "machined": [],
+            "number": "MP-1",
+            "revision": null,
+            "description": "Mounting plate 120 x 120 x 12",
+            "material": "S235",
+            "mass_kg": 1.35648,
+            "length_mm": null,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 2,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/tube.pdlprt",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "machined": [],
+            "number": "TU-60",
+            "revision": null,
+            "description": "Tube 60 x 5",
+            "material": "S235",
+            "mass_kg": 0.5425530512749572,
+            "length_mm": null,
+            "vendor": null,
+            "vendor_number": null
+          }
+        ]
+      },
+      "flat": {
+        "format": "0.2",
+        "assembly": "assemblies/asm_weld_tube.pdlasm",
+        "config": null,
+        "structure": "flat",
+        "numbering": "first_appearance",
+        "columns": [
+          "item",
+          "number",
+          "description",
+          "quantity"
+        ],
+        "lines": [
+          {
+            "item": 1,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/mount.pdlprt",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "machined": [],
+            "number": "MP-1",
+            "revision": null,
+            "description": "Mounting plate 120 x 120 x 12",
+            "material": "S235",
+            "mass_kg": 1.35648,
+            "length_mm": null,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 2,
+            "quantity": 1,
+            "kind": "made",
+            "file": "parts/tube.pdlprt",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "machined": [],
+            "number": "TU-60",
+            "revision": null,
+            "description": "Tube 60 x 5",
+            "material": "S235",
+            "mass_kg": 0.5425530512749572,
+            "length_mm": null,
+            "vendor": null,
+            "vendor_number": null
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+pardl 0.2
+
+part clip "Clip 20 x 20 x 10" {
+  material "S235" density=7.85 g/cm^3
+  meta number="CL-1"
+
+  sketch profile on plane.XY {
+    rect r center=(0 mm, 0 mm) w=20 mm h=20 mm
+  }
+  extrude body from profile.r distance=10 mm
+}

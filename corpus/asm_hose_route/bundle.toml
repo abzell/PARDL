@@ -1,0 +1,5 @@
+format = "0.1"
+name = "asm_hose_route"
+entry = "assemblies/asm_hose_route.pdlasm"
+units = "mm"
+license = "Apache-2.0"

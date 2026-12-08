@@ -1,0 +1,13 @@
+pardl 0.2
+
+part tube "Tube 60 x 5" {
+  material "S235" density=7.85 g/cm^3
+  meta number="TU-60"
+
+  sketch s on plane.XY {
+    circle o center=(0 mm, 0 mm) r=30 mm
+    circle i center=(0 mm, 0 mm) r=25 mm
+  }
+  extrude body from s.o distance=80 mm
+  extrude bore from s.i distance=80 mm op=subtract
+}

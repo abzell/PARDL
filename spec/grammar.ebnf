@@ -70,7 +70,8 @@ config_item     = IDENT , "=" , ( expr | STRING )               (* parameter ove
 assembly_decl   = "assembly" , IDENT , [ STRING ] , "{" , { asm_item } , "}" ;
 asm_item        = meta_decl | param_decl | instance_decl | ground_decl | mate_decl | tag_decl
                 | config_decl | pattern_decl | mirror_inst_decl | bom_decl | explode_decl
-                | fastener_decl
+                | fastener_decl | route_decl | weld_decl
+                | sketch_decl | feature_stmt                                 (* assembly features *)
                 | reserved_stmt ;                                             (* other statements: draft *)
 instance_decl   = "instance" , IDENT , "=" , source_call , { arg } , [ suppress_clause ] ,
                   [ override_block ] , [ hint ] ;
@@ -92,6 +93,12 @@ explode_decl    = "explode" , IDENT , "{" , { explode_step } , "}" ;
 explode_step    = "step" , { arg } , [ ";" ] ;
 (* fastener stacks of spec/assembly.md § Fastener stacks; the arguments are checked there *)
 fastener_decl   = "fastener" , IDENT , { arg } , [ suppress_clause ] ;
+(* routes of spec/assembly.md § Routed parts; the arguments are checked there *)
+route_decl      = "route" , IDENT , { arg } , [ suppress_clause ] ;
+(* welds of spec/assembly.md § Welds; the arguments and flags are checked there *)
+weld_decl       = "weld" , IDENT , { arg } , [ suppress_clause ] ;
+(* in an assembly, sketch_decl and feature_stmt are the assembly features of spec/assembly.md
+   § Assembly-level features: which features are allowed is checked there (E5003) *)
 
 
 (* ---------- reference geometry and features ---------- *)

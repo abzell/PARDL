@@ -1,0 +1,16 @@
+pardl 0.2
+
+assembly asm_welded_bracket "A base and two gussets welded into one item, and a loose clip" {
+  instance base = part("../parts/base.pdlprt") weldment=frame
+  instance g1 = part("../parts/gusset.pdlprt") at=(0 mm, 30 mm, 10 mm) weldment=frame
+  instance g2 = part("../parts/gusset.pdlprt") at=(0 mm, -30 mm, 10 mm) weldment=frame
+  instance clip = part("../parts/clip.pdlprt") at=(300 mm, 0 mm, 0 mm)
+
+  ground base
+  ground g1
+  ground g2
+  ground clip
+
+  weld w1 between=[g1, base] type=fillet size=6 mm side=both bead
+  weld w2 between=[g2, base] type=fillet throat=4 mm length=30 mm pitch=50 mm field
+}

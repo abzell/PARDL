@@ -1,0 +1,9 @@
+pardl 0.2
+
+assembly asm_err_weld_weldment "Invalid" {
+  instance a = part("../parts/plate.pdlprt") bom=exclude weldment=f
+  instance b = part("../parts/plate.pdlprt") at=(100 mm, 0 mm, 0 mm)
+
+  ground a
+  ground b
+}

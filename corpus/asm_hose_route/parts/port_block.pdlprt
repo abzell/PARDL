@@ -1,0 +1,10 @@
+pardl 0.2
+
+part port_block "Port block 40 x 40 x 40" {
+  sketch profile on plane.XY {
+    rect r center=(0 mm, 0 mm) w=40 mm h=40 mm
+  }
+  extrude body from profile.r distance=40 mm
+
+  connector port origin=(0 mm, 0 mm, 40 mm) z=+Z
+}

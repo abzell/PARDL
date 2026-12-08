@@ -1,0 +1,7 @@
+{
+  "note": "The arcs at both ends of the leg from the end of the first lead to the via point need more than its 14 mm.",
+  "codes": [
+    "E6402"
+  ],
+  "fails": true
+}

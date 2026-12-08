@@ -1,0 +1,7 @@
+{
+  "note": "A fillet weld needs `size=` or `throat=`.",
+  "codes": [
+    "E5001"
+  ],
+  "fails": true
+}

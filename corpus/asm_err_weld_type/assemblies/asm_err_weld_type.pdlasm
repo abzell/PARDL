@@ -1,0 +1,11 @@
+pardl 0.2
+
+assembly asm_err_weld_type "Invalid" {
+  instance a = part("../parts/plate.pdlprt")
+  instance b = part("../parts/plate.pdlprt") at=(0 mm, 0 mm, 10 mm)
+
+  ground a
+  ground b
+
+  weld w between=[a, b] type=braze size=4 mm
+}

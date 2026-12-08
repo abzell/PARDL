@@ -6,6 +6,31 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
+- Welds are normative (#50): `spec/assembly.md` § Welds defines `weld` with `between=`, `type=`,
+  `size=` or `throat=`, `length=` (all, or per common edge with `pitch=`), `side=`, `density=` and the
+  flags `all_around`, `field` and `bead`; the common edges of two instances (the edges of their union
+  where a face of each meets at a concave corner); the bead (a triangle with legs `s` on the two
+  faces, swept along each edge) as an excluded part instance whose mass counts; `weldment=` on
+  instances, which makes them one BOM line with its members as a cut list; and the weld table.
+  `E6406` is defined (`E6403` stays with `check`); `weld` is in `spec/grammar.ebnf` and the argument order, `weldment` in the
+  instance's. ADR 0032 (accepted). Eleven conformance cases `asm_welded_bracket`, `asm_weld_tube`
+  and `asm_err_weld_*`, from `tools/gen_welds.py`.
+- Routed parts are normative (#49): `spec/assembly.md` § Routed parts defines `route` with `from=`,
+  `to=`, `via=` (connectors and points), `d=`, `wall=`, `bend=`, `lead=` and BOM fields: straight
+  leads along the end connectors' z axes, every corner rounded to the bend radius, the centreline
+  length in closed form, a round section swept along it. The route is a part instance of the
+  assembly with a BOM line of its own and the new field `length_mm` (`null` on every other line; the
+  BOM cases are regenerated). `E6402` is defined; `route` is in `spec/grammar.ebnf` and the argument
+  order. ADR 0031 (accepted). Seven conformance cases `asm_hose_route` and `asm_err_route_*`, from
+  `tools/gen_routes.py`. The grammar also gains the assembly features of #48.
+- Assembly-level features are normative (#48): `spec/assembly.md` § Assembly-level features defines
+  `hole`, subtracting `extrude` and linear and circular patterns of them in an assembly, on connector
+  planes, published planar faces and the assembly's planes, cutting the instances in the required
+  `affects=` after the solve. Other features are `E5003`; a listed instance the tool misses is the new
+  `W6017`. A machined instance is a BOM line of its own, with the new field `machined` (`[]` on every
+  other line; the BOM cases are regenerated). `affects` is added to the argument order of `hole` and
+  `extrude`. ADR 0030 (accepted). Seven conformance cases `asm_match_drill`, `asm_cut_relief`,
+  `asm_warn_feature_miss` and `asm_err_feature_*`, from `tools/gen_asm_features.py`.
 - Libraries and the standard library are normative (#46): `spec/library.md` defines `[libraries]`
   in `bundle.toml` (a name to a directory), `lib:<name>/<path>` resolved inside the library's root,
   relative paths inside a library, and `std`, which need not be declared: a tool then uses the

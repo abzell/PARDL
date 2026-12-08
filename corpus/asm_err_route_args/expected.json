@@ -1,0 +1,7 @@
+{
+  "note": "A route needs `bend=`.",
+  "codes": [
+    "E5001"
+  ],
+  "fails": true
+}

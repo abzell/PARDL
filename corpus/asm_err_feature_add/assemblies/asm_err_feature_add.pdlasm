@@ -1,0 +1,12 @@
+pardl 0.2
+
+assembly asm_err_feature_add "Invalid" {
+  instance a = part("../parts/block.pdlprt")
+
+  ground a
+
+  sketch s on a.top {
+    rect r corner=(0 mm, 0 mm) w=10 mm h=10 mm
+  }
+  extrude boss from s.r distance=5 mm affects=[a]
+}

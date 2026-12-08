@@ -1,0 +1,9 @@
+pardl 0.2
+
+assembly asm_err_feature_affects "Invalid" {
+  instance a = part("../parts/block.pdlprt")
+
+  ground a
+
+  hole h on=a.top at=(0 mm, 0 mm) d=5 mm
+}

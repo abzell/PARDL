@@ -1,0 +1,66 @@
+{
+  "note": "A sketch on block a's top connector plane spans both blocks; a subtracting extrude 5 mm down (8 mm in the configuration `deep`) mills a 6 mm relief across both. A 4 mm vent through block b, 8 mm off b's top axis, is repeated four times about that axis by a circular pattern; vents and relief do not overlap.",
+  "codes": [],
+  "fails": false,
+  "dof": 0,
+  "instances": {
+    "a": {
+      "file": "parts/block.pdlprt",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "b": {
+      "file": "parts/block.pdlprt",
+      "config": null,
+      "origin_mm": [
+        50.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "volumes_mm3": {
+    "a": 31100.0,
+    "b": 30094.690350851266
+  },
+  "volumes_configs": {
+    "deep": {
+      "a": 30560.0,
+      "b": 29554.690350851266
+    }
+  }
+}

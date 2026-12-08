@@ -1,0 +1,16 @@
+pardl 0.2
+
+part plate "Plate 100 x 60 x 10" {
+  material "S235" density=7.85 g/cm^3
+  meta number="PL-10"
+
+  sketch profile on plane.XY {
+    rect r center=(0 mm, 0 mm) w=100 mm h=60 mm
+  }
+  extrude body from profile.r distance=10 mm
+
+  connector upper origin=(0 mm, 0 mm, 10 mm) z=+Z
+  connector under origin=(0 mm, 0 mm, 0 mm) z=+Z
+
+  publish upper_face = body.cap_end
+}

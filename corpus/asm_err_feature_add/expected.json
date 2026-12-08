@@ -1,0 +1,7 @@
+{
+  "note": "An extrude that adds material: an assembly feature only subtracts.",
+  "codes": [
+    "E5003"
+  ],
+  "fails": true
+}

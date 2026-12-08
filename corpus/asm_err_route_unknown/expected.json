@@ -1,0 +1,7 @@
+{
+  "note": "`b` has no connector `inlet`.",
+  "codes": [
+    "E6001"
+  ],
+  "fails": true
+}
