@@ -1,0 +1,9 @@
+pardl 0.2
+
+assembly lib_iso4032 "Three sizes of Hex nut ISO 4032 from the standard library" {
+  instance a = part("lib:std/iso4032.pdlprt") config=m3
+  instance b = part("lib:std/iso4032.pdlprt") config=m10 at=(22.413030787576957 mm, 0 mm, 0 mm)
+  instance c = part("lib:std/iso4032.pdlprt") config=m30 at=(68.20874747733376 mm, 0 mm, 0 mm)
+
+  ground a
+}

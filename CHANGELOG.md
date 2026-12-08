@@ -6,6 +6,24 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
+- Libraries and the standard library are normative (#46): `spec/library.md` defines `[libraries]`
+  in `bundle.toml` (a name to a directory), `lib:<name>/<path>` resolved inside the library's root,
+  relative paths inside a library, and `std`, which need not be declared: a tool then uses the
+  standard library it ships. Standard parts follow a convention a fastener stack reads: one
+  configuration per purchasable item (`m8x30`), parameters `size`, `d`, `pitch`, `length`, `h`, `m`,
+  connectors `head_seat`, `tip`, `seat_a`, `seat_b`, `meta kind=purchased` and a `meta.number` per
+  item. `library/std/` holds ISO 4762 and ISO 4017 screws, ISO 4032 and ISO 7040 nuts, ISO 7089 and
+  DIN 127 B washers, simplified, from `tools/gen_library.py`. ADR 0028 records the choices. Nine conformance
+  cases `lib_*` and `asm_err_lib_*`.
+- Fastener stacks are normative (#47): `spec/assembly.md` § Fastener stacks defines `fastener` with
+  `at=`, `bolt=`, `size=`, `washer=`, `nut=` or `into=`, `through=` or `far=`, `length=`, `engage=`,
+  `engage_depth=` and `depth=`: the parts picked by size, the near and far sides measured along four
+  probe lines at `0.75 d` from the axis (or `far=` by hand), the shortest standard length giving the
+  protrusion past the nut or the engagement within a tapped hole's depth, and the instances
+  `<fastener>.i<k>.bolt`, `.washer1`, `.washer2`, `.nut`, placed after solving. New `E6404` and
+  `E6405`; `E6401` defined; argument order added to spec/canonical-form.md; `fastener` is in `spec/grammar.ebnf`. ADR 0029
+  records the choices. Eight
+  conformance cases `asm_fastener_*` and `asm_err_fastener_*`, from `tools/gen_fasteners.py`.
 - Exploded views are normative (#45): `spec/assembly.md` § Exploded views defines `explode
   <name> { step ... }`. A step moves instances, sub-assemblies (as a whole), pattern and mirror copies
   and patterns by name (each instance once per step), by `distance=` along a direction or a line, or

@@ -1,0 +1,110 @@
+pardl 0.2
+
+part din127b "Spring lock washer DIN 127 B" {
+  material "Steel" density=7.85 g/cm^3
+  meta number="DIN 127 B M8" kind=purchased
+
+  param size = "M8"
+  param d = 8 mm
+  param d1 = 8.2 mm
+  param d2 = 14.8 mm
+  param h = 2 mm
+
+  sketch profile on plane.XY {
+    circle c center=(0 mm, 0 mm) r=d2 / 2
+  }
+  extrude body from profile.c distance=h
+  hole bore on=body.cap_end at=(0 mm, 0 mm) d=d1 end=through_all
+
+  connector seat_a origin=(0 mm, 0 mm, 0 mm) z=-Z
+  connector seat_b origin=(0 mm, 0 mm, h) z=+Z
+
+  config m3 {
+    size = "M3"
+    d = 3 mm
+    d1 = 3.1 mm
+    d2 = 6.2 mm
+    h = 0.8 mm
+    meta.number = "DIN 127 B M3"
+  }
+  config m4 {
+    size = "M4"
+    d = 4 mm
+    d1 = 4.1 mm
+    d2 = 7.6 mm
+    h = 0.9 mm
+    meta.number = "DIN 127 B M4"
+  }
+  config m5 {
+    size = "M5"
+    d = 5 mm
+    d1 = 5.1 mm
+    d2 = 9.2 mm
+    h = 1.2 mm
+    meta.number = "DIN 127 B M5"
+  }
+  config m6 {
+    size = "M6"
+    d = 6 mm
+    d1 = 6.1 mm
+    d2 = 11.8 mm
+    h = 1.6 mm
+    meta.number = "DIN 127 B M6"
+  }
+  config default m8 {
+    size = "M8"
+    d = 8 mm
+    d1 = 8.2 mm
+    d2 = 14.8 mm
+    h = 2 mm
+    meta.number = "DIN 127 B M8"
+  }
+  config m10 {
+    size = "M10"
+    d = 10 mm
+    d1 = 10.2 mm
+    d2 = 18.1 mm
+    h = 2.2 mm
+    meta.number = "DIN 127 B M10"
+  }
+  config m12 {
+    size = "M12"
+    d = 12 mm
+    d1 = 12.2 mm
+    d2 = 21.1 mm
+    h = 2.5 mm
+    meta.number = "DIN 127 B M12"
+  }
+  config m16 {
+    size = "M16"
+    d = 16 mm
+    d1 = 16.2 mm
+    d2 = 27.4 mm
+    h = 3.5 mm
+    meta.number = "DIN 127 B M16"
+  }
+  config m20 {
+    size = "M20"
+    d = 20 mm
+    d1 = 20.2 mm
+    d2 = 33.6 mm
+    h = 4 mm
+    meta.number = "DIN 127 B M20"
+  }
+  config m24 {
+    size = "M24"
+    d = 24 mm
+    d1 = 24.5 mm
+    d2 = 40 mm
+    h = 5 mm
+    meta.number = "DIN 127 B M24"
+  }
+  config m30 {
+    size = "M30"
+    d = 30 mm
+    d1 = 30.5 mm
+    d2 = 48.2 mm
+    h = 6 mm
+    meta.number = "DIN 127 B M30"
+  }
+}

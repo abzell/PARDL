@@ -1,0 +1,9 @@
+pardl 0.2
+
+assembly lib_din127b "Three sizes of Spring lock washer DIN 127 B from the standard library" {
+  instance a = part("lib:std/din127b.pdlprt") config=m5
+  instance b = part("lib:std/din127b.pdlprt") config=m16 at=(28.299999999999997 mm, 0 mm, 0 mm)
+  instance c = part("lib:std/din127b.pdlprt") config=m30 at=(76.1 mm, 0 mm, 0 mm)
+
+  ground a
+}

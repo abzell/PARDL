@@ -1,0 +1,122 @@
+{
+  "note": "Three items of iso4017.pdlprt, reached through the standard library `std`, which the bundle does not declare. Closed-form volume, area, centre of mass and box of the three simplified solids, checked against build123d.",
+  "codes": [],
+  "fails": false,
+  "volume_mm3": 127436.93133415587,
+  "area_mm2": 21390.37240519753,
+  "center_of_mass_mm": [
+    68.77154008454981,
+    0.0,
+    -38.497807513271106
+  ],
+  "bbox_min_mm": [
+    -4.618802153517007,
+    -23.0,
+    -120
+  ],
+  "bbox_max_mm": [
+    98.5196366097891,
+    23.0,
+    18.7
+  ],
+  "topology": {
+    "solids": 3
+  },
+  "instances": {
+    "a": {
+      "file": "lib:std/iso4017.pdlprt",
+      "config": "m5x20",
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "b": {
+      "file": "lib:std/iso4017.pdlprt",
+      "config": "m12x50",
+      "origin_mm": [
+        25.01110699893027,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "c": {
+      "file": "lib:std/iso4017.pdlprt",
+      "config": "m30x120",
+      "origin_mm": [
+        71.96152422706632,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "parts": {
+    "a": {
+      "config": "m5x20",
+      "number": "ISO 4017 M5x20",
+      "kind": "purchased",
+      "volume_mm3": 586.6887721464384,
+      "mass_kg": 0.004605506861349541
+    },
+    "b": {
+      "config": "m12x50",
+      "number": "ISO 4017 M12x50",
+      "kind": "purchased",
+      "volume_mm3": 7759.308507657814,
+      "mass_kg": 0.06091057178511383
+    },
+    "c": {
+      "config": "m30x120",
+      "number": "ISO 4017 M30x120",
+      "kind": "purchased",
+      "volume_mm3": 119090.93405435162,
+      "mass_kg": 0.9348638323266601
+    }
+  }
+}

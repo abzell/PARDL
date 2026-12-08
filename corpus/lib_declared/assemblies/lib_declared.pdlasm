@@ -1,0 +1,9 @@
+pardl 0.2
+
+assembly lib_declared "A bundle that declares a library of its own" {
+  instance kit = assembly("lib:shop/kit.pdlasm")
+  instance kit2 = assembly("lib:shop/kit.pdlasm") at=(60 mm, 0 mm, 0 mm)
+
+  ground kit
+  ground kit2
+}

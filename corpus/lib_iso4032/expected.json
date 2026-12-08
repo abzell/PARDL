@@ -1,0 +1,122 @@
+{
+  "note": "Three items of iso4032.pdlprt, reached through the standard library `std`, which the bundle does not declare. Closed-form volume, area, centre of mass and box of the three simplified solids, checked against build123d.",
+  "codes": [],
+  "fails": false,
+  "volume_mm3": 30065.15144319388,
+  "area_mm2": 9865.769427091187,
+  "center_of_mass_mm": [
+    66.27282565620277,
+    0.0,
+    12.438298342792079
+  ],
+  "bbox_min_mm": [
+    -3.1754264805429417,
+    -23.0,
+    0
+  ],
+  "bbox_max_mm": [
+    94.76685986005654,
+    23.0,
+    25.6
+  ],
+  "topology": {
+    "solids": 3
+  },
+  "instances": {
+    "a": {
+      "file": "lib:std/iso4032.pdlprt",
+      "config": "m3",
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "b": {
+      "file": "lib:std/iso4032.pdlprt",
+      "config": "m10",
+      "origin_mm": [
+        22.413030787576957,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "c": {
+      "file": "lib:std/iso4032.pdlprt",
+      "config": "m30",
+      "origin_mm": [
+        68.20874747733376,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "parts": {
+    "a": {
+      "config": "m3",
+      "number": "ISO 4032 M3",
+      "kind": "purchased",
+      "volume_mm3": 45.90884398536536,
+      "mass_kg": 0.000360384425285118
+    },
+    "b": {
+      "config": "m10",
+      "number": "ISO 4032 M10",
+      "kind": "purchased",
+      "volume_mm3": 1202.5665710442001,
+      "mass_kg": 0.00944014758269697
+    },
+    "c": {
+      "config": "m30",
+      "number": "ISO 4032 M30",
+      "kind": "purchased",
+      "volume_mm3": 28816.676028164315,
+      "mass_kg": 0.22621090682108985
+    }
+  }
+}

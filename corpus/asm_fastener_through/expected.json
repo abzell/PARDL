@@ -1,0 +1,342 @@
+{
+  "note": "A socket head cap screw, two plain washers and a nut at both holes of the cover (seat.p1, seat.p2), through the cover and a turned frame. Grip 22 mm gives M8x35 (protrusion 3 mm, at least 1.5 pitches); the configuration `thick` makes the frame 20 mm, grip 30 mm, M8x45.",
+  "codes": [],
+  "fails": false,
+  "dof": 0,
+  "instances": {
+    "m8.i1.bolt": {
+      "file": "lib:std/iso4762.pdlprt",
+      "config": "m8x35",
+      "origin_mm": [
+        78.34936490538902,
+        -12.499999999999998,
+        23.6
+      ],
+      "x": [
+        0.866025403784439,
+        0.5,
+        0.0
+      ],
+      "y": [
+        -0.5,
+        0.866025403784439,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "m8.i1.washer1": {
+      "file": "lib:std/iso7089.pdlprt",
+      "config": "m8",
+      "origin_mm": [
+        78.34936490538902,
+        -12.499999999999998,
+        22.0
+      ],
+      "x": [
+        0.866025403784439,
+        0.5,
+        0.0
+      ],
+      "y": [
+        -0.5,
+        0.866025403784439,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "m8.i1.washer2": {
+      "file": "lib:std/iso7089.pdlprt",
+      "config": "m8",
+      "origin_mm": [
+        78.34936490538902,
+        -12.499999999999998,
+        0.0
+      ],
+      "x": [
+        0.866025403784439,
+        0.5,
+        0.0
+      ],
+      "y": [
+        0.5,
+        -0.866025403784439,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    "m8.i1.nut": {
+      "file": "lib:std/iso4032.pdlprt",
+      "config": "m8",
+      "origin_mm": [
+        78.34936490538902,
+        -12.499999999999998,
+        -1.600000000000001
+      ],
+      "x": [
+        0.866025403784439,
+        0.5,
+        0.0
+      ],
+      "y": [
+        0.5,
+        -0.866025403784439,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    "m8.i2.bolt": {
+      "file": "lib:std/iso4762.pdlprt",
+      "config": "m8x35",
+      "origin_mm": [
+        121.65063509461098,
+        12.499999999999998,
+        23.6
+      ],
+      "x": [
+        0.866025403784439,
+        0.5,
+        0.0
+      ],
+      "y": [
+        -0.5,
+        0.866025403784439,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "m8.i2.washer1": {
+      "file": "lib:std/iso7089.pdlprt",
+      "config": "m8",
+      "origin_mm": [
+        121.65063509461098,
+        12.499999999999998,
+        22.0
+      ],
+      "x": [
+        0.866025403784439,
+        0.5,
+        0.0
+      ],
+      "y": [
+        -0.5,
+        0.866025403784439,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "m8.i2.washer2": {
+      "file": "lib:std/iso7089.pdlprt",
+      "config": "m8",
+      "origin_mm": [
+        121.65063509461098,
+        12.499999999999998,
+        0.0
+      ],
+      "x": [
+        0.866025403784439,
+        0.5,
+        0.0
+      ],
+      "y": [
+        0.5,
+        -0.866025403784439,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    "m8.i2.nut": {
+      "file": "lib:std/iso4032.pdlprt",
+      "config": "m8",
+      "origin_mm": [
+        121.65063509461098,
+        12.499999999999998,
+        -1.600000000000001
+      ],
+      "x": [
+        0.866025403784439,
+        0.5,
+        0.0
+      ],
+      "y": [
+        0.5,
+        -0.866025403784439,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    "frame": {
+      "file": "parts/plate.pdlprt",
+      "config": null,
+      "origin_mm": [
+        100.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        0.866025403784439,
+        0.5,
+        0.0
+      ],
+      "y": [
+        -0.5,
+        0.866025403784439,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "cover": {
+      "file": "parts/plate.pdlprt",
+      "config": null,
+      "origin_mm": [
+        100.0,
+        0.0,
+        12.0
+      ],
+      "x": [
+        0.866025403784439,
+        0.5,
+        0.0
+      ],
+      "y": [
+        -0.5,
+        0.866025403784439,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "fasteners": {
+    "standard": [
+      {
+        "name": "m8",
+        "instance": "m8.i1",
+        "seat": "cover.seat.p1",
+        "bolt": {
+          "file": "lib:std/iso4762.pdlprt",
+          "config": "m8x35"
+        },
+        "washer": {
+          "file": "lib:std/iso7089.pdlprt",
+          "config": "m8"
+        },
+        "nut": {
+          "file": "lib:std/iso4032.pdlprt",
+          "config": "m8"
+        },
+        "near_mm": 0.0,
+        "far_mm": 22.0,
+        "grip_mm": 22.0,
+        "length_mm": 35.0,
+        "protrusion_mm": 3.000000000000001
+      },
+      {
+        "name": "m8",
+        "instance": "m8.i2",
+        "seat": "cover.seat.p2",
+        "bolt": {
+          "file": "lib:std/iso4762.pdlprt",
+          "config": "m8x35"
+        },
+        "washer": {
+          "file": "lib:std/iso7089.pdlprt",
+          "config": "m8"
+        },
+        "nut": {
+          "file": "lib:std/iso4032.pdlprt",
+          "config": "m8"
+        },
+        "near_mm": 0.0,
+        "far_mm": 22.0,
+        "grip_mm": 22.0,
+        "length_mm": 35.0,
+        "protrusion_mm": 3.000000000000001
+      }
+    ],
+    "thick": [
+      {
+        "name": "m8",
+        "instance": "m8.i1",
+        "seat": "cover.seat.p1",
+        "bolt": {
+          "file": "lib:std/iso4762.pdlprt",
+          "config": "m8x45"
+        },
+        "washer": {
+          "file": "lib:std/iso7089.pdlprt",
+          "config": "m8"
+        },
+        "nut": {
+          "file": "lib:std/iso4032.pdlprt",
+          "config": "m8"
+        },
+        "near_mm": 0.0,
+        "far_mm": 30.0,
+        "grip_mm": 30.0,
+        "length_mm": 45.0,
+        "protrusion_mm": 5.000000000000001
+      },
+      {
+        "name": "m8",
+        "instance": "m8.i2",
+        "seat": "cover.seat.p2",
+        "bolt": {
+          "file": "lib:std/iso4762.pdlprt",
+          "config": "m8x45"
+        },
+        "washer": {
+          "file": "lib:std/iso7089.pdlprt",
+          "config": "m8"
+        },
+        "nut": {
+          "file": "lib:std/iso4032.pdlprt",
+          "config": "m8"
+        },
+        "near_mm": 0.0,
+        "far_mm": 30.0,
+        "grip_mm": 30.0,
+        "length_mm": 45.0,
+        "protrusion_mm": 5.000000000000001
+      }
+    ]
+  }
+}

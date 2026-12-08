@@ -1,0 +1,7 @@
+format = "0.1"
+
+[files]
+"assemblies/lib_declared.pdlasm" = "sha256:db79b930e07ca460271e0992e746c026ebec0a9d35d9cf57e6d0910993413e28"
+"lib:shop/kit.pdlasm" = "sha256:115ce4be784e38676a8d5d440c921ddb593586861527f252c7dba0ea0bf26513"
+"lib:shop/parts/bracket.pdlprt" = "sha256:319a884300959e366accee819330dc558ad6f2e2fcd7369f7d71fb6719e04b63"
+"lib:std/iso4762.pdlprt" = "sha256:7146efa7b41e8921293b9008a6bf2ddf3382f45acf39c87c3fbaeae92ad42f37"

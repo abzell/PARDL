@@ -1,0 +1,14 @@
+pardl 0.2
+
+assembly asm_fastener_tapped "A lid and a bracket screwed into a housing" {
+  instance housing = part("../parts/housing.pdlprt")
+  instance lid = part("../parts/lid.pdlprt") at=(0 mm, 0 mm, 40 mm)
+  instance bracket = part("../parts/bracket.pdlprt") at=(40 mm, 0 mm, 40 mm)
+
+  ground housing
+  ground lid
+  ground bracket
+
+  fastener lid_screw at=lid.seat through=[lid] into=housing bolt="lib:std/iso4762.pdlprt" size="M8" engage_depth=1.2
+  fastener bracket_screw at=bracket.seat through=[bracket] into=housing bolt="lib:std/iso4017.pdlprt" size="M6" washer="lib:std/iso7089.pdlprt"
+}

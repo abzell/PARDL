@@ -1,0 +1,122 @@
+{
+  "note": "Three items of iso7089.pdlprt, reached through the standard library `std`, which the bundle does not declare. Closed-form volume, area, centre of mass and box of the three simplified solids, checked against build123d.",
+  "codes": [],
+  "fails": false,
+  "volume_mm3": 7081.215814637119,
+  "area_mm2": 5000.598690425018,
+  "center_of_mass_mm": [
+    65.84112747840415,
+    0.0,
+    1.9567484286969818
+  ],
+  "bbox_min_mm": [
+    -3.5,
+    -28.0,
+    0
+  ],
+  "bbox_max_mm": [
+    95.5,
+    28.0,
+    4
+  ],
+  "topology": {
+    "solids": 3
+  },
+  "instances": {
+    "a": {
+      "file": "lib:std/iso7089.pdlprt",
+      "config": "m3",
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "b": {
+      "file": "lib:std/iso7089.pdlprt",
+      "config": "m8",
+      "origin_mm": [
+        21.5,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "c": {
+      "file": "lib:std/iso7089.pdlprt",
+      "config": "m30",
+      "origin_mm": [
+        67.5,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "parts": {
+    "a": {
+      "config": "m3",
+      "number": "ISO 7089 M3",
+      "kind": "purchased",
+      "volume_mm3": 15.221016406642548,
+      "mass_kg": 0.00011948497879214398
+    },
+    "b": {
+      "config": "m8",
+      "number": "ISO 7089 M8",
+      "kind": "purchased",
+      "volume_mm3": 233.0307766726765,
+      "mass_kg": 0.0018292915968805103
+    },
+    "c": {
+      "config": "m30",
+      "number": "ISO 7089 M30",
+      "kind": "purchased",
+      "volume_mm3": 6832.9640215578,
+      "mass_kg": 0.05363876756922873
+    }
+  }
+}

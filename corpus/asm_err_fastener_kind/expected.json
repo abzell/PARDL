@@ -1,0 +1,7 @@
+{
+  "note": "`nut=` and `into=` together: a stack is either through-bolted or tapped.",
+  "codes": [
+    "E5001"
+  ],
+  "fails": true
+}

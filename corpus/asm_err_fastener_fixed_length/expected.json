@@ -1,0 +1,7 @@
+{
+  "note": "A fixed length that is not one of the screw's standard lengths.",
+  "codes": [
+    "E6404"
+  ],
+  "fails": true
+}

@@ -1,0 +1,8 @@
+format = "0.1"
+name = "lib_declared"
+entry = "assemblies/lib_declared.pdlasm"
+units = "mm"
+license = "Apache-2.0"
+
+[libraries]
+shop = "vendor/shop"

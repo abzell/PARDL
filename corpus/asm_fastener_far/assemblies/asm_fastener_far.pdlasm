@@ -1,0 +1,9 @@
+pardl 0.2
+
+assembly asm_fastener_far "A clamp bolted without geometry" {
+  instance jaw = part("../parts/jaw.pdlprt") rotate=[(+X, 90 deg)]
+
+  ground jaw
+
+  fastener clamp at=jaw.bolt_seat far=jaw.nut_face bolt="lib:std/iso4762.pdlprt" size="M10" nut="lib:std/iso7040.pdlprt" length=60 mm
+}

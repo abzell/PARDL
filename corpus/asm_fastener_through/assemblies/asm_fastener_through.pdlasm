@@ -1,0 +1,19 @@
+pardl 0.2
+
+assembly asm_fastener_through "Two plates bolted at both holes" {
+  param frame_t = 12 mm
+
+  instance frame = part("../parts/plate.pdlprt") at=(100 mm, 0 mm, 0 mm) rotate=[(+Z, 30 deg)] {
+    t = frame_t
+  }
+  instance cover = part("../parts/plate.pdlprt")
+
+  ground frame
+
+  mate cover_on fastened(cover.under, frame.top)
+
+  fastener m8 at=cover.seat through=[cover, frame] bolt="lib:std/iso4762.pdlprt" size="M8" washer="lib:std/iso7089.pdlprt" nut="lib:std/iso4032.pdlprt"
+
+  config default standard { }
+  config thick { frame_t = 20 mm }
+}
