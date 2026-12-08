@@ -245,7 +245,7 @@ def err(case, stmt, code, note):
 
 
 def diagnostics():
-    err("asm_err_feature_kind", "fillet round edges=[a] r=2 mm", "E5003",
+    err("asm_err_feature_kind", "fillet blend edges=[a] r=2 mm", "E5003",
         "Only holes, subtracting extrudes and patterns of them are assembly features; a fillet is not.")
     err("asm_err_feature_add",
         "sketch s on a.top {\n    rect r corner=(0 mm, 0 mm) w=10 mm h=10 mm\n  }\n"

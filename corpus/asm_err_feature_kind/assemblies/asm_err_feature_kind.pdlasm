@@ -5,5 +5,5 @@ assembly asm_err_feature_kind "Invalid" {
 
   ground a
 
-  fillet round edges=[a] r=2 mm
+  fillet blend edges=[a] r=2 mm
 }
