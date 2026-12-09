@@ -1,6 +1,6 @@
 # Governance
 
-Status: **draft** (#85), awaiting the maintainer's approval. Decisions: ADR 0035.
+Status: **approved** by the maintainer (#85, 2026-12-09). Decisions: ADR 0035.
 
 PARDL is meant to be an open standard: an open specification, an open conformance suite, and any
 number of implementations (requirements §1, goal 6). This file says who decides what goes into the

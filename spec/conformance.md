@@ -1,6 +1,6 @@
 # Conformance
 
-Status: **draft** (format 0.2, #85). Decisions: ADR 0034.
+Status: **normative** (format 0.2, #85). Decisions: ADR 0034.
 
 This chapter says what an implementation must do to claim conformance to a format version: the four
 **levels**, which cases of the conformance corpus (`corpus/`) count toward each, how results are

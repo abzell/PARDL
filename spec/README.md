@@ -26,7 +26,7 @@ here first, recorded as ADRs in [`../docs/adr/`](../docs/adr/), and covered by c
 | [bundle.md](bundle.md) | Bundle layout, archive, source hash | normative |
 | [io.md](io.md) | STEP import | normative |
 | [diagnostics.md](diagnostics.md) | Validity and standard diagnostic codes | normative |
-| [conformance.md](conformance.md) | Conformance levels, comparing, the runner protocol | draft |
+| [conformance.md](conformance.md) | Conformance levels, comparing, the runner protocol | normative |
 | [library.md](library.md) | Libraries and the standard library | normative (Phase 2) |
 | [assembly.md](assembly.md) | Assemblies, mates, BOM | draft (Phase 2); files, instances, references and placement normative |
 

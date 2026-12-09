@@ -1,6 +1,6 @@
 # 0035. Governance, extensions and the use of the name
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-09
 
 ## Context
@@ -45,5 +45,5 @@ the name may be used, including in conformance claims (#85).
 - `GOVERNANCE.md` states the roles, the change process, releases, extensions and the name policy.
   spec/features.md § Part metadata defines extension keys, with the cases `meta_extension` and
   `meta_err_extension`; spec/versioning.md § Releases defines the tags.
-- The maintainer approves the governance text (it stays a draft until then) and decides separately
-  whether to register the name as a trademark.
+- The maintainer approved the governance text (2026-12-09) and decides separately whether to
+  register the name as a trademark.

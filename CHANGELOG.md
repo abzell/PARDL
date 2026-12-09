@@ -6,7 +6,7 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
-- Conformance levels, the runner protocol and governance (draft, #85). `spec/conformance.md` defines
+- Conformance levels, the runner protocol and governance (#85; ADRs 0034 and 0035 accepted). `spec/conformance.md` defines
   four cumulative levels (1 reader, 2 evaluator, 3 geometry, 4 naming) claimed for parts or for parts
   and assemblies; which cases count toward each; how results are compared (the tolerances of
   `corpus/README.md` in one table, the first error only after a syntax error, lines of diagnostics);

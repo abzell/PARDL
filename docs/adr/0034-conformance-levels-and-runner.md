@@ -1,6 +1,6 @@
 # 0034. Conformance levels and the runner protocol
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-09
 
 ## Context
