@@ -48,7 +48,7 @@ Formatting is idempotent: `format(format(x)) == format(x)` for every input that 
 
 | Keyword | Argument order |
 | --- | --- |
-| material | density |
+| material | library, density, youngs, poisson, yield, uts, thermal_expansion, conductivity, standard, finish |
 | meta | number, mirrored_number, revision, kind, vendor, vendor_number, mass, com, color |
 | point | at |
 | line | start, end |

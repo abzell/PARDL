@@ -1,0 +1,9 @@
+pardl 0.2
+
+part mat_err_library_number "A library value without a unit" {
+  material "Shop steel" library="../materials/shop.toml"
+  sketch s on plane.XY {
+    rect plate corner=(0 mm, 0 mm) w=40 mm h=20 mm
+    constrain fix(plate.bottom_left)
+  }
+}

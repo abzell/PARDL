@@ -1,0 +1,20 @@
+# The shop's own materials.
+format = "0.2"
+
+[materials."Shop 4140"]
+standard = "ASTM A29"
+finish = "black oxide"
+density = "7.85 g/cm^3"
+youngs = "29700 ksi"
+poisson = 0.29
+yield = "95000 psi"
+uts = "1.02 kN/mm^2"
+thermal_expansion = "12.3e-6 K^-1"
+conductivity = "42.6 W/m/K"
+source = "the shop's supplier certificates"
+
+[materials."Shop nylon"]
+density = "1140 kg/m^3"
+youngs = "3 GPa"
+poisson = 0
+uts = "80 MPa"

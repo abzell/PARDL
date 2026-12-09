@@ -1,0 +1,17 @@
+{
+  "codes": [],
+  "dof": 0,
+  "material": {
+    "name": "AISI 1045",
+    "density_kg_m3": 7861.0929376976865,
+    "youngs_mpa": 199947.96150188247,
+    "poisson": 0.29,
+    "yield_mpa": 310.2640781925762,
+    "uts_mpa": 565.0,
+    "thermal_expansion_per_k": 6.4e-06,
+    "conductivity_w_mk": 49.800000000000004,
+    "standard": "ASTM A29",
+    "finish": "black oxide"
+  },
+  "note": "Every property on the statement, in US customary and SI units (ksi, lb/in^3, N/mm^2, K^-1, W/mm/K), the modulus from a parameter; reported in kg/m^3, MPa, 1/K and W/(m·K) (spec/materials.md)."
+}

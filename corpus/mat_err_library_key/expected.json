@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E2307"
+  ],
+  "lines": [
+    4
+  ],
+  "fails": true,
+  "note": "hardness is not a key of a material in a library (spec/materials.md § Material libraries)."
+}

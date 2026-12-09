@@ -1,0 +1,9 @@
+pardl 0.2
+
+part mat_err_override "A replaced value that breaks a rule with the library's" {
+  material "S235" library="lib:std/materials.toml" yield=400 MPa
+  sketch s on plane.XY {
+    rect plate corner=(0 mm, 0 mm) w=40 mm h=20 mm
+    constrain fix(plate.bottom_left)
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E0103"
+  ],
+  "lines": [
+    4
+  ],
+  "fails": true,
+  "note": "Under a 0.1 header MPa is not a unit; the units of spec/units.md § Units for material properties require format 0.2."
+}

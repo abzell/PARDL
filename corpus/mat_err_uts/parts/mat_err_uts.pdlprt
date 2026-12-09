@@ -1,0 +1,9 @@
+pardl 0.2
+
+part mat_err_uts "An ultimate strength below the yield strength" {
+  material "S235" yield=235 MPa uts=200 MPa
+  sketch s on plane.XY {
+    rect plate corner=(0 mm, 0 mm) w=40 mm h=20 mm
+    constrain fix(plate.bottom_left)
+  }
+}

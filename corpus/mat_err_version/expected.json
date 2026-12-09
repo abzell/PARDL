@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E0103"
+  ],
+  "lines": [
+    4
+  ],
+  "fails": true,
+  "note": "Under a 0.1 header density= is the only argument of material; standard= requires format 0.2 (spec/materials.md § The statement)."
+}

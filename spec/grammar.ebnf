@@ -41,7 +41,7 @@ part_item       = tolerance_decl
                 | reserved_stmt ;
 
 tolerance_decl  = "tolerance" , quantity ;                      (* default 1e-6 mm *)
-material_decl   = "material" , STRING , { named_arg } ;         (* density=7.85 g/cm^3 *)
+material_decl   = "material" , STRING , { named_arg } ;         (* density=7.85 g/cm^3; spec/materials.md *)
 meta_decl       = "meta" , { named_arg } ;                      (* number="HC-1" kind=made ... *)
 connector_decl  = "connector" , IDENT , { arg } , [ suppress_clause ] ;
 publish_decl    = "publish" , IDENT , "=" , reference , { "," , reference } ;
@@ -189,8 +189,10 @@ FUNC_NAME       = "min" | "max" | "abs" | "sqrt" | "sin" | "cos" | "tan"
 
 quantity        = NUMBER , unit ;
 unit            = unit_term , { ( "*" | "/" ) , unit_term } ;   (* no whitespace around "*" "/" "^" *)
-unit_term       = UNIT_NAME , [ "^" , INT ] ;
-UNIT_NAME       = "mm" | "cm" | "m" | "in" | "ft" | "deg" | "rad" | "kg" | "g" | "lb" ;
+unit_term       = UNIT_NAME , [ "^" , [ "-" ] , INT ] ;   (* "-": format 0.2 *)
+UNIT_NAME       = "mm" | "cm" | "m" | "in" | "ft" | "deg" | "rad" | "kg" | "g" | "lb"
+                | "s" | "K" | "N" | "kN" | "Pa" | "kPa" | "MPa" | "GPa" | "psi" | "ksi" | "J" | "W" ;
+                  (* the second line: format 0.2, spec/materials.md (draft) *)
                   (* composites such as kg/m^3 and g/cm^3 come from unit_term "/" unit_term *)
 
 

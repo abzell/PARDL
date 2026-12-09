@@ -21,6 +21,7 @@ here first, recorded as ADRs in [`../docs/adr/`](../docs/adr/), and covered by c
 | [parameters.md](parameters.md) | Parameters and configurations | normative |
 | [sketch.md](sketch.md) | Sketches and constraints | normative |
 | [features.md](features.md) | Features, part metadata, connectors, published geometry | normative |
+| [materials.md](materials.md) | Material properties and material libraries | draft (format 0.2) |
 | [naming.md](naming.md) | Persistent naming | normative |
 | [kernel.md](kernel.md) | Geometric semantics, conformance tiers | normative |
 | [bundle.md](bundle.md) | Bundle layout, archive, source hash | normative |

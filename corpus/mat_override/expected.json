@@ -1,0 +1,17 @@
+{
+  "codes": [],
+  "dof": 0,
+  "material": {
+    "name": "EN AW-6061-T6",
+    "density_kg_m3": 2700.0,
+    "youngs_mpa": 70000.0,
+    "poisson": 0.3,
+    "yield_mpa": 276.0,
+    "uts_mpa": 290.0,
+    "thermal_expansion_per_k": 2.3e-05,
+    "conductivity_w_mk": 167.0,
+    "standard": "EN 485-2",
+    "finish": "anodized"
+  },
+  "note": "The statement's yield and finish replace the library's; the other properties are the library's (spec/materials.md § Material libraries, Precedence)."
+}

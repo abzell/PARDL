@@ -94,12 +94,14 @@ format = "0.1"
 
 **Content.** `bundle.lock` lies next to `bundle.toml`. It lists every file reachable from the bundle's
 entry: the entry itself, every file named by `part(...)`, `assembly(...)` or `skeleton(...)`
-(in an instance or a `uses`), recursively, and every file named by `import` in any of them. Files of the bundle that nothing reaches
+(in an instance or a `uses`), recursively, every file named by `import` in any of them, and every
+material library named by `material ... library=` (format 0.2, spec/materials.md, draft). Files of the bundle that nothing reaches
 are not listed. Each key is the file's path relative to the bundle root with `/` separators (a library
 file: `lib:<name>/<path>`); each value is
 
 - for a PARDL source file: its source hash (spec/bundle.md) with no configuration (an empty `config`
-  piece), no imports and no skeletons (no `import:` and no `uses:` pieces). It
+  piece), no imports, no skeletons and no material library (no `import:`, `uses:` or `material:`
+  pieces). It
   covers the canonical text, so reformatting a file (spacing, line breaks, argument order) does not
   change it; comments are part of the canonical text, so editing one does;
 - for any other file (an imported STEP file): `sha256:` and the SHA-256 of its bytes.

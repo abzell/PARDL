@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E2306"
+  ],
+  "lines": [
+    4
+  ],
+  "fails": true,
+  "note": "S275 is not in the standard material library; the message lists the nearest names (S235, S355)."
+}

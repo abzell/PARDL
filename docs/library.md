@@ -46,6 +46,29 @@ catalogues. The lengths per size are the preferred lengths of ISO 4762 and ISO 4
 the standards list. Check a value against the standard before relying on it for a design decision;
 corrections are made in `gen_library.py` with a CHANGELOG entry.
 
+## Materials
+
+Status: **draft** (spec/materials.md, #10). `library/std/materials.toml` is the standard material
+library, written by `corpus/tools/gen_materials.py` (fix a value there, never in the file) and reached
+as `lib:std/materials.toml`:
+
+| Name | Standard | Nearest US grade |
+| --- | --- | --- |
+| `S235`, `S355` | EN 10025-2 | (A36, A572 Gr 50) |
+| `C45` | EN 10083-2, normalized | AISI 1045 |
+| `42CrMo4` | EN ISO 683-2, quenched and tempered | AISI 4140 |
+| `1.4301`, `1.4401` | EN 10088-2 | AISI 304, 316 |
+| `EN AW-6061-T6`, `EN AW-7075-T6` | EN 485-2 | 6061-T6, 7075-T6 |
+| `CW614N` | EN 12164 | C36000 |
+| `PA66`, `POM` | ISO 16396-1, ISO 29988-1 | |
+| `EN-GJL-250`, `EN-GJS-400-15` | EN 1561, EN 1563 | (class 35, 60-40-18) |
+
+Strengths are the minimum values of the cited standard for its thinnest product range, where it gives
+them; elastic and thermal properties are the values of the cited design standard (EN 1993-1-1,
+EN 1999-1-1, the annexes of EN 1561 and EN 1563) or typical published values. Every entry's `source`
+says which. They are for design and exchange; a part that needs certified values states them on its
+`material` statement, which replaces the library's.
+
 ## Not yet in the library
 
 Dowel and clevis pins (ISO 8734, ISO 2341 B), plain bushings (ISO 4379), O-rings (ISO 3601) and grease

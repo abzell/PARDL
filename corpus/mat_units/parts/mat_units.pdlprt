@@ -1,0 +1,10 @@
+pardl 0.2
+
+part mat_units "Material properties in several units" {
+  param e = 29000 ksi
+  material "AISI 1045" density=0.284 lb/in^3 youngs=e poisson=0.29 yield=45 ksi uts=565 N/mm^2 thermal_expansion=6.4e-6 K^-1 conductivity=0.0498 W/mm/K standard="ASTM A29" finish="black oxide"
+  sketch s on plane.XY {
+    rect plate corner=(0 mm, 0 mm) w=40 mm h=20 mm
+    constrain fix(plate.bottom_left)
+  }
+}
