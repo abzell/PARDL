@@ -1,0 +1,24 @@
+pardl 0.2
+
+part boom "Boom" {
+  material "S355" density=7.85 g/cm^3
+  meta number="EX-200"
+
+  uses layout = skeleton("../skeletons/excavator_layout.pdlprt")
+  param len = layout.boom_len + 300 mm
+
+  sketch s on plane.XY {
+    rect r corner=(-150 mm, -150 mm) w=len h=300 mm
+  }
+  extrude body from s.r distance=200 mm symmetric
+
+  connector pivot origin=(0 mm, 0 mm, 0 mm) z=+Z
+  connector lift origin=(layout.lift_x, layout.lift_y, 0 mm) z=+Z
+  connector lift_left origin=(layout.lift_x, layout.lift_y, layout.cyl_gap) z=+Z
+  connector lift_right origin=(layout.lift_x, layout.lift_y, -layout.cyl_gap) z=+Z
+  connector crowd origin=(layout.crowd_x, layout.crowd_y, 0 mm) z=+Z
+  connector tip origin=(layout.boom_len, 0 mm, 0 mm) z=+Z
+  connector port_cap origin=(1500 mm, 150 mm, 120 mm) z=+Y
+  connector port_rod origin=(1550 mm, 150 mm, -120 mm) z=+Y
+  connector clamp_seat origin=(2300 mm, 150 mm, -120 mm) z=+Z
+}

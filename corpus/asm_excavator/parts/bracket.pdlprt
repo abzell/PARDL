@@ -1,0 +1,14 @@
+pardl 0.2
+
+part bracket "Pin lug" {
+  material "S355" density=7.85 g/cm^3
+  meta number="EX-400"
+
+  param h = 150 mm
+  param t = 120 mm
+
+  sketch s on plane.XY {
+    rect r corner=(-80 mm, -h) w=160 mm h=h
+  }
+  extrude body from s.r distance=t symmetric
+}

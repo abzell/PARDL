@@ -1,0 +1,60 @@
+pardl 0.2
+
+assembly asm_excavator "Excavator front: boom, stick and three cylinders" {
+  meta number="EX-1" revision="A"
+  param boom_angle = 20 deg doc "The boom's angle above the base's +X, the driving value"
+  param stick_angle = -100 deg doc "The stick's angle from the boom, the driving value"
+
+  bom columns=[item, number, description, quantity, mass]
+
+  instance layout = skeleton("../skeletons/excavator_layout.pdlprt")
+  instance base = part("../parts/base.pdlprt")
+  instance boom = part("../parts/boom.pdlprt") rotate=[(+Z, 20 deg)]
+  instance stick = part("../parts/stick.pdlprt") at=(2819 mm, 1026 mm, 0 mm) rotate=[(+Z, -80 deg)]
+  instance foot_lug = part("../parts/bracket.pdlprt") { t = 200 mm }
+  instance lift_lug = part("../parts/bracket.pdlprt") { h = 110 mm; t = 200 mm }
+  instance crowd_lug = part("../parts/bracket.pdlprt")
+  instance tail_lug = part("../parts/bracket.pdlprt") { h = 120 mm }
+  instance foot_pin = part("../parts/pin.pdlprt") { len = 300 mm }
+  instance lift_foot_pin = part("../parts/pin.pdlprt") { len = 680 mm }
+  instance lift_pin = part("../parts/pin.pdlprt") { len = 680 mm }
+  instance crowd_pin = part("../parts/pin.pdlprt")
+  instance tail_pin = part("../parts/pin.pdlprt")
+  instance stick_pin = part("../parts/pin.pdlprt") { len = 300 mm }
+  instance clamp = part("../parts/hose_clamp.pdlprt")
+  instance boom_cyl_l = assembly("cylinder.pdlasm") at=(500 mm, -900 mm, 280 mm) rotate=[(+Y, -90 deg), (+Z, -126 deg)] flexible
+  instance boom_cyl_r = assembly("cylinder.pdlasm") at=(500 mm, -900 mm, -280 mm) rotate=[(+Y, -90 deg), (+Z, -126 deg)] flexible
+  instance stick_cyl = assembly("cylinder.pdlasm") at=(1495 mm, 863 mm, 0 mm) rotate=[(+Y, -90 deg), (+Z, -158 deg)] flexible
+
+  ground layout
+
+  mate base_on fastened(base.origin, layout.origin)
+  mate boom_hinge revolute(boom.pivot, base.boom_pivot) drive=boom_angle min=0 deg max=70 deg
+  mate stick_hinge revolute(stick.pivot, boom.tip) drive=stick_angle min=-150 deg max=-35 deg
+  mate foot_lug_on fastened(foot_lug.origin, base.boom_pivot)
+  mate lift_lug_on fastened(lift_lug.origin, boom.lift) rotate=180 deg
+  mate crowd_lug_on fastened(crowd_lug.origin, boom.crowd)
+  mate tail_lug_on fastened(tail_lug.origin, stick.tail)
+  mate foot_pin_on fastened(foot_pin.center, base.boom_pivot)
+  mate lift_foot_pin_on fastened(lift_foot_pin.center, base.foot)
+  mate lift_pin_on fastened(lift_pin.center, boom.lift)
+  mate crowd_pin_on fastened(crowd_pin.center, boom.crowd)
+  mate tail_pin_on fastened(tail_pin.center, stick.tail)
+  mate stick_pin_on fastened(stick_pin.center, boom.tip)
+  mate clamp_on fastened(clamp.origin, boom.clamp_seat)
+  mate boom_cyl_l_foot revolute(boom_cyl_l.clevis.pin, base.foot_left)
+  mate boom_cyl_l_head revolute(boom_cyl_l.rod_eye.pin, boom.lift_left)
+  mate boom_cyl_r_foot revolute(boom_cyl_r.clevis.pin, base.foot_right)
+  mate boom_cyl_r_head revolute(boom_cyl_r.rod_eye.pin, boom.lift_right)
+  mate stick_cyl_foot revolute(stick_cyl.clevis.pin, boom.crowd)
+  mate stick_cyl_head revolute(stick_cyl.rod_eye.pin, stick.tail)
+
+  route cap_hose from=boom.port_cap to=stick_cyl.end_cap.port d=20 mm wall=3 mm bend=50 mm lead=150 mm material="EN 853 2SN" density=1.2 g/cm^3 number="H-12-1" description="Hose DN12, cap side" kind=purchased
+  route rod_hose from=boom.port_rod to=stick_cyl.gland.port via=[clamp.eye] d=20 mm wall=3 mm bend=50 mm lead=150 mm material="EN 853 2SN" density=1.2 g/cm^3 number="H-12-2" description="Hose DN12, rod side" kind=purchased
+
+  check eye_clear clearance(boom, stick_cyl.rod_eye) min=150 mm over=stick_angle from=-130 deg to=-45 deg steps=17
+
+  config default dig { }
+  config reach { boom_angle = 10 deg; stick_angle = -45 deg }
+  config raised { boom_angle = 60 deg; stick_angle = -130 deg }
+}

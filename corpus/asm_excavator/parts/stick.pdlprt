@@ -1,0 +1,17 @@
+pardl 0.2
+
+part stick "Stick" {
+  material "S355" density=7.85 g/cm^3
+  meta number="EX-300"
+
+  uses layout = skeleton("../skeletons/excavator_layout.pdlprt")
+  param len = layout.stick_len + 500 mm
+
+  sketch s on plane.XY {
+    rect r corner=(-500 mm, -120 mm) w=len h=240 mm
+  }
+  extrude body from s.r distance=160 mm symmetric
+
+  connector pivot origin=(0 mm, 0 mm, 0 mm) z=+Z
+  connector tail origin=(layout.tail_x, layout.tail_y, 0 mm) z=+Z
+}
