@@ -3,7 +3,7 @@
     "E5005"
   ],
   "lines": [
-    8
+    12
   ],
   "fails": true,
   "note": "Two lines make an open chain, not a profile (spec/features.md \u00a7 Profiles)."

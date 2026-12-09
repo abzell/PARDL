@@ -25,6 +25,7 @@ SKETCH = (
 BLOCK = (
     "  sketch s on plane.XY {\n"
     "    rect r corner=(0 mm, 0 mm) w=60 mm h=40 mm\n"
+    "    constrain fix(r.bottom_left)\n"
     "  }\n"
     "  extrude base from s.r distance=40 mm\n"
 )
@@ -178,6 +179,10 @@ diag("E5005", "A profile that does not close",
      "  sketch s on plane.XY {\n"
      "    line a start=(0 mm, 0 mm) end=(40 mm, 0 mm)\n"
      "    line b start=(40 mm, 0 mm) end=(40 mm, 20 mm)\n"
+     "    constrain fix(a.start)\n"
+     "    constrain fix(a.end)\n"
+     "    constrain fix(b.start)\n"
+     "    constrain fix(b.end)\n"
      "  }\n"
      "  extrude base from s distance=10 mm\n", "extrude base",
      "Two lines make an open chain, not a profile (spec/features.md § Profiles).")
@@ -186,9 +191,9 @@ diag("E5006", "A part that starts by removing material",
      "The first solid feature must add material (spec/features.md § Profiles).")
 # these need the regenerated geometry (Level 3)
 diag("E3002", "A split face named without an ordinal",
-     BLOCK + "  sketch u on base.cap_end {\n    rect r corner=(0 mm, 12 mm) w=60 mm h=16 mm\n  }\n"
+     BLOCK + "  sketch u on base.cap_end {\n    rect r corner=(0 mm, 12 mm) w=60 mm h=16 mm\n    constrain fix(r.bottom_left)\n  }\n"
      "  extrude slot from u.r distance=-30 mm op=subtract\n"
-     "  sketch v on base.cap_end {\n    circle c center=(10 mm, 5 mm) r=2 mm\n  }\n",
+     "  sketch v on base.cap_end {\n    circle c center=(10 mm, 5 mm) r=2 mm\n    constrain fix(c.center)\n  }\n",
      "sketch v", "The slot splits the top face in two; `base.cap_end` needs an ordinal (spec/naming.md "
      "§ What later features do to IDs).")
 diag("E3003", "A query that selects nothing",

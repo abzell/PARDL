@@ -3,13 +3,16 @@ pardl 0.2
 part diag_e3002 "A split face named without an ordinal" {
   sketch s on plane.XY {
     rect r corner=(0 mm, 0 mm) w=60 mm h=40 mm
+    constrain fix(r.bottom_left)
   }
   extrude base from s.r distance=40 mm
   sketch u on base.cap_end {
     rect r corner=(0 mm, 12 mm) w=60 mm h=16 mm
+    constrain fix(r.bottom_left)
   }
   extrude slot from u.r distance=-30 mm op=subtract
   sketch v on base.cap_end {
     circle c center=(10 mm, 5 mm) r=2 mm
+    constrain fix(c.center)
   }
 }

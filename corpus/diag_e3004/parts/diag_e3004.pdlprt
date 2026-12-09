@@ -3,6 +3,7 @@ pardl 0.2
 part diag_e3004 "An unknown query filter" {
   sketch s on plane.XY {
     rect r corner=(0 mm, 0 mm) w=60 mm h=40 mm
+    constrain fix(r.bottom_left)
   }
   extrude base from s.r distance=40 mm
   fillet f edges=query(edges, colour=3 mm) r=1 mm

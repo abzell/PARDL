@@ -3,7 +3,7 @@
     "E3002"
   ],
   "lines": [
-    12
+    14
   ],
   "fails": true,
   "note": "The slot splits the top face in two; `base.cap_end` needs an ordinal (spec/naming.md \u00a7 What later features do to IDs)."

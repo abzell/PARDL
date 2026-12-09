@@ -3,7 +3,7 @@
     "E3004"
   ],
   "lines": [
-    8
+    9
   ],
   "fails": true,
   "note": "`colour` is not a query filter (spec/naming.md \u00a7 Queries)."
