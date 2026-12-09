@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E6002"
+  ],
+  "lines": [
+    4
+  ],
+  "fails": true,
+  "note": "The library file does not exist (spec/materials.md § Material libraries)."
+}

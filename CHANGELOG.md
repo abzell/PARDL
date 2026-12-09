@@ -6,6 +6,15 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
+- Materials (draft, format 0.2; #10, ADR 0036 proposed). `spec/materials.md`: `material` takes
+  `youngs`, `poisson`, `yield`, `uts`, `thermal_expansion`, `conductivity`, `standard` and `finish`
+  beside `density`, and `library=` names a material library, a TOML file of materials whose values the
+  statement's arguments replace; a library is a reachable file in `bundle.lock` and part of the
+  source hash. New units (spec/units.md § Units for material properties): time and temperature
+  dimensions, `s K N kN Pa kPa MPa GPa psi ksi J W`, and negative unit exponents (`K^-1`). New codes
+  `E2306` (a name not in the library) and `E2307` (an invalid library). The standard material library
+  `library/std/materials.toml` (thirteen materials with cited values) and 19 `mat_*` cases from
+  `tools/gen_materials.py`; the runner compares `material` to 1e-9 relative.
 - Conformance levels, the runner protocol and governance (#85; ADRs 0034 and 0035 accepted). `spec/conformance.md` defines
   four cumulative levels (1 reader, 2 evaluator, 3 geometry, 4 naming) claimed for parts or for parts
   and assemblies; which cases count toward each; how results are compared (the tolerances of

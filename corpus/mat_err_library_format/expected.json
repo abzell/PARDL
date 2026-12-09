@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E2307"
+  ],
+  "lines": [
+    4
+  ],
+  "fails": true,
+  "note": "A material library's format is \"0.2\"."
+}

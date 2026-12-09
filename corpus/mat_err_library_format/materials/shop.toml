@@ -1,0 +1,4 @@
+format = "0.1"
+
+[materials."Shop steel"]
+density = "7850 kg/m^3"

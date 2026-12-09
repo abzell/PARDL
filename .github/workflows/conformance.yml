@@ -16,11 +16,12 @@ jobs:
           python-version: "3.12"
       - name: Corpus tools compile
         run: python3 -m py_compile corpus/tools/*.py
-      - name: Diagnostic and canonical-form cases are reproducible
+      - name: Diagnostic, canonical-form and material cases are reproducible
         run: |
           python3 corpus/tools/gen_diagnostics.py
-          git status --porcelain corpus
-          test -z "$(git status --porcelain corpus)"
+          python3 corpus/tools/gen_materials.py
+          git status --porcelain corpus library
+          test -z "$(git status --porcelain corpus library)"
       - name: Conformance runner self-test
         run: python3 corpus/tools/run_conformance.py --self-test corpus
       - name: Cross-check expected values against build123d

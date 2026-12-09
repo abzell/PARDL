@@ -72,7 +72,9 @@ Every diagnostic has:
 | E2302 | invalid tolerance |
 | E2303 | single-use statement declared twice |
 | E2304 | invalid range |
-| E2305 | invalid material |
+| E2305 | invalid material: a property with the wrong dimension or type, or outside its rule (spec/materials.md) |
+| E2306 | a material that is not in the material library (the message lists the nearest names) (draft) |
+| E2307 | an invalid material library: not TOML, wrong `format`, an unknown key, or a value of the wrong type, unit or range (the message names the library, material and key) (draft) |
 | E2401 | configuration overrides an unknown parameter |
 | E2402 | override does not match the parameter's type or dimension |
 | E2403 | configuration suppresses something that is not a feature |

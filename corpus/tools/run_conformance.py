@@ -226,6 +226,8 @@ def tolerance(path):
         return ("abs", 1e-6)
     if top == "welds":
         return ("rel", 1e-6)
+    if top == "material":
+        return ("rel", 1e-9)
     if top == "bom":
         return ("rel", 1e-9) if leaf == "mass_kg" else ("abs", 1e-6)
     if top in ("fasteners", "routes"):

@@ -1,0 +1,5 @@
+format = "0.1"
+
+[files]
+"materials/shop.toml" = "sha256:fe0bb1cb97e2ec280dfa26941f20cfda3f9782a183d7a5ebd496da9f29d94beb"
+"parts/mat_bundle_library.pdlprt" = "sha256:08db6efe39dea5becf3807343c6c8122add973b9114d247b2d48fa1ad8aa33ca"

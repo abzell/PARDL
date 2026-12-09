@@ -1,0 +1,18 @@
+{
+  "codes": [],
+  "dof": 0,
+  "material": {
+    "name": "Shop 4140",
+    "density_kg_m3": 7849.999999999999,
+    "youngs_mpa": 204774.2916071003,
+    "poisson": 0.29,
+    "yield_mpa": 655.0019428509943,
+    "uts_mpa": 1020.0,
+    "thermal_expansion_per_k": 1.23e-05,
+    "conductivity_w_mk": 42.6,
+    "standard": "ASTM A29",
+    "finish": "black oxide"
+  },
+  "note": "A library of the bundle, reached relative to the part's file, with values in g/cm^3, ksi, psi and kN/mm^2. bundle.lock lists the library by the SHA-256 of its bytes beside the part (spec/materials.md § Material libraries; spec/assembly.md § Version lock).",
+  "lock_written": true
+}

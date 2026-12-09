@@ -1,0 +1,9 @@
+pardl 0.2
+
+part mat_err_missing_library "A library that does not exist" {
+  material "S235" library="../materials/none.toml"
+  sketch s on plane.XY {
+    rect plate corner=(0 mm, 0 mm) w=40 mm h=20 mm
+    constrain fix(plate.bottom_left)
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E2305"
+  ],
+  "lines": [
+    4
+  ],
+  "fails": true,
+  "note": "standard is a string (spec/materials.md § The statement)."
+}
