@@ -43,9 +43,9 @@ the key of its entry in the library.
 | `standard=` | a string: the standard that defines the material (`"EN 10025-2"`) | |
 | `finish=` | a string: the surface finish or treatment (`"zinc plated"`) | |
 
-- Format 0.1 has `density=` only. Under a `pardl 0.1` header every other argument, and every unit of
-  spec/units.md § Units for material properties, is `E0103` (requires format 0.2), like a keyword
-  newer than the header (spec/versioning.md).
+- Format 0.1 has `density=` only: under a `pardl 0.1` header every other argument is unknown
+  (`E5001`), and a unit of spec/units.md § Units for material properties or a negative unit exponent
+  is `E0103` (requires format 0.2), like a keyword newer than the header (spec/versioning.md).
 - Every argument is optional. A value is any expression of the right type (a parameter, or
   arithmetic), evaluated like any other (spec/expressions.md).
 - A property with the wrong dimension, outside its rule, or a string where a number is needed (and

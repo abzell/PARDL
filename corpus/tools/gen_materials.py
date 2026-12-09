@@ -13,7 +13,8 @@ cases:
 - `mat_err_*`: E2306 (a name not in the library), E2305 (a negative modulus; Poisson's ratio of 0.5;
   `uts` below `yield`; a length for a modulus; a number for `standard`), E5001 (an unknown argument),
   E6002 (a missing library), E2307 (an unknown key; another `format`; a value of the wrong unit; a
-  value without a unit), E0103 (a property argument and a pressure unit under a 0.1 header).
+  value without a unit), E5001 (a property argument under a 0.1 header), E0103 (a pressure unit
+  under a 0.1 header).
 
 The expected values are computed here, independently of any tool: a small reader of PARDL unit
 literals (spec/units.md, spec/lexical.md) converts every value to the canonical units (mm, kg, s, K,
@@ -435,8 +436,8 @@ for name, title, lib, note in [
 
 # version gating: the new arguments and units need format 0.2
 invalid("mat_err_version", "A property argument under a 0.1 header",
-        '  material "S235" density=7.85 g/cm^3 standard="EN 10025-2"\n', "E0103",
-        "Under a 0.1 header density= is the only argument of material; standard= requires format 0.2 "
+        '  material "S235" density=7.85 g/cm^3 standard="EN 10025-2"\n', "E5001",
+        "Under a 0.1 header density= is the only argument of material, so standard= is unknown "
         "(spec/materials.md § The statement).", version="0.1")
 invalid("mat_err_unit_version", "A pressure unit under a 0.1 header",
         '  param p = 3 MPa\n  material "S235" density=7.85 g/cm^3\n', "E0103",
