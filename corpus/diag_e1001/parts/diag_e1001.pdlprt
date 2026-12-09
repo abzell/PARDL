@@ -1,0 +1,9 @@
+pardl 0.2
+
+part diag_e1001 "A character that is not a token" {
+  sketch s on plane.XY {
+    rect plate corner=(0 mm, 0 mm) w=40 mm h=20 mm
+    constrain fix(plate.bottom_left)
+  }
+  param a = 2 mm ~ 3
+}

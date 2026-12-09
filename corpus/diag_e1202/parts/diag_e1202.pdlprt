@@ -1,0 +1,8 @@
+pardl 0.2
+
+part diag_e1202 "An unknown plane name" {
+  sketch s on plane.XW {
+    rect plate corner=(0 mm, 0 mm) w=40 mm h=20 mm
+    constrain fix(plate.bottom_left)
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E1203"
+  ],
+  "lines": [
+    4
+  ],
+  "fails": true,
+  "note": "A statement ends after its expression; `3 mm` is left over (spec/lexical.md \u00a7 Statement termination)."
+}

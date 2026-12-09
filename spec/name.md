@@ -32,3 +32,9 @@ To keep a rename cheap, this file is the single place the specification states t
 keyword (`pardl`), the extensions and the source-hash label (`pardl-source-v1`, spec/bundle.md) are
 the only other places the short name appears. Implementations are encouraged to define the name and
 extensions in one place as well.
+
+## Use of the name
+
+How the name may be used, and how an implementation states its conformance level, is in
+`GOVERNANCE.md` § Name and spec/conformance.md § Claims. They are policy, not part of the format: a
+file's meaning never depends on them.

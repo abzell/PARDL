@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E2403"
+  ],
+  "lines": [
+    9
+  ],
+  "fails": true,
+  "note": "`suppress` lists features, sketches or reference geometry; `t` is a parameter (spec/parameters.md \u00a7 Configurations)."
+}

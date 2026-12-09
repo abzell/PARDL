@@ -6,6 +6,20 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
+- Conformance levels, the runner protocol and governance (draft, #85). `spec/conformance.md` defines
+  four cumulative levels (1 reader, 2 evaluator, 3 geometry, 4 naming) claimed for parts or for parts
+  and assemblies; which cases count toward each; how results are compared (the tolerances of
+  `corpus/README.md` in one table, the first error only after a syntax error, lines of diagnostics);
+  and `pardl-conformance/1`, a JSON request and reply through which
+  `corpus/tools/run_conformance.py` checks any tool and reports the levels it passes (with a
+  self-test against a stand-in tool). Forty cases from `tools/gen_diagnostics.py`: `diag_*` for every
+  diagnostic code that had none, with the line of each diagnostic, and `fmt_*` with the exact
+  canonical text of files written out of canonical form. `GOVERNANCE.md`: the maintainer decides
+  until two independent implementations reach Level 3, the change process, release tags
+  (`spec/versioning.md` § Releases), extensions only as metadata keys `x_<vendor>_<name>`
+  (`spec/features.md` § Part metadata; cases `meta_extension` and `meta_err_extension`), and the use
+  of the name. ADRs 0034 and 0035 (proposed). CI runs the runner's self-test and checks that the new
+  cases are reproducible.
 - The excavator reference model (#55): `asm_excavator`, the large model of spec/assembly.md
   § Conformance, from `tools/gen_excavator.py`. An original, simplified excavator front laid out by a
   skeleton: base, boom and stick; two boom cylinders and a stick cylinder as flexible instances of one

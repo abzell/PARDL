@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E1005"
+  ],
+  "lines": [
+    4
+  ],
+  "fails": true,
+  "note": "Line endings are LF; a carriage return outside a string is E1005 (spec/lexical.md \u00a7 Source text)."
+}

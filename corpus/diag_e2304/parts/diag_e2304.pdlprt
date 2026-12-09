@@ -1,0 +1,9 @@
+pardl 0.2
+
+part diag_e2304 "A range whose low end is above its high end" {
+  param a = 5 mm range(10 mm, 1 mm)
+  sketch s on plane.XY {
+    rect plate corner=(0 mm, 0 mm) w=40 mm h=20 mm
+    constrain fix(plate.bottom_left)
+  }
+}

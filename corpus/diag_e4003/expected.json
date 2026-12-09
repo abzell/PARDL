@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E4003"
+  ],
+  "lines": [
+    6
+  ],
+  "fails": true,
+  "note": "`horizontal` is not a dimension and takes no value (spec/sketch.md \u00a7 Constraints)."
+}

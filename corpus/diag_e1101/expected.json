@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E1101"
+  ],
+  "lines": [
+    1
+  ],
+  "fails": true,
+  "note": "Every file starts with the header `pardl <major>.<minor>` (spec/versioning.md \u00a7 Header)."
+}

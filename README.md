@@ -32,10 +32,11 @@ by following it.
 | --- | --- |
 | [`spec/`](spec/README.md) | The normative specification: grammar, statements, units, naming, geometric semantics, diagnostics |
 | [`spec/examples/`](spec/examples/) | Example parts |
-| [`corpus/`](corpus/README.md) | The conformance corpus: 257 cases with expected results (computed independently of any CAD kernel; parts also checked against build123d models) and 4 migration cases |
+| [`corpus/`](corpus/README.md) | The conformance corpus: 358 cases with expected results (computed independently of any CAD kernel; parts also checked against build123d models) and 4 migration cases, and the open runner that checks a tool against them ([`spec/conformance.md`](spec/conformance.md)) |
 | [`docs/PARDL-Requirements.md`](docs/PARDL-Requirements.md) | What the format must achieve |
 | [`docs/roadmap.md`](docs/roadmap.md) | Phases and open work |
 | [`docs/adr/`](docs/adr/) | Decisions about the format |
+| [`GOVERNANCE.md`](GOVERNANCE.md) | Who decides, how the format changes and is released, extensions, use of the name |
 
 Status: format 0.2. Parts (Phase 1), including their connectors and published geometry, are
 specified. Of assemblies (Phase 2), files and placement, mates, joints, couplings, surface mates,
@@ -43,4 +44,5 @@ sub-assemblies, configurations, patterns and mirrors, skeletons, BOMs and mass p
 normative; the rest of `spec/assembly.md` is a draft. Later phases are drafts or planned.
 
 Licensed under Apache-2.0 ([`LICENSE`](LICENSE), [`NOTICE`](NOTICE)). Contributions: see
-[`CONTRIBUTING.md`](CONTRIBUTING.md) and [`DEVELOPMENT.md`](DEVELOPMENT.md).
+[`CONTRIBUTING.md`](CONTRIBUTING.md) and [`DEVELOPMENT.md`](DEVELOPMENT.md); governance and the use of
+the name: [`GOVERNANCE.md`](GOVERNANCE.md).

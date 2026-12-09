@@ -1,0 +1,10 @@
+pardl 0.2
+
+part diag_e2403 "A configuration that suppresses a parameter" {
+  param t = 2 mm
+  sketch s on plane.XY {
+    rect plate corner=(0 mm, 0 mm) w=40 mm h=20 mm
+    constrain fix(plate.bottom_left)
+  }
+  config default thin { suppress t }
+}

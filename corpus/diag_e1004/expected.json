@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E1004"
+  ],
+  "lines": [
+    4
+  ],
+  "fails": true,
+  "note": "Only \\\" \\\\ \\n and \\t are escapes (spec/lexical.md \u00a7 Strings)."
+}

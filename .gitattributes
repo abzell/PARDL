@@ -5,3 +5,5 @@
 *.pdlz binary
 *.md text eol=lf
 *.ebnf text eol=lf
+# keeps its carriage return: the case tests that a reader rejects one (E1005)
+corpus/diag_e1005/parts/diag_e1005.pdlprt -text

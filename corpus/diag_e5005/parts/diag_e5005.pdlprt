@@ -1,0 +1,9 @@
+pardl 0.2
+
+part diag_e5005 "A profile that does not close" {
+  sketch s on plane.XY {
+    line a start=(0 mm, 0 mm) end=(40 mm, 0 mm)
+    line b start=(40 mm, 0 mm) end=(40 mm, 20 mm)
+  }
+  extrude base from s distance=10 mm
+}

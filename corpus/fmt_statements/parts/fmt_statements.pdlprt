@@ -1,0 +1,10 @@
+pardl 0.2
+
+part fmt_statements "One statement per line" {
+  param a = 2 mm; param b = 3 mm
+  sketch s on plane.XY {
+    rect plate corner=(0 mm, 0 mm) w=40 mm h=20 mm
+    constrain fix(plate.bottom_left)
+  }
+  config default big { a = 4 mm; b = 5 mm }
+}

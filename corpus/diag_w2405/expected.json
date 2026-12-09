@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "W2405"
+  ],
+  "lines": [
+    9
+  ],
+  "fails": false,
+  "note": "Configurations exist but none is default: the base part is the default (spec/parameters.md \u00a7 Configurations)."
+}

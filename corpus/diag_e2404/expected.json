@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E2404"
+  ],
+  "lines": [
+    10
+  ],
+  "fails": true,
+  "note": "At most one configuration is default (spec/parameters.md \u00a7 Configurations)."
+}

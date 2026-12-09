@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "W4601"
+  ],
+  "lines": [
+    9
+  ],
+  "fails": false,
+  "note": "The solver ignores projected geometry, which the kernel resolves (spec/sketch.md \u00a7 Entities)."
+}

@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E1003"
+  ],
+  "lines": [
+    9
+  ],
+  "fails": true,
+  "note": "An unclosed block comment is E1003 (spec/lexical.md \u00a7 Comments)."
+}

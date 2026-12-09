@@ -42,6 +42,15 @@ The description of a part is the string after its name. `meta` adds:
 - Errors: unknown key, a flag, a repeated key or a key with several values `E5001`; `com` without
   `mass` `E5001`; a value of the wrong type `E2202`; a non-positive mass or a colour component
   outside 0..1 `E2301`; an unknown `kind` `E2501`.
+- **Extension keys.** A key `x_<vendor>_<name>` (`x_acme_cost`), where `<vendor>` is a word of
+  lowercase letters and digits that names the organization or tool that defines it, is an extension:
+  tool-specific data that the format does not define. Its value is any expression a parameter could
+  have. A tool that does not know the key reports nothing for it and keeps it when formatting
+  (after the keys of the table, in alphabetical order, spec/canonical-form.md); a configuration may
+  override it (`meta.x_acme_cost = 9`). Extension keys are not part of the part's metadata as the
+  format defines it: they change no result of this specification (geometry, mass, BOM, exports). A
+  key that starts with `x_` but names no vendor (`x_cost`) is an unknown key (`E5001`).
+  Extensions are allowed only here (`GOVERNANCE.md` § Extensions).
 - With `mass`, the part's mass properties are that mass (and `com` if given, else the computed
   center), and its inertia is the unit-density inertia scaled by `mass / volume`, i.e. that of a
   uniform body of that mass about the computed center of mass. Without `mass` the material density
