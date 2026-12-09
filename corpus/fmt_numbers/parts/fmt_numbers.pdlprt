@@ -1,0 +1,13 @@
+pardl 0.2
+
+part fmt_numbers "Numbers in canonical form" {
+  param a = 2.50 mm
+  param b = 1E+03 mm
+  param c = 007 mm
+  param d = 25.0e0 mm
+  param e = 1E-06 mm
+  sketch s on plane.XY {
+    rect plate corner=(0 mm, 0 mm) w=40 mm h=20 mm
+    constrain fix(plate.bottom_left)
+  }
+}

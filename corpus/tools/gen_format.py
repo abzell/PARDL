@@ -96,6 +96,22 @@ emit_invalid("meta_err_override", "Configuration overrides an unknown metadata k
              ["E2401"],
              "A configuration may override only the metadata keys.")
 
+emit("meta_extension", "Extension metadata keys",
+     '  meta number="A-1" x_acme_cost=12.5 x_acme_supplier="Acme Tools"\n'
+     + SKETCH +
+     "  config cheap { meta.x_acme_cost = 9 }\n"
+     "  config default standard { }\n",
+     {"codes": [], "dof": 0, "meta": {"number": "A-1", "kind": "made"},
+      "configs": {"cheap": {"meta": {"number": "A-1", "kind": "made"}},
+                  "standard": {"meta": {"number": "A-1", "kind": "made"}}},
+      "note": "Keys `x_<vendor>_<name>` are extensions: a tool that does not know them reports "
+              "nothing and they are not part of the format's metadata; a configuration may "
+              "override them (spec/features.md § Part metadata, Extension keys)."})
+emit_invalid("meta_err_extension", "An extension key without a vendor",
+             M + "  meta x_cost=12.5\n", ["E5001"],
+             "An extension key is `x_<vendor>_<name>`; `x_cost` names no vendor, so it is an "
+             "unknown key.")
+
 # 2. keywords gated by the header ------------------------------------------------------------------
 
 GATED = (

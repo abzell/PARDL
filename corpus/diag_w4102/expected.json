@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "W4102"
+  ],
+  "lines": [
+    7
+  ],
+  "fails": false,
+  "note": "A rectangle's top is already horizontal; the constraint adds nothing (spec/sketch.md \u00a7 Degrees of freedom and diagnostics)."
+}

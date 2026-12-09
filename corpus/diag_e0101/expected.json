@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E0101"
+  ],
+  "lines": [
+    1
+  ],
+  "fails": true,
+  "note": "A reader rejects a different major version (spec/versioning.md \u00a7 Header)."
+}

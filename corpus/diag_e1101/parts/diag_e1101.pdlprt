@@ -1,0 +1,6 @@
+part diag_e1101 "No file header" {
+  sketch s on plane.XY {
+    rect plate corner=(0 mm, 0 mm) w=40 mm h=20 mm
+    constrain fix(plate.bottom_left)
+  }
+}

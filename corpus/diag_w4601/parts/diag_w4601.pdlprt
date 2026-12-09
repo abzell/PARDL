@@ -1,0 +1,12 @@
+pardl 0.2
+
+part diag_w4601 "Projected geometry" {
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=60 mm h=40 mm
+    constrain fix(r.bottom_left)
+  }
+  extrude base from s.r distance=40 mm
+  sketch u on base.cap_end {
+    project p edges=base.cap_end
+  }
+}

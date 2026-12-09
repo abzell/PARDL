@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E1103"
+  ],
+  "lines": [
+    9
+  ],
+  "fails": true,
+  "note": "The last `}` closes no block: an unexpected token (spec/grammar.ebnf)."
+}

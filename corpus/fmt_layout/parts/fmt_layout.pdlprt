@@ -1,0 +1,13 @@
+pardl 0.2
+
+
+part fmt_layout   "Spacing, indentation and blank lines"{
+param  t=2  mm # wall
+      sketch s on plane.XY {
+
+        rect plate h=20 mm corner=( 0 mm,0 mm ) w=40 mm   
+    constrain fix( plate.bottom_left )
+  }
+
+
+}

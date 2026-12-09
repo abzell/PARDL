@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E1202"
+  ],
+  "lines": [
+    4
+  ],
+  "fails": true,
+  "note": "The only upper names are X, Y, Z, XY, YZ and XZ (spec/lexical.md \u00a7 Identifiers and keywords)."
+}

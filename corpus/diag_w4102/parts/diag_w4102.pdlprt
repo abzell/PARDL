@@ -1,0 +1,9 @@
+pardl 0.2
+
+part diag_w4102 "A redundant constraint" {
+  sketch s on plane.XY {
+    rect plate corner=(0 mm, 0 mm) w=40 mm h=20 mm
+    constrain fix(plate.bottom_left)
+    constrain horizontal(plate.top)
+  }
+}

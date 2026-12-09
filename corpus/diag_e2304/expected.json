@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E2304"
+  ],
+  "lines": [
+    4
+  ],
+  "fails": true,
+  "note": "`range(lo, hi)` needs lo not above hi (spec/parameters.md \u00a7 Parameters)."
+}

@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E1002"
+  ],
+  "lines": [
+    4
+  ],
+  "fails": true,
+  "note": "A string ends on its line; a missing closing quote is E1002 (spec/lexical.md \u00a7 Strings)."
+}

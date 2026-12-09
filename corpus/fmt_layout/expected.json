@@ -1,0 +1,8 @@
+{
+  "codes": [],
+  "fails": false,
+  "canonical": {
+    "parts/fmt_layout.pdlprt": "pardl 0.2\n\npart fmt_layout \"Spacing, indentation and blank lines\" {\n  param t = 2 mm  # wall\n  sketch s on plane.XY {\n    rect plate corner=(0 mm, 0 mm) w=40 mm h=20 mm\n    constrain fix(plate.bottom_left)\n  }\n}\n"
+  },
+  "note": "Arguments in the order of the keyword's table, two-space indentation, one space around `=` in a parameter and none inside parentheses, no trailing spaces, at most one blank line and none after `{` or before `}` (spec/canonical-form.md)."
+}

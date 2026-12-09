@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E2104"
+  ],
+  "lines": [
+    8
+  ],
+  "fails": true,
+  "note": "`s` is a sketch, not a value (spec/expressions.md \u00a7 Names)."
+}

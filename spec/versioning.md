@@ -85,3 +85,16 @@ A file already at the target version is unchanged by a migration.
 
 `bundle.toml`'s `format` is the version of the **bundle layout** (spec/bundle.md). It is separate from
 the language version in each file's header and changes on its own schedule.
+
+## Releases
+
+A format version is **released** when its chapters are normative and the repository is tagged
+`format-<major>.<minor>` (`format-0.2`). The tag fixes the specification, the conformance corpus and
+the standard library together; a conformance claim names the format version and the corpus commit it
+was run against (spec/conformance.md § Claims).
+
+A correction after a release (a clearer wording, a fixed or added conformance case, a corrected
+expected value) that changes the meaning of no valid file is tagged `format-<major>.<minor>.<n>`
+(`format-0.2.1`); files keep the header `pardl 0.2`. A correction that would change the meaning of a
+valid file is a new version under the rules above. How a change is proposed and approved is in
+`GOVERNANCE.md`.

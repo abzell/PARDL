@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E4002"
+  ],
+  "lines": [
+    6
+  ],
+  "fails": true,
+  "note": "`wobble` is not a constraint (spec/sketch.md \u00a7 Constraints)."
+}

@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E1205"
+  ],
+  "lines": [
+    3
+  ],
+  "fails": true,
+  "note": "The part's block is not closed before the end of the file (spec/grammar.ebnf)."
+}

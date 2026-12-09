@@ -1,0 +1,8 @@
+{
+  "codes": [],
+  "fails": false,
+  "canonical": {
+    "parts/fmt_numbers.pdlprt": "pardl 0.2\n\npart fmt_numbers \"Numbers in canonical form\" {\n  param a = 2.5 mm\n  param b = 1e3 mm\n  param c = 7 mm\n  param d = 25 mm\n  param e = 1e-6 mm\n  sketch s on plane.XY {\n    rect plate corner=(0 mm, 0 mm) w=40 mm h=20 mm\n    constrain fix(plate.bottom_left)\n  }\n}\n"
+  },
+  "note": "Numbers lose leading zeros and trailing zeros of the fraction; an exponent is a lowercase e without + or leading zeros, and a zero exponent goes; the value is not rewritten (spec/canonical-form.md \u00a7 Numbers)."
+}

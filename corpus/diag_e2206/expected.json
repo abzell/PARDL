@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E2206"
+  ],
+  "lines": [
+    4
+  ],
+  "fails": true,
+  "note": "`sqrt` takes one argument (spec/expressions.md \u00a7 Functions)."
+}

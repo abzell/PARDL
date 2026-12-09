@@ -1,0 +1,23 @@
+{
+  "codes": [],
+  "dof": 0,
+  "meta": {
+    "number": "A-1",
+    "kind": "made"
+  },
+  "configs": {
+    "cheap": {
+      "meta": {
+        "number": "A-1",
+        "kind": "made"
+      }
+    },
+    "standard": {
+      "meta": {
+        "number": "A-1",
+        "kind": "made"
+      }
+    }
+  },
+  "note": "Keys `x_<vendor>_<name>` are extensions: a tool that does not know them reports nothing and they are not part of the format's metadata; a configuration may override them (spec/features.md \u00a7 Part metadata, Extension keys)."
+}

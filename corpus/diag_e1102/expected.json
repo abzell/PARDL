@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E1102"
+  ],
+  "lines": [
+    4
+  ],
+  "fails": true,
+  "note": "A parameter is `param <name> = <expression>`; the = is missing (spec/grammar.ebnf)."
+}

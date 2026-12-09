@@ -1,0 +1,7 @@
+{
+  "codes": [
+    "E5001"
+  ],
+  "fails": true,
+  "note": "An extension key is `x_<vendor>_<name>`; `x_cost` names no vendor, so it is an unknown key."
+}

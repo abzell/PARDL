@@ -26,6 +26,7 @@ here first, recorded as ADRs in [`../docs/adr/`](../docs/adr/), and covered by c
 | [bundle.md](bundle.md) | Bundle layout, archive, source hash | normative |
 | [io.md](io.md) | STEP import | normative |
 | [diagnostics.md](diagnostics.md) | Validity and standard diagnostic codes | normative |
+| [conformance.md](conformance.md) | Conformance levels, comparing, the runner protocol | normative |
 | [library.md](library.md) | Libraries and the standard library | normative (Phase 2) |
 | [assembly.md](assembly.md) | Assemblies, mates, BOM | draft (Phase 2); files, instances, references and placement normative |
 
@@ -33,6 +34,7 @@ Examples live in [`examples/`](examples/); they are valid and in canonical form.
 
 ## Conformance
 
-A tool conforms to a chapter when it accepts every valid file of the conformance corpus, rejects the
-invalid ones with the listed diagnostics, and (for tools that regenerate geometry) matches the expected
-results at determinism tier T2 ([kernel.md](kernel.md)).
+A tool conforms at one of four levels (reader, evaluator, geometry, naming) for parts or for parts and
+assemblies, when it passes every check of that level and below over the conformance corpus, run by the
+open runner through the runner protocol; results are compared at determinism tier T2
+([kernel.md](kernel.md)). See [conformance.md](conformance.md).

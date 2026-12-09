@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E3003"
+  ],
+  "lines": [
+    9
+  ],
+  "fails": true,
+  "note": "A block has no circular edges, so the query selects nothing (spec/naming.md \u00a7 Queries)."
+}

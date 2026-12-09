@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E1204"
+  ],
+  "lines": [
+    4
+  ],
+  "fails": true,
+  "note": "An expression must follow = (spec/grammar.ebnf)."
+}

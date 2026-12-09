@@ -1,0 +1,9 @@
+pardl 0.2
+
+part diag_e2302 "A negative modeling tolerance" {
+  tolerance -0.001 mm
+  sketch s on plane.XY {
+    rect plate corner=(0 mm, 0 mm) w=40 mm h=20 mm
+    constrain fix(plate.bottom_left)
+  }
+}

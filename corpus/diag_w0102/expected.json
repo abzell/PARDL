@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "W0102"
+  ],
+  "lines": [
+    1
+  ],
+  "fails": false,
+  "note": "A newer minor version of the same major version is read with a warning (spec/versioning.md \u00a7 Header)."
+}

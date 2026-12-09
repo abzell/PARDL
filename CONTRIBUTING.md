@@ -1,7 +1,8 @@
 # Contributing
 
 The working method for a format change (draft, conformance cases, promotion, merge) is in
-[`DEVELOPMENT.md`](DEVELOPMENT.md).
+[`DEVELOPMENT.md`](DEVELOPMENT.md); who approves changes, releases, extensions and the use of the name
+are in [`GOVERNANCE.md`](GOVERNANCE.md).
 
 - The specification, examples and corpus are licensed under Apache-2.0. Contributions are accepted
   under the same license.

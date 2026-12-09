@@ -1,0 +1,8 @@
+{
+  "codes": [],
+  "fails": false,
+  "canonical": {
+    "parts/fmt_statements.pdlprt": "pardl 0.2\n\npart fmt_statements \"One statement per line\" {\n  param a = 2 mm\n  param b = 3 mm\n  sketch s on plane.XY {\n    rect plate corner=(0 mm, 0 mm) w=40 mm h=20 mm\n    constrain fix(plate.bottom_left)\n  }\n  config default big { a = 4 mm; b = 5 mm }\n}\n"
+  },
+  "note": "Statements separated by `;` go on lines of their own, except inside a configuration's block, which stays on one line (spec/canonical-form.md)."
+}

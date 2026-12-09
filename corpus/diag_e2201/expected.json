@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E2201"
+  ],
+  "lines": [
+    4
+  ],
+  "fails": true,
+  "note": "`+` needs operands of the same dimension (spec/units.md \u00a7 Rules)."
+}
