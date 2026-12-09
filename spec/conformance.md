@@ -77,8 +77,8 @@ set in every one.
   parser recovers from** (`E1001` to `E1005`, `E1101` to `E1103`, `E1201`, `E1203` to `E1205`)
   only the first diagnostic is compared, with its line: which errors follow depends on how a parser
   recovers, which this specification does not fix.
-- **Objects** have exactly the expected keys, except `points`, `entities` and `parts`, of which only
-  the listed names are compared. **Lists** have the expected length and order, except a published
+- **Objects** have exactly the expected keys, except `points`, `entities`, `parts` and `topology`, of
+  which only the listed names are compared. **Lists** have the expected length and order, except a published
   line's `ends_mm`, an unordered pair.
 - **Strings, booleans and `null`** are equal. **Counts** are equal: `dof`, `solids`, `faces`,
   `edges`, `vertices`, `translations`, `rotations`, `item`, `quantity`, `steps`, `entity_count` and a
@@ -103,7 +103,8 @@ set in every one.
 | anything else | 1e-9 |
 
 - **Derived keys.** `fails` is whether the build of the entry fails (it can be false with errors, as
-  for a failing check, `E6403`). `strict_codes` are the codes of a build in strict lock mode (spec/assembly.md
+  for a failing check, `E6403`). `conflict` and `not_named` are words the message of the first error
+  must contain, and must not contain. `strict_codes` are the codes of a build in strict lock mode (spec/assembly.md
   § Version lock). `lock_written` is true if the lock the tool writes must equal `bundle.lock` byte
   for byte. `absent` lists connectors that must not exist.
 
@@ -147,7 +148,7 @@ shown to the user and not read.
 | Want | Value in the request | Result in the reply |
 | --- | --- | --- |
 | `canonical` | the files to format | `{ file: text }`: the canonical text of each file |
-| `diagnostics` | `true` | `[ { "code", "file", "line" } ]`: every diagnostic of checking and (from Level 3) regenerating the entry in the default configuration, information included, in the order the tool reports them; `line` is the 1-based line where its span starts |
+| `diagnostics` | `true` | `[ { "code", "file", "line", "message" } ]`: every diagnostic of checking and (from Level 3) regenerating the entry in the default configuration, information included, in the order the tool reports them; `line` is the 1-based line where its span starts |
 | `strict_diagnostics` | `true` | the same, in strict lock mode |
 | `fails` | `true` | `true` if the build of the entry fails |
 | `lock` | `true` | the text of the `bundle.lock` the tool writes for the bundle |
@@ -158,7 +159,7 @@ shown to the user and not read.
 | `configs` | `{ config: [keys] }` | `{ config: { key: value } }` |
 | `bom`, `mass_properties`, `checks`, `fasteners`, `routes`, `volumes_configs`, `explode_configs` | `[configs]` | `{ config: value }` |
 | `source_hashes` | `{ file: [configs] }` | `{ file: { config: hash } }` |
-| `points`, `entities`, `parts` | `[names]` | `{ name: value }` |
+| `points`, `entities`, `parts`, `topology` | `[names]` | `{ name: value }` |
 | any other key of `expected.json` | `true` | its value, in the form `corpus/README.md` defines |
 
 A parameter value in `set` is written as in source (`"6 mm"`). A configuration name is as in the

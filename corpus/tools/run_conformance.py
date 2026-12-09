@@ -34,12 +34,13 @@ PROTOCOL = "pardl-conformance/1"
 # Keys of expected.json that are not values a tool reports.
 NOT_COMPARED = {"note", "baseline"}
 # Keys the runner checks itself, from the reply's diagnostics, lock, connectors or migration.
-DERIVED = {"codes", "info", "lines", "fails", "strict_codes", "lock_written", "absent", "canonical"}
+DERIVED = {"codes", "info", "lines", "fails", "strict_codes", "lock_written", "absent", "canonical",
+           "conflict", "not_named"}
 # Keys whose value is a map from configuration name to a result: the request lists the names.
 CONFIG_MAPS = {"bom", "mass_properties", "checks", "fasteners", "routes", "volumes_configs",
                "explode_configs"}
 # Keys whose value is a map from a name to a result, of which only the listed names are compared.
-NAMED = {"points", "entities", "parts"}
+NAMED = {"points", "entities", "parts", "topology"}
 # Statements that make a part's case Level 3: features, connectors and published geometry, which a
 # tool evaluates when it regenerates the part (spec/conformance.md § Levels).
 GEOMETRY_STATEMENTS = re.compile(
@@ -418,6 +419,15 @@ def check_full(case, reply):
         diff = codes_differ("codes", e["codes"], e.get("lines"), d[0], d[2])
         if diff:
             out.append(diff)
+    if "conflict" in e or "not_named" in e:
+        errors = [x for x in reply["results"]["diagnostics"]
+                  if isinstance(x, dict) and str(x.get("code")).startswith("E")]
+        message = str(errors[0].get("message", "")) if errors else ""
+        missing = [w for w in e.get("conflict", []) if w not in message]
+        named = [w for w in e.get("not_named", []) if w in message]
+        if missing or named:
+            out.append(f"conflict: the first error's message {json.dumps(message)} must name "
+                       f"{missing} and not {named}")
     if "info" in e and d[1] != e["info"]:
         out.append(f"info: expected {e['info']}, got {d[1]}")
     if "fails" in e and res.get("fails") is not e["fails"]:
@@ -574,7 +584,8 @@ def oracle(corpus, scale, mutate=False):
             if os.path.isfile(after) else {"refused": True}
     if "diagnostics" in want:
         lines = e.get("lines") or [1] * len(e.get("codes", []))
-        res["diagnostics"] = [{"code": c, "file": case.entry, "line": lines[i]}
+        message = " ".join(e.get("conflict", []))
+        res["diagnostics"] = [{"code": c, "file": case.entry, "line": lines[i], "message": message}
                               for i, c in enumerate(e.get("codes", []))] + \
             [{"code": c, "file": case.entry, "line": 1} for c in e.get("info", [])]
     if "strict_diagnostics" in want:
