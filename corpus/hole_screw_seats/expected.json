@@ -1,0 +1,27 @@
+{
+  "note": "A 60 x 40 x 20 plate. cb: M8 normal clearance 9 with the ISO 4762 counterbore 15 by 8. cs: M6 clearance 6.6 with the ISO 10642 countersink 13.44 at 90 deg (3.42 deep). deep: M5 close 5.3 with the ISO 4762 counterbore diameter 10 and an explicit depth 8 instead of 5.",
+  "volume_mm3": 44082.42762752274,
+  "area_mm2": 10116.005107673458,
+  "center_of_mass_mm": [
+    30.452471311336286,
+    19.756893458450527,
+    9.782292932209371
+  ],
+  "bbox_min_mm": [
+    0,
+    0,
+    0
+  ],
+  "bbox_max_mm": [
+    60,
+    40,
+    20
+  ],
+  "topology": {
+    "solids": 1
+  },
+  "baseline": [
+    "area_mm2",
+    "center_of_mass_mm"
+  ]
+}

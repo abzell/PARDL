@@ -1,0 +1,5 @@
+format = "0.1"
+name = "hole_point_angle"
+entry = "parts/hole_point_angle.pdlprt"
+units = "mm"
+license = "Apache-2.0"

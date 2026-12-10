@@ -1,0 +1,9 @@
+pardl 0.2
+
+part hole_err_thread_alone "A thread depth without a thread" {
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=60 mm h=40 mm
+  }
+  extrude plate from s.r distance=20 mm
+  hole h on=plate.cap_end at=(20 mm, 20 mm) d=8 mm depth=10 mm thread_depth=8 mm
+}

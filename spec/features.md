@@ -236,6 +236,10 @@ surface. A hole on a face starts 0.5 mm above the surface so the cut is clean; a
 designation is stored as metadata in the manifest. A tapped hole may also have `cbore_d` and `cbore_depth`
 (for example the seal face of an O-ring port). Threads are cosmetic in Phase 1.
 
+Format 0.2 adds a drill point (`point_angle=`), `thread_depth=`, clearance holes by screw size and fit
+(`clearance=`, `fit=`) and counterbores and countersinks by screw standard (`cbore_for=`, `csk_for=`),
+from tables that are part of the format (draft): [holes.md](holes.md).
+
 **Chamfer distances.** `d` is measured on the adjacent face whose name sorts first, so the choice
 never depends on kernel numbering; `d2` on the other face.
 

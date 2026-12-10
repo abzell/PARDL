@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5001"
+  ],
+  "lines": [
+    8
+  ],
+  "fails": true,
+  "note": "The included angle lies strictly between 0 and 180 deg."
+}

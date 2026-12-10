@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5001"
+  ],
+  "lines": [
+    8
+  ],
+  "fails": true,
+  "note": "clearance= chooses the diameter; d= with it is a conflict."
+}

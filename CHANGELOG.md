@@ -6,6 +6,13 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
+- Hole extras (draft, format 0.2; #17, ADR 0039 proposed). `spec/holes.md`: `point_angle=` (a
+  conical drill point on a blind hole, role `tip`), `thread_depth=` (thread metadata), `clearance=` with
+  `fit=close|normal|loose` (ISO 273), `cbore_for="ISO 4762"` and `csk_for="ISO 10642"`, with explicit
+  values overriding the table. The tables are part of the format: `spec/tables/holes.toml`, versioned,
+  each with its source; unknown sizes and standards are `E2501`. Fifteen `hole_*` cases from
+  `tools/gen_holes.py`, closed form and cross-checked against build123d.
+
 - Extrude end conditions (draft, format 0.2; #16, ADR 0038 proposed). `spec/end-conditions.md`:
   `to=` any face of the body, `to_next` (the nearest face across the profile that the rays enter when
   adding, or leave when cutting), `to_body=` another body, `offset=` (the end moved along the direction,

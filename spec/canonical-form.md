@@ -67,7 +67,7 @@ Formatting is idempotent: `format(format(x)) == format(x)` for every input that 
 | revolve | axis, angle, op, body, new_body |
 | sweep | path, guide, op, body, new_body |
 | loft | sections, guides, op, body, new_body |
-| hole | on, at, from, type, d, thread, cbore_d, cbore_depth, csk_d, csk_angle, depth, end, flip, body, affects (in an assembly, draft) |
+| hole | on, at, from, type, d, clearance, fit, thread, cbore_for, cbore_d, cbore_depth, csk_for, csk_d, csk_angle, depth, thread_depth, point_angle, end, flip, body, affects (in an assembly, draft); `clearance`, `fit`, `cbore_for`, `csk_for`, `thread_depth` and `point_angle` are draft (spec/holes.md) |
 | connector | from, csys, origin, z, x, origin_at, rotate, offset, flip |
 | instance | config, rev, at, rotate, bom, item, weldment, then the flag `flexible`; then the override block; then `@hint(...)` |
 | pattern | of, follow, dir, axis, count, spacing, angle, skip |

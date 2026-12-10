@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E2501"
+  ],
+  "lines": [
+    8
+  ],
+  "fails": true,
+  "note": "ISO 273 has M36, but the ISO 4762 counterbore table ends at M24."
+}

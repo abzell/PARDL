@@ -1,0 +1,5 @@
+format = "0.1"
+name = "hole_screw_seats"
+entry = "parts/hole_screw_seats.pdlprt"
+units = "mm"
+license = "Apache-2.0"

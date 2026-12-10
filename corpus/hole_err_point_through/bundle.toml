@@ -1,0 +1,5 @@
+format = "0.1"
+name = "hole_err_point_through"
+entry = "parts/hole_err_point_through.pdlprt"
+units = "mm"
+license = "Apache-2.0"
