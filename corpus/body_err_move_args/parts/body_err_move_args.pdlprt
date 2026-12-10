@@ -1,0 +1,9 @@
+pardl 0.2
+
+part body_err_move_args "A move with two motions" {
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=60 mm h=40 mm
+  }
+  extrude base from s.r distance=10 mm
+  move m body=main translate=(1 mm, 0 mm, 0 mm) rotate=10 deg axis=axis.Z
+}

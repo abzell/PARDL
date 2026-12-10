@@ -1,0 +1,16 @@
+pardl 0.2
+
+part body_err_name_taken "A body name given twice" {
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=60 mm h=40 mm
+  }
+  extrude base from s.r distance=10 mm
+  sketch t on plane.XY {
+    circle c center=(30 mm, 20 mm) r=5 mm
+  }
+  extrude boss from t.c distance=30 mm new_body=post
+  sketch u on plane.XY {
+    circle c center=(10 mm, 10 mm) r=2 mm
+  }
+  extrude peg from u.c distance=20 mm new_body=post
+}

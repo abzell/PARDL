@@ -21,6 +21,11 @@ numbering. The role may carry a generator in parentheses: `boss.side(profile.r1.
 | `shell` | `inner(<face>)`: the inner wall facing a face that stayed; `rim(<generator of the edge>)`: the rim around an opened face |
 | `linear_pattern`, `circular_pattern` | `<pattern>.i<k>.<role of the copied face>`: instance `k` (1 is the original and keeps its own names). A pattern of a pattern prefixes both: `rows.i2.i3.wall` |
 | `mirror` | `<mirror>.<role of the copied face>` |
+| `split` (draft, spec/bodies.md) | `cut`: the faces each half has on the plane |
+| `move` with `copy=` (draft, spec/bodies.md) | `<move>.<ID of the original face>` |
+
+In a part with several bodies (spec/bodies.md, draft) each body keeps its own IDs, and a reference
+is resolved in one body.
 
 **Segment names** in `side(...)` are `<sketch>.<entity>` for a sketch entity, with the curve role for
 multi-segment entities: `profile.c1`, `profile.r1.top`. Rectangle roles are `bottom`, `right`, `top`,

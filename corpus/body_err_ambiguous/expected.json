@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E3002"
+  ],
+  "lines": [
+    10
+  ],
+  "fails": true,
+  "note": "The edge was cut in two by the split and stands in both halves; body= says which."
+}

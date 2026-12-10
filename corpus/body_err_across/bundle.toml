@@ -1,0 +1,5 @@
+format = "0.1"
+name = "body_err_across"
+entry = "parts/body_err_across.pdlprt"
+units = "mm"
+license = "Apache-2.0"

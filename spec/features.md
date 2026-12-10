@@ -260,6 +260,12 @@ instances of a pattern (instance 1 cannot be skipped).
 A pattern of a pattern repeats every instance of the first pattern. Sketches may lie on a planar
 face (`sketch s on boss.cap_end { ... }`), and `to=` accepts a planar face as well as a plane.
 
+## Bodies
+
+Format 0.2, draft: a part may hold several named bodies; solid features take `body=` and
+`new_body=`, detail features `body=`, and `boolean`, `split`, `delete_body` and `move` act on whole
+bodies (spec/bodies.md). Without them a part has the one body `main` and everything above applies to it.
+
 ## Import
 
 `import name = step("imports/x.step")` and `combine c with=name [at=(x, y, z)] [op=...]` bring a STEP

@@ -63,11 +63,11 @@ Formatting is idempotent: `format(format(x)) == format(x)` for every input that 
 | plane | from, offset, angle, about, through |
 | axis | through, from, direction |
 | csys | origin, x, y |
-| extrude | distance, depth, to, draft, op, affects (in an assembly, draft) |
-| revolve | axis, angle, op |
-| sweep | path, guide, op |
-| loft | sections, guides, op |
-| hole | on, at, from, type, d, thread, cbore_d, cbore_depth, csk_d, csk_angle, depth, end, flip, affects (in an assembly, draft) |
+| extrude | distance, depth, to, draft, op, body, new_body, affects (in an assembly, draft) |
+| revolve | axis, angle, op, body, new_body |
+| sweep | path, guide, op, body, new_body |
+| loft | sections, guides, op, body, new_body |
+| hole | on, at, from, type, d, thread, cbore_d, cbore_depth, csk_d, csk_angle, depth, end, flip, body, affects (in an assembly, draft) |
 | connector | from, csys, origin, z, x, origin_at, rotate, offset, flip |
 | instance | config, rev, at, rotate, bom, item, weldment, then the flag `flexible`; then the override block; then `@hint(...)` |
 | pattern | of, follow, dir, axis, count, spacing, angle, skip |
@@ -79,13 +79,17 @@ Formatting is idempotent: `format(format(x)) == format(x)` for every input that 
 | weld | between, type, size, throat, length, pitch, side, density, then the flags `all_around`, `field`, `bead` |
 | check | the kind and its references, then among, ignore, min_volume, min, over, from, to, steps |
 | mate | the value (`= ...`), then about, rotate, ratio, offset, radius, lead; then `drive` and the `drive_<coordinate>` arguments, `min` and the `min_<coordinate>` arguments, `max` and the `max_<coordinate>` arguments, each group in the joint's coordinate order ([assembly.md § Joints](assembly.md#joints)); then the flags `aligned`, `opposed`, `outside`, `inside`, `tangent` |
-| fillet | edges, r |
-| chamfer | edges, d, d2, angle |
-| shell | faces, thickness, outward |
-| draft | faces, angle, pull, neutral |
-| rib | profile, thickness, direction, to, reach |
+| fillet | edges, r, body |
+| chamfer | edges, d, d2, angle, body |
+| shell | faces, thickness, outward, body |
+| draft | faces, angle, pull, neutral, body |
+| rib | profile, thickness, direction, to, reach, body |
 | linear_pattern | of, dir, count, spacing, skip |
 | circular_pattern | of, axis, count, angle, skip |
 | mirror | of, plane |
-| combine | with, at, op |
+| combine | with, at, op, body, new_body |
+| boolean | op, target, tools |
+| split | body, plane |
+| delete_body | body |
+| move | body, translate, rotate, axis, to, copy |
 | query | type, normal, parallel_to, axis, radius, created_by, adjacent_to, nearest |

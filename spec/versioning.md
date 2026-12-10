@@ -58,6 +58,7 @@ keywords are **gated by the header**:
 | `connector` | part | 0.2 | [features.md](features.md) § Connectors | normative |
 | `publish` | part | 0.2 | [features.md](features.md) § Published geometry | normative |
 | `uses` | part | 0.2 | [assembly.md](assembly.md) § Skeleton | normative |
+| `boolean`, `split`, `delete_body`, `move` | part | 0.2 | [bodies.md](bodies.md) | draft |
 
 A change to the format that adds a part-level keyword adds a row to this table. Keywords that only
 have a meaning inside a new block (for example `ground` inside `assembly`) cannot clash with older files and need no row.

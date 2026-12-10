@@ -1,0 +1,5 @@
+format = "0.1"
+name = "body_move_copy"
+entry = "parts/body_move_copy.pdlprt"
+units = "mm"
+license = "Apache-2.0"

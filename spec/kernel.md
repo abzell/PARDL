@@ -31,7 +31,8 @@ format never encodes behaviour specific to one.
 | `chamfer` | shape, edges with a reference face and two distances | The edges beveled: `d1` on the reference face, `d2` on the other. | distances too large |
 | `shell` | shape, faces to open, thickness, outward flag | The solid hollowed with constant walls, inward unless `outward`. | thickness too large |
 | `draft` | shape, faces, pull direction, angle, neutral plane | The faces tilted about their intersection with the neutral plane; a positive angle narrows the body along the pull direction. | a face cannot be drafted |
-| `transform` | shape, translate / rotate / mirror | A copy moved or reflected. | |
+| `transform` | shape, translate / rotate / mirror | A copy moved or reflected; a rotation is right-handed about its axis. | |
+| `split` | shape, plane | The parts of the shape on each side of the plane (above: where the normal points), each an intersection with a half-space; the faces on the plane are new. | a side holds no solid |
 | `distance` | two shapes | The smallest distance between a point of one and a point of the other (zero where they touch or overlap), and a pair of points at that distance. | |
 
 Every operation must also report, for naming (spec/naming.md), which faces of its result came from
