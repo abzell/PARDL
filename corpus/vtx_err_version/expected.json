@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5003"
+  ],
+  "lines": [
+    16
+  ],
+  "fails": true,
+  "note": "Format 0.1 does not support vertex references."
+}

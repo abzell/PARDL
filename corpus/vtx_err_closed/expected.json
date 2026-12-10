@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E3005"
+  ],
+  "lines": [
+    16
+  ],
+  "fails": true,
+  "note": "The boss's top circle is a closed edge and has no ends."
+}

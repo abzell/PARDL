@@ -6,6 +6,13 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
+- Vertex references (draft, format 0.2; #23, ADR 0040 proposed). `spec/vertices.md`: vertices are
+  the ends of edges that are not closed; `vertex(a & b & c)` (the vertices on all the faces),
+  `vertex(<face>)`, `vertex(<edge>)` and `vertex(<edge>, start|end)`, ordinals by position, and
+  `query(vertices, created_by=, adjacent_to=, nearest=)`. A vertex has no history of its own: it is
+  worked out from its faces or edge each time. It stands for a point in `point at=`, `plane through=`,
+  `axis through=`/`from=` and connector `origin=`. Ten `vtx_*` cases from `tools/gen_vertices.py`.
+
 - Hole extras (draft, format 0.2; #17, ADR 0039 proposed). `spec/holes.md`: `point_angle=` (a
   conical drill point on a blind hole, role `tip`), `thread_depth=` (thread metadata), `clearance=` with
   `fit=close|normal|loose` (ISO 273), `cbore_for="ISO 4762"` and `csk_for="ISO 10642"`, with explicit

@@ -1,0 +1,5 @@
+format = "0.1"
+name = "vtx_err_end_word"
+entry = "parts/vtx_err_end_word.pdlprt"
+units = "mm"
+license = "Apache-2.0"

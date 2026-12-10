@@ -1,0 +1,5 @@
+format = "0.1"
+name = "vtx_err_ordinal"
+entry = "parts/vtx_err_ordinal.pdlprt"
+units = "mm"
+license = "Apache-2.0"
