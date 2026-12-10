@@ -1,0 +1,57 @@
+# Hole tables of the PARDL format (spec/holes.md, draft). Lengths in mm.
+# Part of the format: changed only with a new `version` and a CHANGELOG entry.
+
+format = "0.2"
+version = 1
+
+# Clearance holes for metric screws: [close, normal, loose] = the fine, medium and coarse series.
+[clearance]
+source = "ISO 273:1979"
+"M1.6" = [1.7, 1.8, 2.0]
+"M2" = [2.2, 2.4, 2.6]
+"M2.5" = [2.7, 2.9, 3.1]
+"M3" = [3.2, 3.4, 3.6]
+"M4" = [4.3, 4.5, 4.8]
+"M5" = [5.3, 5.5, 5.8]
+"M6" = [6.4, 6.6, 7.0]
+"M8" = [8.4, 9.0, 10.0]
+"M10" = [10.5, 11.0, 12.0]
+"M12" = [13.0, 13.5, 14.5]
+"M14" = [15.0, 15.5, 16.5]
+"M16" = [17.0, 17.5, 18.5]
+"M18" = [19.0, 20.0, 21.0]
+"M20" = [21.0, 22.0, 24.0]
+"M22" = [23.0, 24.0, 26.0]
+"M24" = [25.0, 26.0, 28.0]
+"M27" = [28.0, 30.0, 32.0]
+"M30" = [31.0, 33.0, 35.0]
+"M33" = [34.0, 36.0, 38.0]
+"M36" = [37.0, 39.0, 42.0]
+
+# Counterbores for socket head cap screws: diameter d; depth = the head height k, so the head is flush.
+[counterbore."ISO 4762"]
+source = "DIN 974-1:2008 series 1 (diameter); ISO 4762:2004 head height k (depth)"
+"M3" = { d = 6.5, depth = 3.0 }
+"M4" = { d = 8.0, depth = 4.0 }
+"M5" = { d = 10.0, depth = 5.0 }
+"M6" = { d = 11.0, depth = 6.0 }
+"M8" = { d = 15.0, depth = 8.0 }
+"M10" = { d = 18.0, depth = 10.0 }
+"M12" = { d = 20.0, depth = 12.0 }
+"M16" = { d = 26.0, depth = 16.0 }
+"M20" = { d = 33.0, depth = 20.0 }
+"M24" = { d = 40.0, depth = 24.0 }
+
+# Countersinks for countersunk socket head screws: diameter d at the surface (the theoretical
+# maximum head diameter), included angle 90 deg, so the head is flush.
+[countersink."ISO 10642"]
+source = "ISO 10642:2004 theoretical head diameter dk"
+"M3" = { d = 6.72 }
+"M4" = { d = 8.96 }
+"M5" = { d = 11.2 }
+"M6" = { d = 13.44 }
+"M8" = { d = 17.92 }
+"M10" = { d = 22.4 }
+"M12" = { d = 26.88 }
+"M16" = { d = 33.6 }
+"M20" = { d = 40.32 }

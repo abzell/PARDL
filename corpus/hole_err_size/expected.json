@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E2501"
+  ],
+  "lines": [
+    8
+  ],
+  "fails": true,
+  "note": "ISO 273 has no M7; the message lists the nearest sizes (M6, M8)."
+}

@@ -1,0 +1,12 @@
+pardl 0.2
+
+part hole_clearance "Clearance holes for M8 in the three fits, and M1.6 close" {
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=60 mm h=40 mm
+  }
+  extrude plate from s.r distance=10 mm
+  hole close on=plate.cap_end at=(10 mm, 20 mm) clearance="M8" fit=close end=through_all
+  hole normal on=plate.cap_end at=(25 mm, 20 mm) clearance="M8" end=through_all
+  hole loose on=plate.cap_end at=(40 mm, 20 mm) clearance="M8" fit=loose end=through_all
+  hole tiny on=plate.cap_end at=(52 mm, 20 mm) clearance="M1.6" fit=close end=through_all
+}

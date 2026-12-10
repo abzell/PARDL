@@ -1,0 +1,11 @@
+pardl 0.2
+
+part hole_screw_seats "A counterbore and a countersink for screws, and an overridden depth" {
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=60 mm h=40 mm
+  }
+  extrude plate from s.r distance=20 mm
+  hole cb on=plate.cap_end at=(15 mm, 20 mm) clearance="M8" cbore_for="ISO 4762" end=through_all
+  hole cs on=plate.cap_end at=(45 mm, 20 mm) clearance="M6" csk_for="ISO 10642" end=through_all
+  hole deep on=plate.cap_end at=(30 mm, 32 mm) clearance="M5" fit=close cbore_for="ISO 4762" cbore_depth=8 mm end=through_all
+}

@@ -1,0 +1,10 @@
+pardl 0.2
+
+part hole_point_angle "Blind holes with a drill point" {
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=60 mm h=40 mm
+  }
+  extrude plate from s.r distance=30 mm
+  hole h1 on=plate.cap_end at=(15 mm, 20 mm) d=8.5 mm depth=20 mm point_angle=118 deg
+  hole h2 on=plate.cap_end at=(45 mm, 20 mm) thread="M10" depth=16 mm thread_depth=12 mm point_angle=90 deg
+}
