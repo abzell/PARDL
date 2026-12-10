@@ -1,0 +1,5 @@
+format = "0.1"
+name = "body_boolean_split"
+entry = "parts/body_boolean_split.pdlprt"
+units = "mm"
+license = "Apache-2.0"

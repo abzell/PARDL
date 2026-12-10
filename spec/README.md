@@ -22,6 +22,8 @@ here first, recorded as ADRs in [`../docs/adr/`](../docs/adr/), and covered by c
 | [sketch.md](sketch.md) | Sketches and constraints | normative |
 | [features.md](features.md) | Features, part metadata, connectors, published geometry | normative |
 | [materials.md](materials.md) | Material properties and material libraries | draft (format 0.2) |
+| [bodies.md](bodies.md) | Multi-body parts: named bodies, `boolean`, `split`, `delete_body`, `move` | draft (format 0.2) |
+| [end-conditions.md](end-conditions.md) | Extrude end conditions: `to=` any face, `to_next`, `to_body=`, `offset=`, `reverse` | draft (format 0.2) |
 | [naming.md](naming.md) | Persistent naming | normative |
 | [kernel.md](kernel.md) | Geometric semantics, conformance tiers | normative |
 | [bundle.md](bundle.md) | Bundle layout, archive, source hash | normative |

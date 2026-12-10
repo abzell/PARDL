@@ -1,0 +1,12 @@
+pardl 0.1
+
+part ext_err_version "to_next under format 0.1" {
+  sketch h on plane.YZ {
+    circle c center=(0 mm, 40 mm) r=20 mm
+  }
+  extrude housing from h.c distance=60 mm
+  sketch s on plane.XY {
+    rect r corner=(5 mm, -5 mm) w=10 mm h=10 mm
+  }
+  extrude e from s.r to_next
+}

@@ -1,0 +1,17 @@
+pardl 0.2
+
+part ext_to_body "A rib from a plate up to a roof that is a body of its own" {
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=60 mm h=40 mm
+  }
+  extrude plate from s.r distance=5 mm
+  sketch r on plane.YZ {
+    circle c center=(20 mm, 30 mm) r=10 mm
+  }
+  extrude roof from r.c distance=60 mm new_body=roof
+  plane deck from=plane.XY offset=5 mm
+  sketch t on deck {
+    rect r corner=(20 mm, 15 mm) w=10 mm h=10 mm
+  }
+  extrude web from t.r to_body=roof
+}

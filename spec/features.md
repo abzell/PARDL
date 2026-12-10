@@ -203,7 +203,8 @@ All solid features take `op=add|subtract|intersect` (default `add`). The first s
 negative value goes the other way. `symmetric` centers the distance on the plane. `distance2` adds a
 second distance on the other side. `through_all` reaches past the whole current body (twice its
 bounding box diagonal). `to=<plane>` stops at a plane parallel to the profile. A `draft` tapers the
-sides inward and cannot be combined with `symmetric` or `distance2`.
+sides inward and cannot be combined with `symmetric` or `distance2`. Format 0.2 adds `to=` any face,
+`to_next`, `to_body=`, `offset=` and `reverse` (draft): [end-conditions.md](end-conditions.md).
 
 **Sweep.** The profile must lie at the start of the path, in a plane perpendicular to the path there
 (the kernel does not move it). A guide controls the orientation of the profile along the path.
@@ -259,6 +260,12 @@ instances of a pattern (instance 1 cannot be skipped).
 
 A pattern of a pattern repeats every instance of the first pattern. Sketches may lie on a planar
 face (`sketch s on boss.cap_end { ... }`), and `to=` accepts a planar face as well as a plane.
+
+## Bodies
+
+Format 0.2, draft: a part may hold several named bodies; solid features take `body=` and
+`new_body=`, detail features `body=`, and `boolean`, `split`, `delete_body` and `move` act on whole
+bodies (spec/bodies.md). Without them a part has the one body `main` and everything above applies to it.
 
 ## Import
 

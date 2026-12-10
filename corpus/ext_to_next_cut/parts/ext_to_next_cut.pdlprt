@@ -1,0 +1,21 @@
+pardl 0.2
+
+part ext_to_next_cut "Pockets cut down to the bore under them, and 2 mm short of it" {
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=60 mm h=40 mm
+  }
+  extrude block from s.r distance=30 mm
+  sketch b on plane.YZ {
+    circle c center=(20 mm, 12 mm) r=6 mm
+  }
+  extrude bore from b.c op=subtract through_all
+  plane top from=plane.XY offset=30 mm
+  sketch p on top {
+    rect r corner=(20 mm, 15 mm) w=20 mm h=10 mm
+  }
+  extrude pocket from p.r op=subtract reverse to_next
+  sketch q on top {
+    rect r corner=(45 mm, 15 mm) w=10 mm h=10 mm
+  }
+  extrude pocket2 from q.r to=bore.side(b.c) offset=2 mm op=subtract
+}

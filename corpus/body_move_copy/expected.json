@@ -1,0 +1,92 @@
+{
+  "note": "A 20 x 4 x 4 bar lifted onto the plate (z 10..14), turned 90 deg about +Z (counterclockwise seen from above: x -4..0, y 0..20), moved from the world frame to a frame at (40, 0, 0) turned 90 deg (x 20..40, y -4..0), then copied 10 mm along +Y as bar2 (y 6..10); the bar stays.",
+  "codes": [],
+  "volume_mm3": 16640,
+  "area_mm2": 5504.0,
+  "center_of_mass_mm": [
+    20.384615384615383,
+    19.346153846153847,
+    5.269230769230769
+  ],
+  "bbox_min_mm": [
+    0,
+    -4,
+    0
+  ],
+  "bbox_max_mm": [
+    40,
+    40,
+    14
+  ],
+  "topology": {
+    "solids": 3
+  },
+  "bodies": {
+    "main": {
+      "volume_mm3": 16000,
+      "center_of_mass_mm": [
+        20,
+        20,
+        5
+      ],
+      "bbox_min_mm": [
+        0,
+        0,
+        0
+      ],
+      "bbox_max_mm": [
+        40,
+        40,
+        10
+      ],
+      "topology": {
+        "solids": 1
+      }
+    },
+    "bar": {
+      "volume_mm3": 320,
+      "center_of_mass_mm": [
+        30,
+        -2,
+        12
+      ],
+      "bbox_min_mm": [
+        20,
+        -4,
+        10
+      ],
+      "bbox_max_mm": [
+        40,
+        0,
+        14
+      ],
+      "topology": {
+        "solids": 1
+      }
+    },
+    "bar2": {
+      "volume_mm3": 320,
+      "center_of_mass_mm": [
+        30,
+        8,
+        12
+      ],
+      "bbox_min_mm": [
+        20,
+        6,
+        10
+      ],
+      "bbox_max_mm": [
+        40,
+        10,
+        14
+      ],
+      "topology": {
+        "solids": 1
+      }
+    }
+  },
+  "baseline": [
+    "area_mm2"
+  ]
+}

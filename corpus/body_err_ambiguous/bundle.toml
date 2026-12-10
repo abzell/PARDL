@@ -1,0 +1,5 @@
+format = "0.1"
+name = "body_err_ambiguous"
+entry = "parts/body_err_ambiguous.pdlprt"
+units = "mm"
+license = "Apache-2.0"

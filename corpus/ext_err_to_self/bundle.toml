@@ -1,0 +1,5 @@
+format = "0.1"
+name = "ext_err_to_self"
+entry = "parts/ext_err_to_self.pdlprt"
+units = "mm"
+license = "Apache-2.0"

@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5004"
+  ],
+  "lines": [
+    9
+  ],
+  "fails": true,
+  "note": "The plane x = 100 leaves no solid above it."
+}

@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E3005"
+  ],
+  "lines": [
+    12
+  ],
+  "fails": true,
+  "note": "The two edges lie in main and in post; a detail feature acts on one body."
+}

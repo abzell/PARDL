@@ -1,0 +1,27 @@
+{
+  "note": "A cylinder (radius 20, axis along x at z = 40) with two bosses from z = 0: boss1 up to its side, boss3 up to the next face the rays enter (the same side). Each boss ends at z = 40 - sqrt(400 - y^2); its volume is w (80 a - a sqrt(400 - a^2) - 400 asin(a / 20)) for a profile w by 2a.",
+  "codes": [],
+  "volume_mm3": 80302.55859380307,
+  "area_mm2": 11872.895655366616,
+  "center_of_mass_mm": [
+    29.563769016722052,
+    0.0,
+    38.18137799645067
+  ],
+  "bbox_min_mm": [
+    0,
+    -20,
+    0
+  ],
+  "bbox_max_mm": [
+    60,
+    20,
+    60
+  ],
+  "topology": {
+    "solids": 1
+  },
+  "baseline": [
+    "area_mm2"
+  ]
+}

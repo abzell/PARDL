@@ -1,0 +1,17 @@
+pardl 0.2
+
+part body_detail_delete "Detail features on two bodies, a split and a deleted half" {
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=40 mm h=20 mm
+  }
+  extrude base from s.r distance=10 mm
+  sketch t on plane.XY {
+    circle c center=(60 mm, 10 mm) r=6 mm
+  }
+  extrude lug from t.c distance=10 mm new_body=ear
+  fillet blend edges=[edge(base.cap_end & base.side(s.r.right))] r=2 mm
+  chamfer bevel edges=[edge(lug.cap_end & lug.side(t.c))] d=1 mm
+  plane mid from=plane.YZ offset=20 mm
+  split cut body=main plane=mid
+  delete_body drop body=cut.below
+}

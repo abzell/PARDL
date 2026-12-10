@@ -1,0 +1,13 @@
+pardl 0.2
+
+part body_err_across "One chamfer on two bodies" {
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=60 mm h=40 mm
+  }
+  extrude base from s.r distance=10 mm
+  sketch t on plane.XY {
+    circle c center=(30 mm, 20 mm) r=5 mm
+  }
+  extrude boss from t.c distance=30 mm new_body=post
+  chamfer c edges=[edge(base.cap_end & base.side(s.r.bottom)), edge(boss.cap_end & boss.side(t.c))] d=1 mm
+}

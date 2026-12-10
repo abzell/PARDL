@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5007"
+  ],
+  "lines": [
+    11
+  ],
+  "fails": true,
+  "note": "The rays reach the cylinder after at most 20.6 mm; 30 mm short of it is before the start."
+}

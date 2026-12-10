@@ -1,0 +1,18 @@
+pardl 0.2
+
+part body_move_copy "A bar moved three ways and copied" {
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=40 mm h=40 mm
+  }
+  extrude base from s.r distance=10 mm
+  sketch t on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=20 mm h=4 mm
+  }
+  extrude bar_x from t.r distance=4 mm new_body=bar
+  move lift body=bar translate=(0 mm, 0 mm, 10 mm)
+  move turn body=bar rotate=90 deg axis=axis.Z
+  csys src origin=(0 mm, 0 mm, 0 mm) x=(1, 0, 0) y=(0, 1, 0)
+  csys dst origin=(40 mm, 0 mm, 0 mm) x=(0, 1, 0) y=(-1, 0, 0)
+  move place body=bar from=src to=dst
+  move twin body=bar translate=(0 mm, 10 mm, 0 mm) copy=bar2
+}

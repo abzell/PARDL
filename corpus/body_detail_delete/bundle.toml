@@ -1,0 +1,5 @@
+format = "0.1"
+name = "body_detail_delete"
+entry = "parts/body_detail_delete.pdlprt"
+units = "mm"
+license = "Apache-2.0"

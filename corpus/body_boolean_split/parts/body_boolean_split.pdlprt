@@ -1,0 +1,20 @@
+pardl 0.2
+
+part body_boolean_split "Bodies united, subtracted and split" {
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=60 mm h=40 mm
+  }
+  extrude base from s.r distance=10 mm
+  sketch t on plane.XY {
+    circle c center=(30 mm, 20 mm) r=5 mm
+  }
+  extrude boss from t.c distance=30 mm new_body=post
+  sketch u on plane.XY {
+    rect r corner=(50 mm, 30 mm) w=20 mm h=20 mm
+  }
+  extrude block from u.r distance=10 mm new_body=cutter
+  boolean join target=main tools=[post] keep
+  boolean trim op=subtract target=main tools=[cutter]
+  plane mid from=plane.YZ offset=30 mm
+  split halves body=main plane=mid
+}

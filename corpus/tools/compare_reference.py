@@ -106,6 +106,22 @@ def main():
             for e, h in zip(ents, g):
                 if not same_entity(e, h):
                     problems.append(f"published {key}: build123d {h} vs expected {e}")
+        # bodies of a multi-body part (spec/bodies.md): the same names, each measured like the part
+        if "bodies" in exp:
+            gb = got.get("bodies", {})
+            if list(gb) != list(exp["bodies"]):
+                problems.append(f"bodies: build123d {list(gb)} vs expected {list(exp['bodies'])}")
+            for n, eb in exp["bodies"].items():
+                b = gb.get(n)
+                if b is None:
+                    continue
+                if not close_rel(b["volume_mm3"], eb["volume_mm3"]):
+                    problems.append(f"bodies.{n}.volume_mm3: build123d {b['volume_mm3']} vs expected {eb['volume_mm3']}")
+                for key in ("center_of_mass_mm", "bbox_min_mm", "bbox_max_mm"):
+                    if not all(close_abs(x, y) for x, y in zip(b[key], eb[key])):
+                        problems.append(f"bodies.{n}.{key}: build123d {b[key]} vs expected {eb[key]}")
+                if b.get("topology") != eb.get("topology"):
+                    problems.append(f"bodies.{n}.topology: build123d {b.get('topology')} vs expected {eb.get('topology')}")
         for key, want in exp.get("topology", {}).items():
             have = got.get("topology", {}).get(key)
             if have != want:

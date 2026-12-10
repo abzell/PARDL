@@ -6,6 +6,22 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
+- Extrude end conditions (draft, format 0.2; #16, ADR 0038 proposed). `spec/end-conditions.md`:
+  `to=` any face of the body, `to_next` (the nearest face across the profile that the rays enter when
+  adding, or leave when cutting), `to_body=` another body, `offset=` (the end moved along the direction,
+  positive short of the target) and `reverse`. Each point of the profile ends where its own ray meets
+  the target. New code `E5007` (a target not across the whole profile, with the share reached; no face
+  next, or two). Fourteen `ext_*` cases from `tools/gen_end_conditions.py`, closed form and
+  cross-checked against build123d.
+
+- Multi-body parts (draft, format 0.2; #11, #12, ADR 0037 proposed). `spec/bodies.md`: named bodies
+  (`main` by default), `new_body=` and `body=` on solid features, `body=` on detail features (which
+  otherwise act on the body holding their references), and the statements `boolean` (with `keep`),
+  `split` (by a plane, into `<split>.above` and `.below`), `delete_body` and `move` (translate, rotate
+  about an axis, frame to frame, `copy=`). References resolve in one body (`E3002` for a name in
+  several, `E3005` across bodies); the part's result is all its bodies, its mass properties their
+  sums. Fourteen `body_*` cases from `tools/gen_bodies.py` with per-body `bodies` values; the
+  build123d cross-check compares them.
 - Materials (draft, format 0.2; #10, ADR 0036 proposed). `spec/materials.md`: `material` takes
   `youngs`, `poisson`, `yield`, `uts`, `thermal_expansion`, `conductivity`, `standard` and `finish`
   beside `density`, and `library=` names a material library, a TOML file of materials whose values the
@@ -221,6 +237,8 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   whose frames are listed for every swept parameter set (#28).
 
 ### Changed
+- `E5004` has a case (`body_err_split_miss`), so spec/conformance.md § Codes without a case lists two
+  codes.
 - The format is named **PARDL**, the Parametric Assembly & Representation Design Language
   (ADR 0026, `spec/name.md`). The header is `pardl <major>.<minor>`; no other header keyword is read
   (`E1101`). Each file kind has its own extension: `.pdlprt` for parts (also skeletons and library

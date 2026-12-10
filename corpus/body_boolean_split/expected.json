@@ -1,0 +1,92 @@
+{
+  "note": "A block (main), a post and a cutter started as bodies of their own; the post is united with main and kept, the cutter subtracted and consumed, and main split at x = 30 into halves.above (x > 30, the side the plane's normal +X points to) and halves.below. Bodies in order: the halves where main stood, then post; the part's volume is the sum, the post counted in its own body and in main.",
+  "codes": [],
+  "volume_mm3": 26926.990816987243,
+  "area_mm2": 9527.875959474384,
+  "center_of_mass_mm": [
+    29.07156354120979,
+    19.442938124725877,
+    6.750061494956139
+  ],
+  "bbox_min_mm": [
+    0,
+    0,
+    0
+  ],
+  "bbox_max_mm": [
+    60,
+    40,
+    30
+  ],
+  "topology": {
+    "solids": 3
+  },
+  "bodies": {
+    "halves.above": {
+      "volume_mm3": 11785.398163397449,
+      "center_of_mass_mm": [
+        43.293285852083876,
+        18.727238588630264,
+        5.999624474932933
+      ],
+      "bbox_min_mm": [
+        30,
+        0,
+        0
+      ],
+      "bbox_max_mm": [
+        60,
+        40,
+        30
+      ],
+      "topology": {
+        "solids": 1
+      }
+    },
+    "halves.below": {
+      "volume_mm3": 12785.398163397449,
+      "center_of_mass_mm": [
+        15.791082581475694,
+        20.0,
+        5.921439622012615
+      ],
+      "bbox_min_mm": [
+        0,
+        0,
+        0
+      ],
+      "bbox_max_mm": [
+        30,
+        40,
+        30
+      ],
+      "topology": {
+        "solids": 1
+      }
+    },
+    "post": {
+      "volume_mm3": 2356.194490192345,
+      "center_of_mass_mm": [
+        30,
+        20,
+        15
+      ],
+      "bbox_min_mm": [
+        25,
+        15,
+        0
+      ],
+      "bbox_max_mm": [
+        35,
+        25,
+        30
+      ],
+      "topology": {
+        "solids": 1
+      }
+    }
+  },
+  "baseline": [
+    "area_mm2"
+  ]
+}

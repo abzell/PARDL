@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E3001"
+  ],
+  "lines": [
+    16
+  ],
+  "fails": true,
+  "note": "The boolean consumed post (no keep); the message names `join`."
+}
