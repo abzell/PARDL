@@ -76,7 +76,7 @@ connector seat     csys=seat_csys rotate=90 deg offset=(0 mm, 0 mm, 2 mm)
 | --- | --- | --- |
 | `from=` | a `hole` feature, or a pattern or mirror of one (also nested) | one connector per hole position: origin at the centre of the hole's entry (top of a counterbore or countersink; for a hole on a datum plane, the point on the plane), z **opposite to the drilling direction** (out of the material for a hole on a face without `flip`; for a hole on a datum plane, the plane's normal, reversed by `flip`), x by the rule below. A hole with one position gives the connector `<name>` itself; several positions give `<name>.p1`, `<name>.p2`, ... (and no bare `<name>`). A pattern gives `<name>.i<k>` for every instance that is not skipped, numbered as the pattern numbers them; a mirror gives `<name>.m1` (its `of=`, the original) and `<name>.m2` (the mirrored copy). Nested repetitions give one suffix per level, outermost first, then the position: `<name>.m2.i3.p1`, as semantic IDs do (spec/naming.md). A mirrored copy's connector is built like any hole's from the mirrored position and drilling direction, so it stays right-handed. |
 | `csys=` | a `csys` | copies its frame |
-| `origin=` | `(x, y, z)`, a `point`, a vertex (format 0.2, draft: [vertices.md](vertices.md)), a circular edge (its centre), a planar face (its centroid), a cylindrical, conical, spherical or toroidal face (a point on its axis or its centre; see `origin_at`), a sketch point | the origin |
+| `origin=` | `(x, y, z)`, a `point`, a vertex (format 0.2: [vertices.md](vertices.md)), a circular edge (its centre), a planar face (its centroid), a cylindrical, conical, spherical or toroidal face (a point on its axis or its centre; see `origin_at`), a sketch point | the origin |
 | `z=` | a direction (`+Z`, `(0, 1, 1)`), an `axis`, a planar face (its outward normal), a face of revolution or circular edge (its axis) | the z axis |
 | `x=` | a direction or an `axis` | the x axis, projected into the plane normal to z |
 | `origin_at=` | `start`, `middle`, `end` | for a face of revolution: where along the axis (default `start`, the face's lowest point along z) |
@@ -175,7 +175,7 @@ rules.
 | `csys c` | `origin`, `x`, `y` (a point, and two direction tuples) | A coordinate system, usable as a plane. |
 
 Built in: `plane.XY`, `plane.YZ`, `plane.XZ`, `axis.X`, `axis.Y`, `axis.Z`, `origin`. Points are
-given as `(x, y, z)` lengths, the name of a `point`, or (format 0.2, draft) a vertex reference
+given as `(x, y, z)` lengths, the name of a `point`, or (format 0.2) a vertex reference
 ([vertices.md](vertices.md)). A sketch can lie on any plane or `csys`; sketches
 on faces use persistent naming ([naming.md](naming.md)).
 
@@ -205,7 +205,7 @@ negative value goes the other way. `symmetric` centers the distance on the plane
 second distance on the other side. `through_all` reaches past the whole current body (twice its
 bounding box diagonal). `to=<plane>` stops at a plane parallel to the profile. A `draft` tapers the
 sides inward and cannot be combined with `symmetric` or `distance2`. Format 0.2 adds `to=` any face,
-`to_next`, `to_body=`, `offset=` and `reverse` (draft): [end-conditions.md](end-conditions.md).
+`to_next`, `to_body=`, `offset=` and `reverse` (format 0.2): [end-conditions.md](end-conditions.md).
 
 **Sweep.** The profile must lie at the start of the path, in a plane perpendicular to the path there
 (the kernel does not move it). A guide controls the orientation of the profile along the path.
@@ -268,7 +268,7 @@ face (`sketch s on boss.cap_end { ... }`), and `to=` accepts a planar face as we
 
 ## Bodies
 
-Format 0.2, draft: a part may hold several named bodies; solid features take `body=` and
+Format 0.2: a part may hold several named bodies; solid features take `body=` and
 `new_body=`, detail features `body=`, and `boolean`, `split`, `delete_body` and `move` act on whole
 bodies (spec/bodies.md). Without them a part has the one body `main` and everything above applies to it.
 
@@ -280,4 +280,4 @@ solid into the part (spec/io.md).
 ## Not yet
 
 Ribs along arcs and circular patterns of several axes are not yet part of the format. Vertex
-references and queries are a draft of format 0.2 ([vertices.md](vertices.md)).
+references and queries are part of format 0.2 ([vertices.md](vertices.md)).

@@ -1,6 +1,6 @@
 # Extrude end conditions
 
-Status: **draft** (format 0.2, #16). Decisions: ADR 0038.
+Status: **normative** (format 0.2, #16). Decisions: ADR 0038.
 
 Format 0.1 ends an extrusion at a distance, past the whole body (`through_all`), or at a plane parallel
 to the profile (`to=<plane>`). This chapter lets an extrusion end at any face, a set distance short of

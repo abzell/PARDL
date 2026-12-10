@@ -91,7 +91,7 @@ set in every one.
 | `points` (sketches) | 1e-6 mm |
 | `welds` | 1e-6 relative |
 | `bom` | `mass_kg` 1e-9 relative; other numbers 1e-6 |
-| `material` (draft, spec/materials.md) | 1e-9 relative |
+| `material` (spec/materials.md) | 1e-9 relative |
 | `fasteners`, `routes` | 1e-6 mm |
 | `checks` | `volume_mm3` 1e-6 relative; distances 1e-6 mm |
 | a joint coordinate (`joints`) | angles (`angle`, `angle1`, `angle2`, `rx`, `ry`, `rz`) 1e-6 deg; lengths 1e-5 mm |

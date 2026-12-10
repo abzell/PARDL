@@ -36,6 +36,7 @@ part_item       = tolerance_decl
                 | sketch_decl
                 | ref_geom_stmt
                 | feature_stmt
+                | body_stmt                                     (* format 0.2 *)
                 | tag_decl
                 | config_decl
                 | reserved_stmt ;
@@ -117,6 +118,10 @@ feature_kw      = "extrude" | "revolve" | "sweep" | "loft"
                 | "hole" | "fillet" | "chamfer" | "shell" | "draft" | "rib"
                 | "linear_pattern" | "circular_pattern" | "mirror" | "combine" ;
 
+(* Statements on whole bodies (format 0.2, spec/bodies.md); their arguments are checked there. *)
+body_stmt       = body_kw , IDENT , { arg } ;
+body_kw         = "boolean" | "split" | "delete_body" | "move" ;
+
 suppress_clause = "suppress" , "if" , expr ;                    (* the only conditional *)
 
 arg             = named_arg | from_clause | flag ;
@@ -192,7 +197,7 @@ unit            = unit_term , { ( "*" | "/" ) , unit_term } ;   (* no whitespace
 unit_term       = UNIT_NAME , [ "^" , [ "-" ] , INT ] ;   (* "-": format 0.2 *)
 UNIT_NAME       = "mm" | "cm" | "m" | "in" | "ft" | "deg" | "rad" | "kg" | "g" | "lb"
                 | "s" | "K" | "N" | "kN" | "Pa" | "kPa" | "MPa" | "GPa" | "psi" | "ksi" | "J" | "W" ;
-                  (* the second line: format 0.2, spec/materials.md (draft) *)
+                  (* the second line: format 0.2, spec/materials.md *)
                   (* composites such as kg/m^3 and g/cm^3 come from unit_term "/" unit_term *)
 
 

@@ -95,7 +95,7 @@ format = "0.1"
 **Content.** `bundle.lock` lies next to `bundle.toml`. It lists every file reachable from the bundle's
 entry: the entry itself, every file named by `part(...)`, `assembly(...)` or `skeleton(...)`
 (in an instance or a `uses`), recursively, every file named by `import` in any of them, and every
-material library named by `material ... library=` (format 0.2, spec/materials.md, draft). Files of the bundle that nothing reaches
+material library named by `material ... library=` (format 0.2, spec/materials.md). Files of the bundle that nothing reaches
 are not listed. Each key is the file's path relative to the bundle root with `/` separators (a library
 file: `lib:<name>/<path>`); each value is
 

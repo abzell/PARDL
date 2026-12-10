@@ -1,6 +1,6 @@
 # 0036. Material properties and material libraries
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-09
 
 ## Context

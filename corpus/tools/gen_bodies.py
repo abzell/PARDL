@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Corpus cases for multi-body parts (spec/bodies.md, draft): body_* cases.
+"""Corpus cases for multi-body parts (spec/bodies.md): body_* cases.
 
 Valid cases give the part's total volume, area, centre of mass, box and solid count, and `bodies`:
 per body its volume, centre of mass, box and solid count. Volumes, boxes and centres of mass are

@@ -38,8 +38,8 @@ by following it.
 | [`docs/adr/`](docs/adr/) | Decisions about the format |
 | [`GOVERNANCE.md`](GOVERNANCE.md) | Who decides, how the format changes and is released, extensions, use of the name |
 
-Status: format 0.2. Parts (Phase 1), including their connectors and published geometry, are
-specified. Of assemblies (Phase 2), files and placement, mates, joints, couplings, surface mates,
+Status: format 0.2. Parts (Phase 1), including their connectors and published geometry, materials,
+several bodies, extrude end conditions and vertex references, are specified; hole extras are a draft. Of assemblies (Phase 2), files and placement, mates, joints, couplings, surface mates,
 sub-assemblies, configurations, patterns and mirrors, skeletons, BOMs and mass properties are
 normative; the rest of `spec/assembly.md` is a draft. Later phases are drafts or planned.
 

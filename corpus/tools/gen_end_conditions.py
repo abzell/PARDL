@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Corpus cases for extrude end conditions (spec/end-conditions.md, draft): ext_* cases.
+"""Corpus cases for extrude end conditions (spec/end-conditions.md): ext_* cases.
 
 Valid cases give the part's volume, area, centre of mass, box and solid count (and `bodies` for a
 part of several bodies). Volumes, centres of mass and boxes are closed form: a rectangle extruded up
