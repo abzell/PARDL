@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5007"
+  ],
+  "lines": [
+    11
+  ],
+  "fails": true,
+  "note": "The cylinder spans y -20..20 and the profile y -30..30: a third of it is not reached; the message gives the share reached (67 %)."
+}

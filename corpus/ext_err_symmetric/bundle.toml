@@ -1,0 +1,5 @@
+format = "0.1"
+name = "ext_err_symmetric"
+entry = "parts/ext_err_symmetric.pdlprt"
+units = "mm"
+license = "Apache-2.0"

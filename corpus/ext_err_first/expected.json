@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5006"
+  ],
+  "lines": [
+    7
+  ],
+  "fails": true,
+  "note": "There is no body yet to find the next face of."
+}

@@ -1,0 +1,27 @@
+{
+  "note": "A 60 x 40 x 30 block with a bore of radius 6 along x at y = 20, z = 12. The pocket starts on the top face and goes down (reverse); cutting, its rays stop where they leave the material, at the upper side of the bore, z = 12 + sqrt(36 - (y - 20)^2), not at the bottom face. pocket2 goes to the bore's side (downward: no ray meets it upward) less 2 mm, translated along the direction: it ends at z = 14 + sqrt(36 - (y - 20)^2).",
+  "codes": [],
+  "volume_mm3": 61575.57323280412,
+  "area_mm2": 13730.35280949659,
+  "center_of_mass_mm": [
+    29.6493645704607,
+    20.0,
+    14.806160514166113
+  ],
+  "bbox_min_mm": [
+    0,
+    0,
+    0
+  ],
+  "bbox_max_mm": [
+    60,
+    40,
+    30
+  ],
+  "topology": {
+    "solids": 1
+  },
+  "baseline": [
+    "area_mm2"
+  ]
+}

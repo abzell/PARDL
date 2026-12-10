@@ -1,0 +1,8 @@
+pardl 0.2
+
+part ext_err_first "to_next on the first solid feature" {
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=10 mm h=10 mm
+  }
+  extrude e from s.r to_next
+}

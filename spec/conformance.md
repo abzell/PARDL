@@ -205,8 +205,9 @@ The name's other uses are governed by `GOVERNANCE.md` § Name.
 
 ## Codes without a case
 
-Every code of spec/diagnostics.md has a case, except three whose condition depends on the solver or
-the kernel more than on the source: `E4301` (a sketch that cannot be solved near its start), `E5004`
-(the kernel fails to build a feature) and `E6301` (an assembly with no solution near the start and no
-conflicting set). The generator `corpus/tools/gen_diagnostics.py` checks this list against the
+Every code of spec/diagnostics.md has a case, except two whose condition depends on the solver more
+than on the source: `E4301` (a sketch that cannot be solved near its start) and `E6301` (an assembly
+with no solution near the start and no conflicting set). `E5004` (the kernel fails to build a
+feature) has a case where the failure follows from the source: a split plane that misses its body
+(`body_err_split_miss`). The generator `corpus/tools/gen_diagnostics.py` checks this list against the
 registry.

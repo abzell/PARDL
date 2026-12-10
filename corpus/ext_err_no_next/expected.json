@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5007"
+  ],
+  "lines": [
+    11
+  ],
+  "fails": true,
+  "note": "Downward from z = 0 no ray meets the body."
+}

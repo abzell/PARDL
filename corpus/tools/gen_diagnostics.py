@@ -275,7 +275,7 @@ for case in os.listdir(ROOT):
     path = os.path.join(ROOT, case, "expected.json")
     if os.path.isfile(path):
         covered |= set(re.findall(r'"([EWI]\d{4})"', open(path, encoding="utf-8").read()))
-NOT_COVERED = {"E4301", "E5004", "E6301"}
+NOT_COVERED = {"E4301", "E6301"}
 missing = registry - covered - NOT_COVERED
 assert not missing, f"codes without a case: {sorted(missing)}"
 assert not (NOT_COVERED & covered), NOT_COVERED & covered

@@ -203,7 +203,8 @@ All solid features take `op=add|subtract|intersect` (default `add`). The first s
 negative value goes the other way. `symmetric` centers the distance on the plane. `distance2` adds a
 second distance on the other side. `through_all` reaches past the whole current body (twice its
 bounding box diagonal). `to=<plane>` stops at a plane parallel to the profile. A `draft` tapers the
-sides inward and cannot be combined with `symmetric` or `distance2`.
+sides inward and cannot be combined with `symmetric` or `distance2`. Format 0.2 adds `to=` any face,
+`to_next`, `to_body=`, `offset=` and `reverse` (draft): [end-conditions.md](end-conditions.md).
 
 **Sweep.** The profile must lie at the start of the path, in a plane perpendicular to the path there
 (the kernel does not move it). A guide controls the orientation of the profile along the path.

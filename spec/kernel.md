@@ -23,6 +23,7 @@ format never encodes behaviour specific to one.
 | Operation | Inputs | Result | Failure |
 | --- | --- | --- | --- |
 | `extrude` | profile, unit direction, signed distance, draft | The profile swept along the direction by the distance (a negative distance sweeps the other way). A positive draft (radians) tapers the sides inward along the sweep; the distance is measured **along the direction**, not along the slanted sides. A draft needs the direction to be normal to the profile. | degenerate or open loops |
+| `extrude to` | profile, unit direction, a target face (or plane), offset | The profile swept along the direction, each point up to where its ray first meets the target, less the offset (spec/end-conditions.md); the end cap is a patch of the target's surface. | the target does not lie across the whole profile |
 | `revolve` | profile, axis point and direction, angle | The profile turned about the axis; an angle of 2 pi or more is a full turn. | profile crosses the axis |
 | `sweep` | profile, path, optional guide | The profile moved along the path. With a guide, the guide controls the orientation of the profile (auxiliary spine); a guided profile has no holes. | path not a chain; result not a solid |
 | `loft` | two or more profiles (no holes), ruled flag, optional guides | A solid through the sections in order: smooth, or ruled with straight sides. | incompatible sections |

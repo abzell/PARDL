@@ -1,0 +1,71 @@
+{
+  "note": "A plate (main) and a roof cylinder (radius 10, axis along x at y = 20, z = 30) started as the body roof. The rib starts on the plate's top and ends where its rays enter the roof, z = 30 - sqrt(100 - (y - 20)^2); it adds to main, which the roof does not join.",
+  "codes": [],
+  "volume_mm3": 32392.94444404824,
+  "area_mm2": 10838.422093890378,
+  "center_of_mass_mm": [
+    29.76177088112886,
+    20.0,
+    18.98937182809267
+  ],
+  "bbox_min_mm": [
+    0,
+    0,
+    0
+  ],
+  "bbox_max_mm": [
+    60,
+    40,
+    40
+  ],
+  "topology": {
+    "solids": 2
+  },
+  "bodies": {
+    "main": {
+      "volume_mm3": 13543.388522509482,
+      "center_of_mass_mm": [
+        29.430205919314677,
+        20.0,
+        3.66488703518496
+      ],
+      "bbox_min_mm": [
+        0,
+        0,
+        0
+      ],
+      "bbox_max_mm": [
+        60,
+        40,
+        21.33974596215561
+      ],
+      "topology": {
+        "solids": 1
+      }
+    },
+    "roof": {
+      "volume_mm3": 18849.55592153876,
+      "center_of_mass_mm": [
+        30,
+        20,
+        30
+      ],
+      "bbox_min_mm": [
+        0,
+        10,
+        20
+      ],
+      "bbox_max_mm": [
+        60,
+        30,
+        40
+      ],
+      "topology": {
+        "solids": 1
+      }
+    }
+  },
+  "baseline": [
+    "area_mm2"
+  ]
+}

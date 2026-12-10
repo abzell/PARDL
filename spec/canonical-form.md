@@ -63,7 +63,7 @@ Formatting is idempotent: `format(format(x)) == format(x)` for every input that 
 | plane | from, offset, angle, about, through |
 | axis | through, from, direction |
 | csys | origin, x, y |
-| extrude | distance, depth, to, draft, op, body, new_body, affects (in an assembly, draft) |
+| extrude | distance, depth, to, to_body, offset, draft, op, body, new_body, affects (in an assembly, draft) |
 | revolve | axis, angle, op, body, new_body |
 | sweep | path, guide, op, body, new_body |
 | loft | sections, guides, op, body, new_body |

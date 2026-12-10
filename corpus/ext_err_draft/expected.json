@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5003"
+  ],
+  "lines": [
+    11
+  ],
+  "fails": true,
+  "note": "A drafted extrusion up to a face is not yet supported."
+}
