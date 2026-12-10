@@ -1,5 +1,5 @@
 {
-  "note": "A plate (main) and a roof cylinder (radius 10, axis along x at y = 20, z = 30) started as the body roof. The rib starts on the plate's top and ends where its rays enter the roof, z = 30 - sqrt(100 - (y - 20)^2); it adds to main, which the roof does not join.",
+  "note": "A plate (main) and a roof cylinder (radius 10, axis along x at y = 20, z = 30) started as the body roof. The web (a rib) starts on the plate's top and ends where its rays enter the roof, z = 30 - sqrt(100 - (y - 20)^2); it adds to main, which the roof does not join.",
   "codes": [],
   "volume_mm3": 32392.94444404824,
   "area_mm2": 10838.422093890378,

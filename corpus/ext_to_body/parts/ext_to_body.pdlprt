@@ -13,5 +13,5 @@ part ext_to_body "A rib from a plate up to a roof that is a body of its own" {
   sketch t on deck {
     rect r corner=(20 mm, 15 mm) w=10 mm h=10 mm
   }
-  extrude rib from t.r to_body=roof
+  extrude web from t.r to_body=roof
 }

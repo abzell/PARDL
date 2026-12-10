@@ -9,7 +9,7 @@ or past it, at the next face of its body, or at another body.
 ```
 extrude boss from s.c to=housing.side(h.c)                    # up to a curved face
 extrude pad  from s.r to=base.cap_end offset=2 mm             # stop 2 mm short (negative: past it)
-extrude rib  from s.r to_next                                 # up to the next face of the body
+extrude web  from s.r to_next                                 # up to the next face of the body
 extrude cut  from s.r op=subtract reverse to_next             # down to where the material ends
 extrude lug  from s.r to_body=roof                            # up to another body
 ```

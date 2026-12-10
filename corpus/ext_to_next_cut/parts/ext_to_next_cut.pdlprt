@@ -17,5 +17,5 @@ part ext_to_next_cut "Pockets cut down to the bore under them, and 2 mm short of
   sketch q on top {
     rect r corner=(45 mm, 15 mm) w=10 mm h=10 mm
   }
-  extrude pocket2 from q.r op=subtract to=bore.side(b.c) offset=2 mm
+  extrude pocket2 from q.r to=bore.side(b.c) offset=2 mm op=subtract
 }

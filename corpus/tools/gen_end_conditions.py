@@ -202,7 +202,7 @@ valid(
     + sk_on("p", "top", "rect r corner=(20 mm, 15 mm) w=20 mm h=10 mm")
     + "  extrude pocket from p.r op=subtract reverse to_next\n"
     + sk_on("q", "top", "rect r corner=(45 mm, 15 mm) w=10 mm h=10 mm")
-    + "  extrude pocket2 from q.r op=subtract to=bore.side(b.c) offset=2 mm\n",
+    + "  extrude pocket2 from q.r to=bore.side(b.c) offset=2 mm op=subtract\n",
     "A 60 x 40 x 30 block with a bore of radius 6 along x at y = 20, z = 12. The pocket starts on the "
     "top face and goes down (reverse); cutting, its rays stop where they leave the material, at the "
     "upper side of the bore, z = 12 + sqrt(36 - (y - 20)^2), not at the bottom face. pocket2 goes to "
@@ -225,9 +225,9 @@ valid(
     + "  extrude roof from r.c distance=60 mm new_body=roof\n"
     + "  plane deck from=plane.XY offset=5 mm\n"
     + sk_on("t", "deck", "rect r corner=(20 mm, 15 mm) w=10 mm h=10 mm")
-    + "  extrude rib from t.r to_body=roof\n",
+    + "  extrude web from t.r to_body=roof\n",
     "A plate (main) and a roof cylinder (radius 10, axis along x at y = 20, z = 30) started as the body "
-    "roof. The rib starts on the plate's top and ends where its rays enter the roof, "
+    "roof. The web (a rib) starts on the plate's top and ends where its rays enter the roof, "
     "z = 30 - sqrt(100 - (y - 20)^2); it adds to main, which the roof does not join.",
     {
         "main": (plate_rib[0], plate_rib[1], [0, 0, 0], [60, 40, 30 - math.sqrt(75)]),
