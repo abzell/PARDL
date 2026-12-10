@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E3002"
+  ],
+  "lines": [
+    16
+  ],
+  "fails": true,
+  "note": "The left face has four vertices; one is needed, so an ordinal must choose."
+}

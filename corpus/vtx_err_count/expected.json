@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E3003"
+  ],
+  "lines": [
+    16
+  ],
+  "fails": true,
+  "note": "The block's faces have eight vertices; an origin needs one."
+}

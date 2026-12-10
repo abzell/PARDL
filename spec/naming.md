@@ -92,7 +92,13 @@ All filters must hold. Results are ordered by position, not by kernel numbering.
 The caller states how many entities it needs: one face to put a sketch or hole on, at least one edge
 to fillet. A query that selects nothing is `E3003`; one that selects the wrong number is `E3003`
 with the candidates listed (up to eight). Unknown filters and invalid values are `E3004`. Querying
-vertices is not supported yet (`E5003`).
+vertices is not supported in format 0.1 (`E5003`).
+
+## Vertices
+
+Format 0.1 has no vertex references (`E5003`). Format 0.2 names vertices by their faces or their edge,
+`vertex(a & b & c)` and `vertex(<edge>, start|end)`, and queries them with `query(vertices, ...)`
+(draft): [vertices.md](vertices.md).
 
 ## Resolution and failure
 

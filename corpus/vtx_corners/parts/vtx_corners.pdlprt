@@ -1,0 +1,24 @@
+pardl 0.2
+
+part vtx_corners "Connectors on the corners of a block" {
+  param l = 60 mm range(40 mm, 80 mm)
+  param h = 20 mm range(10 mm, 30 mm)
+
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=l h=40 mm
+  }
+  extrude block from s.r distance=h
+  sketch c on block.cap_end {
+    circle k center=(l / 2, 20 mm) r=8 mm
+  }
+  extrude boss from c.k distance=10 mm
+  hole pin on=block.cap_end at=(10 mm, 10 mm) d=4 mm end=through_all
+  point p at=vertex(block.cap_start & block.side(s.r.left) & block.side(s.r.bottom))
+
+  connector corner origin=vertex(block.cap_end & block.side(s.r.right) & block.side(s.r.top)) z=+Z
+  connector tip origin=vertex(edge(block.cap_end & block.side(s.r.bottom)), end) z=+Z
+  connector start origin=vertex(edge(block.cap_end & block.side(s.r.bottom)), start) z=-Y
+  connector low origin=vertex(block.side(s.r.left))#2 z=+X
+  connector far origin=query(vertices, adjacent_to=block.side(s.r.top), nearest=(100 mm, 100 mm, 0 mm)) z=+Z
+  connector base origin=p z=+Z
+}

@@ -1,0 +1,17 @@
+pardl 0.2
+
+part vtx_err_kind "A vertex where edges are wanted" {
+  param l = 60 mm range(40 mm, 80 mm)
+  param h = 20 mm range(10 mm, 30 mm)
+
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=l h=40 mm
+  }
+  extrude block from s.r distance=h
+  sketch c on block.cap_end {
+    circle k center=(l / 2, 20 mm) r=8 mm
+  }
+  extrude boss from c.k distance=10 mm
+  hole pin on=block.cap_end at=(10 mm, 10 mm) d=4 mm end=through_all
+  fillet f edges=[vertex(block.cap_end & block.side(s.r.right) & block.side(s.r.top))] r=1 mm
+}

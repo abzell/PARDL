@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E3004"
+  ],
+  "lines": [
+    16
+  ],
+  "fails": true,
+  "note": "largest and smallest do not apply to vertices."
+}

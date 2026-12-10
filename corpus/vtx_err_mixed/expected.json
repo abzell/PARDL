@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E3005"
+  ],
+  "lines": [
+    16
+  ],
+  "fails": true,
+  "note": "The generators are faces, or one edge, not both."
+}
