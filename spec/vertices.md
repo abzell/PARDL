@@ -1,6 +1,6 @@
 # Vertices
 
-Status: **draft** (format 0.2, #23). Decisions: ADR 0040.
+Status: **normative** (format 0.2, #23). Decisions: ADR 0040.
 
 Format 0.1 names faces and edges (spec/naming.md) and has no way to refer to a vertex (`E5003`). This
 chapter names vertices by the faces or the edge they belong to, adds `query(vertices, ...)`, and lets a

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Corpus cases for vertex references (spec/vertices.md, draft): vtx_* cases.
+"""Corpus cases for vertex references (spec/vertices.md): vtx_* cases.
 
 The valid case is a block with a boss and a hole after it; every vertex form of the chapter sets a
 connector origin (directly or through a datum point). The expected frames are closed form for every

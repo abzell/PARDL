@@ -1,6 +1,6 @@
 # Materials
 
-Status: **draft** (format 0.2, #10). Decisions: ADR 0036.
+Status: **normative** (format 0.2, #10). Decisions: ADR 0036.
 
 A part's `material` statement names its material and gives its properties: the density that its mass
 comes from (spec/features.md § Part metadata, spec/assembly.md § Mass properties), and the

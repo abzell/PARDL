@@ -21,10 +21,10 @@ numbering. The role may carry a generator in parentheses: `boss.side(profile.r1.
 | `shell` | `inner(<face>)`: the inner wall facing a face that stayed; `rim(<generator of the edge>)`: the rim around an opened face |
 | `linear_pattern`, `circular_pattern` | `<pattern>.i<k>.<role of the copied face>`: instance `k` (1 is the original and keeps its own names). A pattern of a pattern prefixes both: `rows.i2.i3.wall` |
 | `mirror` | `<mirror>.<role of the copied face>` |
-| `split` (draft, spec/bodies.md) | `cut`: the faces each half has on the plane |
-| `move` with `copy=` (draft, spec/bodies.md) | `<move>.<ID of the original face>` |
+| `split` (format 0.2, spec/bodies.md) | `cut`: the faces each half has on the plane |
+| `move` with `copy=` (format 0.2, spec/bodies.md) | `<move>.<ID of the original face>` |
 
-In a part with several bodies (spec/bodies.md, draft) each body keeps its own IDs, and a reference
+In a part with several bodies (spec/bodies.md) each body keeps its own IDs, and a reference
 is resolved in one body.
 
 **Segment names** in `side(...)` are `<sketch>.<entity>` for a sketch entity, with the curve role for
@@ -97,8 +97,8 @@ vertices is not supported in format 0.1 (`E5003`).
 ## Vertices
 
 Format 0.1 has no vertex references (`E5003`). Format 0.2 names vertices by their faces or their edge,
-`vertex(a & b & c)` and `vertex(<edge>, start|end)`, and queries them with `query(vertices, ...)`
-(draft): [vertices.md](vertices.md).
+`vertex(a & b & c)` and `vertex(<edge>, start|end)`, and queries them with `query(vertices, ...)`:
+[vertices.md](vertices.md).
 
 ## Resolution and failure
 

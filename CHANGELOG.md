@@ -6,7 +6,7 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
-- Vertex references (draft, format 0.2; #23, ADR 0040 proposed). `spec/vertices.md`: vertices are
+- Vertex references are normative (format 0.2; #23, ADR 0040 accepted). `spec/vertices.md`: vertices are
   the ends of edges that are not closed; `vertex(a & b & c)` (the vertices on all the faces),
   `vertex(<face>)`, `vertex(<edge>)` and `vertex(<edge>, start|end)`, ordinals by position, and
   `query(vertices, created_by=, adjacent_to=, nearest=)`. A vertex has no history of its own: it is
@@ -20,7 +20,7 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   each with its source; unknown sizes and standards are `E2501`. Fifteen `hole_*` cases from
   `tools/gen_holes.py`, closed form and cross-checked against build123d.
 
-- Extrude end conditions (draft, format 0.2; #16, ADR 0038 proposed). `spec/end-conditions.md`:
+- Extrude end conditions are normative (format 0.2; #16, ADR 0038 accepted). `spec/end-conditions.md`:
   `to=` any face of the body, `to_next` (the nearest face across the profile that the rays enter when
   adding, or leave when cutting), `to_body=` another body, `offset=` (the end moved along the direction,
   positive short of the target) and `reverse`. Each point of the profile ends where its own ray meets
@@ -28,7 +28,7 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   next, or two). Fourteen `ext_*` cases from `tools/gen_end_conditions.py`, closed form and
   cross-checked against build123d.
 
-- Multi-body parts (draft, format 0.2; #11, #12, ADR 0037 proposed). `spec/bodies.md`: named bodies
+- Multi-body parts are normative (format 0.2; #11, #12, ADR 0037 accepted). `spec/bodies.md`: named bodies
   (`main` by default), `new_body=` and `body=` on solid features, `body=` on detail features (which
   otherwise act on the body holding their references), and the statements `boolean` (with `keep`),
   `split` (by a plane, into `<split>.above` and `.below`), `delete_body` and `move` (translate, rotate
@@ -36,7 +36,7 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   several, `E3005` across bodies); the part's result is all its bodies, its mass properties their
   sums. Fourteen `body_*` cases from `tools/gen_bodies.py` with per-body `bodies` values; the
   build123d cross-check compares them.
-- Materials (draft, format 0.2; #10, ADR 0036 proposed). `spec/materials.md`: `material` takes
+- Materials are normative (format 0.2; #10, ADR 0036 accepted). `spec/materials.md`: `material` takes
   `youngs`, `poisson`, `yield`, `uts`, `thermal_expansion`, `conductivity`, `standard` and `finish`
   beside `density`, and `library=` names a material library, a TOML file of materials whose values the
   statement's arguments replace; a library is a reachable file in `bundle.lock` and part of the

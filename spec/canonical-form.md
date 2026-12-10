@@ -63,11 +63,11 @@ Formatting is idempotent: `format(format(x)) == format(x)` for every input that 
 | plane | from, offset, angle, about, through |
 | axis | through, from, direction |
 | csys | origin, x, y |
-| extrude | distance, depth, to, to_body, offset, draft, op, body, new_body, affects (in an assembly, draft) |
+| extrude | distance, depth, to, to_body, offset, draft, op, body, new_body, affects (in an assembly) |
 | revolve | axis, angle, op, body, new_body |
 | sweep | path, guide, op, body, new_body |
 | loft | sections, guides, op, body, new_body |
-| hole | on, at, from, type, d, clearance, fit, thread, cbore_for, cbore_d, cbore_depth, csk_for, csk_d, csk_angle, depth, thread_depth, point_angle, end, flip, body, affects (in an assembly, draft); `clearance`, `fit`, `cbore_for`, `csk_for`, `thread_depth` and `point_angle` are draft (spec/holes.md) |
+| hole | on, at, from, type, d, clearance, fit, thread, cbore_for, cbore_d, cbore_depth, csk_for, csk_d, csk_angle, depth, thread_depth, point_angle, end, flip, body, affects (in an assembly); `clearance`, `fit`, `cbore_for`, `csk_for`, `thread_depth` and `point_angle` are draft (spec/holes.md) |
 | connector | from, csys, origin, z, x, origin_at, rotate, offset, flip |
 | instance | config, rev, at, rotate, bom, item, weldment, then the flag `flexible`; then the override block; then `@hint(...)` |
 | pattern | of, follow, dir, axis, count, spacing, angle, skip |

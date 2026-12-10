@@ -26,7 +26,7 @@ zero is *dimensionless* (counts, ratios).
 
 ### Units for material properties
 
-Status: **draft** (format 0.2, #10; spec/materials.md). Temperature is a temperature *difference*:
+Status: **normative** (format 0.2, #10; spec/materials.md). Temperature is a temperature *difference*:
 there is no unit with an offset (no degrees Celsius or Fahrenheit), so `K` is the only one.
 
 | Unit | Dimension | Canonical factor |

@@ -1,6 +1,6 @@
 # 0040. Vertices named by their faces or their edge
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-10
 
 ## Context

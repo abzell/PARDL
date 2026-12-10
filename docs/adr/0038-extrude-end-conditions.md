@@ -1,6 +1,6 @@
 # 0038. Extrude end conditions up to faces, the next face and bodies
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-10
 
 ## Context

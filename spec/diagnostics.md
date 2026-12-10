@@ -73,8 +73,8 @@ Every diagnostic has:
 | E2303 | single-use statement declared twice |
 | E2304 | invalid range |
 | E2305 | invalid material: a property with the wrong dimension or type, or outside its rule (spec/materials.md) |
-| E2306 | a material that is not in the material library (the message lists the nearest names) (draft) |
-| E2307 | an invalid material library: not TOML, wrong `format`, an unknown key, or a value of the wrong type, unit or range (the message names the library, material and key) (draft) |
+| E2306 | a material that is not in the material library (the message lists the nearest names) |
+| E2307 | an invalid material library: not TOML, wrong `format`, an unknown key, or a value of the wrong type, unit or range (the message names the library, material and key) |
 | E2401 | configuration overrides an unknown parameter |
 | E2402 | override does not match the parameter's type or dimension |
 | E2403 | configuration suppresses something that is not a feature |
@@ -103,7 +103,7 @@ Every diagnostic has:
 | E5004 | the kernel failed to build the feature |
 | E5005 | profile problem (open chain, self-intersection, empty sketch) |
 | E5006 | the first solid feature must add material, or the feature needs an existing body |
-| E5007 | an extrusion's end is not reached over the whole profile (the message gives the share reached), no face is next, or two are (draft) |
+| E5007 | an extrusion's end is not reached over the whole profile (the message gives the share reached), no face is next, or two are |
 | E6001 | reference to an unknown instance, connector, published entity or datum (with nearest names) |
 | E6002 | referenced file not found, outside the bundle, or not a part / assembly as the call says |
 | W6003 | a file reachable from the entry differs from `bundle.lock` or is not listed in it (the message names the file) |

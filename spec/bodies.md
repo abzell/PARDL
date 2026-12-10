@@ -1,6 +1,6 @@
 # Bodies
 
-Status: **draft** (format 0.2, #11 and #12). Decisions: ADR 0037.
+Status: **normative** (format 0.2, #11 and #12). Decisions: ADR 0037.
 
 A part may hold several solid **bodies**: a tool body that is united with the part later, a body
 kept apart for a weldment member or a fixture, the two halves of a split. Each body has a name; solid
