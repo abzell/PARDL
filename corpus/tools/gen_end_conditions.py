@@ -244,7 +244,7 @@ invalid("ext_err_unreached", "A boss wider than the cylinder it goes up to",
         + "  extrude wide from s.r to=housing.side(h.c)\n",
         "E5007", "extrude wide",
         "The cylinder spans y -20..20 and the profile y -30..30: a third of it is not reached; the "
-        "message gives the share reached (67 %).")
+        "message gives roughly the share reached (two thirds).")
 invalid("ext_err_no_next", "Nothing next in the reversed direction",
         HOUSING + sk("s", "rect r corner=(5 mm, -5 mm) w=10 mm h=10 mm")
         + "  extrude down from s.r reverse to_next\n",

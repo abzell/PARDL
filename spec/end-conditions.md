@@ -36,8 +36,8 @@ unbounded, it is where the ray meets the plane.
 - **Direction.** **d** is **n** when the ray of some point of the profile along **n** meets the
   target, and **-n** otherwise. A plane parallel to the profile is reached as in format 0.1.
 - **Reach.** Every point of the profile must have an end: the target must lie across the whole
-  profile along **d**. Otherwise the feature is `E5007`, and the message gives the share of the
-  profile's area whose rays meet the target (to a percent).
+  profile along **d**. Otherwise the feature is `E5007`, and the message gives roughly the share
+  of the profile's area whose rays meet the target.
 
 ## `to_next`
 
