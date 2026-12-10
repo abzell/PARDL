@@ -13,5 +13,5 @@ part vtx_err_count "A vertex query that matches eight" {
   }
   extrude boss from c.k distance=10 mm
   hole pin on=block.cap_end at=(10 mm, 10 mm) d=4 mm end=through_all
-  connector c origin=query(vertices, created_by=block) z=+Z
+  connector v origin=query(vertices, created_by=block) z=+Z
 }

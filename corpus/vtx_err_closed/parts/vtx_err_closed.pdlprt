@@ -13,5 +13,5 @@ part vtx_err_closed "The end of a closed edge" {
   }
   extrude boss from c.k distance=10 mm
   hole pin on=block.cap_end at=(10 mm, 10 mm) d=4 mm end=through_all
-  connector c origin=vertex(edge(boss.cap_end & boss.side(c.k)), start) z=+Z
+  connector v origin=vertex(edge(boss.cap_end & boss.side(c.k)), start) z=+Z
 }

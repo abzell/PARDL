@@ -13,5 +13,5 @@ part vtx_err_missing "Faces that share no vertex" {
   }
   extrude boss from c.k distance=10 mm
   hole pin on=block.cap_end at=(10 mm, 10 mm) d=4 mm end=through_all
-  connector c origin=vertex(block.cap_end & block.cap_start) z=+Z
+  connector v origin=vertex(block.cap_end & block.cap_start) z=+Z
 }

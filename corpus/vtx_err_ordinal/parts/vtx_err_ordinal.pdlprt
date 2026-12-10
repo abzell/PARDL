@@ -13,5 +13,5 @@ part vtx_err_ordinal "A face's vertices without an ordinal" {
   }
   extrude boss from c.k distance=10 mm
   hole pin on=block.cap_end at=(10 mm, 10 mm) d=4 mm end=through_all
-  connector c origin=vertex(block.side(s.r.left)) z=+Z
+  connector v origin=vertex(block.side(s.r.left)) z=+Z
 }

@@ -160,25 +160,25 @@ valid()
 invalid("vtx_err_kind", "A vertex where edges are wanted",
         f"  fillet f edges=[{CORNER}] r=1 mm", "E3005", "fillet takes edges; a vertex is the wrong kind.")
 invalid("vtx_err_missing", "Faces that share no vertex",
-        "  connector c origin=vertex(block.cap_end & block.cap_start) z=+Z", "E3001",
+        "  connector v origin=vertex(block.cap_end & block.cap_start) z=+Z", "E3001",
         "The top and bottom faces have no vertex in common.")
 invalid("vtx_err_ordinal", "A face's vertices without an ordinal",
-        "  connector c origin=vertex(block.side(s.r.left)) z=+Z", "E3002",
+        "  connector v origin=vertex(block.side(s.r.left)) z=+Z", "E3002",
         "The left face has four vertices; one is needed, so an ordinal must choose.")
 invalid("vtx_err_count", "A vertex query that matches eight",
-        "  connector c origin=query(vertices, created_by=block) z=+Z", "E3003",
+        "  connector v origin=query(vertices, created_by=block) z=+Z", "E3003",
         "The block's faces have eight vertices; an origin needs one.")
 invalid("vtx_err_filter", "A vertex query by size",
-        "  connector c origin=query(vertices, largest) z=+Z", "E3004",
+        "  connector v origin=query(vertices, largest) z=+Z", "E3004",
         "largest and smallest do not apply to vertices.")
 invalid("vtx_err_closed", "The end of a closed edge",
-        "  connector c origin=vertex(edge(boss.cap_end & boss.side(c.k)), start) z=+Z", "E3005",
+        "  connector v origin=vertex(edge(boss.cap_end & boss.side(c.k)), start) z=+Z", "E3005",
         "The boss's top circle is a closed edge and has no ends.")
 invalid("vtx_err_end_word", "An edge end that is neither start nor end",
-        f"  connector c origin=vertex({BOTTOM_EDGE}, middle) z=+Z", "E2501",
+        f"  connector v origin=vertex({BOTTOM_EDGE}, middle) z=+Z", "E2501",
         "The second argument of vertex(<edge>, ...) is start or end.")
 invalid("vtx_err_mixed", "A face and an edge as generators",
-        f"  connector c origin=vertex(block.side(s.r.left) & {BOTTOM_EDGE}) z=+Z", "E3005",
+        f"  connector v origin=vertex(block.side(s.r.left) & {BOTTOM_EDGE}) z=+Z", "E3005",
         "The generators are faces, or one edge, not both.")
 invalid("vtx_err_version", "A vertex under format 0.1",
         f"  point p at={CORNER}", "E5003",
