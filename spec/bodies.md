@@ -18,7 +18,7 @@ split   halves body=main plane=mid                                    # halves.a
 delete_body d body=halves.below
 move    m1 body=post translate=(10 mm, 0 mm, 0 mm)
 move    m2 body=post rotate=30 deg axis=axis.Z
-move    m3 body=post from csys_a to=csys_b
+move    m3 body=post from=csys_a to=csys_b
 move    m4 body=post translate=(0 mm, 40 mm, 0 mm) copy=post_copy
 ```
 
@@ -99,7 +99,7 @@ Removes a body from the part. Its faces are gone; references to them are `E3001`
 | --- | --- |
 | `translate=(x, y, z)` | by the vector |
 | `rotate=<angle> axis=<axis>` | about the axis (`axis.Z`, an `axis` feature, or a line of a sketch), right-handed: a positive angle turns counterclockwise seen from the tip of the axis direction looking back at its origin |
-| `from <csys or plane> to=<csys or plane>` | rigidly, so that it stands to `to=` as it stood to `from` |
+| `from=<csys or plane> to=<csys or plane>` | rigidly, so that it stands to `to=` as it stood to `from` |
 
 None of them, or more than one, is `E5001`. A flag or argument of another statement is `E5001` too.
 With `copy=<name>` the body stays where it is and the moved copy is a new body. The faces of a moved

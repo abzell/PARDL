@@ -9,7 +9,7 @@ part body_detail_delete "Detail features on two bodies, a split and a deleted ha
     circle c center=(60 mm, 10 mm) r=6 mm
   }
   extrude lug from t.c distance=10 mm new_body=ear
-  fillet round edges=[edge(base.cap_end & base.side(s.r.right))] r=2 mm
+  fillet blend edges=[edge(base.cap_end & base.side(s.r.right))] r=2 mm
   chamfer bevel edges=[edge(lug.cap_end & lug.side(t.c))] d=1 mm
   plane mid from=plane.YZ offset=20 mm
   split cut body=main plane=mid

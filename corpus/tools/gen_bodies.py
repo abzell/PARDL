@@ -185,7 +185,7 @@ valid(
     + "  move turn body=bar rotate=90 deg axis=axis.Z\n"
     + "  csys src origin=(0 mm, 0 mm, 0 mm) x=(1, 0, 0) y=(0, 1, 0)\n"
     + "  csys dst origin=(40 mm, 0 mm, 0 mm) x=(0, 1, 0) y=(-1, 0, 0)\n"
-    + "  move place body=bar from src to=dst\n"
+    + "  move place body=bar from=src to=dst\n"
     + "  move twin body=bar translate=(0 mm, 10 mm, 0 mm) copy=bar2\n",
     "A 20 x 4 x 4 bar lifted onto the plate (z 10..14), turned 90 deg about +Z (counterclockwise seen "
     "from above: x -4..0, y 0..20), moved from the world frame to a frame at (40, 0, 0) turned 90 deg "
@@ -224,7 +224,7 @@ valid(
     "body_detail_delete", "Detail features on two bodies, a split and a deleted half",
     sk("s", "rect r corner=(0 mm, 0 mm) w=40 mm h=20 mm") + "  extrude base from s.r distance=10 mm\n"
     + sk("t", "circle c center=(60 mm, 10 mm) r=6 mm") + "  extrude lug from t.c distance=10 mm new_body=ear\n"
-    + "  fillet round edges=[edge(base.cap_end & base.side(s.r.right))] r=2 mm\n"
+    + "  fillet blend edges=[edge(base.cap_end & base.side(s.r.right))] r=2 mm\n"
     + "  chamfer bevel edges=[edge(lug.cap_end & lug.side(t.c))] d=1 mm\n"
     + "  plane mid from=plane.YZ offset=20 mm\n"
     + "  split cut body=main plane=mid\n"
@@ -268,7 +268,7 @@ invalid("body_err_both", "body= and new_body= together",
         "E5001", "new_body=post", "A feature either adds to a body or starts one.")
 invalid("body_err_move_args", "A move with two motions",
         BLOCK + "  move m body=main translate=(1 mm, 0 mm, 0 mm) rotate=10 deg axis=axis.Z\n",
-        "E5001", "move m", "A move takes exactly one of translate=, rotate= with axis=, or from with to=.")
+        "E5001", "move m", "A move takes exactly one of translate=, rotate= with axis=, or from= with to=.")
 invalid("body_err_split_miss", "A split plane that misses the body",
         BLOCK + "  plane far from=plane.YZ offset=100 mm\n  split halves body=main plane=far\n",
         "E5004", "split halves", "The plane x = 100 leaves no solid above it.")

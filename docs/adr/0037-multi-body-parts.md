@@ -39,9 +39,10 @@ without bodies must keep their meaning, names and geometry exactly (spec/version
   properties); counting an overlap once would need a boolean of every pair to measure a part.
 - 6(a). Splitting by a plane is two half-space intersections with names fixed by the plane's normal.
   A tool body would need an ordering rule for an arbitrary number of pieces; it is left for later.
-- `move` takes exactly one of a translation, a right-handed rotation about an axis, or a frame-to-frame
-  placement from a `csys` or plane to another (connectors are evaluated after the last feature, so
-  they cannot be used); `copy=` makes the moved body a new one, whose faces are `<move>.<ID>`.
+- `move` takes exactly one of a translation, a right-handed rotation about an axis, or a
+  frame-to-frame placement (`from=`, `to=`) from a `csys` or plane to another (connectors are
+  evaluated after the last feature, so they cannot be used); `copy=` makes the moved body a new one,
+  whose faces are `<move>.<ID>`.
 - No new diagnostic codes: an unknown or ended body is `E3001`, a name in several bodies `E3002`, a
   detail feature across bodies `E3005`, conflicting arguments `E5001`, an empty result `E5004`.
 - The new statements are part-level keywords from format 0.2, gated by the header (spec/versioning.md).

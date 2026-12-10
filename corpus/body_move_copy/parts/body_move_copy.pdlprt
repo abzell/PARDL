@@ -13,6 +13,6 @@ part body_move_copy "A bar moved three ways and copied" {
   move turn body=bar rotate=90 deg axis=axis.Z
   csys src origin=(0 mm, 0 mm, 0 mm) x=(1, 0, 0) y=(0, 1, 0)
   csys dst origin=(40 mm, 0 mm, 0 mm) x=(0, 1, 0) y=(-1, 0, 0)
-  move place body=bar from src to=dst
+  move place body=bar from=src to=dst
   move twin body=bar translate=(0 mm, 10 mm, 0 mm) copy=bar2
 }

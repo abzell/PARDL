@@ -91,5 +91,5 @@ Formatting is idempotent: `format(format(x)) == format(x)` for every input that 
 | boolean | op, target, tools |
 | split | body, plane |
 | delete_body | body |
-| move | body, translate, rotate, axis, to, copy |
+| move | body, translate, rotate, axis, from, to, copy |
 | query | type, normal, parallel_to, axis, radius, created_by, adjacent_to, nearest |

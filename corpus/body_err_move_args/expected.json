@@ -6,5 +6,5 @@
     8
   ],
   "fails": true,
-  "note": "A move takes exactly one of translate=, rotate= with axis=, or from with to=."
+  "note": "A move takes exactly one of translate=, rotate= with axis=, or from= with to=."
 }
