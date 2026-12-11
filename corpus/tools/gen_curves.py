@@ -577,6 +577,47 @@ valid(
     vol_tol=1e-7,
 )
 
+# --- 5. a rod that starts at a hole's connector --------------------------------------------------
+# The connector `seat` of a through hole at (10, 0) on the block's top: origin (10, 0, 20), z = +Z (out
+# of the material), x = +X by the hole-frame rule. The curve starts there, so the rod rests on the top
+# face around the hole, closing it.
+Q7 = [(10, 0, 20), (10, 0, 60), (50, 0, 60)]
+P7 = polyline(Q7, [15])
+E7 = evaluators(P7)
+vr7, ar7, cr7, L7 = round_measures(E7, 6)
+assert abs(L7 - (40 - 15 + 40 - 15 + PI * 15 / 2)) < 1e-9
+v_box, c_box = 60.0 * 40 * 20, np.array([0.0, 0, 10])
+v_hole, c_hole = PI * 16 * 20, np.array([10.0, 0, 10])
+v7 = v_box - v_hole + vr7
+c7 = (v_box * c_box - v_hole * c_hole + vr7 * cr7) / v7
+# box faces, less the two hole openings and the top annulus under the rod, plus the hole's wall, the
+# rod's side, its end disc and the disc that closes the hole from above
+a7 = 8800 - 16 * PI - 36 * PI + 160 * PI + (ar7 - 72 * PI) + 36 * PI + 16 * PI
+assert abs(a7 - (8800 + 160 * PI + 12 * PI * L7)) < 1e-9
+lo_r, hi_r = extremes(E7, round_points(6))
+lo7, hi7 = np.minimum(lo_r, [-30, -20, 0]), np.maximum(hi_r, [30, 20, 20])
+valid(
+    "crv_from_connector", "A rod that starts at the connector of a hole",
+    "  sketch b on plane.XY {\n    rect r corner=(-30 mm, -20 mm) w=60 mm h=40 mm\n  }\n"
+    "  extrude base from b.r distance=20 mm\n"
+    "  hole port on=base.cap_end at=(10 mm, 0 mm) d=8 mm end=through_all\n"
+    "  connector seat from=port\n"
+    "  sketch s on plane.XY {\n    circle c center=(0 mm, 0 mm) r=6 mm\n  }\n"
+    "  curve3d line polyline points=[seat, " + ", ".join(pt(q) for q in Q7[1:]) + "] bend=15 mm\n"
+    "  sweep rod from s.c path=line align=start\n",
+    "The connector seat of the through hole port is at the centre of its entry, (10, 0, 20), z out of "
+    "the material. It is the curve's first point: the connector is declared before the curve and rests "
+    "only on features before it, so it is evaluated there. align=start puts the disc of radius 6 at "
+    "(10, 0, 20) normal to +Z; it covers the hole (radius 4) and rests on the top face. The centreline "
+    "is 25 + 25 straight plus a quarter circle of radius 15. Volume 60 x 40 x 20 - 320 pi + 36 pi L; "
+    "area 8800 + 160 pi + 12 pi L.",
+    v7, a7, c7, lo7, hi7, None, {"line": L7},
+    "block = Box(60, 40, 20, align=(Align.CENTER, Align.CENTER, Align.MIN))\n"
+    "block -= Pos(10, 0, 0) * Cylinder(4, 20, align=(Align.CENTER, Align.CENTER, Align.MIN))\n"
+    "sec = Plane((10, 0, 20)) * Circle(6)\n" + ref_path(P7)
+    + "shape = block + sweep(sec, path=path, transition=Transition.RIGHT)\n",
+)
+
 # --- invalid cases ------------------------------------------------------------------------------
 SK = "  sketch s on plane.XY {\n    circle c center=(0 mm, 0 mm) r=2 mm\n  }\n"
 invalid("crv_err_bend", "A bend too large for its leg",
@@ -617,6 +658,15 @@ invalid("hlx_err_taper", "A taper that closes the helix to its axis",
         "  helix h axis=axis.Z radius=4 mm pitch=10 mm turns=3 taper=-10 deg\n",
         "E5008", "helix h",
         "The radius 4 - 30 tan 10 deg reaches zero at z = 22.7, before the end at z = 30.")
+invalid("crv_err_connector_later", "A curve through a connector declared after it",
+        "  sketch b on plane.XY {\n    rect r corner=(-30 mm, -20 mm) w=60 mm h=40 mm\n  }\n"
+        "  extrude base from b.r distance=20 mm\n"
+        "  hole port on=base.cap_end at=(10 mm, 0 mm) d=8 mm end=through_all\n"
+        "  curve3d line polyline points=[seat, (10 mm, 0 mm, 60 mm)]\n"
+        "  connector seat from=port\n",
+        "E2103", "curve3d line",
+        "A connector that a curve uses is evaluated where the curve is declared, so it must be declared "
+        "before the curve.")
 invalid("crv_err_version", "curve3d under format 0.1",
         "  curve3d p polyline points=[(0 mm, 0 mm, 0 mm), (0 mm, 0 mm, 40 mm)]\n",
         "E0103", "curve3d p", "curve3d is a keyword from format 0.2.", version="0.1")

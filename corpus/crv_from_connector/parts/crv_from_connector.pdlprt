@@ -1,0 +1,15 @@
+pardl 0.2
+
+part crv_from_connector "A rod that starts at the connector of a hole" {
+  sketch b on plane.XY {
+    rect r corner=(-30 mm, -20 mm) w=60 mm h=40 mm
+  }
+  extrude base from b.r distance=20 mm
+  hole port on=base.cap_end at=(10 mm, 0 mm) d=8 mm end=through_all
+  connector seat from=port
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=6 mm
+  }
+  curve3d line polyline points=[seat, (10 mm, 0 mm, 60 mm), (50 mm, 0 mm, 60 mm)] bend=15 mm
+  sweep rod from s.c path=line align=start
+}

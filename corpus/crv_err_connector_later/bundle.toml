@@ -1,0 +1,5 @@
+format = "0.1"
+name = "crv_err_connector_later"
+entry = "parts/crv_err_connector_later.pdlprt"
+units = "mm"
+license = "Apache-2.0"

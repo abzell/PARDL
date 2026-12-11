@@ -14,8 +14,9 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   helix or one piece; `align=start` carries the profile's plane to the start of the path. The profile
   moves with a rotation-minimizing frame (the helical frame on a helix). Faces are named
   `side(<segment>, <curve>.<piece>)`. New code `E5008` (a curve that cannot be built) and the expected
-  key `curves` (lengths). Seventeen `crv_*` and `hlx_*` cases from `tools/gen_curves.py`, by closed
-  form and quadrature, cross-checked against build123d. Modeled threads wait for #18.
+  key `curves` (lengths). Nineteen `crv_*` and `hlx_*` cases from `tools/gen_curves.py`, by closed
+  form and quadrature, cross-checked against build123d. A connector used as a point is evaluated where the curve is
+  declared, so it must be declared before the curve (`E2103` otherwise). Modeled threads wait for #18.
 
 - Vertex references are normative (format 0.2; #23, ADR 0040 accepted). `spec/vertices.md`: vertices are
   the ends of edges that are not closed; `vertex(a & b & c)` (the vertices on all the faces),

@@ -20,7 +20,9 @@ written, like `point` and `axis`. Its name is in the part's name scope (`E2101`)
 
 A point of a curve is a tuple `(x, y, z)` of lengths in the part frame, the name of a `point`, a
 vertex reference ([vertices.md](vertices.md)), or a connector (its origin; spec/features.md
-§ Connectors). Two points are the same when they are less than the modeling tolerance ε apart
+§ Connectors). A connector used as a point is evaluated where the curve is declared, on the body as the
+features before the curve leave it, not after the last feature: it must be declared before the curve,
+and the features it refers to must come before the curve as well (`E2103` otherwise). Two points are the same when they are less than the modeling tolerance ε apart
 (spec/kernel.md).
 
 ## `curve3d <name> polyline`

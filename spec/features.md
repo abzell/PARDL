@@ -62,7 +62,8 @@ Format 0.2 (`spec/versioning.md`). Connectors and published geometry are a part'
 assemblies (spec/assembly.md): assemblies refer to them, never to raw faces or edges.
 
 A connector is a named right-handed frame (origin, x, y, z) owned by the part. It is evaluated after the
-last feature, from references resolved by persistent naming (spec/naming.md), once per configuration.
+last feature, from references resolved by persistent naming (spec/naming.md), once per configuration (a
+connector used as a point of a curve is evaluated where the curve is declared: spec/curves.md § Points).
 
 ```
 connector pin_axis from=pin_bore                 # hole: origin at the entry, z out of the material
