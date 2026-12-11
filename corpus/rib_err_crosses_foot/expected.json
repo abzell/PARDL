@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5002"
+  ],
+  "lines": [
+    13
+  ],
+  "fails": true,
+  "note": "The line dips below z = 5, the foot."
+}

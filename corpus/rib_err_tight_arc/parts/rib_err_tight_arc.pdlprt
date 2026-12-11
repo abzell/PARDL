@@ -1,0 +1,12 @@
+pardl 0.2
+
+part rib_err_tight_arc "A web around an arc tighter than half its thickness" {
+  sketch base on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=100 mm h=60 mm
+  }
+  extrude plate from base.r distance=5 mm
+  sketch w on plate.cap_end {
+    arc a center=(50 mm, 30 mm) start=(52 mm, 30 mm) end=(48 mm, 30 mm)
+  }
+  rib r profile=w thickness=6 mm thicken=normal reach=10 mm
+}

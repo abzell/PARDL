@@ -1,0 +1,5 @@
+format = "0.1"
+name = "rib_spline"
+entry = "parts/rib_spline.pdlprt"
+units = "mm"
+license = "Apache-2.0"

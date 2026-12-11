@@ -255,7 +255,7 @@ by tag, semantic ID or query (`spec/naming.md`). Their results are named as list
 | `chamfer c` | `edges=[...]`; `d=<length>`, then optionally `d2=<length>` or `angle=<angle>` (the second distance is `d * tan(angle)`) |
 | `shell s` | `faces=[...]` to open (omit for a closed cavity), `thickness=<length>`, flag `outward` |
 | `draft d` | `faces=[...]`, `angle=<angle>`, `pull=<direction>`, `neutral=<plane or face>` |
-| `rib r` | `profile=<sketch>` (straight lines only), `thickness=<length>`, `direction=<in-plane direction>`, and `to=<plane or face>` or `reach=<length>` |
+| `rib r` | `profile=<sketch>` (a chain of straight lines; format 0.2 adds arcs and splines), `thickness=<length>`, `direction=<in-plane direction>`, and `to=<plane or face>` or `reach=<length>` |
 
 **Hole frames.** A planar face has the frame: origin where its plane is closest to the world
 origin, z along the outward normal, x horizontal (`Z cross n`; world X for horizontal faces), y
@@ -296,6 +296,8 @@ faces turn about their intersection with the neutral plane.
 **Rib.** The rib region is the polygon of the centerline and its projection along `direction` onto the
 `to` plane (or moved by `reach`); it is extruded symmetrically by `thickness` about the sketch plane
 and added to the body. A centerline that already touches the base contributes no closing edge there.
+Format 0.2 adds centerlines with arcs and splines, webs (the centerline thickened in the sketch plane
+and extruded along the sketch normal) and draft on a rib's sides (draft): [ribs.md](ribs.md).
 
 ## Patterns
 

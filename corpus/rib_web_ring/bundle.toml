@@ -1,0 +1,5 @@
+format = "0.1"
+name = "rib_web_ring"
+entry = "parts/rib_web_ring.pdlprt"
+units = "mm"
+license = "Apache-2.0"

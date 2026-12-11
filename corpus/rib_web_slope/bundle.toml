@@ -1,0 +1,5 @@
+format = "0.1"
+name = "rib_web_slope"
+entry = "parts/rib_web_slope.pdlprt"
+units = "mm"
+license = "Apache-2.0"

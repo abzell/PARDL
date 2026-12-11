@@ -1,0 +1,15 @@
+pardl 0.2
+
+part rib_spline "A rib under a spline" {
+  sketch base on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=100 mm h=60 mm
+  }
+  extrude plate from base.r distance=5 mm
+  plane top from=plane.XY offset=5 mm
+  plane mid from=plane.XZ offset=-30 mm
+  sketch s on mid {
+    spline c points=[(20 mm, 15 mm), (50 mm, 45 mm), (80 mm, 15 mm)]
+  }
+  rib arch profile=s thickness=6 mm direction=-Z to=top
+  tag crown = arch.side(top0)
+}

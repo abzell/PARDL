@@ -1,0 +1,14 @@
+pardl 0.2
+
+part rib_web_ring "A ring web" {
+  sketch base on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=100 mm h=60 mm
+  }
+  extrude plate from base.r distance=5 mm
+  sketch w on plate.cap_end {
+    circle c center=(50 mm, 30 mm) r=20 mm
+  }
+  rib ring profile=w thickness=4 mm thicken=normal reach=10 mm
+  tag inner = ring.side(offset_a0)
+  tag outer = ring.side(offset_b0)
+}

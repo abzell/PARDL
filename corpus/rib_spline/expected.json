@@ -1,0 +1,25 @@
+{
+  "note": "The centerline is the quadratic Bezier of the three control points, z = 15 + 60 s (1 - s) over x = 20 + 60 s. The region down to the plate's top has area 60 * (10 + 30 - 20) = 1200; the rib is 6 thick.",
+  "codes": [],
+  "volume_mm3": 37200.00000000001,
+  "area_mm2": 16173.205686890677,
+  "center_of_mass_mm": [
+    50.00000000000003,
+    30.0,
+    5.016129032258056
+  ],
+  "bbox_min_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    100.0,
+    60.0,
+    30.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 11
+  }
+}

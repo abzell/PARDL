@@ -1,0 +1,14 @@
+pardl 0.2
+
+part rib_web_slope "A web up to a sloping plane" {
+  sketch base on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=100 mm h=60 mm
+  }
+  extrude plate from base.r distance=5 mm
+  plane roof through=[(0 mm, 0 mm, 30 mm), (100 mm, 0 mm, 40 mm), (0 mm, 60 mm, 30 mm)]
+  sketch w on plate.cap_end {
+    line l start=(20 mm, 30 mm) end=(80 mm, 30 mm)
+  }
+  rib vane profile=w thickness=4 mm thicken=normal to=roof
+  tag top = vane.cap_end
+}

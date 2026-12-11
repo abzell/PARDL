@@ -88,7 +88,7 @@ Formatting is idempotent: `format(format(x)) == format(x)` for every input that 
 | chamfer | edges, d, d2, angle, body |
 | shell | faces, thickness, outward, body |
 | draft | faces, angle, pull, neutral, body |
-| rib | profile, thickness, direction, to, reach, body |
+| rib | profile, thickness, direction, thicken, to, reach, draft, body (`thicken` and `draft` are draft, spec/ribs.md) |
 | linear_pattern | of, dir, count, spacing, skip |
 | circular_pattern | of, axis, count, angle, skip |
 | point_pattern | of, on, points, from, skip (draft, spec/patterns.md) |

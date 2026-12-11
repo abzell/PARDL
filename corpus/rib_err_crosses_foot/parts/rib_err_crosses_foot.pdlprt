@@ -1,0 +1,14 @@
+pardl 0.2
+
+part rib_err_crosses_foot "A centerline below its foot" {
+  sketch base on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=100 mm h=60 mm
+  }
+  extrude plate from base.r distance=5 mm
+  plane top from=plane.XY offset=5 mm
+  plane mid from=plane.XZ offset=-30 mm
+  sketch s on mid {
+    line l start=(20 mm, 15 mm) end=(80 mm, 2 mm)
+  }
+  rib r profile=s thickness=4 mm direction=-Z to=top
+}

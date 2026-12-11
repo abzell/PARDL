@@ -1,0 +1,19 @@
+pardl 0.2
+
+part rib_web_corner "A web around a corner" {
+  sketch base on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=100 mm h=60 mm
+  }
+  extrude plate from base.r distance=5 mm
+  sketch w on plate.cap_end {
+    line a start=(20 mm, 10 mm) end=(80 mm, 10 mm)
+    line b start=(80 mm, 10 mm) end=(80 mm, 50 mm)
+  }
+  rib wall profile=w thickness=6 mm thicken=normal reach=12 mm
+  tag outer_first = wall.side(offset_b0)
+  tag inner_first = wall.side(offset_a0)
+  tag outer_second = wall.side(offset_b1)
+  tag corner = wall.side(join1)
+  tag start = wall.side(end0)
+  tag finish = wall.side(end1)
+}

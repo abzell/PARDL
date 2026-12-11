@@ -6,6 +6,15 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
+- Ribs and webs (draft, format 0.2; #24, ADR 0046 proposed). `spec/ribs.md`: a rib's centerline may
+  hold arcs and splines; its chain order (from the free end first by x, then y; a closed chain
+  counterclockwise) fixes which side is which. Along `direction=`, the rib fills the region between the
+  chain and its foot (`to=` or `reach=`) and must not turn back or cross the foot; `thicken=normal`
+  makes a web of bands about each segment with round joins, extruded by `reach=` or up to `to=`.
+  `draft=` tapers the sides. Faces named `side(top<k>)`, `side(foot)`, `side(end0)`, `side(end1)`,
+  and for a web `side(offset_a<k>)`, `side(offset_b<k>)`, `side(join<k>)`. Nineteen `rib_*` cases
+  and `feat_rib_arc` from `tools/gen_ribs.py`.
+
 - Fillet extras (draft, format 0.2; #22, ADR 0045 proposed). `spec/fillets.md`: `start_at=<point,
   vertex or face>` chooses which end of each edge starts a variable radius; `r=[(t, r), ...]` gives
   radii at fractions of the edge's length, linear between them; `fillet <name> faces=[...] to=[...]

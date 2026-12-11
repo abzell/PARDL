@@ -1,0 +1,14 @@
+pardl 0.2
+
+part rib_err_turns_back "A centerline that turns back" {
+  sketch base on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=100 mm h=60 mm
+  }
+  extrude plate from base.r distance=5 mm
+  plane top from=plane.XY offset=5 mm
+  plane mid from=plane.XZ offset=-30 mm
+  sketch s on mid {
+    arc a center=(50 mm, 30 mm) start=(70 mm, 30 mm) end=(40 mm, 30 mm - 10 mm * sqrt(3))
+  }
+  rib r profile=s thickness=4 mm direction=-Z to=top
+}

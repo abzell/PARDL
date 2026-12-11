@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5001"
+  ],
+  "lines": [
+    13
+  ],
+  "fails": true,
+  "note": "A centerline with an arc is format 0.2."
+}

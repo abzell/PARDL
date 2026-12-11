@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5002"
+  ],
+  "lines": [
+    13
+  ],
+  "fails": true,
+  "note": "The arc passes x = 30 and comes back to x = 40: it turns back along the direction."
+}

@@ -1,0 +1,12 @@
+pardl 0.2
+
+part rib_err_draft_closes "A draft that closes the web" {
+  sketch base on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=100 mm h=60 mm
+  }
+  extrude plate from base.r distance=5 mm
+  sketch w on plate.cap_end {
+    line l start=(20 mm, 30 mm) end=(80 mm, 30 mm)
+  }
+  rib r profile=w thickness=2 mm thicken=normal reach=20 mm draft=5 deg
+}
