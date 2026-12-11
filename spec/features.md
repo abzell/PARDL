@@ -239,7 +239,9 @@ surface. A hole on a face starts 0.5 mm above the surface so the cut is clean; a
 **Tapped holes** are drilled at the tap drill diameter (`d` if given, otherwise from the thread:
 `M8` / `M8x1.25` give `nominal - pitch`, `1/2-13 UNC` gives `nominal - 1/tpi`) and the thread
 designation is stored as metadata in the manifest. A tapped hole may also have `cbore_d` and `cbore_depth`
-(for example the seal face of an O-ring port). Threads are cosmetic in Phase 1.
+(for example the seal face of an O-ring port). Threads are cosmetic in Phase 1. Format 0.2 adds threads
+on any cylindrical face, outside or inside, and the table of designations (draft):
+[threads.md](threads.md).
 
 Format 0.2 adds a drill point (`point_angle=`), `thread_depth=`, clearance holes by screw size and fit
 (`clearance=`, `fit=`) and counterbores and countersinks by screw standard (`cbore_for=`, `csk_for=`),

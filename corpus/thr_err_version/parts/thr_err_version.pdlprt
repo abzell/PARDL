@@ -1,0 +1,9 @@
+pardl 0.1
+
+part thr_err_version "thread under format 0.1" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=12 mm
+  }
+  extrude rod from s.c distance=60 mm
+  thread t on=rod.side(s.c) spec="M24" length=20 mm from=rod.cap_end
+}

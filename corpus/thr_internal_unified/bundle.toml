@@ -1,0 +1,5 @@
+format = "0.1"
+name = "thr_internal_unified"
+entry = "parts/thr_internal_unified.pdlprt"
+units = "mm"
+license = "Apache-2.0"

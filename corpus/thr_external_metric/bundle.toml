@@ -1,0 +1,5 @@
+format = "0.1"
+name = "thr_external_metric"
+entry = "parts/thr_external_metric.pdlprt"
+units = "mm"
+license = "Apache-2.0"

@@ -6,6 +6,14 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
+- Cosmetic threads (draft, format 0.2; #18, ADR 0042 proposed). `spec/threads.md`: `thread <name>
+  on=<cylindrical face> spec= length=<length>|full from= class= hand=`, external or internal by the
+  face's orientation, changing no geometry; the thread's diameters, pitch, extent and start listed with
+  the part. `spec/tables/threads.toml` (version 1): ISO 261 metric, ASME B1.1 UNC/UNF/UNEF and ISO 228-1
+  G designations, with the basic diameters by formula; tapped holes take the coarse metric pitch from
+  it. New code `W5009` (a face diameter outside the thread's range) and expected key `threads`. Twelve
+  `thr_*` cases from `tools/gen_threads.py`.
+
 - 3D curves, helices and sweeps along them (draft, format 0.2; #14, #15, ADR 0041 proposed).
   `spec/curves.md`: `curve3d polyline points= bend=` (straight legs joined by circular bends, one radius
   or one per corner; pieces `s1`, `b1`, `s2`, ...), `curve3d spline through=` (a C2 cubic through the

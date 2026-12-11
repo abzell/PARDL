@@ -1,0 +1,9 @@
+pardl 0.2
+
+part thr_external_metric "An external metric thread on a rod" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=12 mm
+  }
+  extrude rod from s.c distance=60 mm
+  thread rod_end on=rod.side(s.c) spec="M24x2" length=30 mm from=rod.cap_end class="6g"
+}

@@ -1,0 +1,49 @@
+{
+  "note": "A rod of diameter 24 and length 60 along +Z. The thread M24x2 (ISO 261 fine) starts at the end cap, (0, 0, 60), and runs 30 mm down the axis, a = (0, 0, -1). d = 24, P = 2, d2 = d - 3 sqrt(3)/8 P = 22.701, d1 = d - 5 sqrt(3)/8 P = 21.835; the rod's diameter, 24, lies between d2 and d. The thread is cosmetic: the solid is the plain cylinder.",
+  "codes": [],
+  "volume_mm3": 27143.36052701581,
+  "area_mm2": 5428.672105403162,
+  "center_of_mass_mm": [
+    0.0,
+    0.0,
+    30.0
+  ],
+  "bbox_min_mm": [
+    -12.0,
+    -12.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    12.0,
+    12.0,
+    60.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 3
+  },
+  "threads": {
+    "rod_end": {
+      "designation": "M24x2",
+      "family": "metric",
+      "kind": "external",
+      "major_diameter_mm": 24.0,
+      "pitch_diameter_mm": 22.700961894323342,
+      "minor_diameter_mm": 21.834936490538905,
+      "pitch_mm": 2.0,
+      "length_mm": 30.0,
+      "start_mm": [
+        0.0,
+        0.0,
+        60.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "class": "6g",
+      "hand": "right"
+    }
+  }
+}

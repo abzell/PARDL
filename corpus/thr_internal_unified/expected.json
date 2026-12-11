@@ -1,0 +1,49 @@
+{
+  "note": "A block 40 x 40 x 20 with a through hole of diameter 17.5. The hole's wall faces its axis, so the thread is internal. 3/4-16 UNF: d = 0.75 in = 19.05, P = 1/16 in = 1.5875, d2 = 18.019, d1 = 17.331; 17.5 lies between d1 and d2. The circle where the wall meets the top gives the start (0, 0, 20); the thread runs 14 mm down, a = (0, 0, -1).",
+  "codes": [],
+  "volume_mm3": 27189.43624919063,
+  "area_mm2": 7018.501053675491,
+  "center_of_mass_mm": [
+    0.0,
+    0.0,
+    10.0
+  ],
+  "bbox_min_mm": [
+    -20.0,
+    -20.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    20.0,
+    20.0,
+    20.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 7
+  },
+  "threads": {
+    "port_t": {
+      "designation": "3/4-16 UNF",
+      "family": "unified",
+      "kind": "internal",
+      "major_diameter_mm": 19.049999999999997,
+      "pitch_diameter_mm": 18.01888850361915,
+      "minor_diameter_mm": 17.331480839365252,
+      "pitch_mm": 1.5875,
+      "length_mm": 14.0,
+      "start_mm": [
+        0.0,
+        0.0,
+        20.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "class": "2B",
+      "hand": "right"
+    }
+  }
+}

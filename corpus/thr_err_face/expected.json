@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5002"
+  ],
+  "lines": [
+    8
+  ],
+  "fails": true,
+  "note": "on= must be a cylindrical face."
+}

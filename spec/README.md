@@ -26,6 +26,7 @@ here first, recorded as ADRs in [`../docs/adr/`](../docs/adr/), and covered by c
 | [end-conditions.md](end-conditions.md) | Extrude end conditions: `to=` any face, `to_next`, `to_body=`, `offset=`, `reverse` | normative (format 0.2) |
 | [vertices.md](vertices.md) | Vertex references `vertex(a & b & c)`, `vertex(<edge>, start\|end)` and `query(vertices, ...)` | normative (format 0.2) |
 | [holes.md](holes.md) | Hole extras: drill point, thread depth, clearance fits, counterbores and countersinks for screws; the hole tables (`tables/holes.toml`) | draft (format 0.2) |
+| [threads.md](threads.md) | Cosmetic threads on any cylindrical face; the table of thread designations (`tables/threads.toml`) | draft (format 0.2) |
 | [naming.md](naming.md) | Persistent naming | normative |
 | [kernel.md](kernel.md) | Geometric semantics, conformance tiers | normative |
 | [bundle.md](bundle.md) | Bundle layout, archive, source hash | normative |
