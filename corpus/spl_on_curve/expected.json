@@ -1,0 +1,19 @@
+{
+  "note": "Each point keeps its x and lies on its spline: on the quadratic Bezier curve x = 40 t, y = 60 t (1 - t), so y = 14.0625 at x = 15; on the natural chord-length cubic through four points; on the periodic cubic B-spline of a 30 mm square, on its upper side, where the point starts (spec/sketch.md \u00a7 Splines, spec/spline-constraints.md \u00a7 A point on a spline).",
+  "codes": [],
+  "dof": 0,
+  "points": {
+    "q1.at": [
+      15.0,
+      14.0625
+    ],
+    "q2.at": [
+      30.0,
+      59.144610571005
+    ],
+    "q3.at": [
+      95.0,
+      28.75
+    ]
+  }
+}

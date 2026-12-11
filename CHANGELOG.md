@@ -6,6 +6,15 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
+- Spline constraints (draft, format 0.2; #73, ADR 0048 proposed). `spec/spline-constraints.md`: a
+  sketch spline is a curve argument: `on_curve`, `tangent` with lines, arcs and circles at a shared end
+  or anywhere along it, `tangent` between splines at a shared end, and the new `curvature(a, b)` (G2 at
+  a join). Contact parameters are found from the geometry and never stored. `start_tangent=` and
+  `end_tangent=` on an open `through=` spline are dimensions. spec/sketch.md § Splines now defines the
+  shape exactly for every version: clamped B-splines of degree min(3, m - 1), the uniform periodic cubic
+  for closed control points, the chord-length cubic of `curve3d` for interpolation (periodic when
+  closed). Twenty-one `spl_*` cases from `tools/gen_spline_constraints.py`.
+
 - Projected geometry (draft, format 0.2; #72, ADR 0047 proposed). `spec/projection.md`: `project
   <name> edges=<references> mode=edges|silhouette` with the flag `profile` projects edges, faces'
   boundaries and the silhouettes of cylinders, cones, spheres and tori orthogonally onto the sketch:

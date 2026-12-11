@@ -1,0 +1,9 @@
+pardl 0.2
+
+part spl_err_curvature_arc "Curvature between a line and an arc" {
+  sketch k on plane.XY {
+    line l start=(0 mm, 0 mm) end=(20 mm, 0 mm)
+    arc a center=(20 mm, 10 mm) start=l.end end=(30 mm, 10 mm)
+    constrain curvature(l, a)
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E4001"
+  ],
+  "lines": [
+    5
+  ],
+  "fails": true,
+  "note": "End tangents are for open `through=` splines (spec/spline-constraints.md \u00a7 End tangents)."
+}

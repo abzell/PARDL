@@ -1,0 +1,7 @@
+pardl 0.2
+
+part spl_err_repeat "An interpolating spline through the same point twice" {
+  sketch k on plane.XY {
+    spline s through=[(0 mm, 0 mm), (30 mm, 10 mm), (30 mm, 10 mm), (60 mm, 0 mm)]
+  }
+}

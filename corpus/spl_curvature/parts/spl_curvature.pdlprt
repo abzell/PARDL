@@ -1,0 +1,25 @@
+pardl 0.2
+
+part spl_curvature "Curvature-continuous joins" {
+  sketch s on plane.XY {
+    line l start=(0 mm, 0 mm) end=(20 mm, 0 mm)
+    spline s points=[l.end, (24 mm, 1 mm), (34 mm, 1 mm), (50 mm, 20 mm)]
+    arc a center=(-30 mm, 80 mm) start=s.p3 end=(70 mm, 80 mm)
+    spline u points=[(0 mm, 40 mm), (10 mm, 40 mm), (20 mm, 45 mm), (30 mm, 55 mm)]
+    spline v points=[u.p3, (38 mm, 62 mm), (50 mm, 80 mm), (55 mm, 95 mm)]
+    constrain fix(l.start)
+    constrain fix(l.end)
+    constrain fix(a.center)
+    constrain fix(a.start)
+    constrain fix(a.end)
+    constrain fix(u.p0)
+    constrain fix(u.p1)
+    constrain fix(u.p2)
+    constrain fix(u.p3)
+    constrain fix(v.p2)
+    constrain fix(v.p3)
+    constrain curvature(l, s)
+    constrain curvature(s, a)
+    constrain curvature(u, v)
+  }
+}

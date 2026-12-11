@@ -1,0 +1,5 @@
+format = "0.1"
+name = "spl_profile"
+entry = "parts/spl_profile.pdlprt"
+units = "mm"
+license = "Apache-2.0"

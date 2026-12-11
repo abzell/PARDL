@@ -1,0 +1,10 @@
+pardl 0.2
+
+part spl_warn_redundant "A tangent after a curvature at the same join" {
+  sketch k on plane.XY {
+    line l start=(-20 mm, -5 mm) end=(0 mm, 0 mm)
+    spline s points=[l.end, (10 mm, 2 mm), (20 mm, 6 mm), (30 mm, 0 mm)]
+    constrain curvature(l, s)
+    constrain tangent(l, s)
+  }
+}

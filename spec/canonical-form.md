@@ -55,7 +55,7 @@ Formatting is idempotent: `format(format(x)) == format(x)` for every input that 
 | arc | center, start, end, through, tangent_to, r |
 | circle | center, d, r |
 | ellipse | center, a, b, angle |
-| spline | points, through, closed |
+| spline | points, through, start_tangent, end_tangent, closed |
 | slot | start, end, center, w, length |
 | rect | on, corner, center, w, h |
 | polygon | center, sides, d, r |

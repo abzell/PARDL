@@ -1,0 +1,5 @@
+format = "0.1"
+name = "spl_curvature"
+entry = "parts/spl_curvature.pdlprt"
+units = "mm"
+license = "Apache-2.0"

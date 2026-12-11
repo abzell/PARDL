@@ -1,0 +1,9 @@
+pardl 0.2
+
+part spl_err_two_splines "Two splines tangent without a shared end" {
+  sketch k on plane.XY {
+    spline s through=[(0 mm, 0 mm), (30 mm, 10 mm), (60 mm, 0 mm)]
+    spline t through=[(0 mm, 20 mm), (30 mm, 30 mm), (60 mm, 20 mm)]
+    constrain tangent(s, t)
+  }
+}

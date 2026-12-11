@@ -1,0 +1,17 @@
+pardl 0.2
+
+part spl_closed "Closed splines as a profile" {
+  sketch s on plane.XY {
+    spline outer through=[(0 mm, 0 mm), (60 mm, -5 mm), (70 mm, 30 mm), (20 mm, 45 mm)] closed
+    spline inner points=[(20 mm, 10 mm), (45 mm, 10 mm), (45 mm, 25 mm), (20 mm, 25 mm)] closed
+    constrain fix(outer.p0)
+    constrain fix(outer.p1)
+    constrain fix(outer.p2)
+    constrain fix(outer.p3)
+    constrain fix(inner.p0)
+    constrain fix(inner.p1)
+    constrain fix(inner.p2)
+    constrain fix(inner.p3)
+  }
+  extrude plate from s distance=8 mm
+}

@@ -41,7 +41,7 @@ unit.
 | `circle c` | `center`, `r` or `d` | cx, cy, r |
 | `arc a` | form 1: `center`, `start`, `end`; form 2: `start`, `end`, `through`; form 3: `start`, `end`, `tangent_to`; any form may add `r` | cx, cy, sx, sy, ex, ey |
 | `ellipse e` | `center`, `a`, `b`, `angle` | cx, cy, a, b, angle |
-| `spline s` | `points=[...]` (control points) or `through=[...]` (interpolated), flag `closed` | x0, y0, x1, y1, ... |
+| `spline s` | `points=[...]` (control points) or `through=[...]` (interpolated), flag `closed`; format 0.2 adds `start_tangent` and `end_tangent` ([spline-constraints.md](spline-constraints.md)) | x0, y0, x1, y1, ... |
 | `slot s` | `start`, `end`, `w` | x1, y1, x2, y2, w |
 | `rect r` | `corner` (bottom left) or `center`, `w`, `h` | x, y of bottom left, bottom right, top right, top left |
 | `polygon g` | `sides` (3 to 256), `center`, `r` or `d` (circumscribed), `angle` | cx, cy, r, angle of the first vertex |
@@ -54,8 +54,36 @@ only picks the starting circle (soft); a `through` that is a point reference mak
 through that point (hard). In form 3 the arc starts on the curve named by `tangent_to` and is
 tangent to it there (hard). Writing `through=P, Q` with two values means `start=P end=Q`.
 
+**Splines** have an exact shape (§ Splines below).
+
 **Rectangles** are axis-aligned in the sketch plane. **Polygons** are regular: equal distance from
 the center and equal sides. **Slots** are a centerline with a width.
+
+## Splines
+
+The shape of a spline is exact; an implementation may represent it as it likes (piecewise cubic
+Bézier curves are one way) but not approximate it beyond ε.
+
+- **`points=[P0, ..., Pm-1]`** (`m ≥ 2` control points) is the clamped B-spline of degree
+  `d = min(3, m - 1)` with the knots `0` (`d + 1` times), `1, 2, ..., m - d - 1` and `m - d`
+  (`d + 1` times). It starts at `P0` and ends at `Pm-1`, tangent there to the first and last legs of
+  the control polygon. Two points give a line, three a quadratic Bézier curve, four a cubic one.
+- **`points=[...] closed`** (`m ≥ 3`) is the uniform periodic cubic B-spline. With indices taken
+  modulo `m`, its span `k` (`k = 0 ... m - 1`) is the cubic Bézier curve with the points
+  `(Pk-1 + 4Pk + Pk+1)/6`, `(2Pk + Pk+1)/3`, `(Pk + 2Pk+1)/3` and `(Pk + 4Pk+1 + Pk+2)/6`.
+- **`through=[Q0, ..., Qn]`** (`n ≥ 1`) is the cubic spline through the points with chord-length
+  parameters of spec/curves.md § `curve3d <name> spline`, in the sketch plane: `u0 = 0`,
+  `ui = ui-1 + |Qi - Qi-1|`, one cubic polynomial per interval, `s`, `s'` and `s''` continuous at
+  the inner points. Each end is natural (`s'' = 0`) unless an end tangent is given (format 0.2,
+  [spline-constraints.md](spline-constraints.md)): then `s'` there is the unit vector at that angle.
+  Two points without end tangents give a line.
+- **`through=[...] closed`** (`n ≥ 2`) closes the points with the chord from `Qn` back to `Q0`
+  (`un+1 = un + |Q0 - Qn|`, `s(un+1) = Q0`) and makes `s`, `s'` and `s''` continuous there too
+  (periodic conditions) instead of the end conditions.
+
+Each form's conditions give one linear system with a single solution. Two consecutive equal
+`through=` points (`Qn` and `Q0` included when closed) and a `closed` spline with fewer than three
+points are `E4001`.
 
 ## Points and curves of an entity
 
@@ -71,7 +99,7 @@ A reference `name.role` names a point or a curve of an entity; the bare name is 
 | `rect` | `bottom_left`, `bottom_right`, `top_right`, `top_left` | `bottom`, `right`, `top`, `left` (counterclockwise) |
 | `polygon` | `center`, `v0` ... | `e0` ... (edge `i` runs from `v_i` to `v_i+1`) |
 | `slot` | `start`, `end` | (the entity, as its centerline); its four outline segments are `right`, `end_cap`, `left`, `start_cap` (counterclockwise from the right side) |
-| `spline` | `p0`, `p1`, ... | |
+| `spline` | `p0`, `p1`, ... | (the entity; format 0.2, [spline-constraints.md](spline-constraints.md)) |
 
 ## Constraints
 
@@ -84,13 +112,14 @@ the right dimension and other constraints take none (`E4003`); an unknown name i
 | `horizontal(l)`, `horizontal(p, q)` | a line or two points | same y |
 | `vertical(l)`, `vertical(p, q)` | a line or two points | same x |
 | `parallel(l, m)`, `perpendicular(l, m)` | two lines | |
-| `tangent(a, b)` | line and circle/arc, or two circles/arcs | touch tangentially (see below) |
+| `tangent(a, b)` | line and circle/arc, or two circles/arcs; format 0.2 adds splines | touch tangentially (see below) |
 | `equal(a, b)` | two lines, or two circles/arcs | equal length, or equal radius |
 | `symmetric(p, q, l)` | two points and a line | mirror images in the line |
 | `concentric(a, b)` | two curves with centers | same center |
 | `midpoint(p, l)` | a point and a line | p is the midpoint of the segment |
 | `fix(p)` | a point | stays where it is written |
 | `on_curve(p, c)` (also `point_on_curve`) | a point and a curve | p lies on the curve (an arc counts as its full circle) |
+| `curvature(a, b)` | two curves with a shared end, one a spline (format 0.2) | same tangent and curvature at the join ([spline-constraints.md](spline-constraints.md)) |
 | `distance(p, q) = d` | two points | distance |
 | `distance(p, l) = d` | a point and a line | perpendicular distance from the line through the segment |
 | `distance(l) = d` | a line | its length |
@@ -98,7 +127,8 @@ the right dimension and other constraints take none (`E4003`); an unknown name i
 | `radius(c) = r`, `diameter(c) = d` | circle or arc | |
 | `angle(l, m) = a` | two lines | angle from `l` to `m`, counterclockwise |
 
-A spline enters constraints through its points (`p0`, `p1`, ...); it is not a curve argument.
+Under format 0.1 a spline enters constraints through its points (`p0`, `p1`, ...); it is not a curve
+argument. Format 0.2 makes it one ([spline-constraints.md](spline-constraints.md)).
 
 **Tangent at a shared end point.** If a line end and an arc end (or two arc ends) are known to
 coincide (the same point, or related by `coincident`), `tangent` is expressed through that contact

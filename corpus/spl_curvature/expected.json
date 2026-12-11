@@ -1,0 +1,19 @@
+{
+  "note": "The cubic Bezier from the line's end leaves along the line with zero curvature, so its next two points lie on y = 0. At the arc it is tangent (the last leg is perpendicular to the radius, so the third point is (35, 0)) and has the arc's curvature 1/100 counterclockwise, which puts the second point at x = 20 + 1181.25 / 360 = 23.28125. The second spline continues the first with the same tangent and curvature: its second point lies on the first one's last leg, 10 sqrt2 along it, where both curvatures are 1 / (60 sqrt2) (spec/spline-constraints.md \u00a7 Curvature at a join).",
+  "codes": [],
+  "dof": 0,
+  "points": {
+    "s.p1": [
+      23.28125,
+      0.0
+    ],
+    "s.p2": [
+      35.0,
+      0.0
+    ],
+    "v.p1": [
+      40.0,
+      65.0
+    ]
+  }
+}
