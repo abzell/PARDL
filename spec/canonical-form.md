@@ -65,7 +65,7 @@ Formatting is idempotent: `format(format(x)) == format(x)` for every input that 
 | csys | origin, x, y |
 | curve3d | the kind (`polyline`, `spline`), then points, bend, through, start_tangent, end_tangent (draft, spec/curves.md) |
 | helix | axis, radius, start, pitch, turns, height, hand, taper (draft, spec/curves.md) |
-| thread | on, spec, length, from, class, hand (draft, spec/threads.md) |
+| thread | on, spec, length, from, class, hand, then the flag `modeled` (draft, spec/threads.md) |
 | extrude | distance, depth, to, to_body, offset, draft, op, body, new_body, affects (in an assembly) |
 | revolve | axis, angle, op, body, new_body |
 | sweep | path, guide, align, op, body, new_body; `align` is draft (spec/curves.md) |

@@ -198,7 +198,7 @@ Status: **normative** (format 0.2) for the statements `meta`, `param`, `instance
 (§ Repetition and variation), `bom` with the `instance` arguments `bom=` and `item=` (§ BOM),
 `explode` (§ Exploded views), `fastener` (§ Fastener stacks) and `skeleton(...)` as an instance
 source (§ Skeleton). The other
-statements are drafts; a tool that does not support one yet reports `E0001`.
+statements are drafts; a tool that does not implement one reports `E0001`.
 
 ```
 pardl 0.2
@@ -466,7 +466,7 @@ frame as it is. A joint **places** `a` relative to `b` by its coordinates: `F_a 
   assembly's parameters: a length for a distance, `x` and `y`, an angle otherwise (`E2202`).
 - **Limits.** `min=` and `max=` (one coordinate) or `min_<coordinate>=` and `max_<coordinate>=` bound
   a coordinate: the solution keeps `min <= coordinate <= max` (§ Solving). The values are as for
-  `drive`. `ball` takes no limits (a cone limit is future work).
+  `drive`. `ball` takes no limits.
 - **Argument errors.** `E5001` for: `drive=`, `min=` or `max=` on a joint with several coordinates;
   a coordinate name the joint does not have (the message lists its coordinates); the same coordinate
   driven or limited twice (`drive=` and `drive_angle=` on a `revolute`); `min` greater than `max`;
@@ -1617,7 +1617,7 @@ explode service {
 An **exploded view** is a named, ordered list of steps, each of which moves some instances by a
 translation. Views are applied after solving and only to show the assembly: they never change the
 solved transforms, the joint coordinates, the BOM, the mass properties or the checks. (`view` is
-reserved for drawings in Phase 4.)
+a reserved word, spec/reserved.md.)
 
 - `explode <name> { step ...; ... }` declares a view. Its name is unique among the assembly's
   exploded views (`E2101`) and is in a namespace of its own. A view may have no steps (it shows the

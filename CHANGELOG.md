@@ -6,15 +6,19 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
-- Cosmetic threads (draft, format 0.2; #18, ADR 0042 proposed). `spec/threads.md`: `thread <name>
-  on=<cylindrical face> spec= length=<length>|full from= class= hand=`, external or internal by the
-  face's orientation, changing no geometry; the thread's diameters, pitch, extent and start listed with
-  the part. `spec/tables/threads.toml` (version 1): ISO 261 metric, ASME B1.1 UNC/UNF/UNEF and ISO 228-1
-  G designations, with the basic diameters by formula; tapped holes take the coarse metric pitch from
-  it. `thread` is the first soft keyword (spec/versioning.md): not reserved, so parts that name a
-  parameter `thread` stay valid. New code `W5009` (a face diameter outside the thread's range) and
-  expected key `threads`. Twelve
-  `thr_*` cases from `tools/gen_threads.py`.
+- Threads (draft, format 0.2; #18, ADR 0042 proposed). `spec/threads.md`: `thread <name> on=<face>
+  spec= length=<length>|full from= class= hand=` and the flag `modeled`, external or internal by the
+  face's orientation; the thread's diameters, pitch, extent, start, taper and gauge plane listed with
+  the part. Parallel threads on cylinders and tapered threads (taper 1:16, diameters at the gauge plane)
+  on cones. `spec/tables/threads.toml` (version 1): ISO 261 metric, ASME B1.1 UNC/UNF/UNEF, ISO 228-1
+  G, ASME B1.20.1 NPT and ISO 7-1 R, Rc and Rp designations, with the basic diameters by formula
+  (the Whitworth form exactly from its 55 deg angle); tapped holes take the coarse metric pitch from
+  it. A cosmetic thread changes no geometry; a modeled one cuts the screw motion of the basic profile's
+  space (ISO 68-1, ASME B1.1, ISO 228-1) into the body, with the faces `root`, `flank_start`,
+  `flank_end`, `crest_start`, `crest_end` and `end`. `connector from=<thread>` gives a frame at the thread's start.
+  `thread` is the first soft keyword (spec/versioning.md): not reserved, so parts that name a
+  parameter `thread` stay valid. New code `W5009` (a face that does not fit the thread: its diameter
+  or its taper) and expected key `threads`. Twenty-nine `thr_*` cases from `tools/gen_threads.py`.
 
 - 3D curves, helices and sweeps along them (draft, format 0.2; #14, #15, ADR 0041 proposed).
   `spec/curves.md`: `curve3d polyline points= bend=` (straight legs joined by circular bends, one radius
@@ -26,7 +30,7 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   `side(<segment>, <curve>.<piece>)`. New code `E5008` (a curve that cannot be built) and the expected
   key `curves` (lengths). Nineteen `crv_*` and `hlx_*` cases from `tools/gen_curves.py`, by closed
   form and quadrature, cross-checked against build123d. A connector used as a point is evaluated where the curve is
-  declared, so it must be declared before the curve (`E2103` otherwise). Modeled threads wait for #18.
+  declared, so it must be declared before the curve (`E2103` otherwise).
 
 - Vertex references are normative (format 0.2; #23, ADR 0040 accepted). `spec/vertices.md`: vertices are
   the ends of edges that are not closed; `vertex(a & b & c)` (the vertices on all the faces),
@@ -273,6 +277,12 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   whose frames are listed for every swept parameter set (#28).
 
 ### Changed
+- The specification states what the format is and leaves out what it is not: no chapter has a "Not
+  yet" section or defers a construct to a later version or phase any more. Ribs along arcs, patterns
+  of several axes, splitting by a body, closed splines, a variable helix pitch and future hole tables
+  are no longer mentioned; a spline enters sketch constraints through its points (spec/sketch.md);
+  `E0001` reads "unsupported statement" and `E5003` names a construct the format does not allow there;
+  a drafted extrusion up to a face is `E5003` as a rule of the format (case `ext_err_draft`).
 - `E5004` has a case (`body_err_split_miss`), so spec/conformance.md § Codes without a case lists two
   codes.
 - The format is named **PARDL**, the Parametric Assembly & Representation Design Language

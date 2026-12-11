@@ -1,0 +1,56 @@
+{
+  "note": "A cone from diameter 20.492 at z = 0 to 21.742 at z = 20: a taper of 1:16. 1/2-14 NPT (ASME B1.20.1): D = 0.840 in, E0 = D - (0.05 D + 1.1)/14 = 0.758429 in, L1 = 0.320 in, E1 = E0 + L1/16 = 0.778429 in = 19.772 mm (d2 at the gauge plane), d = d2 + 0.8 P = 21.224, d1 = d2 - 0.8 P = 18.321. length=full without from= starts an external tapered thread at the small end: S = (0, 0, 0), a = +Z, the gauge plane at L1 = 8.128 mm, where the cone's diameter is 21.0, between d2 and d.",
+  "codes": [],
+  "volume_mm3": 7006.661066690551,
+  "area_mm2": 2028.5431128834457,
+  "center_of_mass_mm": [
+    0.0,
+    0.0,
+    10.197255783444291
+  ],
+  "bbox_min_mm": [
+    -10.871,
+    -10.871,
+    0.0
+  ],
+  "bbox_max_mm": [
+    10.871,
+    10.871,
+    20.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 3
+  },
+  "threads": {
+    "inlet": {
+      "designation": "1/2-14 NPT",
+      "family": "npt",
+      "kind": "external",
+      "major_diameter_mm": 21.223514285714284,
+      "pitch_diameter_mm": 19.772085714285712,
+      "minor_diameter_mm": 18.32065714285714,
+      "pitch_mm": 1.8142857142857143,
+      "length_mm": 20.0,
+      "start_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "taper": 0.0625,
+      "gauge_mm": [
+        0.0,
+        0.0,
+        8.128
+      ],
+      "class": null,
+      "hand": "right",
+      "modeled": false
+    }
+  }
+}

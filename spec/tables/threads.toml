@@ -67,3 +67,33 @@ source = "ISO 228-1:2000"
 "G1-1/4" = { d = 41.910, tpi = 11 }
 "G1-1/2" = { d = 47.803, tpi = 11 }
 "G2" = { d = 59.614, tpi = 11 }
+
+# Taper pipe threads (NPT): the pipe's outside diameter and the hand-tight engagement L1 in inches,
+# and the threads per inch; the pitch diameters follow from them (spec/threads.md § Designations).
+[npt]
+source = "ASME B1.20.1-2013, table 2"
+"1/16" = { D_in = 0.3125, tpi = 27, L1_in = 0.160 }
+"1/8" = { D_in = 0.405, tpi = 27, L1_in = 0.1615 }
+"1/4" = { D_in = 0.540, tpi = 18, L1_in = 0.2278 }
+"3/8" = { D_in = 0.675, tpi = 18, L1_in = 0.240 }
+"1/2" = { D_in = 0.840, tpi = 14, L1_in = 0.320 }
+"3/4" = { D_in = 1.050, tpi = 14, L1_in = 0.339 }
+"1" = { D_in = 1.315, tpi = 11.5, L1_in = 0.400 }
+"1-1/4" = { D_in = 1.660, tpi = 11.5, L1_in = 0.420 }
+"1-1/2" = { D_in = 1.900, tpi = 11.5, L1_in = 0.420 }
+"2" = { D_in = 2.375, tpi = 11.5, L1_in = 0.436 }
+
+# Pipe threads where pressure-tight joints are made on the threads (R, Rc, Rp): the major diameter
+# at the gauge plane, the threads per inch and the basic gauge length.
+[iso7]
+source = "ISO 7-1:1994, table 1"
+"1/16" = { d = 7.723, tpi = 28, gauge_length = 4.0 }
+"1/8" = { d = 9.728, tpi = 28, gauge_length = 4.0 }
+"1/4" = { d = 13.157, tpi = 19, gauge_length = 6.0 }
+"3/8" = { d = 16.662, tpi = 19, gauge_length = 6.4 }
+"1/2" = { d = 20.955, tpi = 14, gauge_length = 8.2 }
+"3/4" = { d = 26.441, tpi = 14, gauge_length = 9.5 }
+"1" = { d = 33.249, tpi = 11, gauge_length = 10.4 }
+"1-1/4" = { d = 41.910, tpi = 11, gauge_length = 12.7 }
+"1-1/2" = { d = 47.803, tpi = 11, gauge_length = 12.7 }
+"2" = { d = 59.614, tpi = 11, gauge_length = 15.9 }

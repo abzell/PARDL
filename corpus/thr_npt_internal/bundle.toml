@@ -1,0 +1,5 @@
+format = "0.1"
+name = "thr_npt_internal"
+entry = "parts/thr_npt_internal.pdlprt"
+units = "mm"
+license = "Apache-2.0"

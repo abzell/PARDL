@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E2501"
+  ],
+  "lines": [
+    11
+  ],
+  "fails": true,
+  "note": "1/2 NPT has 14 threads per inch."
+}

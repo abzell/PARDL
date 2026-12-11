@@ -66,9 +66,8 @@ with the `source` it is taken from:
 | `counterbore."ISO 4762"` | size, `"M3"` to `"M24"` | `{ d, depth }` | DIN 974-1 series 1 diameter; depth the head height k of ISO 4762 |
 | `countersink."ISO 10642"` | size, `"M3"` to `"M20"` | `{ d }` at the surface, 90 deg included | ISO 10642 theoretical head diameter |
 
-Sizes are written as the table writes them; `"m8"` is not `"M8"`. A later format version may add
-tables, standards and sizes (inch clearance holes per ASME B18.2.8, counterbores for ASME B18.3), and
-corrects a value only with a new `version` and a CHANGELOG entry. A part's geometry depends on the
+Sizes are written as the table writes them; `"m8"` is not `"M8"`. A table changes, in its
+sizes or its values, only with a new `version` and a CHANGELOG entry. A part's geometry depends on the
 table version: a tool that caches built parts includes it in what it compares.
 
 ## Canonical order

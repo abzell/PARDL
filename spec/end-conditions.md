@@ -79,7 +79,7 @@ must still be greater than ε; otherwise the feature is `E5007`.
 | `symmetric`, `distance2=` | `distance=` (and `symmetric` with `through_all`), as before; not with the end conditions of this chapter (`E5001`) |
 | `offset=` | `to=`, `to_next`, `to_body=` (`E5001` otherwise) |
 | `reverse` | `to_next`, `to_body=` (`E5001` otherwise) |
-| `draft=` | `distance=`, or `to=` a plane parallel to the profile; with a face, `to_next` or `to_body=` it is not yet supported (`E5003`) |
+| `draft=` | `distance=`, or `to=` a plane parallel to the profile; with a face, `to_next` or `to_body=` it is `E5003` |
 | `op=`, `body=`, `new_body=` | all |
 
 `to=` a face, `to_next` and `to_body=` need a body to act on: on a part's first solid feature they are

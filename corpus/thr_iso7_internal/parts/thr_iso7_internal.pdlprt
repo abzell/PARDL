@@ -1,0 +1,18 @@
+pardl 0.2
+
+part thr_iso7_internal "Rc and Rp threads in a block" {
+  sketch b on plane.XY {
+    rect r corner=(-14 mm, -14 mm) w=48 mm h=28 mm
+  }
+  extrude block from b.r distance=20 mm
+  sketch t on plane.XZ {
+    line a start=(0 mm, 5 mm) end=(9.13125 mm, 5 mm)
+    line b start=(9.13125 mm, 5 mm) end=(9.63125 mm, 21 mm)
+    line c start=(9.63125 mm, 21 mm) end=(0 mm, 21 mm)
+    line e start=(0 mm, 21 mm) end=(0 mm, 5 mm)
+  }
+  revolve bore from t axis=axis.Z op=subtract
+  hole rp_port on=block.cap_end at=(22 mm, 0 mm) d=15.2 mm end=through_all
+  thread rc on=bore.side(t.b) spec="Rc1/2" length=12 mm from=block.cap_end
+  thread rp on=rp_port.wall spec="Rp3/8" length=full
+}

@@ -98,6 +98,8 @@ the right dimension and other constraints take none (`E4003`); an unknown name i
 | `radius(c) = r`, `diameter(c) = d` | circle or arc | |
 | `angle(l, m) = a` | two lines | angle from `l` to `m`, counterclockwise |
 
+A spline enters constraints through its points (`p0`, `p1`, ...); it is not a curve argument.
+
 **Tangent at a shared end point.** If a line end and an arc end (or two arc ends) are known to
 coincide (the same point, or related by `coincident`), `tangent` is expressed through that contact
 point: the radius at the contact is perpendicular to the line, or the two centers are collinear with
@@ -146,8 +148,7 @@ the branch of a two-solution constraint is the one the file stores, and the solv
 iterations. A hint is a starting value of medium strength: an explicit coordinate in the arguments
 overrides it. Writing hints again for an unchanged file changes nothing.
 
-## Not yet specified
+## Geometry
 
-Splines take part in constraints only through their points (no tangency or on-curve for the curve
-itself). `project` (projected model edges) is parsed but not yet specified; how the sketch plane and
-profiles become geometry is in [features.md](features.md) and [kernel.md](kernel.md).
+How the sketch plane and profiles become geometry is in [features.md](features.md) and
+[kernel.md](kernel.md).

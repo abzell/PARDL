@@ -23,7 +23,7 @@ The description of a part is the string after its name. `meta` adds:
 
 | Key | Value | Use |
 | --- | --- | --- |
-| `number` | string | part number: STEP product id, BOM (Phase 2), title blocks (Phase 4) |
+| `number` | string | part number: STEP product id, BOM, title blocks |
 | `mirrored_number` | string | part number of the mirror image: the BOM line of a mirror copy (spec/assembly.md § BOM) |
 | `revision` | string | revision: STEP product version, BOM, `rev=` pins (spec/assembly.md) |
 | `kind` | `made` (default), `purchased`, `phantom` | BOM classification |
@@ -67,6 +67,7 @@ connector used as a point of a curve is evaluated where the curve is declared: s
 
 ```
 connector pin_axis from=pin_bore                 # hole: origin at the entry, z out of the material
+connector rod_tip  from=rod_thread               # thread: origin at its start, z out of the thread
 connector mount    origin=base.cap_start z=base.cap_start x=+X
 connector rod_end  origin=(0 mm, 0 mm, rod_len) z=+Z
 connector bore     origin=barrel.side(s.c1) z=barrel.side(s.c1) origin_at=start
@@ -75,6 +76,7 @@ connector seat     csys=seat_csys rotate=90 deg offset=(0 mm, 0 mm, 2 mm)
 
 | Argument | Accepts | Meaning |
 | --- | --- | --- |
+| `from=` | a `thread` (spec/threads.md) | origin at the thread's start S, z = −`a` (out of the thread at its start), x by the rule below |
 | `from=` | a `hole` feature, or a pattern or mirror of one (also nested) | one connector per hole position: origin at the centre of the hole's entry (top of a counterbore or countersink; for a hole on a datum plane, the point on the plane), z **opposite to the drilling direction** (out of the material for a hole on a face without `flip`; for a hole on a datum plane, the plane's normal, reversed by `flip`), x by the rule below. A hole with one position gives the connector `<name>` itself; several positions give `<name>.p1`, `<name>.p2`, ... (and no bare `<name>`). A pattern gives `<name>.i<k>` for every instance that is not skipped, numbered as the pattern numbers them; a mirror gives `<name>.m1` (its `of=`, the original) and `<name>.m2` (the mirrored copy). Nested repetitions give one suffix per level, outermost first, then the position: `<name>.m2.i3.p1`, as semantic IDs do (spec/naming.md). A mirrored copy's connector is built like any hole's from the mirrored position and drilling direction, so it stays right-handed. |
 | `csys=` | a `csys` | copies its frame |
 | `origin=` | `(x, y, z)`, a `point`, a vertex (format 0.2: [vertices.md](vertices.md)), a circular edge (its centre), a planar face (its centroid), a cylindrical, conical, spherical or toroidal face (a point on its axis or its centre; see `origin_at`), a sketch point | the origin |
@@ -103,10 +105,10 @@ Rules, so that no frame depends on the kernel:
   by the right-hand rule: positive turns x towards y); then `offset`, measured along the resulting axes.
 - `origin=` and `z=` are required unless `from=` or `csys=` is given; `from=` and `csys=` exclude
   `origin=`, `z=` and `x=` and each other. A missing or contradictory argument is `E5001`; a `from=`
-  that is not a hole or a pattern of one is `E5002`; x parallel to z, or a zero direction, is `E6011`.
+  that is not a hole, a pattern of one or a thread is `E5002`; x parallel to z, or a zero direction, is `E6011`.
 - Connector names share the part's name scope with parameters, sketches, features, datums and tags
   (`E2101` for a clash).
-- A connector refers to geometry, datums, points and holes, never to another connector or to a
+- A connector refers to geometry, datums, points, holes and threads, never to another connector or to a
   published name (`E5002`). To share a frame, declare a `csys` and use it in both connectors.
 
 **Suppression.** A connector or `publish` whose references name a feature that is suppressed in the
@@ -239,9 +241,9 @@ surface. A hole on a face starts 0.5 mm above the surface so the cut is clean; a
 **Tapped holes** are drilled at the tap drill diameter (`d` if given, otherwise from the thread:
 `M8` / `M8x1.25` give `nominal - pitch`, `1/2-13 UNC` gives `nominal - 1/tpi`) and the thread
 designation is stored as metadata in the manifest. A tapped hole may also have `cbore_d` and `cbore_depth`
-(for example the seal face of an O-ring port). Threads are cosmetic in Phase 1. Format 0.2 adds threads
-on any cylindrical face, outside or inside, and the table of designations (draft):
-[threads.md](threads.md).
+(for example the seal face of an O-ring port). A tapped hole's thread is cosmetic. Format 0.2 adds the
+`thread` feature on any cylindrical or conical face, outside or inside, parallel or tapered, cosmetic or
+modeled, and the table of designations (draft): [threads.md](threads.md).
 
 Format 0.2 adds a drill point (`point_angle=`), `thread_depth=`, clearance holes by screw size and fit
 (`clearance=`, `fit=`) and counterbores and countersinks by screw standard (`cbore_for=`, `csk_for=`),
@@ -283,7 +285,6 @@ bodies (spec/bodies.md). Without them a part has the one body `main` and everyth
 `import name = step("imports/x.step")` and `combine c with=name [at=(x, y, z)] [op=...]` bring a STEP
 solid into the part (spec/io.md).
 
-## Not yet
+## Vertices
 
-Ribs along arcs and circular patterns of several axes are not yet part of the format. Vertex
-references and queries are part of format 0.2 ([vertices.md](vertices.md)).
+Format 0.2 names vertices and adds vertex queries ([vertices.md](vertices.md)).

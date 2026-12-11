@@ -42,8 +42,11 @@
         0.0,
         -1.0
       ],
+      "taper": 0,
+      "gauge_mm": null,
       "class": "6g",
-      "hand": "right"
+      "hand": "right",
+      "modeled": false
     }
   }
 }

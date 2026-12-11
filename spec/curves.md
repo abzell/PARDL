@@ -164,12 +164,6 @@ Both are part items, like `ref_geom_stmt`; `arg` is as in spec/grammar.ebnf.
 header a statement starting with one is `E0103` (requires format 0.2), and the words may be declared
 names there. `align=` and a curve as `path=` exist only with them.
 
-## Not yet
-
-Closed splines, splines with tangents at inner points, a variable pitch, and **modeled threads**
-(a thread profile swept along a helix, the flag `modeled` on a thread; with #18) are not yet part of
-the format.
-
 ## Conformance
 
 `corpus/crv_*` and `corpus/hlx_*` (corpus/tools/gen_curves.py): tubes and a flat duct along a 3D

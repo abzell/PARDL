@@ -1,0 +1,5 @@
+format = "0.1"
+name = "thr_modeled_rp"
+entry = "parts/thr_modeled_rp.pdlprt"
+units = "mm"
+license = "Apache-2.0"

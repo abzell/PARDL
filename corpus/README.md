@@ -480,11 +480,15 @@ with geometry, plus:
 
 | Key | Meaning |
 | --- | --- |
-| `threads` | `{ name: { "designation", "family", "kind", "major_diameter_mm", "pitch_diameter_mm", "minor_diameter_mm", "pitch_mm", "length_mm", "start_mm", "axis", "class", "hand" } }`: the listed threads of the part (spec/threads.md § Result). |
+| `threads` | `{ name: { "designation", "family", "kind", "major_diameter_mm", "pitch_diameter_mm", "minor_diameter_mm", "pitch_mm", "length_mm", "start_mm", "axis", "taper", "gauge_mm", "class", "hand", "modeled" } }`: the listed threads of the part (spec/threads.md § Result). |
 
-The geometry is that of the body without the thread (threads are cosmetic), in closed form and checked
-against build123d; the thread data is worked out from `spec/tables/threads.toml` and the formulas of
-spec/threads.md.
+The geometry of a cosmetic thread's case is that of the body without the thread, in closed form. A
+modeled thread's case takes the body less the screw motion of the profile's space: its volume, area and
+centre of mass by Gauss-Legendre quadrature of the profile's straight and circular pieces, without the
+face count (a kernel splits the helical faces at the seams of periodic surfaces as it likes) and
+without the box (the body's, which the cosmetic cases test). Every case is checked against build123d,
+which sweeps the same profile along a helix. The thread data is worked out from
+`spec/tables/threads.toml` and the formulas of spec/threads.md.
 
 ## Diagnostics and canonical form
 
@@ -509,7 +513,7 @@ migration to format 0.2 must produce, or a file `refused`: the migration must re
 `python3 corpus/tools/compare_reference.py corpus` cross-checks every `expected.json` against its
 build123d model at T2 (needs `pip install build123d`).
 
-## The 461 cases
+## The 478 cases
 
 | Group | Parts |
 | --- | --- |
@@ -521,7 +525,7 @@ build123d model at T2 (needs `pip install build123d`).
 | Hole extras (15, draft) | `hole_point_angle` (drill points on a plain and a tapped blind hole), `hole_clearance` (M8 in the three fits, M1.6 close), `hole_screw_seats` (an ISO 4762 counterbore, an ISO 10642 countersink, a counterbore with an explicit depth); `hole_err_*`: E5001 (a point on a through hole; a point of 180 deg; `d=` with `clearance=`; `fit=` alone; `cbore_for=` without a size; `thread_depth=` past `depth`; `thread_depth=` without `thread=`; `point_angle=` under 0.1), E2501 (a size not in the table; an unknown fit; an unknown standard; a size the counterbore table lacks) |
 | Vertices (10) | `vtx_corners` (a vertex of three faces, both ends of an edge, a face's vertex by ordinal, a vertex query by `adjacent_to=` and `nearest=`, a datum point at a vertex; all as connector origins over a sweep of length and height); `vtx_err_*`: E3005 (a vertex as an edge; the end of a closed edge; a face and an edge as generators), E3001 (faces with no common vertex), E3002 (no ordinal), E3003 (a query matching eight), E3004 (`largest`), E2501 (an end other than start or end), E5003 (a vertex under 0.1) |
 | Curves and helices (19, draft) | `crv_tube_bends` (a tube along a polyline with three legs and two bends; a bend torus published), `crv_duct_frame` (a rectangle with `align=start` along a polyline in three planes, a bend list; a wall named by its piece), `crv_rod_spline` (a rod along a spline with end tangents), `hlx_spring` (a spring by radius, pitch and turns), `hlx_left_start` (a left-hand helix from `start=` with a height), `hlx_conical` (a tapered helix), `crv_from_connector` (a rod starting at a hole's connector); `crv_err_*`, `hlx_err_*`: E5008 (a bend too large for its leg; two points the same; a helix starting on its axis; a taper closing on the axis), E5001 (a turning corner without `bend=`; a bend list of the wrong length; a zero tangent; pitch, turns and height together), E2501 (`align=` other than start), E5002 (a profile not normal to the path), E2103 (a curve through a connector declared after it), E0103 (`curve3d` under 0.1) |
-| Threads (12, draft) | `thr_external_metric` (M24x2 from a rod's end cap, class 6g, its designation in a parameter named `thread`), `thr_internal_unified` (3/4-16 UNF in a hole, from the edge at its entry), `thr_full_pipe` (a full-length left-hand G1/2 along -X, its start by the axis rule), `thr_warn_diameter` (W5009, an M24 on a 20 mm rod); `thr_err_*`: E5002 (a flat face), E2501 (a pitch the table lacks; an unknown hand), E5001 (an internal class outside; a length past the face; a start away from the face; a length without `from=`), E0103 (`thread` under 0.1) |
+| Threads (29, draft) | `thr_external_metric` (M24x2 from a rod's end cap, class 6g, its designation in a parameter named `thread`), `thr_internal_unified` (3/4-16 UNF in a hole, from the edge at its entry), `thr_full_pipe` (a full-length left-hand G1/2 along -X, its start by the axis rule), `thr_npt_external` (1/2-14 NPT over a 1:16 cone, from its small end by the rule for tapered threads), `thr_npt_internal` (1/4-18 NPT in a tapered bore, the gauge plane at the start), `thr_iso7_external` (R1/4 from a cone's small end, gauge length 6), `thr_iso7_internal` (Rc1/2 in a tapered bore and Rp3/8 in a hole), `thr_connector` (a connector at a thread's start), `thr_modeled_metric` (M24x2 modeled for 12.5 turns), `thr_modeled_unified_internal` (a left-hand 3/4-16 UNF modeled in a port), `thr_modeled_pipe` (a full-length G1/2 through both caps, its crest arcs cut by the stud), `thr_modeled_rp` (Rp3/8 modeled in a hole); `thr_warn_diameter` and `thr_warn_taper` (W5009: an M24 on a 20 mm rod, an NPT on a cone of taper 0.08); `thr_err_*`: E5002 (a flat face; NPT on a cylinder), E2501 (a pitch the table lacks; an unknown hand; an NPT tpi), E5001 (an internal class outside; a length past the face; a start away from the face; a length without `from=`; NPT from the large end; R in a bore; a class on NPT; a modeled taper; a modeled thread on a face out of range), E0103 (`thread` under 0.1) |
 | Naming robustness (6) | `nam_*` with sweeps of 9 to 81 parameter sets each |
 | Connectors (20) | `con_hole_frames` (with a thickness sweep), `con_sweep_flange`, `con_sweep_pocket`, `con_sweep_shell` and `con_sweep_mirror` (the `nam_*` parts at format 0.2 with connectors, checked in every swept parameter set), `con_suppressed` (a configuration suppresses the hole a connector uses), `con_explicit`, `con_revolution`, `con_split_axis` (a bore split by a slot), `con_mirror_holes` (nested mirrors), `con_datum_hole` (holes drilled from a datum plane); `con_err_*`: E5001 (missing z; csys with origin), E5002, E6011 (x parallel to z; zero direction), E3001, E2101, E0103, E5002 (a connector that refers to a connector) |
 | Published geometry (10) | `pub_surfaces` (plane, cylinder, cone, a set of faces), `pub_edges` (line, chain, circle), `pub_split`, `pub_sphere`, `pub_torus`; `pub_err_*`: E3005, E3001, E5002, E2101, E0103 |

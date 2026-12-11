@@ -201,9 +201,9 @@ UNIT_NAME       = "mm" | "cm" | "m" | "in" | "ft" | "deg" | "rad" | "kg" | "g" |
                   (* composites such as kg/m^3 and g/cm^3 come from unit_term "/" unit_term *)
 
 
-(* ---------- reserved for later phases (requirements 4.8) ---------- *)
+(* ---------- reserved words (requirements 4.8, spec/reserved.md) ---------- *)
 
-(* Parsed so Phase 1 files stay valid later, then rejected with E0001 "feature not yet supported".
+(* Parsed so files stay valid when their chapters are added, then rejected with E0001 "unsupported statement".
    The parser consumes the rest of the statement, or a balanced { } block if one follows. *)
 reserved_stmt   = RESERVED_KW , ? tokens up to end of statement or balanced block ? ;
 RESERVED_KW     = "assembly" | "instance" | "mate" | "skeleton" | "bom" | "pmi" | "datum_feature"

@@ -1,0 +1,41 @@
+{
+  "note": "A stud of diameter 20.8 along +X, x = 0 to 30, with a G1/2 thread over its whole length: S = (0, 0, 0), a = +X, x = +Y, y = +Z. The 55 deg Whitworth profile has round roots and crests (r = 0.137329 P); the stud's diameter, 20.8, is below d = 20.955, so it cuts the crest arcs, and the rest of its side is the crest. The thread runs through both caps: each loses the space's cross-section.",
+  "codes": [],
+  "volume_mm3": 9226.780687107665,
+  "area_mm2": 3756.8382888717724,
+  "center_of_mass_mm": [
+    15.000000000000002,
+    0.0012215626718103327,
+    -0.01092843709405133
+  ],
+  "topology": {
+    "solids": 1
+  },
+  "threads": {
+    "t": {
+      "designation": "G1/2",
+      "family": "pipe",
+      "kind": "external",
+      "major_diameter_mm": 20.955,
+      "pitch_diameter_mm": 19.79326318987934,
+      "minor_diameter_mm": 18.631526379758682,
+      "pitch_mm": 1.8142857142857143,
+      "length_mm": 30.0,
+      "start_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "taper": 0,
+      "gauge_mm": null,
+      "class": null,
+      "hand": "right",
+      "modeled": true
+    }
+  }
+}

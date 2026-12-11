@@ -1,0 +1,10 @@
+pardl 0.2
+
+part thr_modeled_unified_internal "A modeled left-hand UNF thread in a port" {
+  sketch b on plane.XY {
+    rect r corner=(-20 mm, -20 mm) w=40 mm h=40 mm
+  }
+  extrude block from b.r distance=20 mm
+  hole port on=block.cap_end at=(0 mm, 0 mm) d=17.5 mm end=through_all
+  thread t on=port.wall spec="3/4-16 UNF" length=12 mm from=block.cap_end hand=left modeled
+}

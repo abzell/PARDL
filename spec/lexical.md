@@ -32,7 +32,7 @@ Status: **normative** (format 0.1). Source requirements: 4.2. Grammar: [grammar.
 - A *declared name* (of a part, parameter, sketch, entity, feature, tag, config or import) may not
   be a keyword that is meaningful where it is declared: statement keywords, clause words
   (`from on suppress if range doc default construction true false and or not query origin`),
-  built-in function names and all words reserved for later phases (see [reserved.md](reserved.md)).
+  built-in function names and all reserved words (see [reserved.md](reserved.md)).
   Sketch entity words (`line arc circle ...`) are reserved only inside sketches, so `slot` is a fine
   feature name. Violations are `E1104`. Unit names are not keywords.
 

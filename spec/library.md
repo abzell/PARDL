@@ -83,5 +83,5 @@ and `library/std/README.md` the dimension tables.
 | `iso7089.pdlprt` | plain washer, ISO 7089 | M3 to M30 |
 | `din127b.pdlprt` | spring lock washer, DIN 127 B | M3 to M30 |
 
-The standard library is versioned with the format: a later format version may add families and
-sizes, and corrects dimensions only with a CHANGELOG entry.
+The standard library is versioned with the format: its families, sizes and dimensions change only
+with a format version and a CHANGELOG entry.

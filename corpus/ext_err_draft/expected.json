@@ -6,5 +6,5 @@
     11
   ],
   "fails": true,
-  "note": "A drafted extrusion up to a face is not yet supported."
+  "note": "draft= takes distance= or to= a plane parallel to the profile, not a face."
 }

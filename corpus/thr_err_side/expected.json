@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5001"
+  ],
+  "lines": [
+    15
+  ],
+  "fails": true,
+  "note": "R is the external taper of ISO 7; a tapered bore takes Rc."
+}
