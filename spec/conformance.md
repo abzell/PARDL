@@ -37,7 +37,8 @@ Every case is checked at Level 1. Each case is also checked as a whole, with eve
 
 - **Level 2**: a part with no feature, connector or published geometry (none of the statements
   `extrude revolve sweep loft hole fillet chamfer shell draft rib linear_pattern circular_pattern
-  mirror combine connector publish`), and every migration case (`mig_*`).
+  mirror combine connector publish boolean split delete_body move curve3d helix`), and every
+  migration case (`mig_*`).
 - **Level 3**: every other part, and every assembly (placing an instance needs the geometry of its
   connectors).
 
@@ -77,7 +78,7 @@ set in every one.
   parser recovers from** (`E1001` to `E1005`, `E1101` to `E1103`, `E1201`, `E1203` to `E1205`)
   only the first diagnostic is compared, with its line: which errors follow depends on how a parser
   recovers, which this specification does not fix.
-- **Objects** have exactly the expected keys, except `points`, `entities`, `parts` and `topology`, of
+- **Objects** have exactly the expected keys, except `points`, `entities`, `parts`, `topology` and `curves`, of
   which only the listed names are compared. **Lists** have the expected length and order, except a published
   line's `ends_mm`, an unordered pair.
 - **Strings, booleans and `null`** are equal. **Counts** are equal: `dof`, `solids`, `faces`,
@@ -160,7 +161,7 @@ shown to the user and not read.
 | `configs` | `{ config: [keys] }` | `{ config: { key: value } }` |
 | `bom`, `mass_properties`, `checks`, `fasteners`, `routes`, `volumes_configs`, `explode_configs` | `[configs]` | `{ config: value }` |
 | `source_hashes` | `{ file: [configs] }` | `{ file: { config: hash } }` |
-| `points`, `entities`, `parts`, `topology` | `[names]` | `{ name: value }` |
+| `points`, `entities`, `parts`, `topology`, `curves` | `[names]` | `{ name: value }` |
 | any other key of `expected.json` | `true` | its value, in the form `corpus/README.md` defines |
 
 A parameter value in `set` is written as in source (`"6 mm"`). A configuration name is as in the

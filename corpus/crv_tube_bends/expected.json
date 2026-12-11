@@ -1,0 +1,49 @@
+{
+  "note": "A tube (outer radius 6, inner 4.5) along legs +Z, +X and +Y with bends of radius 20: the centreline is 60 + 80 + 40 straight plus two quarter circles, L = 180 + 20 pi. Volume A L, area 2 pi (6 + 4.5) L + 2 A, centre of mass (int C ds - (6^2 + 4.5^2)/4 (T1 - T0)) / L (Pappus for a curved path). The first bend's outer face is a torus about +Y through (20, 0, 60). Each leg and bend gives an outer and an inner face: 10 faces and the two end rings.",
+  "codes": [],
+  "volume_mm3": 12015.340559270215,
+  "area_mm2": 16119.414247615032,
+  "center_of_mass_mm": [
+    55.05830892932649,
+    7.471244022428775,
+    66.76344972845207
+  ],
+  "bbox_min_mm": [
+    -6.0,
+    -6.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    126.0,
+    60.0,
+    86.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 12
+  },
+  "curves": {
+    "hose": {
+      "length_mm": 242.83185307179593
+    }
+  },
+  "published": {
+    "bend": [
+      {
+        "type": "torus",
+        "centre_mm": [
+          20.0,
+          0.0,
+          60.0
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "major_radius_mm": 20.0,
+        "minor_radius_mm": 6.0
+      }
+    ]
+  }
+}

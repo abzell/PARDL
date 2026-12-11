@@ -1,0 +1,5 @@
+format = "0.1"
+name = "crv_rod_spline"
+entry = "parts/crv_rod_spline.pdlprt"
+units = "mm"
+license = "Apache-2.0"

@@ -104,6 +104,7 @@ Every diagnostic has:
 | E5005 | profile problem (open chain, self-intersection, empty sketch) |
 | E5006 | the first solid feature must add material, or the feature needs an existing body |
 | E5007 | an extrusion's end is not reached over the whole profile (the message gives the share reached), no face is next, or two are |
+| E5008 | a 3D curve cannot be built: two consecutive points are the same, a corner turns back, a bend does not fit (the message names the corner and the largest radius that fits), or a helix's radius is or reaches zero (draft, spec/curves.md) |
 | E6001 | reference to an unknown instance, connector, published entity or datum (with nearest names) |
 | E6002 | referenced file not found, outside the bundle, or not a part / assembly as the call says |
 | W6003 | a file reachable from the entry differs from `bundle.lock` or is not listed in it (the message names the file) |

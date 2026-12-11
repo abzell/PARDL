@@ -1,0 +1,11 @@
+pardl 0.2
+
+part crv_tube_bends "A tube along a polyline with two bends" {
+  sketch s on plane.XY {
+    circle outer center=(0 mm, 0 mm) r=6 mm
+    circle inner center=(0 mm, 0 mm) r=4.5 mm
+  }
+  curve3d hose polyline points=[(0 mm, 0 mm, 0 mm), (0 mm, 0 mm, 80 mm), (120 mm, 0 mm, 80 mm), (120 mm, 60 mm, 80 mm)] bend=20 mm
+  sweep tube from=s path=hose
+  publish bend = tube.side(s.outer, hose.b1)
+}

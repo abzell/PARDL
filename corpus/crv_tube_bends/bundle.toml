@@ -1,0 +1,5 @@
+format = "0.1"
+name = "crv_tube_bends"
+entry = "parts/crv_tube_bends.pdlprt"
+units = "mm"
+license = "Apache-2.0"

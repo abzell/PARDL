@@ -173,6 +173,7 @@ rules.
 | `point p` | `at=(x, y, z)` | A 3D point. |
 | `axis a` | `through=[p1, p2]`; or `from=<point> direction=<(x, y, z) or axis>` | An axis. |
 | `csys c` | `origin`, `x`, `y` (a point, and two direction tuples) | A coordinate system, usable as a plane. |
+| `curve3d c`, `helix h` | format 0.2, draft: [curves.md](curves.md) | A polyline with bends, a spline, a helix: paths in space. |
 
 Built in: `plane.XY`, `plane.YZ`, `plane.XZ`, `axis.X`, `axis.Y`, `axis.Z`, `origin`. Points are
 given as `(x, y, z)` lengths, the name of a `point`, or (format 0.2) a vertex reference
@@ -197,7 +198,7 @@ All solid features take `op=add|subtract|intersect` (default `add`). The first s
 | --- | --- |
 | `extrude e` | `from=` profile; **one** end condition: `distance=<length>`, `through_all`, or `to=<plane>`; optional `symmetric`, `distance2=<length>` (a second distance the other way, used with `distance`), `draft=<angle>` |
 | `revolve r` | `from=` profile; `axis=<axis>` (`axis.Z`, an `axis` feature, or a line of a sketch); `angle=<angle>` (default 360 deg) |
-| `sweep s` | `from=` profile; `path=` sketch (or entity) holding a chain; optional `guide=` |
+| `sweep s` | `from=` profile; `path=` sketch (or entity) holding a chain, or (format 0.2, draft) a `curve3d`, `helix` or polyline piece; optional `guide=`; optional `align=start` (draft) |
 | `loft l` | `sections=[a, b, ...]` (two or more single profiles); optional flag `ruled`; optional `guides=[...]` (sketch curves from the first section to the last that steer the surface; the exact rules are being specified, see the conformance part `feat_loft_guided`) |
 
 **End conditions.** A profile extrudes from its own plane along its normal. `distance` is signed; a
@@ -208,7 +209,9 @@ sides inward and cannot be combined with `symmetric` or `distance2`. Format 0.2 
 `to_next`, `to_body=`, `offset=` and `reverse` (format 0.2): [end-conditions.md](end-conditions.md).
 
 **Sweep.** The profile must lie at the start of the path, in a plane perpendicular to the path there
-(the kernel does not move it). A guide controls the orientation of the profile along the path.
+(the kernel does not move it). A guide controls the orientation of the profile along the path; without
+one the profile is carried by the rotation-minimizing frame. Paths in space, `align=start` and the
+frame along a helix: [curves.md](curves.md) (draft).
 
 **Loft.** Sections must be single closed profiles. A smooth loft interpolates; `ruled` uses straight sides.
 

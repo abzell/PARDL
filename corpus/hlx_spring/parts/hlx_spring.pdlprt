@@ -1,0 +1,9 @@
+pardl 0.2
+
+part hlx_spring "A spring: a round wire along a right-hand helix" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=1.5 mm
+  }
+  helix coil axis=axis.Z radius=12 mm pitch=5 mm turns=4.5
+  sweep spring from=s.c path=coil align=start
+}

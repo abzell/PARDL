@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5008"
+  ],
+  "lines": [
+    4
+  ],
+  "fails": true,
+  "note": "start= on the axis gives a radius of zero."
+}

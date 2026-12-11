@@ -63,9 +63,11 @@ Formatting is idempotent: `format(format(x)) == format(x)` for every input that 
 | plane | from, offset, angle, about, through |
 | axis | through, from, direction |
 | csys | origin, x, y |
+| curve3d | the kind (`polyline`, `spline`), then points, bend, through, start_tangent, end_tangent (draft, spec/curves.md) |
+| helix | axis, radius, start, pitch, turns, height, hand, taper (draft, spec/curves.md) |
 | extrude | distance, depth, to, to_body, offset, draft, op, body, new_body, affects (in an assembly) |
 | revolve | axis, angle, op, body, new_body |
-| sweep | path, guide, op, body, new_body |
+| sweep | path, guide, align, op, body, new_body; `align` is draft (spec/curves.md) |
 | loft | sections, guides, op, body, new_body |
 | hole | on, at, from, type, d, clearance, fit, thread, cbore_for, cbore_d, cbore_depth, csk_for, csk_d, csk_angle, depth, thread_depth, point_angle, end, flip, body, affects (in an assembly); `clearance`, `fit`, `cbore_for`, `csk_for`, `thread_depth` and `point_angle` are draft (spec/holes.md) |
 | connector | from, csys, origin, z, x, origin_at, rotate, offset, flip |

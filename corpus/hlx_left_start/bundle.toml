@@ -1,0 +1,5 @@
+format = "0.1"
+name = "hlx_left_start"
+entry = "parts/hlx_left_start.pdlprt"
+units = "mm"
+license = "Apache-2.0"

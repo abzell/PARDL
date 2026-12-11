@@ -1,0 +1,5 @@
+pardl 0.2
+
+part hlx_err_on_axis "A helix that starts on its axis" {
+  helix h axis=axis.Z start=(0 mm, 0 mm, 5 mm) pitch=4 mm turns=5
+}

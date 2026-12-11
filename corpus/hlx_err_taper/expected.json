@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5008"
+  ],
+  "lines": [
+    4
+  ],
+  "fails": true,
+  "note": "The radius 4 - 30 tan 10 deg reaches zero at z = 22.7, before the end at z = 30."
+}

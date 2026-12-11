@@ -1,0 +1,5 @@
+format = "0.1"
+name = "hlx_conical"
+entry = "parts/hlx_conical.pdlprt"
+units = "mm"
+license = "Apache-2.0"

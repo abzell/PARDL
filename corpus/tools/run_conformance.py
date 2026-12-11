@@ -40,12 +40,12 @@ DERIVED = {"codes", "info", "lines", "fails", "strict_codes", "lock_written", "a
 CONFIG_MAPS = {"bom", "mass_properties", "checks", "fasteners", "routes", "volumes_configs",
                "explode_configs"}
 # Keys whose value is a map from a name to a result, of which only the listed names are compared.
-NAMED = {"points", "entities", "parts", "topology"}
+NAMED = {"points", "entities", "parts", "topology", "curves"}
 # Statements that make a part's case Level 3: features, connectors and published geometry, which a
 # tool evaluates when it regenerates the part (spec/conformance.md § Levels).
 GEOMETRY_STATEMENTS = re.compile(
     r"^\s*(extrude|revolve|sweep|loft|hole|fillet|chamfer|shell|draft|rib|linear_pattern|"
-    r"circular_pattern|mirror|combine|connector|publish|boolean|split|delete_body|move)\b", re.M)
+    r"circular_pattern|mirror|combine|connector|publish|boolean|split|delete_body|move|curve3d|helix)\b", re.M)
 # Numbers that are counts or ordinals, compared exactly.
 EXACT = {"dof", "solids", "faces", "edges", "vertices", "translations", "rotations", "item",
          "quantity", "steps", "entity_count", "step"}
