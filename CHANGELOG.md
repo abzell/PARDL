@@ -6,6 +6,15 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
+- Fillet extras (draft, format 0.2; #22, ADR 0045 proposed). `spec/fillets.md`: `start_at=<point,
+  vertex or face>` chooses which end of each edge starts a variable radius; `r=[(t, r), ...]` gives
+  radii at fractions of the edge's length, linear between them; `fillet <name> faces=[...] to=[...]
+  r=` blends two sets of coplanar faces that need not share an edge (convex: removes; concave: adds),
+  over the stretch where both reach; `fillet <name> side_a= middle= side_b= full_round` replaces
+  `middle` by the round tangent to all three. Rounds named `<fillet>.face(<a> & <b>)`. Eighteen `fil_*`
+  cases and `feat_fillet_faces` from `tools/gen_fillets.py`; `feat_fillet_variable` is computed
+  independently and asserts which end has which radius.
+
 - Point and curve patterns (draft, format 0.2; #21, ADR 0044 proposed). `spec/patterns.md`:
   `point_pattern <name> of= on= points=` or `from=<sketch>` (instance k moved by P_k - P_1) and
   `curve_pattern <name> of= path= count= spacing=equal|<length> start= orient=fixed|tangent` along a
@@ -358,6 +367,9 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   assumed.
 
 ### Clarified
+- `spec/features.md` § Fillet geometry: a round's section in every plane normal to the edge is the
+  arc of radius r tangent to both faces; `r=(start, end)` varies linearly in arc length from the end
+  that sorts first by (x, y, z) (#22). Format 0.1 had left the start and the law to the kernel.
 - `spec/features.md` § Published geometry: a tool may store a tessellation or sampled polyline of
   free-form entities at a resolution of its choosing (the fixed "modeling tolerance times 100" is
   removed); the accuracy that mates need is defined with the mates (#37).

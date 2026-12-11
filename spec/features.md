@@ -251,7 +251,7 @@ by tag, semantic ID or query (`spec/naming.md`). Their results are named as list
 | Statement | Arguments |
 | --- | --- |
 | `hole h` | where: `on=<face or plane>` with `at=(x, y)` or `at=[(x, y), ...]` in the face's frame, or `from=<sketch>` whose `point` entities are the positions (and whose plane is used if `on` is left out); what: `d=<diameter>`, optional `type=simple\|counterbore\|countersink\|tapped` (inferred from the other arguments), `depth=<length>` or `end=through_all\|blind` (through if neither is given), `cbore_d`, `cbore_depth`, `csk_d`, `csk_angle` (included angle, default 90 deg), `thread="M8x1.25"`, flag `flip` |
-| `fillet f` | `edges=[...]` (edges, or faces for all their edges); `r=<length>` constant, or `r=(start, end)` varying linearly along each edge |
+| `fillet f` | `edges=[...]` (edges, or faces for all their edges); `r=<length>` constant, or `r=(start, end)` varying linearly along each edge from its start (§ Fillet geometry) |
 | `chamfer c` | `edges=[...]`; `d=<length>`, then optionally `d2=<length>` or `angle=<angle>` (the second distance is `d * tan(angle)`) |
 | `shell s` | `faces=[...]` to open (omit for a closed cavity), `thickness=<length>`, flag `outward` |
 | `draft d` | `faces=[...]`, `angle=<angle>`, `pull=<direction>`, `neutral=<plane or face>` |
@@ -276,6 +276,16 @@ Format 0.2 adds `groove` (seal and ring grooves, undercuts at shoulders, face gr
 Format 0.2 adds a drill point (`point_angle=`), `thread_depth=`, clearance holes by screw size and fit
 (`clearance=`, `fit=`) and counterbores and countersinks by screw standard (`cbore_for=`, `csk_for=`),
 from tables that are part of the format (draft): [holes.md](holes.md).
+
+**Fillet geometry.** In every plane normal to a rounded edge, the round's section is the circular
+arc of radius `r` tangent to the traces of the edge's two faces in that plane; the round is the
+surface those arcs sweep, and the body loses (or, at a concave edge, gains) the material between the
+arc and the edge. With `r=(start, end)` the radius at the arc length `s` from the edge's start is
+`start + (end − start) · s / L`, L the edge's length. The start is the end of the edge that comes
+first when the coordinates (x, y, z) of its two ends in the part's frame, each rounded to 1e-6 mm, are
+compared in that order. Format 0.2 adds `start_at=` to choose the start, a radius given at several
+points, blends between faces that need not share an edge, and full rounds (draft):
+[fillets.md](fillets.md).
 
 **Chamfer distances.** `d` is measured on the adjacent face whose name sorts first, so the choice
 never depends on kernel numbering; `d2` on the other face.

@@ -18,7 +18,7 @@ numbering. The role may carry a generator in parentheses: `boss.side(profile.r1.
 | `hole` | `wall`, `floor`, `cbore_wall`, `cbore_floor`, `csk` (the cone), and `tip` (the drill point, instead of `floor`; draft, spec/holes.md). With several positions: `p1.wall`, `p2.wall`, ... |
 | `groove`, `keyway` (format 0.2, spec/grooves.md) | `floor`, `flank_near`, `flank_far`, `corner_near`, `corner_far`, `break_near`, `break_far` (a radial groove); `floor`, `flank_near`, `corner_near`, `runout` (an undercut); `floor`, `flank_inner`, `flank_outer`, `corner_inner`, `corner_outer`, `break_inner`, `break_outer` (a face groove); `floor`, `side_a`, `side_b`, `end_near`, `end_far` (a keyway) |
 | `rib` | `cap_start`, `cap_end`, `side(top0)`, `side(top1)`, ... (the centerline segments), `side(foot)`, `side(end0)`, `side(end1)` |
-| `fillet`, `chamfer` | `face(<generator of the edge>)`: the face made from an edge, for example `round.face(boss.cap_end & boss.side(s.r.bottom))` |
+| `fillet`, `chamfer` | `face(<generator of the edge>)`: the face made from an edge, for example `round.face(boss.cap_end & boss.side(s.r.bottom))`; a face blend or a full round (format 0.2, spec/fillets.md): `face(<a> & <b>)` with the first face of each set, or the two sides |
 | `shell` | `inner(<face>)`: the inner wall facing a face that stayed; `rim(<generator of the edge>)`: the rim around an opened face |
 | `linear_pattern`, `circular_pattern`, `point_pattern`, `curve_pattern` (format 0.2, spec/patterns.md) | `<pattern>.i<k>.<role of the copied face>`: instance `k` (1 is the original and keeps its own names). A pattern of a pattern prefixes both: `rows.i2.i3.wall` |
 | `mirror` | `<mirror>.<role of the copied face>` |

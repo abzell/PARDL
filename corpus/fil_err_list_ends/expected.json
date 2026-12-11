@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5001"
+  ],
+  "lines": [
+    8
+  ],
+  "fails": true,
+  "note": "The list runs from t = 0 to t = 1."
+}

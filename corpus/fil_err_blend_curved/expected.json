@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5002"
+  ],
+  "lines": [
+    8
+  ],
+  "fails": true,
+  "note": "A face blend joins planar faces."
+}

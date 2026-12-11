@@ -1,30 +1,25 @@
 {
-  "note": "One edge rounded with a radius growing from 2 mm at its start to 5 mm at its end.",
-  "volume_mm3": 17858.51920323057,
-  "area_mm2": 4838.713411286671,
+  "note": "One edge rounded with a radius growing linearly from 2 mm at its start to 5 mm at its end. The start is the end that sorts first by (x, y, z), (0, 0, 12), so the round is narrow at x = 0 and the centre of mass moves toward it. Each section normal to the edge loses (1 - pi/4) r^2.",
+  "codes": [],
+  "volume_mm3": 17860.50880620834,
+  "area_mm2": 4838.710500388416,
   "center_of_mass_mm": [
-    24.941418213861887,
-    15.111762352366895,
-    5.959538473671864
+    24.947432458653708,
+    15.110340216762332,
+    5.959950095666423
   ],
   "bbox_min_mm": [
-    -1e-07,
-    -1.0000000088817842e-07,
-    -1e-07
+    0.0,
+    0.0,
+    0.0
   ],
   "bbox_max_mm": [
-    50.0000001,
-    30.0000001,
-    12.000000100000003
+    50.0,
+    30.0,
+    12.0
   ],
   "topology": {
-    "solids": 1
-  },
-  "baseline": [
-    "volume_mm3",
-    "area_mm2",
-    "center_of_mass_mm",
-    "bbox_min_mm",
-    "bbox_max_mm"
-  ]
+    "solids": 1,
+    "faces": 7
+  }
 }

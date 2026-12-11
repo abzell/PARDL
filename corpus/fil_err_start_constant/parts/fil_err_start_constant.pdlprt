@@ -1,0 +1,9 @@
+pardl 0.2
+
+part fil_err_start_constant "start_at= with a constant radius" {
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=50 mm h=30 mm
+  }
+  extrude boss from s.r distance=12 mm
+  fillet f edges=[edge(boss.cap_end & boss.side(s.r.bottom))] r=2 mm start_at=boss.side(s.r.right)
+}

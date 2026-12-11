@@ -1,0 +1,25 @@
+{
+  "note": "A rib 8 thick and 20 high on a plate. The full round replaces its top by a half cylinder of radius 4 (half the thickness), tangent to both sides and to the top's plane. The blend rounds the concave corner between the side y = 34 and the plate's top with r = 3 over x = 10 ... 90, where both reach; it adds the corner square less the quarter disk.",
+  "codes": [],
+  "volume_mm3": 72405.1326206513,
+  "area_mm2": 18332.429083095794,
+  "center_of_mass_mm": [
+    50.0,
+    30.00996605116736,
+    7.480935241394424
+  ],
+  "bbox_min_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    100.0,
+    60.0,
+    30.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 12
+  }
+}

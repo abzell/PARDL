@@ -1,0 +1,25 @@
+{
+  "note": "The radius is 2 mm at the start (x = 0, the end that sorts first), 5 mm halfway and 3 mm at the end, linear in the arc length between the stations.",
+  "codes": [],
+  "volume_mm3": 17842.625319824794,
+  "area_mm2": 4836.868949216128,
+  "center_of_mass_mm": [
+    24.9843392174787,
+    15.124326584631923,
+    5.955054789812067
+  ],
+  "bbox_min_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    50.0,
+    30.0,
+    12.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 7
+  }
+}

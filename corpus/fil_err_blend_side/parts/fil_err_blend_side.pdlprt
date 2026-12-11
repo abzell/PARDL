@@ -1,0 +1,13 @@
+pardl 0.2
+
+part fil_err_blend_side "A face of faces= on both sides of the other plane" {
+  sketch base on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=100 mm h=60 mm
+  }
+  extrude plate from base.r distance=10 mm
+  sketch k on plate.cap_end {
+    rect r corner=(10 mm, 26 mm) w=80 mm h=8 mm
+  }
+  extrude web from k.r distance=20 mm
+  fillet f faces=[plate.cap_end] to=[web.side(k.r.top)] r=2 mm
+}

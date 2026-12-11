@@ -1,0 +1,11 @@
+pardl 0.2
+
+part fil_blend_convex "A blend that rounds over a chamfer" {
+  sketch base on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=100 mm h=60 mm
+  }
+  extrude plate from base.r distance=10 mm
+  chamfer c edges=[edge(plate.cap_end & plate.side(base.r.right))] d=2 mm
+  fillet blend faces=[plate.cap_end] to=[plate.side(base.r.right)] r=5 mm
+  tag blend_round = blend.face(plate.cap_end & plate.side(base.r.right))
+}

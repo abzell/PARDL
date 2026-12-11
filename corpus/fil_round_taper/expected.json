@@ -1,0 +1,25 @@
+{
+  "note": "A rib whose section narrows from 10 at the plate to 6 at its top. The round is tangent to both sides and to the top's plane: r = 60 / (sqrt(404) - 2) = 3.314962686, its centre on the middle plane. It removes the pentagon O, TA, CA, CB, TB less the sector of the disk.",
+  "codes": [],
+  "volume_mm3": 72502.11303672065,
+  "area_mm2": 18228.79036022127,
+  "center_of_mass_mm": [
+    49.99999999999999,
+    29.999999999999996,
+    7.401061064985828
+  ],
+  "bbox_min_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    100.0,
+    60.0,
+    30.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 11
+  }
+}

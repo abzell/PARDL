@@ -1,0 +1,9 @@
+pardl 0.2
+
+part fil_err_closed "A variable radius on a circle" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=20 mm
+  }
+  extrude boss from s.c distance=12 mm
+  fillet f edges=[edge(boss.cap_end & boss.side(s.c))] r=(1 mm, 3 mm)
+}

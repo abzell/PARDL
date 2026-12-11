@@ -1,0 +1,9 @@
+pardl 0.2
+
+part fil_err_start_tie "A start point as near both ends" {
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=50 mm h=30 mm
+  }
+  extrude boss from s.r distance=12 mm
+  fillet f edges=[edge(boss.cap_end & boss.side(s.r.bottom))] r=(2 mm, 5 mm) start_at=(25 mm, 0 mm, 12 mm)
+}
