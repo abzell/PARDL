@@ -30,7 +30,8 @@ is resolved in one body.
 
 **Segment names** in `side(...)` are `<sketch>.<entity>` for a sketch entity, with the curve role for
 multi-segment entities: `profile.c1`, `profile.r1.top`. Rectangle roles are `bottom`, `right`, `top`,
-`left`; polygon edges `e0`, `e1`, ...; slot sides `right`, `end_cap`, `left`, `start_cap`. Inline
+`left`; polygon edges `e0`, `e1`, ...; slot sides `right`, `end_cap`, `left`, `start_cap`; the pieces
+of a projection with several (format 0.2, spec/projection.md) `e0`, `e1`, .... Inline
 profiles use `rect.bottom` ... `rect.left` and `circle`.
 
 A face that no rule names (for example a corner patch where fillets meet) is called

@@ -1,0 +1,23 @@
+pardl 0.2
+
+part prj_spline "A curved edge projected as a curve" {
+  sketch base on plane.XY {
+    line a start=(0 mm, 0 mm) end=(60 mm, 0 mm)
+    line b start=a.end end=(60 mm, 30 mm)
+    spline sp points=[(60 mm, 30 mm), (30 mm, 50 mm), (0 mm, 30 mm)]
+    line d start=(0 mm, 30 mm) end=a.start
+    constrain fix(a.start)
+    constrain fix(a.end)
+    constrain fix(b.end)
+    constrain fix(sp.p0)
+    constrain fix(sp.p1)
+    constrain fix(sp.p2)
+    constrain fix(d.start)
+  }
+  extrude plate from base distance=10 mm
+  sketch under on plane.XY {
+    project top edges=[edge(plate.cap_end & plate.side(base.sp))] profile
+    line l start=top.start end=top.end
+  }
+  extrude step from under distance=4 mm op=subtract
+}

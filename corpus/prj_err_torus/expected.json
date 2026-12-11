@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5002"
+  ],
+  "lines": [
+    10
+  ],
+  "fails": true,
+  "note": "Only a torus seen along its axis has a silhouette of circles (spec/projection.md \u00a7 Silhouettes)."
+}

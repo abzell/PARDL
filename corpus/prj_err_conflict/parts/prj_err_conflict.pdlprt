@@ -1,0 +1,13 @@
+pardl 0.2
+
+part prj_err_conflict "A dimension on a projected circle" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=20 mm
+    constrain fix(c.center)
+  }
+  extrude disk from s.c distance=10 mm
+  sketch u on disk.cap_end {
+    project rim edges=disk.cap_end
+    constrain radius(rim) = 5 mm
+  }
+}

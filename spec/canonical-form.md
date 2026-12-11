@@ -59,7 +59,7 @@ Formatting is idempotent: `format(format(x)) == format(x)` for every input that 
 | slot | start, end, center, w, length |
 | rect | on, corner, center, w, h |
 | polygon | center, sides, d, r |
-| project | edges |
+| project | edges, mode, then the flag `profile` (draft, spec/projection.md) |
 | plane | from, offset, angle, about, through |
 | axis | through, from, direction |
 | csys | origin, x, y |

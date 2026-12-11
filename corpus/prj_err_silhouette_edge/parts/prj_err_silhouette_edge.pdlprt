@@ -1,0 +1,12 @@
+pardl 0.2
+
+part prj_err_silhouette_edge "The silhouette of an edge" {
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=60 mm h=40 mm
+    constrain fix(r.bottom_left)
+  }
+  extrude base from s.r distance=20 mm
+  sketch u on base.cap_end {
+    project p edges=[edge(base.cap_end & base.side(s.r.top))] mode=silhouette
+  }
+}

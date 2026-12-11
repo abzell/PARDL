@@ -45,7 +45,7 @@ unit.
 | `slot s` | `start`, `end`, `w` | x1, y1, x2, y2, w |
 | `rect r` | `corner` (bottom left) or `center`, `w`, `h` | x, y of bottom left, bottom right, top right, top left |
 | `polygon g` | `sides` (3 to 256), `center`, `r` or `d` (circumscribed), `angle` | cx, cy, r, angle of the first vertex |
-| `project p` | `edges` | none (resolved by the kernel; `W4601`) |
+| `project p` | `edges`; format 0.2 adds `mode` and the flag `profile` ([projection.md](projection.md)) | none |
 
 Any entity may carry the flag `construction` (reference geometry that is not part of a profile).
 
@@ -134,7 +134,7 @@ per entity, how many independent motions remain.
 | `E4101` | error | Constraints that cannot all be satisfied. The report is a *minimal* set: removing any one of the named constraints makes the rest satisfiable. The later constraint is the primary location and the others are listed as related locations. |
 | `E4301` | error | The geometry itself cannot be solved near its starting position. |
 | `E4001`, `E4002`, `E4003` | error | Invalid entity argument, unknown constraint, invalid constraint arguments. |
-| `W4601` | warning | Projected geometry is resolved by the kernel and ignored by the solver. |
+| `W4601` | warning | Under format 0.1, projected geometry is ignored by the solver. Format 0.2 solves the sketch with it ([projection.md](projection.md)). |
 
 Sketches are solved for the base part and again for every configuration; a problem that exists in the
 base part is reported once.

@@ -1,0 +1,13 @@
+pardl 0.2
+
+part prj_silhouette_torus "A plate under a ring's outline" {
+  sketch ts on plane.XZ {
+    circle c center=(20 mm, 5 mm) r=4 mm
+    constrain fix(c.center)
+  }
+  revolve ring from ts.c axis=axis.Z
+  sketch foot on plane.XY {
+    project rims edges=[ring.side(ts.c)] mode=silhouette profile
+  }
+  extrude plate from foot distance=3 mm
+}

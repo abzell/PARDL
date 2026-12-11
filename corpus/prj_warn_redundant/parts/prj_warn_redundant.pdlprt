@@ -1,0 +1,13 @@
+pardl 0.2
+
+part prj_warn_redundant "A projected center fixed again" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=20 mm
+    constrain fix(c.center)
+  }
+  extrude disk from s.c distance=10 mm
+  sketch u on disk.cap_end {
+    project rim edges=disk.cap_end
+    constrain fix(rim.center)
+  }
+}

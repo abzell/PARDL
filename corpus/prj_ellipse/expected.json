@@ -1,0 +1,25 @@
+{
+  "note": "A wedge 50 wide whose top falls 3 in 4 carries a boss of radius 10, 10 long along the slope's normal n = (0.6, 0, 0.8) from the face frame's origin (24, 0, 32). The boss's top circle, about (30, 0, 40) with axis n, projects onto plane.XY as the ellipse about (30, 0) with semi-axes 10 along Y and 8 along X (r |a . n| = 10 * 0.8). With `profile` it is the profile of a pocket 4 deep cut from the wedge's bottom. Its wall's area is 4 times the ellipse's perimeter.",
+  "codes": [],
+  "volume_mm3": 84636.28300444105,
+  "area_mm2": 13655.211873829754,
+  "center_of_mass_mm": [
+    21.91334078406,
+    0.0,
+    17.706197189121607
+  ],
+  "bbox_min_mm": [
+    0.0,
+    -25.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    60.0,
+    25.0,
+    50.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 10
+  }
+}

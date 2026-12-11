@@ -1,0 +1,25 @@
+{
+  "note": "A ball of radius 12 about (0, 0, 30) on a post of radius 5. The ball's silhouette from +Z is its great circle in the plane z = 30, which lies on the face: the circle of radius 12 about (0, 0). As a profile it makes a foot 4 high. The post's part inside the ball is the integral of sqrt(144 - rho^2) over the post's disk.",
+  "codes": [],
+  "volume_mm3": 10189.51856416746,
+  "area_mm2": 3329.21475455846,
+  "center_of_mass_mm": [
+    0.0,
+    0.0,
+    22.929001418284518
+  ],
+  "bbox_min_mm": [
+    -12.0,
+    -12.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    12.0,
+    12.0,
+    42.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 5
+  }
+}

@@ -167,8 +167,8 @@ diag("W4102", "A redundant constraint",
      "(spec/sketch.md § Degrees of freedom and diagnostics).", fails=False)
 diag("W4601", "Projected geometry",
      BLOCK + "  sketch u on base.cap_end {\n    project p edges=base.cap_end\n  }\n", "project p",
-     "The solver ignores projected geometry, which the kernel resolves (spec/sketch.md § Entities).",
-     fails=False)
+     "Under format 0.1 the solver ignores projected geometry (spec/sketch.md § Entities; format 0.2 "
+     "solves the sketch with it, spec/projection.md).", version="0.1", fails=False)
 
 # 5. references and features --------------------------------------------------------------------------
 

@@ -28,6 +28,7 @@ here first, recorded as ADRs in [`../docs/adr/`](../docs/adr/), and covered by c
 | [holes.md](holes.md) | Hole extras: drill point, thread depth, clearance fits, counterbores and countersinks for screws; the hole tables (`tables/holes.toml`) | draft (format 0.2) |
 | [patterns.md](patterns.md) | Patterns at a list of points and along a curve, by arc length, keeping their attitude or turning with the curve | draft (format 0.2) |
 | [fillets.md](fillets.md) | Fillet extras: the start of a variable radius, a radius list, blends between faces and full rounds | draft (format 0.2) |
+| [projection.md](projection.md) | Projected geometry in sketches: model edges and the silhouettes of curved faces, fixed, constrained against and used in profiles | draft (format 0.2) |
 | [ribs.md](ribs.md) | Ribs along arcs and splines, webs thickened in the sketch plane, draft on a rib's sides | draft (format 0.2) |
 | [grooves.md](grooves.md) | Grooves on cylindrical and planar faces (seal and ring grooves, undercuts, face grooves) and keyways on shafts and in bores, by their dimensions | draft (format 0.2) |
 | [threads.md](threads.md) | Threads on cylindrical and conical faces, parallel and tapered, cosmetic or modeled; the table of thread designations (`tables/threads.toml`) | draft (format 0.2) |

@@ -1,0 +1,15 @@
+pardl 0.2
+
+part prj_silhouette_rod "A pad under a rod's outline" {
+  sketch rs on plane.YZ {
+    circle c center=(0 mm, 16 mm) r=10 mm
+    constrain fix(c.center)
+  }
+  extrude rod from rs.c distance=40 mm
+  sketch base on plane.XY {
+    project s edges=[rod.side(rs.c)] mode=silhouette profile
+    line a start=s.start0 end=s.start1
+    line b start=s.end0 end=s.end1
+  }
+  extrude pad from base distance=8 mm
+}

@@ -1,0 +1,16 @@
+pardl 0.2
+
+part prj_err_cone_axis "A cone seen along its axis" {
+  sketch cs on plane.XZ {
+    line a start=(0 mm, 0 mm) end=(10 mm, 0 mm)
+    line b start=a.end end=(0 mm, 20 mm)
+    line c start=b.end end=a.start
+    constrain fix(a.start)
+    constrain fix(a.end)
+    constrain fix(b.end)
+  }
+  revolve cone from cs axis=axis.Z
+  sketch u on plane.XY {
+    project p edges=cone.side(cs.b) mode=silhouette
+  }
+}

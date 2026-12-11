@@ -1,0 +1,49 @@
+{
+  "note": "The plate is a slot of width 40 from (0, 0) to (len, 0), 10 thick. Its top's edge along the round end projects onto the top's own plane as the arc of radius 20 about (len, 0). The construction circle of radius 13 is tangent to it inside (its starting center is 10 from the arc's, nearer 7 than 33), so the boss of radius 8 stands at (len - 7, 0), 15 high. The sweep moves the end, and the boss follows it.",
+  "codes": [],
+  "volume_mm3": 39582.299561805376,
+  "area_mm2": 10523.893421169301,
+  "center_of_mass_mm": [
+    31.752459219377876,
+    0.0,
+    5.9524234887923235
+  ],
+  "bbox_min_mm": [
+    -20.0,
+    -20.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    80.0,
+    20.0,
+    25.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 8
+  },
+  "sweeps": [
+    {
+      "set": {
+        "len": "80 mm"
+      },
+      "volume_mm3": 47582.299561805376,
+      "area_mm2": 12523.893421169301,
+      "center_of_mass_mm": [
+        42.091652908377185,
+        0.0,
+        5.792292768324692
+      ],
+      "bbox_min_mm": [
+        -20.0,
+        -20.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        100.0,
+        20.0,
+        25.0
+      ]
+    }
+  ]
+}

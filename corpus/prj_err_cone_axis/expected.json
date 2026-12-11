@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5002"
+  ],
+  "lines": [
+    14
+  ],
+  "fails": true,
+  "note": "Along its axis a cone's normal is never perpendicular to n: |cos phi| = tan(alpha) / 0 exceeds 1 (spec/projection.md \u00a7 Silhouettes)."
+}

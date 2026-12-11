@@ -1,0 +1,19 @@
+pardl 0.2
+
+part prj_silhouette_cone "A pad under a cone's outline" {
+  axis ca through=[(0 mm, 0 mm, 12 mm), (40 mm, 0 mm, 12 mm)]
+  sketch cs on plane.XZ {
+    line a start=(0 mm, 12 mm) end=(40 mm, 12 mm)
+    line b start=a.end end=(40 mm, 22 mm)
+    line c start=b.end end=a.start
+    constrain fix(a.start)
+    constrain fix(a.end)
+    constrain fix(b.end)
+  }
+  revolve cone from cs axis=ca
+  sketch base on plane.XY {
+    project s edges=[cone.side(cs.c)] mode=silhouette profile
+    line a start=s.end0 end=s.end1
+  }
+  extrude pad from base distance=6 mm
+}

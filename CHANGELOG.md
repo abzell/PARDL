@@ -6,6 +6,16 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
+- Projected geometry (draft, format 0.2; #72, ADR 0047 proposed). `spec/projection.md`: `project
+  <name> edges=<references> mode=edges|silhouette` with the flag `profile` projects edges, faces'
+  boundaries and the silhouettes of cylinders, cones, spheres and tori orthogonally onto the sketch:
+  lines, points, circles, arcs, ellipses, elliptic arcs and exact curves, ordered, merged and named
+  `p.e<k>`, `p.start<k>`, `p.end<k>`, `p.center<k>`. The pieces are fixed geometry, solved when the part
+  is regenerated on the features before the sketch; a check without geometry solves the sketch without
+  them. Construction unless `profile`; faces made from a piece are named `side(<sketch>.<proj>)` or
+  `side(<sketch>.<proj>.e<k>)`. Under format 0.1 `project` keeps `W4601`. Twenty `prj_*` cases and
+  `sketch_project` from `tools/gen_projection.py`; `diag_w4601` is now a format 0.1 case.
+
 - Ribs and webs (draft, format 0.2; #24, ADR 0046 proposed). `spec/ribs.md`: a rib's centerline may
   hold arcs and splines; its chain order (from the free end first by x, then y; a closed chain
   counterclockwise) fixes which side is which. Along `direction=`, the rib fills the region between the
