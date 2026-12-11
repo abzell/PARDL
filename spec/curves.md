@@ -10,7 +10,7 @@ a path for `sweep` (spec/features.md § Solid features).
 curve3d hose polyline points=[(0 mm, 0 mm, 0 mm), (0 mm, 0 mm, 80 mm), (120 mm, 0 mm, 80 mm), p_end] bend=20 mm
 curve3d cable spline through=[(0 mm, 0 mm, 0 mm), (50 mm, 20 mm, 10 mm), (90 mm, 0 mm, 40 mm)] start_tangent=+Z end_tangent=+X
 helix coil axis=axis.Z radius=12 mm pitch=5 mm turns=4.5
-sweep tube from=s.ring path=hose align=start
+sweep tube from s.ring path=hose align=start
 ```
 
 The kind, `polyline` or `spline`, follows the name. A curve is reference geometry: it adds no material, has no faces, and is evaluated where it is
@@ -99,7 +99,7 @@ length `turns · sqrt((2π r0)² + p²)`; a conical one, the integral of `|P'(φ
 
 ## Sweeping along a curve
 
-`sweep s from=<profile> path=<curve>` takes a `curve3d`, a `helix` or a piece of a polyline
+`sweep s from <profile> path=<curve>` takes a `curve3d`, a `helix` or a piece of a polyline
 (`hose.s2`, `hose.b1`) as its path, besides a sketch. The rules of spec/features.md (`op=`, `body=`,
 the profile's loops) are unchanged.
 

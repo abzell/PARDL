@@ -369,7 +369,7 @@ valid(
     "  sketch s on plane.XY {\n    circle outer center=(0 mm, 0 mm) r=6 mm\n"
     "    circle inner center=(0 mm, 0 mm) r=4.5 mm\n  }\n"
     "  curve3d hose polyline points=[" + ", ".join(pt(q) for q in Q1) + "] bend=20 mm\n"
-    "  sweep tube from=s path=hose\n"
+    "  sweep tube from s path=hose\n"
     "  publish elbow = tube.side(s.outer, hose.b1)\n",
     "A tube (outer radius 6, inner 4.5) along legs +Z, +X and +Y with bends of radius 20: the "
     "centreline is 60 + 80 + 40 straight plus two quarter circles, L = 180 + 20 pi. Volume A L, area "
@@ -453,7 +453,7 @@ valid(
     "crv_duct_frame", "A flat duct moved to the start of a polyline, carried without twist",
     "  sketch s on plane.XY {\n    rect r center=(0 mm, 0 mm) w=10 mm h=4 mm\n  }\n"
     "  curve3d path polyline points=[" + ", ".join(pt(q) for q in Q2) + "] bend=[20 mm, 15 mm]\n"
-    "  sweep duct from=s.r path=path align=start\n"
+    "  sweep duct from s.r path=path align=start\n"
     "  publish wall = duct.side(s.r.right, path.b1)\n",
     "A 10 x 4 rectangle drawn on plane.XY, moved to the start of a path that leaves along +X: the start "
     "frame has x = Z cross X = +Y and y = +Z, so the 10 mm side lies along Y. The rotation-minimizing "
@@ -507,7 +507,7 @@ valid(
     "crv_rod_spline", "A rod along a spline with end tangents",
     "  sketch s on plane.YZ {\n    circle c center=(0 mm, 0 mm) r=3 mm\n  }\n"
     "  curve3d cable spline through=[" + ", ".join(pt(q) for q in PS) + "] start_tangent=+X end_tangent=+Z\n"
-    "  sweep rod from=s.c path=cable\n",
+    "  sweep rod from s.c path=cable\n",
     "A disc of radius 3 on plane.YZ (normal +X, the start tangent) swept along the cubic spline through "
     "four points at chord-length parameters, with unit end derivatives +X and +Z. Its length L is the "
     "integral of |s'|; volume 9 pi L, area 6 pi L + 18 pi, centre of mass (int C ds - (9/4)(Z - X)) / L. "
@@ -526,7 +526,7 @@ valid(
     "hlx_spring", "A spring: a round wire along a right-hand helix",
     "  sketch s on plane.XY {\n    circle c center=(0 mm, 0 mm) r=1.5 mm\n  }\n"
     "  helix coil axis=axis.Z radius=12 mm pitch=5 mm turns=4.5\n"
-    "  sweep spring from=s.c path=coil align=start\n",
+    "  sweep spring from s.c path=coil align=start\n",
     "A wire of radius 1.5 along a helix of radius 12 about Z from (12, 0, 0), pitch 5, 4.5 turns, "
     "right hand (counter-clockwise seen from +Z). L = 4.5 sqrt((24 pi)^2 + 25); volume 2.25 pi L; "
     "area 3 pi L + 4.5 pi; the centre of mass lies off the axis toward +Y, as the last half turn ends at "
@@ -544,7 +544,7 @@ valid(
     "hlx_left_start", "A left-hand spring that starts at a given point",
     "  sketch s on plane.XY {\n    circle c center=(0 mm, 0 mm) r=1 mm\n  }\n"
     "  helix coil axis=axis.Z start=(0 mm, 10 mm, 5 mm) pitch=4 mm height=20 mm hand=left\n"
-    "  sweep spring from=s.c path=coil align=start\n",
+    "  sweep spring from s.c path=coil align=start\n",
     "start= gives the radius (10, its distance to Z), the height (z = 5 at the start) and the start "
     "angle (+Y); height 20 at pitch 4 is 5 turns; left hand turns clockwise seen from +Z, so the helix "
     "goes from +Y toward +X. A wire of radius 1: volume pi L, L = 5 sqrt((20 pi)^2 + 16).",
@@ -560,7 +560,7 @@ valid(
     "hlx_conical", "A conical spring",
     "  sketch s on plane.XY {\n    circle c center=(0 mm, 0 mm) r=1.2 mm\n  }\n"
     "  helix coil axis=axis.Z radius=8 mm pitch=6 mm turns=4 taper=10 deg\n"
-    "  sweep spring from=s.c path=coil align=start\n",
+    "  sweep spring from s.c path=coil align=start\n",
     "A helix whose radius grows by tan 10 deg per unit of height, from 8 at z = 0 to 8 + 24 tan 10 deg "
     "at z = 24, 4 turns of pitch 6 measured along the axis. Its length is the integral of |P'(phi)|; a "
     "round wire of radius 1.2 gives volume 1.44 pi L. The build123d model sweeps a dense interpolation "
@@ -599,13 +599,13 @@ invalid("crv_err_tangent", "A zero tangent",
         "E5001", "curve3d p", "A tangent must have a direction.")
 invalid("crv_err_normal", "A profile not normal to the path at its start",
         SK + "  curve3d p polyline points=[(0 mm, 0 mm, 0 mm), (40 mm, 0 mm, 0 mm)]\n"
-        "  sweep w from=s.c path=p\n",
+        "  sweep w from s.c path=p\n",
         "E5002", "sweep w",
         "The path leaves along +X and the circle lies in plane.XY: without align=start the profile must "
         "lie in the plane normal to the path at its start.")
 invalid("crv_err_align", "align= with a value other than start",
         SK + "  curve3d p polyline points=[(0 mm, 0 mm, 0 mm), (0 mm, 0 mm, 40 mm)]\n"
-        "  sweep w from=s.c path=p align=end\n",
+        "  sweep w from s.c path=p align=end\n",
         "E2501", "sweep w", "align= takes only start: another value is unknown, as for any enumerated argument.")
 invalid("hlx_err_three", "pitch, turns and height all given",
         "  helix h axis=axis.Z radius=10 mm pitch=4 mm turns=5 height=20 mm\n",

@@ -5,5 +5,5 @@ part hlx_conical "A conical spring" {
     circle c center=(0 mm, 0 mm) r=1.2 mm
   }
   helix coil axis=axis.Z radius=8 mm pitch=6 mm turns=4 taper=10 deg
-  sweep spring from=s.c path=coil align=start
+  sweep spring from s.c path=coil align=start
 }
