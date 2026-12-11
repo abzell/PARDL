@@ -326,13 +326,15 @@ def sketch_case(name, title, body, note, points, dof=0, solid=None):
     print("wrote", name)
 
 
-def diag(name, title, body, code, at, note, version="0.2", fails=True, conflict=None):
+def diag(name, title, body, code, at, note, version="0.2", fails=True, conflict=None, info=None):
     text = source(name, title, body, version)
     lines = [i + 1 for i, t in enumerate(text.split("\n")) if at in t and not t.startswith("part ")]
     assert len(lines) == 1, (name, at, lines)
     expected = {"codes": [code], "lines": lines, "fails": fails, "note": note}
     if conflict:
         expected["conflict"] = conflict
+    if info:
+        expected["info"] = info
     d = fresh(name)
     write(os.path.join(d, "parts", f"{name}.pdlprt"), text)
     write(os.path.join(d, "expected.json"), json.dumps(expected, indent=2) + "\n")
@@ -691,7 +693,7 @@ diag("spl_warn_redundant", "A tangent after a curvature at the same join",
      "    constrain tangent(l, s)\n"
      "  }\n",
      "W4102", "constrain tangent", "Curvature continuity includes the tangent (spec/spline-constraints.md "
-     "§ Curvature at a join).", fails=False)
+     "§ Curvature at a join); the sketch stays under-constrained.", fails=False, info=["I4201"])
 diag("spl_err_version_tangent", "A spline tangent under format 0.1",
      "  sketch k on plane.XY {\n" + FIT +
      "    line l start=(-20 mm, 0 mm) end=s.p0\n"
