@@ -1,0 +1,25 @@
+{
+  "note": "A disc of radius 50 and a tab 4 x 10 x 5 centred at (44, 0), off the path. The circle of radius 40 starts at (40, 0) and is closed: 4 instances at 0, 90, 180 and 270 deg, the second skipped. orient=tangent turns each tab about Z with the path, so its centroid is at radius 44 at its angle (a fixed tab would sit at (44, 0) + C(s_k) - C(s_1)).",
+  "codes": [],
+  "volume_mm3": 79139.81633974484,
+  "area_mm2": 19269.55592153876,
+  "center_of_mass_mm": [
+    -2.042630182429001e-17,
+    -0.11119560806436377,
+    5.056861390487459
+  ],
+  "bbox_min_mm": [
+    -50.0,
+    -50.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    50.0,
+    50.0,
+    15.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 18
+  }
+}

@@ -6,6 +6,13 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
+- Point and curve patterns (draft, format 0.2; #21, ADR 0044 proposed). `spec/patterns.md`:
+  `point_pattern <name> of= on= points=` or `from=<sketch>` (instance k moved by P_k - P_1) and
+  `curve_pattern <name> of= path= count= spacing=equal|<length> start= orient=fixed|tangent` along a
+  sketch line, arc, circle or chain, a 3D curve, a helix or one of their pieces; `orient=tangent` carries
+  the instance with the path's rotation-minimizing frame. Both take `skip=`; instances are named
+  `<pattern>.i<k>`. Thirteen `pat_*` cases from `tools/gen_point_patterns.py`.
+
 - Grooves and keyways (draft, format 0.2; #19, #20, ADR 0043 proposed). `spec/grooves.md`: `groove
   <name> on=<cylindrical face> from= at= width= depth= r= break=` (a radial groove on a shaft or in a
   bore, with corner radii and 45 deg mouth chamfers), the flag `undercut` (from a shoulder, with a corner

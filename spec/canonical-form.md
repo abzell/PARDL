@@ -91,6 +91,8 @@ Formatting is idempotent: `format(format(x)) == format(x)` for every input that 
 | rib | profile, thickness, direction, to, reach, body |
 | linear_pattern | of, dir, count, spacing, skip |
 | circular_pattern | of, axis, count, angle, skip |
+| point_pattern | of, on, points, from, skip (draft, spec/patterns.md) |
+| curve_pattern | of, path, count, spacing, start, orient, skip (draft, spec/patterns.md) |
 | mirror | of, plane |
 | combine | with, at, op, body, new_body |
 | boolean | op, target, tools |

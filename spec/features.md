@@ -299,7 +299,9 @@ instances of a pattern (instance 1 cannot be skipped).
 | `circular_pattern p` | `of=`, `axis=<axis>`, `count=<n>`, optional `angle=<angle>` (default 360 deg: `count` evenly spaced copies; otherwise the copies span the angle with the last at its end), optional `skip` |
 | `mirror m` | `of=`, `plane=<plane or face>` (one mirrored copy) |
 
-A pattern of a pattern repeats every instance of the first pattern. Sketches may lie on a planar
+A pattern of a pattern repeats every instance of the first pattern, so patterns about several axes
+are patterns of patterns. Format 0.2 adds `point_pattern` (at a list of points) and `curve_pattern`
+(along a curve, by arc length) (draft): [patterns.md](patterns.md). Sketches may lie on a planar
 face (`sketch s on boss.cap_end { ... }`), and `to=` accepts a planar face as well as a plane.
 
 ## Bodies

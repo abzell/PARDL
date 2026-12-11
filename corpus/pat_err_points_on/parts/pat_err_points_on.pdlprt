@@ -1,0 +1,13 @@
+pardl 0.2
+
+part pat_err_points_on "Points without a plane" {
+  sketch base on plane.XY {
+    rect r corner=(-10 mm, -20 mm) w=100 mm h=40 mm
+  }
+  extrude plate from base.r distance=10 mm
+  sketch b on plate.cap_end {
+    circle c center=(0 mm, 0 mm) r=5 mm
+  }
+  extrude boss from b.c distance=8 mm
+  point_pattern p of=boss points=[(0 mm, 0 mm), (20 mm, 0 mm)]
+}

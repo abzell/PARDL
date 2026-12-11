@@ -65,6 +65,7 @@ keywords are **gated by the header**:
 | `curve3d`, `helix` | part | 0.2 | [curves.md](curves.md) | draft |
 | `thread` (soft) | part | 0.2 | [threads.md](threads.md) | draft |
 | `groove` (soft), `keyway` | part | 0.2 | [grooves.md](grooves.md) | draft |
+| `point_pattern`, `curve_pattern` | part | 0.2 | [patterns.md](patterns.md) | draft |
 
 A change to the format that adds a part-level keyword adds a row to this table. Keywords that only
 have a meaning inside a new block (for example `ground` inside `assembly`) cannot clash with older files and need no row.

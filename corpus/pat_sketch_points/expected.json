@@ -1,0 +1,25 @@
+{
+  "note": "The hole at (10, 10) is repeated at the sketch's points in order; instance k moves it by P_k - P_1, and instance 3 (at (50, 20)) is skipped: through holes of diameter 6 at (10, 10), (30, 10) and (90, 30).",
+  "codes": [],
+  "volume_mm3": 39151.769983530765,
+  "area_mm2": 11195.840674352312,
+  "center_of_mass_mm": [
+    50.14443451161569,
+    20.072217255807846,
+    4.999999999999999
+  ],
+  "bbox_min_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    100.0,
+    40.0,
+    10.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 9
+  }
+}

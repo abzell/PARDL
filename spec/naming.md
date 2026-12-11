@@ -20,7 +20,7 @@ numbering. The role may carry a generator in parentheses: `boss.side(profile.r1.
 | `rib` | `cap_start`, `cap_end`, `side(top0)`, `side(top1)`, ... (the centerline segments), `side(foot)`, `side(end0)`, `side(end1)` |
 | `fillet`, `chamfer` | `face(<generator of the edge>)`: the face made from an edge, for example `round.face(boss.cap_end & boss.side(s.r.bottom))` |
 | `shell` | `inner(<face>)`: the inner wall facing a face that stayed; `rim(<generator of the edge>)`: the rim around an opened face |
-| `linear_pattern`, `circular_pattern` | `<pattern>.i<k>.<role of the copied face>`: instance `k` (1 is the original and keeps its own names). A pattern of a pattern prefixes both: `rows.i2.i3.wall` |
+| `linear_pattern`, `circular_pattern`, `point_pattern`, `curve_pattern` (format 0.2, spec/patterns.md) | `<pattern>.i<k>.<role of the copied face>`: instance `k` (1 is the original and keeps its own names). A pattern of a pattern prefixes both: `rows.i2.i3.wall` |
 | `mirror` | `<mirror>.<role of the copied face>` |
 | `split` (format 0.2, spec/bodies.md) | `cut`: the faces each half has on the plane |
 | `move` with `copy=` (format 0.2, spec/bodies.md) | `<move>.<ID of the original face>` |
