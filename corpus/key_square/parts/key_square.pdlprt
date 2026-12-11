@@ -1,0 +1,9 @@
+pardl 0.2
+
+part key_square "A keyseat with square ends at 90 deg" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=15 mm
+  }
+  extrude shaft from s.c distance=80 mm
+  keyway k on=shaft.side(s.c) from=shaft.cap_start at=5 mm length=30 mm width=8 mm depth=4 mm end=square angle=90 deg
+}

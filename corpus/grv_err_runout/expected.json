@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5001"
+  ],
+  "lines": [
+    12
+  ],
+  "fails": true,
+  "note": "width must be at least r + depth / tan(runout) = 0.3 + 0.4 / tan 15 deg = 1.793."
+}

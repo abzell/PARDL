@@ -1,0 +1,9 @@
+pardl 0.2
+
+part grv_err_depth "An external groove reaching the axis" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=12 mm
+  }
+  extrude rod from s.c distance=60 mm
+  groove g on=rod.side(s.c) from=rod.cap_end at=5 mm width=4 mm depth=12 mm
+}

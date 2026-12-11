@@ -1,0 +1,25 @@
+{
+  "note": "The shaft of key_round, a keyseat from the start cap (S = (0, 0, 0), a = +Z), 5 to 35 along the axis, 8 wide and 4 deep, with plane ends; angle 90 deg turns u from x = +X to y = dir x x = +Y.",
+  "codes": [],
+  "volume_mm3": 55631.801517364656,
+  "area_mm2": 9219.13390065234,
+  "center_of_mass_mm": [
+    -1.3031950886382088e-17,
+    -0.21282790916459246,
+    40.32961947024686
+  ],
+  "bbox_min_mm": [
+    -15.0,
+    -15.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    15.0,
+    15.0,
+    80.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 8
+  }
+}

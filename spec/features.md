@@ -245,6 +245,9 @@ designation is stored as metadata in the manifest. A tapped hole may also have `
 `thread` feature on any cylindrical or conical face, outside or inside, parallel or tapered, cosmetic or
 modeled, and the table of designations (draft): [threads.md](threads.md).
 
+Format 0.2 adds `groove` (seal and ring grooves, undercuts at shoulders, face grooves) and `keyway`
+(keyseats on shafts, keyways through bores), given by their dimensions (draft): [grooves.md](grooves.md).
+
 Format 0.2 adds a drill point (`point_angle=`), `thread_depth=`, clearance holes by screw size and fit
 (`clearance=`, `fit=`) and counterbores and countersinks by screw standard (`cbore_for=`, `csk_for=`),
 from tables that are part of the format (draft): [holes.md](holes.md).

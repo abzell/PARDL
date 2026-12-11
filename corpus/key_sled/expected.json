@@ -1,0 +1,25 @@
+{
+  "note": "A shaft of diameter 30 along +X, 0 to 80. dir = +X: x = Z x dir = +Y, y = dir x x = +Z, and u at 30 deg is (0, cos 30, sin 30). The floor runs from x = 20 to 45, 4 below the crest line; a cutter of diameter 40, its centre 16 above the floor's level, runs out 12 beyond each end at the crest line. For each v across the width, the cut in the plane (zeta, u) is the rectangle over the floor plus the circle's segment below the face.",
+  "codes": [],
+  "volume_mm3": 55295.27875338159,
+  "area_mm2": 9240.192943090806,
+  "center_of_mass_mm": [
+    40.170003982187815,
+    -0.25634301264872156,
+    -0.14799970735761903
+  ],
+  "bbox_min_mm": [
+    0.0,
+    -15.0,
+    -15.0
+  ],
+  "bbox_max_mm": [
+    80.0,
+    15.0,
+    15.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 8
+  }
+}

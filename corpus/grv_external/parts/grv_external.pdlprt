@@ -1,0 +1,12 @@
+pardl 0.2
+
+part grv_external "A seal groove with corner radii and edge breaks on a rod" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=12 mm
+  }
+  extrude rod from s.c distance=60 mm
+  groove seal on=rod.side(s.c) from=rod.cap_end at=10 mm width=4.8 mm depth=2.9 mm r=0.4 mm break=0.3 mm
+  tag seal_floor = seal.floor
+  tag seal_near = seal.flank_near
+  tag seal_far = seal.corner_far
+}

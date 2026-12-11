@@ -1,0 +1,9 @@
+pardl 0.2
+
+part key_err_cutter "cutter_d= without end=sled" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=15 mm
+  }
+  extrude shaft from s.c distance=80 mm
+  keyway k on=shaft.side(s.c) from=shaft.cap_end at=10 mm length=30 mm width=10 mm depth=5 mm cutter_d=40 mm
+}

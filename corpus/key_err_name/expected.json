@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E1104"
+  ],
+  "lines": [
+    4
+  ],
+  "fails": true,
+  "note": "keyway is a keyword of format 0.2 and not soft."
+}

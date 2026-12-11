@@ -1,0 +1,25 @@
+{
+  "note": "A rod of diameter 24 along +Z, 0 to 60. The groove starts 10 mm from the end cap: S = (0, 0, 60), a = -Z, its flanks at zeta = 10 and 14.8 (z = 50 and 45.2), its floor at rho = 9.1, corner radii 0.4 and 45 deg breaks of 0.3 at the mouth. Volume: 2 pi int rho dA over the profile; area: the rod less the band the mouth opens (5.4 wide) plus the surfaces of revolution of the flanks, corners, floor and breaks (Pappus). The rod's side is cut in two. The tags use the roles floor, flank_near and corner_far.",
+  "codes": [],
+  "volume_mm3": 26217.872817438278,
+  "area_mm2": 5679.453574936711,
+  "center_of_mass_mm": [
+    0.0,
+    0.0,
+    29.378722148742344
+  ],
+  "bbox_min_mm": [
+    -12.0,
+    -12.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    12.0,
+    12.0,
+    60.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 11
+  }
+}

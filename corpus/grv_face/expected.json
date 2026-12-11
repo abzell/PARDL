@@ -1,0 +1,25 @@
+{
+  "note": "A block 60 x 60 x 20; on its top face (frame origin (0, 0, 20), x = +X) a ring groove about the centre: inner flank diameter 40, outer 47.6, 2.1 deep, corner radii 0.3, breaks of 0.2. The top face is cut in two (a disc and the rest).",
+  "codes": [],
+  "volume_mm3": 70901.74922522395,
+  "area_mm2": 12510.249779006761,
+  "center_of_mass_mm": [
+    0.0,
+    0.0,
+    9.861216658431221
+  ],
+  "bbox_min_mm": [
+    -30.0,
+    -30.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    30.0,
+    30.0,
+    20.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 14
+  }
+}

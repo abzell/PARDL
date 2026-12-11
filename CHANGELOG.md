@@ -6,6 +6,17 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
+- Grooves and keyways (draft, format 0.2; #19, #20, ADR 0043 proposed). `spec/grooves.md`: `groove
+  <name> on=<cylindrical face> from= at= width= depth= r= break=` (a radial groove on a shaft or in a
+  bore, with corner radii and 45 deg mouth chamfers), the flag `undercut` (from a shoulder, with a corner
+  radius and a run-out cone at `runout=`), `groove <name> on=<planar face> center= d= width= depth=`
+  (a face groove), and `keyway <name> on= from= at= length= width= depth= end=round|square|sled
+  cutter_d= angle=` (a keyseat) or `keyway <name> on=<bore face> width= depth= angle=` (a hub keyway
+  through the bore). Every shape is given by its dimensions; a model that follows a standard carries
+  its values. Exact regions, face roles (`floor`, `flank_near`, `corner_near`, `break_near`,
+  `runout`, `side_a`, `end_near` and the rest) and errors. `groove` is a soft keyword, `keyway` a
+  keyword. Twenty-six `grv_*` and `key_*` cases from `tools/gen_grooves.py`.
+
 - Threads (draft, format 0.2; #18, ADR 0042 proposed). `spec/threads.md`: `thread <name> on=<face>
   spec= length=<length>|full from= class= hand=` and the flag `modeled`, external or internal by the
   face's orientation; the thread's diameters, pitch, extent, start, taper and gauge plane listed with

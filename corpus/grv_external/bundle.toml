@@ -1,0 +1,5 @@
+format = "0.1"
+name = "grv_external"
+entry = "parts/grv_external.pdlprt"
+units = "mm"
+license = "Apache-2.0"

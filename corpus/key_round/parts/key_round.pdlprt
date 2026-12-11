@@ -1,0 +1,12 @@
+pardl 0.2
+
+part key_round "A keyseat with round ends" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=15 mm
+  }
+  extrude shaft from s.c distance=80 mm
+  keyway k on=shaft.side(s.c) from=shaft.cap_end at=10 mm length=40 mm width=10 mm depth=5 mm
+  tag key_floor = k.floor
+  tag key_a = k.side_a
+  tag key_near = k.end_near
+}

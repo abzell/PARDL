@@ -1,0 +1,13 @@
+pardl 0.2
+
+part grv_err_undercut_at "An undercut with at=" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=10 mm
+  }
+  extrude shaft from s.c distance=30 mm
+  sketch k on shaft.cap_end {
+    circle c center=(0 mm, 0 mm) r=15 mm
+  }
+  extrude collar from k.c distance=10 mm
+  groove g on=shaft.side(s.c) from=collar.cap_start at=1 mm width=2.5 mm depth=0.4 mm r=0.3 mm undercut
+}

@@ -1,0 +1,11 @@
+pardl 0.2
+
+part key_hub "A keyway through a hub" {
+  sketch b on plane.XY {
+    rect r corner=(-25 mm, -25 mm) w=50 mm h=50 mm
+  }
+  extrude hub from b.r distance=30 mm
+  hole bore on=hub.cap_end at=(0 mm, 0 mm) d=30 mm end=through_all
+  keyway k on=bore.wall width=8 mm depth=3.3 mm angle=90 deg
+  tag key_floor = k.floor
+}

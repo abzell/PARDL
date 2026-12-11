@@ -1,0 +1,5 @@
+format = "0.1"
+name = "key_square"
+entry = "parts/key_square.pdlprt"
+units = "mm"
+license = "Apache-2.0"

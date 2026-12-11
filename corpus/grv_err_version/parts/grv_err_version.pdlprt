@@ -1,0 +1,9 @@
+pardl 0.1
+
+part grv_err_version "groove under format 0.1" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=12 mm
+  }
+  extrude rod from s.c distance=60 mm
+  groove g on=rod.side(s.c) from=rod.cap_end at=5 mm width=2 mm depth=1 mm
+}

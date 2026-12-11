@@ -1,0 +1,10 @@
+pardl 0.2
+
+part grv_face "A face seal groove" {
+  sketch b on plane.XY {
+    rect r corner=(-30 mm, -30 mm) w=60 mm h=60 mm
+  }
+  extrude block from b.r distance=20 mm
+  groove face on=block.cap_end center=(0 mm, 0 mm) d=40 mm width=3.8 mm depth=2.1 mm r=0.3 mm break=0.2 mm
+  tag face_floor = face.floor
+}
