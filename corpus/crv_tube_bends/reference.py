@@ -204,7 +204,7 @@ path = Wire([
 ])
 shape = sweep(sec, path=path, transition=Transition.RIGHT)
 published = {}
-published['bend'] = [pub_face(nearest([f for f in shape.faces() if f.geom_type == GeomType.TORUS
+published['elbow'] = [pub_face(nearest([f for f in shape.faces() if f.geom_type == GeomType.TORUS
     and abs(BRepAdaptor_Surface(f.wrapped).Torus().MinorRadius() - 6) < 1e-6], (20, 0, 60)))]
 
 from OCP.BRepGProp import BRepGProp

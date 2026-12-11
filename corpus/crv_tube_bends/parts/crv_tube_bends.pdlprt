@@ -7,5 +7,5 @@ part crv_tube_bends "A tube along a polyline with two bends" {
   }
   curve3d hose polyline points=[(0 mm, 0 mm, 0 mm), (0 mm, 0 mm, 80 mm), (120 mm, 0 mm, 80 mm), (120 mm, 60 mm, 80 mm)] bend=20 mm
   sweep tube from=s path=hose
-  publish bend = tube.side(s.outer, hose.b1)
+  publish elbow = tube.side(s.outer, hose.b1)
 }

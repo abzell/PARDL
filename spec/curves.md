@@ -94,7 +94,7 @@ A right-hand helix turns counter-clockwise seen from the tip of `a`, as it rises
 (a curve on a cylinder, or on a cone for a taper), with one piece, `s1`. A cylindrical helix has the
 length `turns · sqrt((2π r0)² + p²)`; a conical one, the integral of `|P'(φ)|`.
 
-`E5008` when `r0` is zero or `r(φ)` reaches zero. `pitch=`, `turns=` and `height=` not positive, and a
+`E5008` when `r0` is zero or `r(φ)` reaches zero. A `hand=` other than `right` or `left` is `E2501`. `pitch=`, `turns=` and `height=` not positive, and a
 `taper=` outside the range, are `E5001`.
 
 ## Sweeping along a curve
@@ -108,7 +108,8 @@ plane normal to the path there (within ε; `E5002` otherwise), as for any sweep.
 there first: the rigid motion that takes the frame of the profile's plane (its origin, x and y;
 spec/kernel.md) to the path's start frame. The start frame has its origin at the path's first point,
 z along the path's tangent there, and x by the hole-frame rule; for a helix, x is the outward
-direction from the axis, made normal to z (`x - (x · z) z`, normalized). `align=` takes only `start`.
+direction from the axis, made normal to z (`x - (x · z) z`, normalized). `align=` takes only `start`;
+another value is `E2501`, as for any enumerated argument.
 
 **The frame along the path.** The profile is carried along the path by a moving frame `(T, U, V)`, `T`
 the unit tangent, starting from the start frame (`U` = its x). It is **rotation-minimizing**: `U` and

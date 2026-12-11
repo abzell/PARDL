@@ -370,7 +370,7 @@ valid(
     "    circle inner center=(0 mm, 0 mm) r=4.5 mm\n  }\n"
     "  curve3d hose polyline points=[" + ", ".join(pt(q) for q in Q1) + "] bend=20 mm\n"
     "  sweep tube from=s path=hose\n"
-    "  publish bend = tube.side(s.outer, hose.b1)\n",
+    "  publish elbow = tube.side(s.outer, hose.b1)\n",
     "A tube (outer radius 6, inner 4.5) along legs +Z, +X and +Y with bends of radius 20: the "
     "centreline is 60 + 80 + 40 straight plus two quarter circles, L = 180 + 20 pi. Volume A L, area "
     "2 pi (6 + 4.5) L + 2 A, centre of mass (int C ds - (6^2 + 4.5^2)/4 (T1 - T0)) / L (Pappus for a "
@@ -379,9 +379,9 @@ valid(
     v1, a1, c1, lo1, hi1, 12, {"hose": L1},
     "sec = Plane.XY * (Circle(6) - Circle(4.5))\n" + ref_path(P1)
     + "shape = sweep(sec, path=path, transition=Transition.RIGHT)\n",
-    published={"bend": [{"type": "torus", "centre_mm": [20.0, 0.0, 60.0], "axis": [0.0, 1.0, 0.0],
+    published={"elbow": [{"type": "torus", "centre_mm": [20.0, 0.0, 60.0], "axis": [0.0, 1.0, 0.0],
                          "major_radius_mm": 20.0, "minor_radius_mm": 6.0}]},
-    pub_code="published['bend'] = [pub_face(nearest([f for f in shape.faces() if f.geom_type == GeomType.TORUS\n"
+    pub_code="published['elbow'] = [pub_face(nearest([f for f in shape.faces() if f.geom_type == GeomType.TORUS\n"
     "    and abs(BRepAdaptor_Surface(f.wrapped).Torus().MinorRadius() - 6) < 1e-6], (20, 0, 60)))]\n",
 )
 
@@ -606,7 +606,7 @@ invalid("crv_err_normal", "A profile not normal to the path at its start",
 invalid("crv_err_align", "align= with a value other than start",
         SK + "  curve3d p polyline points=[(0 mm, 0 mm, 0 mm), (0 mm, 0 mm, 40 mm)]\n"
         "  sweep w from=s.c path=p align=end\n",
-        "E5001", "sweep w", "align= takes only start.")
+        "E2501", "sweep w", "align= takes only start: another value is unknown, as for any enumerated argument.")
 invalid("hlx_err_three", "pitch, turns and height all given",
         "  helix h axis=axis.Z radius=10 mm pitch=4 mm turns=5 height=20 mm\n",
         "E5001", "helix h", "Exactly two of pitch=, turns= and height=.")
