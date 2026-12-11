@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5003"
+  ],
+  "lines": [
+    39
+  ],
+  "fails": true,
+  "note": "A guide is a line or an arc."
+}

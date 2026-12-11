@@ -1,0 +1,5 @@
+format = "0.1"
+name = "lft_guide_line"
+entry = "parts/lft_guide_line.pdlprt"
+units = "mm"
+license = "Apache-2.0"

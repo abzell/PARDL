@@ -288,6 +288,13 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   whose frames are listed for every swept parameter set (#28).
 
 ### Changed
+- Guided lofts are specified in full (spec/features.md § Guided loft): one guide, a sketch `line` or
+  `arc`; exactly two sections, both circles or both polygons with the same number of sides, in planes
+  normal to the guide at its ends; the sections carried in the guide's rotation-minimizing frame, the
+  points (1 - t) a + t b of corresponding points at the fraction t, polygons paired by the shift with
+  the least sum of squared distances. `E5003` and `E5002` for the rest. `feat_loft_guided` now has
+  every value computed independently (no `baseline`), and eleven `lft_*` cases come from
+  `tools/gen_loft_guides.py`.
 - The specification states what the format is and leaves out what it is not: no chapter has a "Not
   yet" section or defers a construct to a later version or phase any more. Ribs along arcs, patterns
   of several axes, splitting by a body, closed splines, a variable helix pitch and future hole tables

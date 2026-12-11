@@ -202,7 +202,7 @@ All solid features take `op=add|subtract|intersect` (default `add`). The first s
 | `extrude e` | `from=` profile; **one** end condition: `distance=<length>`, `through_all`, or `to=<plane>`; optional `symmetric`, `distance2=<length>` (a second distance the other way, used with `distance`), `draft=<angle>` |
 | `revolve r` | `from=` profile; `axis=<axis>` (`axis.Z`, an `axis` feature, or a line of a sketch); `angle=<angle>` (default 360 deg) |
 | `sweep s` | `from=` profile; `path=` sketch (or entity) holding a chain, or (format 0.2, draft) a `curve3d`, `helix` or polyline piece; optional `guide=`; optional `align=start` (draft) |
-| `loft l` | `sections=[a, b, ...]` (two or more single profiles); optional flag `ruled`; optional `guides=[...]` (sketch curves from the first section to the last that steer the surface; the exact rules are being specified, see the conformance part `feat_loft_guided`) |
+| `loft l` | `sections=[a, b, ...]` (two or more single profiles); optional flag `ruled`; optional `guides=[g]` (one guide that the loft follows; see Guided loft below) |
 
 **End conditions.** A profile extrudes from its own plane along its normal. `distance` is signed; a
 negative value goes the other way. `symmetric` centers the distance on the plane. `distance2` adds a
@@ -217,6 +217,31 @@ one the profile is carried by the rotation-minimizing frame. Paths in space, `al
 frame along a helix: [curves.md](curves.md) (draft).
 
 **Loft.** Sections must be single closed profiles. A smooth loft interpolates; `ruled` uses straight sides.
+
+**Guided loft.** With `guides=[g]` a loft follows one guide, a `line` or an `arc` of a sketch, from
+its first section to its last:
+
+- It takes exactly two sections, one guide, and no `ruled` (`E5003` otherwise, and for a guide of
+  another kind). Both sections are circles, or both are polygons of straight sides (`rect`,
+  `polygon`, or closed chains of lines) with the same number of sides (`E5003` otherwise).
+- The guide starts in the plane of the first section and ends in the plane of the last, and each plane
+  is normal to the guide there (within ε and 1e-9 rad; `E5002` otherwise), as for a sweep.
+- The **frame** `(T, N, B)` moves along the guide as in a sweep (spec/curves.md § The frame along the
+  path): fixed along a line, turned about the arc's axis by the arc's angle along an arc. `T` is the
+  tangent, `N` for an arc points to its centre and for a line is any fixed normal, and `B = T × N`.
+  A point of a section has the coordinates (n, w) along `N` and `B` in the frame at its end of the
+  guide.
+- **Corresponding points.** For circles, the points at the same angle about `T` in the two frames,
+  so that every section between is a circle. For polygons, vertex i of the first and vertex i + k of
+  the last, with both read in the same sense about `T` and k the shift that makes the sum of
+  |a_i − b_(i+k)|² in (n, w) least (`E5003` if two shifts make the same least sum); points of the
+  sides correspond by the fraction of their side.
+- At the fraction t of the guide's length the section is made of the points (1 − t) a + t b, for
+  each corresponding pair (a, b), placed in the frame at t. The solid is swept by these sections.
+
+The loft's faces are the two caps and one side face per side of the first section (one for a
+circle), named as for any loft; a kernel may store a circle's side in pieces, which are still one
+face (spec/naming.md § One face, several kernel faces).
 
 ## Detail features
 

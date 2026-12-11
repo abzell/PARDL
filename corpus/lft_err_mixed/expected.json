@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5003"
+  ],
+  "lines": [
+    39
+  ],
+  "fails": true,
+  "note": "The sections are both circles or both polygons of the same number of sides."
+}

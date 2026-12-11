@@ -1,0 +1,24 @@
+{
+  "note": "The guide runs up the Z axis and the circles are off it: at the fraction t the section is the circle of centre (5 - 5 t, 3 t) and radius 8 - 4 t at z = 40 t, an oblique cone's frustum. The frame does not turn along a line, so the result is the loft of the two circles; its volume is pi h (r0^2 + r0 r1 + r1^2) / 3.",
+  "codes": [],
+  "volume_mm3": 4691.445029360761,
+  "area_mm2": 1774.6759724192834,
+  "center_of_mass_mm": [
+    3.035714285714294,
+    1.178571428571424,
+    15.714285714285655
+  ],
+  "bbox_min_mm": [
+    -4.0,
+    -8.0,
+    -0.0
+  ],
+  "bbox_max_mm": [
+    13.0,
+    8.0,
+    40.0
+  ],
+  "topology": {
+    "solids": 1
+  }
+}

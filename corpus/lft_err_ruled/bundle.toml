@@ -1,0 +1,5 @@
+format = "0.1"
+name = "lft_err_ruled"
+entry = "parts/lft_err_ruled.pdlprt"
+units = "mm"
+license = "Apache-2.0"
