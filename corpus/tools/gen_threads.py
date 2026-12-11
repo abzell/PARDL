@@ -777,10 +777,14 @@ NIPPLE = cone_sketch(10.246, 10.871, 20) + "  revolve nipple from s axis=axis.Z\
 BORE14 = ("  sketch b on plane.XY {\n    rect r corner=(-20 mm, -20 mm) w=40 mm h=40 mm\n  }\n"
           "  extrude block from b.r distance=20 mm\n"
           + cone_sketch(5.53125, 6.03125, 16, 5, "t") + "  revolve bore from t axis=axis.Z op=subtract\n")
-# a cone of taper 0.08 whose diameter at the gauge plane, 20.492 + 0.08 x 8.128 = 21.142, is in range
-assert diameters(NPT12)[1] < 20.492 + 0.08 * NPT12["g"] < diameters(NPT12)[0]
+# a cone of taper 0.08 (its radius grows by 0.4 over 10 mm) whose diameter at the gauge plane,
+# 20.492 + 0.08 x 8.128 = 21.142, is in range
+WT_R0, WT_R1, WT_H = 10.246, 10.646, 10
+WT_TAPER = 2 * (WT_R1 - WT_R0) / WT_H
+assert abs(WT_TAPER - 0.08) < 1e-12 and abs(WT_TAPER - 1 / 16) > 1e-4
+assert diameters(NPT12)[1] < 2 * WT_R0 + WT_TAPER * NPT12["g"] < diameters(NPT12)[0]
 diag("thr_warn_taper", "An NPT thread on a cone of another taper",
-     cone_sketch(10.246, 11.046, 10) + "  revolve nipple from s axis=axis.Z\n"
+     cone_sketch(WT_R0, WT_R1, WT_H) + "  revolve nipple from s axis=axis.Z\n"
      '  thread t on=nipple.side(s.b) spec="1/2-14 NPT" length=full\n',
      "W5009", "thread t",
      "The cone grows 0.8 in diameter over 10 mm, a taper of 0.08; NPT has 1/16 = 0.0625. Its diameter at "
@@ -794,8 +798,8 @@ diag("thr_err_taper_start", "An external tapered thread from the large end",
      "E5001", "thread t", "An external tapered thread starts at the small end of its cone (z = 0), not the "
      "large one (z = 20).")
 diag("thr_err_side", "An external-only designation in a bore",
-     BORE14 + '  thread t on=bore.side(t.b) spec="R1/4" length=12 mm from=block.cap_end\n',
-     "E5001", "thread t", "R is the external taper of ISO 7; a tapered bore takes Rc.")
+     BORE14 + '  thread port on=bore.side(t.b) spec="R1/4" length=12 mm from=block.cap_end\n',
+     "E5001", "thread port", "R is the external taper of ISO 7; a tapered bore takes Rc.")
 diag("thr_err_class_taper", "A class on an NPT thread",
      NIPPLE + '  thread t on=nipple.side(s.b) spec="1/2-14 NPT" length=full class="2A"\n',
      "E5001", "thread t", "NPT and ISO 7 threads take no class=.")

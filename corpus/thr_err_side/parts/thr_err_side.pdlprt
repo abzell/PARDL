@@ -12,5 +12,5 @@ part thr_err_side "An external-only designation in a bore" {
     line e start=(0 mm, 21 mm) end=(0 mm, 5 mm)
   }
   revolve bore from t axis=axis.Z op=subtract
-  thread t on=bore.side(t.b) spec="R1/4" length=12 mm from=block.cap_end
+  thread port on=bore.side(t.b) spec="R1/4" length=12 mm from=block.cap_end
 }

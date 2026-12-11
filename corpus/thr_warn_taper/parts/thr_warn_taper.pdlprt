@@ -3,8 +3,8 @@ pardl 0.2
 part thr_warn_taper "An NPT thread on a cone of another taper" {
   sketch s on plane.XZ {
     line a start=(0 mm, 0 mm) end=(10.246 mm, 0 mm)
-    line b start=(10.246 mm, 0 mm) end=(11.046 mm, 10 mm)
-    line c start=(11.046 mm, 10 mm) end=(0 mm, 10 mm)
+    line b start=(10.246 mm, 0 mm) end=(10.646 mm, 10 mm)
+    line c start=(10.646 mm, 10 mm) end=(0 mm, 10 mm)
     line e start=(0 mm, 10 mm) end=(0 mm, 0 mm)
   }
   revolve nipple from s axis=axis.Z
