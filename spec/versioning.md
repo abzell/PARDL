@@ -51,6 +51,9 @@ keywords are **gated by the header**:
   renames clashing names.
 - An implementation that does not support a keyword's statement yet (for example while the chapter
   is a draft) reports it as `E0001` (not yet supported), the same as a reserved word.
+- A keyword added to a version that files already use as a name may be **soft**: it starts a
+  statement where a statement starts, but it is not reserved, so it may still be declared as a name
+  and used in expressions, in every version (`E1104` does not apply). The table marks soft keywords.
 
 | Keyword | Context | Introduced | Chapter | Status |
 | --- | --- | --- | --- | --- |
@@ -60,7 +63,7 @@ keywords are **gated by the header**:
 | `uses` | part | 0.2 | [assembly.md](assembly.md) § Skeleton | normative |
 | `boolean`, `split`, `delete_body`, `move` | part | 0.2 | [bodies.md](bodies.md) | normative |
 | `curve3d`, `helix` | part | 0.2 | [curves.md](curves.md) | draft |
-| `thread` | part | 0.2 | [threads.md](threads.md) | draft |
+| `thread` (soft) | part | 0.2 | [threads.md](threads.md) | draft |
 
 A change to the format that adds a part-level keyword adds a row to this table. Keywords that only
 have a meaning inside a new block (for example `ground` inside `assembly`) cannot clash with older files and need no row.

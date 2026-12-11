@@ -1,5 +1,5 @@
 {
-  "note": "A rod of diameter 24 and length 60 along +Z. The thread M24x2 (ISO 261 fine) starts at the end cap, (0, 0, 60), and runs 30 mm down the axis, a = (0, 0, -1). d = 24, P = 2, d2 = d - 3 sqrt(3)/8 P = 22.701, d1 = d - 5 sqrt(3)/8 P = 21.835; the rod's diameter, 24, lies between d2 and d. The thread is cosmetic: the solid is the plain cylinder.",
+  "note": "thread is a soft keyword (spec/versioning.md): the parameter thread holds the designation and spec=thread reads it. A rod of diameter 24 and length 60 along +Z. The thread M24x2 (ISO 261 fine) starts at the end cap, (0, 0, 60), and runs 30 mm down the axis, a = (0, 0, -1). d = 24, P = 2, d2 = d - 3 sqrt(3)/8 P = 22.701, d1 = d - 5 sqrt(3)/8 P = 21.835; the rod's diameter, 24, lies between d2 and d. The thread is cosmetic: the solid is the plain cylinder.",
   "codes": [],
   "volume_mm3": 27143.36052701581,
   "area_mm2": 5428.672105403162,

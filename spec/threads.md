@@ -108,7 +108,9 @@ table).
 ## Versions
 
 `thread` is a part-level keyword from format 0.2 (spec/versioning.md): under a `pardl 0.1` header a
-statement starting with it is `E0103`, and the word may be a declared name there.
+statement starting with it is `E0103`. It is a **soft** keyword: parts already name parameters
+`thread` (the designation of a tapped hole), so it is not reserved and may be declared as a name in
+any version; it starts a statement only where a statement starts.
 
 ## Not yet
 

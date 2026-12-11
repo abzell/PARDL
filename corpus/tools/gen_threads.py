@@ -164,8 +164,10 @@ ROD = "  sketch s on plane.XY {\n    circle c center=(0 mm, 0 mm) r=12 mm\n  }\n
 v1, a1 = cylinder(12, 60)
 valid(
     "thr_external_metric", "An external metric thread on a rod",
-    ROD + '  thread rod_end on=rod.side(s.c) spec="M24x2" length=30 mm from=rod.cap_end class="6g"\n',
-    "A rod of diameter 24 and length 60 along +Z. The thread M24x2 (ISO 261 fine) starts at the end cap, "
+    '  param thread = "M24x2"\n' + ROD
+    + '  thread rod_end on=rod.side(s.c) spec=thread length=30 mm from=rod.cap_end class="6g"\n',
+    "thread is a soft keyword (spec/versioning.md): the parameter thread holds the designation and "
+    "spec=thread reads it. A rod of diameter 24 and length 60 along +Z. The thread M24x2 (ISO 261 fine) starts at the end cap, "
     "(0, 0, 60), and runs 30 mm down the axis, a = (0, 0, -1). d = 24, P = 2, d2 = d - 3 sqrt(3)/8 P = "
     "22.701, d1 = d - 5 sqrt(3)/8 P = 21.835; the rod's diameter, 24, lies between d2 and d. The thread "
     "is cosmetic: the solid is the plain cylinder.",

@@ -35,6 +35,9 @@ drawings, PMI and checks need to know a thread's diameters, pitch and extent, th
 - 5(b). A tapered thread needs the gauge plane and the taper's start, which belong with the cone
   geometry; deferred with modeled threads and connectors at a thread's start.
 - New expected key `threads` (by name), compared like `curves`: only the listed names.
+- `thread` is a soft keyword: format 0.2 parts already declare parameters named `thread` (the
+  designation of a tapped hole), and reserving the word would make them invalid within the same
+  version. It starts a statement where one starts and is a name everywhere else.
 
 ## Consequences
 

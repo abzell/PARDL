@@ -11,7 +11,9 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   face's orientation, changing no geometry; the thread's diameters, pitch, extent and start listed with
   the part. `spec/tables/threads.toml` (version 1): ISO 261 metric, ASME B1.1 UNC/UNF/UNEF and ISO 228-1
   G designations, with the basic diameters by formula; tapped holes take the coarse metric pitch from
-  it. New code `W5009` (a face diameter outside the thread's range) and expected key `threads`. Twelve
+  it. `thread` is the first soft keyword (spec/versioning.md): not reserved, so parts that name a
+  parameter `thread` stay valid. New code `W5009` (a face diameter outside the thread's range) and
+  expected key `threads`. Twelve
   `thr_*` cases from `tools/gen_threads.py`.
 
 - 3D curves, helices and sweeps along them (draft, format 0.2; #14, #15, ADR 0041 proposed).
