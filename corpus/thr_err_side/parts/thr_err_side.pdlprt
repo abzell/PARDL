@@ -1,0 +1,16 @@
+pardl 0.2
+
+part thr_err_side "An external-only designation in a bore" {
+  sketch b on plane.XY {
+    rect r corner=(-20 mm, -20 mm) w=40 mm h=40 mm
+  }
+  extrude block from b.r distance=20 mm
+  sketch t on plane.XZ {
+    line a start=(0 mm, 5 mm) end=(5.53125 mm, 5 mm)
+    line b start=(5.53125 mm, 5 mm) end=(6.03125 mm, 21 mm)
+    line c start=(6.03125 mm, 21 mm) end=(0 mm, 21 mm)
+    line e start=(0 mm, 21 mm) end=(0 mm, 5 mm)
+  }
+  revolve bore from t axis=axis.Z op=subtract
+  thread port on=bore.side(t.b) spec="R1/4" length=12 mm from=block.cap_end
+}

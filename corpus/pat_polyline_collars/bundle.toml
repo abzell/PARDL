@@ -1,0 +1,5 @@
+format = "0.1"
+name = "pat_polyline_collars"
+entry = "parts/pat_polyline_collars.pdlprt"
+units = "mm"
+license = "Apache-2.0"

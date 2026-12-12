@@ -1,0 +1,5 @@
+format = "0.1"
+name = "thr_full_pipe"
+entry = "parts/thr_full_pipe.pdlprt"
+units = "mm"
+license = "Apache-2.0"

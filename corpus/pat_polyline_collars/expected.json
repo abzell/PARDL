@@ -1,0 +1,25 @@
+{
+  "note": "A rod of radius 5 along a polyline: up Z to 60, a bend of radius 20, along X at z = 80 (length 120 + 10 pi). A collar of radius 8, 2 thick, centred at the length 15; the pattern puts instances at 15, 55 and 95, the last past the bend at x = 23.584073 and turned with the path to face along X. Rod: pi r^2 L, its bend a quarter torus (centroid at (R^2 + r^2/4)/R sin(pi/4)/(pi/4) from the bend's centre); each collar adds an annulus 2 thick.",
+  "codes": [],
+  "volume_mm3": 12627.311741981732,
+  "area_mm2": 5762.181273565421,
+  "center_of_mass_mm": [
+    20.498409873508685,
+    0.0,
+    58.21272993916885
+  ],
+  "bbox_min_mm": [
+    -8.0,
+    -8.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    80.0,
+    8.0,
+    88.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 17
+  }
+}

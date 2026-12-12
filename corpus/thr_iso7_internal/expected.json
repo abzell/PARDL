@@ -1,0 +1,81 @@
+{
+  "note": "A block 48 x 28 x 20 from (-14, -14). A tapered bore at the origin, diameter 19.2 at the top and 1:16 down to 18.2625 at z = 5; Rc1/2 (ISO 7-1): d = 20.955, d1 = 18.631, d2 = 19.793; an internal tapered thread starts at the large end, S = (0, 0, 20), a = -Z, gauge plane at the start, where the bore is 19.2. A through hole of diameter 15.2 at (22, 0): Rp3/8 is parallel and internal, d = 16.662, d1 = 14.950, d2 = 15.806; length=full without from= starts at the lower end, S = (22, 0, 0), a = +Z.",
+  "codes": [],
+  "volume_mm3": 19116.500529595112,
+  "area_mm2": 7175.663597200224,
+  "center_of_mass_mm": [
+    9.8845658164303,
+    0.0,
+    9.432269003783492
+  ],
+  "bbox_min_mm": [
+    -14.0,
+    -14.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    34.0,
+    14.0,
+    20.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 9
+  },
+  "threads": {
+    "rc": {
+      "designation": "Rc1/2",
+      "family": "iso7",
+      "kind": "internal",
+      "major_diameter_mm": 20.955,
+      "pitch_diameter_mm": 19.79326318987934,
+      "minor_diameter_mm": 18.631526379758682,
+      "pitch_mm": 1.8142857142857143,
+      "length_mm": 12.0,
+      "start_mm": [
+        0.0,
+        0.0,
+        20.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "taper": 0.0625,
+      "gauge_mm": [
+        0.0,
+        0.0,
+        20.0
+      ],
+      "class": null,
+      "hand": "right",
+      "modeled": false
+    },
+    "rp": {
+      "designation": "Rp3/8",
+      "family": "iso7",
+      "kind": "internal",
+      "major_diameter_mm": 16.662,
+      "pitch_diameter_mm": 15.80598340306899,
+      "minor_diameter_mm": 14.949966806137978,
+      "pitch_mm": 1.3368421052631578,
+      "length_mm": 20.0,
+      "start_mm": [
+        22.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "taper": 0,
+      "gauge_mm": null,
+      "class": null,
+      "hand": "right",
+      "modeled": false
+    }
+  }
+}

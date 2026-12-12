@@ -1,0 +1,12 @@
+pardl 0.2
+
+part thr_iso7_external "An R thread from the small end of a cone" {
+  sketch s on plane.XZ {
+    line a start=(0 mm, 0 mm) end=(6.3125 mm, 0 mm)
+    line b start=(6.3125 mm, 0 mm) end=(6.78125 mm, 15 mm)
+    line c start=(6.78125 mm, 15 mm) end=(0 mm, 15 mm)
+    line e start=(0 mm, 15 mm) end=(0 mm, 0 mm)
+  }
+  revolve nipple from s axis=axis.Z
+  thread t on=nipple.side(s.b) spec="R1/4" length=10 mm from=nipple.side(s.a)
+}

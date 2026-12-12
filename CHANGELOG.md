@@ -6,6 +6,87 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
+- Spline constraints (draft, format 0.2; #73, ADR 0048 proposed). `spec/spline-constraints.md`: a
+  sketch spline is a curve argument: `on_curve`, `tangent` with lines, arcs and circles at a shared end
+  or anywhere along it, `tangent` between splines at a shared end, and the new `curvature(a, b)` (G2 at
+  a join). Contact parameters are found from the geometry and never stored. `start_tangent=` and
+  `end_tangent=` on an open `through=` spline are dimensions. spec/sketch.md § Splines now defines the
+  shape exactly for every version: clamped B-splines of degree min(3, m - 1), the uniform periodic cubic
+  for closed control points, the chord-length cubic of `curve3d` for interpolation (periodic when
+  closed). Twenty-one `spl_*` cases from `tools/gen_spline_constraints.py`.
+
+- Projected geometry (draft, format 0.2; #72, ADR 0047 proposed). `spec/projection.md`: `project
+  <name> edges=<references> mode=edges|silhouette` with the flag `profile` projects edges, faces'
+  boundaries and the silhouettes of cylinders, cones, spheres and tori orthogonally onto the sketch:
+  lines, points, circles, arcs, ellipses, elliptic arcs and exact curves, ordered, merged and named
+  `p.e<k>`, `p.start<k>`, `p.end<k>`, `p.center<k>`. The pieces are fixed geometry, solved when the part
+  is regenerated on the features before the sketch; a check without geometry solves the sketch without
+  them. Construction unless `profile`; faces made from a piece are named `side(<sketch>.<proj>)` or
+  `side(<sketch>.<proj>.e<k>)`. Under format 0.1 `project` keeps `W4601`. Twenty `prj_*` cases and
+  `sketch_project` from `tools/gen_projection.py`; `diag_w4601` is now a format 0.1 case.
+
+- Ribs and webs (draft, format 0.2; #24, ADR 0046 proposed). `spec/ribs.md`: a rib's centerline may
+  hold arcs and splines; its chain order (from the free end first by x, then y; a closed chain
+  counterclockwise) fixes which side is which. Along `direction=`, the rib fills the region between the
+  chain and its foot (`to=` or `reach=`) and must not turn back or cross the foot; `thicken=normal`
+  makes a web of bands about each segment with round joins, extruded by `reach=` or up to `to=`.
+  `draft=` tapers the sides. Faces named `side(top<k>)`, `side(foot)`, `side(end0)`, `side(end1)`,
+  and for a web `side(offset_a<k>)`, `side(offset_b<k>)`, `side(join<k>)`. Nineteen `rib_*` cases
+  and `feat_rib_arc` from `tools/gen_ribs.py`.
+
+- Fillet extras (draft, format 0.2; #22, ADR 0045 proposed). `spec/fillets.md`: `start_at=<point,
+  vertex or face>` chooses which end of each edge starts a variable radius; `r=[(t, r), ...]` gives
+  radii at fractions of the edge's length, linear between them; `fillet <name> faces=[...] to=[...]
+  r=` blends two sets of coplanar faces that need not share an edge (convex: removes; concave: adds),
+  over the stretch where both reach; `fillet <name> side_a= middle= side_b= full_round` replaces
+  `middle` by the round tangent to all three. Rounds named `<fillet>.face(<a> & <b>)`. Eighteen `fil_*`
+  cases and `feat_fillet_faces` from `tools/gen_fillets.py`; `feat_fillet_variable` is computed
+  independently and asserts which end has which radius.
+
+- Point and curve patterns (draft, format 0.2; #21, ADR 0044 proposed). `spec/patterns.md`:
+  `point_pattern <name> of= on= points=` or `from=<sketch>` (instance k moved by P_k - P_1) and
+  `curve_pattern <name> of= path= count= spacing=equal|<length> start= orient=fixed|tangent` along a
+  sketch line, arc, circle or chain, a 3D curve, a helix or one of their pieces; `orient=tangent` carries
+  the instance with the path's rotation-minimizing frame. Both take `skip=`; instances are named
+  `<pattern>.i<k>`. Thirteen `pat_*` cases from `tools/gen_point_patterns.py`.
+
+- Grooves and keyways (draft, format 0.2; #19, #20, ADR 0043 proposed). `spec/grooves.md`: `groove
+  <name> on=<cylindrical face> from= at= width= depth= r= break=` (a radial groove on a shaft or in a
+  bore, with corner radii and 45 deg mouth chamfers), the flag `undercut` (from a shoulder, with a corner
+  radius and a run-out cone at `runout=`), `groove <name> on=<planar face> center= d= width= depth=`
+  (a face groove), and `keyway <name> on= from= at= length= width= depth= end=round|square|sled
+  cutter_d= angle=` (a keyseat) or `keyway <name> on=<bore face> width= depth= angle=` (a hub keyway
+  through the bore). Every shape is given by its dimensions; a model that follows a standard carries
+  its values. Exact regions, face roles (`floor`, `flank_near`, `corner_near`, `break_near`,
+  `runout`, `side_a`, `end_near` and the rest) and errors. `groove` is a soft keyword, `keyway` a
+  keyword. Twenty-six `grv_*` and `key_*` cases from `tools/gen_grooves.py`.
+
+- Threads (draft, format 0.2; #18, ADR 0042 proposed). `spec/threads.md`: `thread <name> on=<face>
+  spec= length=<length>|full from= class= hand=` and the flag `modeled`, external or internal by the
+  face's orientation; the thread's diameters, pitch, extent, start, taper and gauge plane listed with
+  the part. Parallel threads on cylinders and tapered threads (taper 1:16, diameters at the gauge plane)
+  on cones. `spec/tables/threads.toml` (version 1): ISO 261 metric, ASME B1.1 UNC/UNF/UNEF, ISO 228-1
+  G, ASME B1.20.1 NPT and ISO 7-1 R, Rc and Rp designations, with the basic diameters by formula
+  (the Whitworth form exactly from its 55 deg angle); tapped holes take the coarse metric pitch from
+  it. A cosmetic thread changes no geometry; a modeled one cuts the screw motion of the basic profile's
+  space (ISO 68-1, ASME B1.1, ISO 228-1) into the body, with the faces `root`, `flank_start`,
+  `flank_end`, `crest_start`, `crest_end` and `end`. `connector from=<thread>` gives a frame at the thread's start.
+  `thread` is the first soft keyword (spec/versioning.md): not reserved, so parts that name a
+  parameter `thread` stay valid. New code `W5009` (a face that does not fit the thread: its diameter
+  or its taper) and expected key `threads`. Twenty-nine `thr_*` cases from `tools/gen_threads.py`.
+
+- 3D curves, helices and sweeps along them (draft, format 0.2; #14, #15, ADR 0041 proposed).
+  `spec/curves.md`: `curve3d polyline points= bend=` (straight legs joined by circular bends, one radius
+  or one per corner; pieces `s1`, `b1`, `s2`, ...), `curve3d spline through=` (a C2 cubic through the
+  points by chord length, with optional end tangents, else natural ends) and `helix` (`radius=` or
+  `start=`, two of `pitch=`, `turns=`, `height=`, `hand=`, `taper=`). `sweep path=` takes a curve, a
+  helix or one piece; `align=start` carries the profile's plane to the start of the path. The profile
+  moves with a rotation-minimizing frame (the helical frame on a helix). Faces are named
+  `side(<segment>, <curve>.<piece>)`. New code `E5008` (a curve that cannot be built) and the expected
+  key `curves` (lengths). Nineteen `crv_*` and `hlx_*` cases from `tools/gen_curves.py`, by closed
+  form and quadrature, cross-checked against build123d. A connector used as a point is evaluated where the curve is
+  declared, so it must be declared before the curve (`E2103` otherwise).
+
 - Vertex references are normative (format 0.2; #23, ADR 0040 accepted). `spec/vertices.md`: vertices are
   the ends of edges that are not closed; `vertex(a & b & c)` (the vertices on all the faces),
   `vertex(<face>)`, `vertex(<edge>)` and `vertex(<edge>, start|end)`, ordinals by position, and
@@ -251,6 +332,19 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   whose frames are listed for every swept parameter set (#28).
 
 ### Changed
+- Guided lofts are specified in full (spec/features.md § Guided loft): one guide, a sketch `line` or
+  `arc`; exactly two sections, both circles or both polygons with the same number of sides, in planes
+  normal to the guide at its ends; the sections carried in the guide's rotation-minimizing frame, the
+  points (1 - t) a + t b of corresponding points at the fraction t, polygons paired by the shift with
+  the least sum of squared distances. `E5003` and `E5002` for the rest. `feat_loft_guided` now has
+  every value computed independently (no `baseline`), and eleven `lft_*` cases come from
+  `tools/gen_loft_guides.py`.
+- The specification states what the format is and leaves out what it is not: no chapter has a "Not
+  yet" section or defers a construct to a later version or phase any more. Ribs along arcs, patterns
+  of several axes, splitting by a body, closed splines, a variable helix pitch and future hole tables
+  are no longer mentioned; a spline enters sketch constraints through its points (spec/sketch.md);
+  `E0001` reads "unsupported statement" and `E5003` names a construct the format does not allow there;
+  a drafted extrusion up to a face is `E5003` as a rule of the format (case `ext_err_draft`).
 - `E5004` has a case (`body_err_split_miss`), so spec/conformance.md § Codes without a case lists two
   codes.
 - The format is named **PARDL**, the Parametric Assembly & Representation Design Language
@@ -301,6 +395,9 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   assumed.
 
 ### Clarified
+- `spec/features.md` § Fillet geometry: a round's section in every plane normal to the edge is the
+  arc of radius r tangent to both faces; `r=(start, end)` varies linearly in arc length from the end
+  that sorts first by (x, y, z) (#22). Format 0.1 had left the start and the law to the kernel.
 - `spec/features.md` § Published geometry: a tool may store a tessellation or sampled polyline of
   free-form entities at a resolution of its choosing (the fixed "modeling tolerance times 100" is
   removed); the accuracy that mates need is defined with the mates (#37).

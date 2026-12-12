@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5002"
+  ],
+  "lines": [
+    14
+  ],
+  "fails": true,
+  "note": "The sphere's great circle normal to Z lies at z = 0; the face is the cap above asin(12/13) of latitude and does not reach it (spec/projection.md \u00a7 Silhouettes)."
+}

@@ -1,0 +1,25 @@
+{
+  "note": "A square with its corners 10 from the guide at 45 + 90 i deg about T, and one with corners 5 from it at 75 + 90 i deg (read in the sense of the first: the end sketch's x is -N). The shift that pairs each corner with the nearest is a turn of 30 deg; the sides between are ruled in the moving frame. Volume and centre of mass from the moments of the interpolated quadrilaterals, weighted by 1 - n / 60; area by quadrature of the four sides and the two squares.",
+  "codes": [],
+  "volume_mm3": 10574.680680325822,
+  "area_mm2": 4169.665768189225,
+  "center_of_mass_mm": [
+    31.104338207397053,
+    14.866886548135788,
+    -4.1375393370876027e-16
+  ],
+  "bbox_min_mm": [
+    3.240962369324313e-15,
+    -7.071067811865477,
+    -7.071067811865477
+  ],
+  "bbox_max_mm": [
+    64.84532616963861,
+    60.0,
+    7.0710678118654755
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 6
+  }
+}

@@ -1,0 +1,9 @@
+pardl 0.2
+
+part spl_err_ellipse "A spline tangent to an ellipse" {
+  sketch k on plane.XY {
+    spline s through=[(0 mm, 0 mm), (30 mm, 10 mm), (60 mm, 0 mm)]
+    ellipse e center=(30 mm, 30 mm) a=10 mm b=5 mm angle=0 deg
+    constrain tangent(e, s)
+  }
+}

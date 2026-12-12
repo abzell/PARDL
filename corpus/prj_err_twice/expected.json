@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5002"
+  ],
+  "lines": [
+    15
+  ],
+  "fails": true,
+  "note": "Where the bore meets the rod the edge is a saddle: x^2 + y^2 = 25 with y^2 + z^2 = 100. Seen along Y, its points (x, y) and (x, -y) fall together, so the projection passes through each point twice (spec/projection.md \u00a7 Projecting an edge)."
+}

@@ -1,0 +1,5 @@
+format = "0.1"
+name = "grv_err_face_from"
+entry = "parts/grv_err_face_from.pdlprt"
+units = "mm"
+license = "Apache-2.0"

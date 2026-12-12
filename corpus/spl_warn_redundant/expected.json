@@ -1,0 +1,13 @@
+{
+  "codes": [
+    "W4102"
+  ],
+  "lines": [
+    8
+  ],
+  "fails": false,
+  "note": "Curvature continuity includes the tangent (spec/spline-constraints.md \u00a7 Curvature at a join); the sketch stays under-constrained.",
+  "info": [
+    "I4201"
+  ]
+}

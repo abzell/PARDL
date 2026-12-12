@@ -1,0 +1,20 @@
+pardl 0.2
+
+part sketch_project "A boss kept inside a plate's rounded end" {
+  param len = 60 mm
+  sketch base on plane.XY {
+    slot s start=(0 mm, 0 mm) end=(len, 0 mm) w=40 mm
+    constrain fix(s.start)
+    constrain fix(s.end)
+  }
+  extrude plate from base.s distance=10 mm
+  sketch top on plate.cap_end {
+    project rim edges=[edge(plate.cap_end & plate.side(base.s.end_cap))]
+    circle clear center=(len - 10 mm, 0 mm) r=13 mm construction
+    circle boss center=(len - 10 mm, 0 mm) r=8 mm
+    constrain concentric(clear, boss)
+    constrain tangent(clear, rim)
+    constrain horizontal(boss.center, rim.center)
+  }
+  extrude post from top.boss distance=15 mm
+}

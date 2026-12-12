@@ -1,0 +1,14 @@
+pardl 0.1
+
+part rib_err_arc_version "An arc centerline under format 0.1" {
+  sketch base on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=100 mm h=60 mm
+  }
+  extrude plate from base.r distance=5 mm
+  plane top from=plane.XY offset=5 mm
+  plane mid from=plane.XZ offset=-30 mm
+  sketch s on mid {
+    arc a start=(65 mm, 25 mm) end=(35 mm, 25 mm) through=(50 mm, 30 mm)
+  }
+  rib r profile=s thickness=4 mm direction=-Z to=top
+}

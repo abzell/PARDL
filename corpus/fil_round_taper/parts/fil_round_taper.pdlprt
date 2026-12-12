@@ -1,0 +1,18 @@
+pardl 0.2
+
+part fil_round_taper "A full round on a tapered rib" {
+  sketch base on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=100 mm h=60 mm
+  }
+  extrude plate from base.r distance=10 mm
+  plane far from=plane.YZ offset=10 mm
+  sketch p on far {
+    line a start=(25 mm, 10 mm) end=(35 mm, 10 mm)
+    line b start=(35 mm, 10 mm) end=(33 mm, 30 mm)
+    line c start=(33 mm, 30 mm) end=(27 mm, 30 mm)
+    line d start=(27 mm, 30 mm) end=(25 mm, 10 mm)
+  }
+  extrude web from p distance=80 mm
+  fillet crest side_a=web.side(p.d) middle=web.side(p.c) side_b=web.side(p.b) full_round
+  tag crest_round = crest.face(web.side(p.d) & web.side(p.b))
+}

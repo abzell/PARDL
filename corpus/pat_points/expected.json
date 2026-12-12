@@ -1,0 +1,25 @@
+{
+  "note": "A plate 100 x 40 x 10 and a boss of diameter 10 and height 8 at the origin; the pattern moves it by P_k - P_1, to (40, 10) and (80, 0). Each boss adds its volume and its side; its top replaces the plate's top under it.",
+  "codes": [],
+  "volume_mm3": 41884.95559215388,
+  "area_mm2": 11553.982236861548,
+  "center_of_mass_mm": [
+    39.99999999999999,
+    0.1500105519595343,
+    5.405028490290742
+  ],
+  "bbox_min_mm": [
+    -10.0,
+    -20.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    90.0,
+    20.0,
+    18.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 12
+  }
+}

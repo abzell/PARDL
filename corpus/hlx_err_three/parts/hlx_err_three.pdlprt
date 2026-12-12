@@ -1,0 +1,5 @@
+pardl 0.2
+
+part hlx_err_three "pitch, turns and height all given" {
+  helix h axis=axis.Z radius=10 mm pitch=4 mm turns=5 height=20 mm
+}

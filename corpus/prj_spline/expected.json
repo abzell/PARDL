@@ -1,0 +1,25 @@
+{
+  "note": "The plate's curved side is a quadratic Bezier (a spline of three control points) rising to y = 40. Its top edge projects onto plane.XY as the same curve: a curve piece, running from its end that comes first by x, (0, 30). The line from its start to its end closes it: the parabolic segment of area 2/3 * 60 * 10 with its centroid at y = 30 + 2/5 * 10, cut 4 deep from below.",
+  "codes": [],
+  "volume_mm3": 20400.0,
+  "area_mm2": 6225.122258185453,
+  "center_of_mass_mm": [
+    30.0,
+    17.235294117647058,
+    5.235294117647059
+  ],
+  "bbox_min_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    60.0,
+    40.0,
+    10.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 8
+  }
+}

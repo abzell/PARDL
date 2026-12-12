@@ -1,0 +1,9 @@
+pardl 0.2
+
+part spl_err_degenerate "A tangent at an end with no direction" {
+  sketch k on plane.XY {
+    spline s points=[(0 mm, 0 mm), (0 mm, 0 mm), (20 mm, 10 mm), (30 mm, 0 mm)]
+    line l start=(-10 mm, 0 mm) end=s.p0
+    constrain tangent(l, s)
+  }
+}

@@ -23,7 +23,7 @@ The description of a part is the string after its name. `meta` adds:
 
 | Key | Value | Use |
 | --- | --- | --- |
-| `number` | string | part number: STEP product id, BOM (Phase 2), title blocks (Phase 4) |
+| `number` | string | part number: STEP product id, BOM, title blocks |
 | `mirrored_number` | string | part number of the mirror image: the BOM line of a mirror copy (spec/assembly.md § BOM) |
 | `revision` | string | revision: STEP product version, BOM, `rev=` pins (spec/assembly.md) |
 | `kind` | `made` (default), `purchased`, `phantom` | BOM classification |
@@ -62,10 +62,12 @@ Format 0.2 (`spec/versioning.md`). Connectors and published geometry are a part'
 assemblies (spec/assembly.md): assemblies refer to them, never to raw faces or edges.
 
 A connector is a named right-handed frame (origin, x, y, z) owned by the part. It is evaluated after the
-last feature, from references resolved by persistent naming (spec/naming.md), once per configuration.
+last feature, from references resolved by persistent naming (spec/naming.md), once per configuration (a
+connector used as a point of a curve is evaluated where the curve is declared: spec/curves.md § Points).
 
 ```
 connector pin_axis from=pin_bore                 # hole: origin at the entry, z out of the material
+connector rod_tip  from=rod_thread               # thread: origin at its start, z out of the thread
 connector mount    origin=base.cap_start z=base.cap_start x=+X
 connector rod_end  origin=(0 mm, 0 mm, rod_len) z=+Z
 connector bore     origin=barrel.side(s.c1) z=barrel.side(s.c1) origin_at=start
@@ -74,6 +76,7 @@ connector seat     csys=seat_csys rotate=90 deg offset=(0 mm, 0 mm, 2 mm)
 
 | Argument | Accepts | Meaning |
 | --- | --- | --- |
+| `from=` | a `thread` (spec/threads.md) | origin at the thread's start S, z = −`a` (out of the thread at its start), x by the rule below |
 | `from=` | a `hole` feature, or a pattern or mirror of one (also nested) | one connector per hole position: origin at the centre of the hole's entry (top of a counterbore or countersink; for a hole on a datum plane, the point on the plane), z **opposite to the drilling direction** (out of the material for a hole on a face without `flip`; for a hole on a datum plane, the plane's normal, reversed by `flip`), x by the rule below. A hole with one position gives the connector `<name>` itself; several positions give `<name>.p1`, `<name>.p2`, ... (and no bare `<name>`). A pattern gives `<name>.i<k>` for every instance that is not skipped, numbered as the pattern numbers them; a mirror gives `<name>.m1` (its `of=`, the original) and `<name>.m2` (the mirrored copy). Nested repetitions give one suffix per level, outermost first, then the position: `<name>.m2.i3.p1`, as semantic IDs do (spec/naming.md). A mirrored copy's connector is built like any hole's from the mirrored position and drilling direction, so it stays right-handed. |
 | `csys=` | a `csys` | copies its frame |
 | `origin=` | `(x, y, z)`, a `point`, a vertex (format 0.2: [vertices.md](vertices.md)), a circular edge (its centre), a planar face (its centroid), a cylindrical, conical, spherical or toroidal face (a point on its axis or its centre; see `origin_at`), a sketch point | the origin |
@@ -102,10 +105,10 @@ Rules, so that no frame depends on the kernel:
   by the right-hand rule: positive turns x towards y); then `offset`, measured along the resulting axes.
 - `origin=` and `z=` are required unless `from=` or `csys=` is given; `from=` and `csys=` exclude
   `origin=`, `z=` and `x=` and each other. A missing or contradictory argument is `E5001`; a `from=`
-  that is not a hole or a pattern of one is `E5002`; x parallel to z, or a zero direction, is `E6011`.
+  that is not a hole, a pattern of one or a thread is `E5002`; x parallel to z, or a zero direction, is `E6011`.
 - Connector names share the part's name scope with parameters, sketches, features, datums and tags
   (`E2101` for a clash).
-- A connector refers to geometry, datums, points and holes, never to another connector or to a
+- A connector refers to geometry, datums, points, holes and threads, never to another connector or to a
   published name (`E5002`). To share a frame, declare a `csys` and use it in both connectors.
 
 **Suppression.** A connector or `publish` whose references name a feature that is suppressed in the
@@ -173,6 +176,7 @@ rules.
 | `point p` | `at=(x, y, z)` | A 3D point. |
 | `axis a` | `through=[p1, p2]`; or `from=<point> direction=<(x, y, z) or axis>` | An axis. |
 | `csys c` | `origin`, `x`, `y` (a point, and two direction tuples) | A coordinate system, usable as a plane. |
+| `curve3d c`, `helix h` | format 0.2, draft: [curves.md](curves.md) | A polyline with bends, a spline, a helix: paths in space. |
 
 Built in: `plane.XY`, `plane.YZ`, `plane.XZ`, `axis.X`, `axis.Y`, `axis.Z`, `origin`. Points are
 given as `(x, y, z)` lengths, the name of a `point`, or (format 0.2) a vertex reference
@@ -197,8 +201,8 @@ All solid features take `op=add|subtract|intersect` (default `add`). The first s
 | --- | --- |
 | `extrude e` | `from=` profile; **one** end condition: `distance=<length>`, `through_all`, or `to=<plane>`; optional `symmetric`, `distance2=<length>` (a second distance the other way, used with `distance`), `draft=<angle>` |
 | `revolve r` | `from=` profile; `axis=<axis>` (`axis.Z`, an `axis` feature, or a line of a sketch); `angle=<angle>` (default 360 deg) |
-| `sweep s` | `from=` profile; `path=` sketch (or entity) holding a chain; optional `guide=` |
-| `loft l` | `sections=[a, b, ...]` (two or more single profiles); optional flag `ruled`; optional `guides=[...]` (sketch curves from the first section to the last that steer the surface; the exact rules are being specified, see the conformance part `feat_loft_guided`) |
+| `sweep s` | `from=` profile; `path=` sketch (or entity) holding a chain, or (format 0.2, draft) a `curve3d`, `helix` or polyline piece; optional `guide=`; optional `align=start` (draft) |
+| `loft l` | `sections=[a, b, ...]` (two or more single profiles); optional flag `ruled`; optional `guides=[g]` (one guide that the loft follows; see Guided loft below) |
 
 **End conditions.** A profile extrudes from its own plane along its normal. `distance` is signed; a
 negative value goes the other way. `symmetric` centers the distance on the plane. `distance2` adds a
@@ -208,9 +212,36 @@ sides inward and cannot be combined with `symmetric` or `distance2`. Format 0.2 
 `to_next`, `to_body=`, `offset=` and `reverse` (format 0.2): [end-conditions.md](end-conditions.md).
 
 **Sweep.** The profile must lie at the start of the path, in a plane perpendicular to the path there
-(the kernel does not move it). A guide controls the orientation of the profile along the path.
+(the kernel does not move it). A guide controls the orientation of the profile along the path; without
+one the profile is carried by the rotation-minimizing frame. Paths in space, `align=start` and the
+frame along a helix: [curves.md](curves.md) (draft).
 
 **Loft.** Sections must be single closed profiles. A smooth loft interpolates; `ruled` uses straight sides.
+
+**Guided loft.** With `guides=[g]` a loft follows one guide, a `line` or an `arc` of a sketch, from
+its first section to its last:
+
+- It takes exactly two sections, one guide, and no `ruled` (`E5003` otherwise, and for a guide of
+  another kind). Both sections are circles, or both are polygons of straight sides (`rect`,
+  `polygon`, or closed chains of lines) with the same number of sides (`E5003` otherwise).
+- The guide starts in the plane of the first section and ends in the plane of the last, and each plane
+  is normal to the guide there (within ε and 1e-9 rad; `E5002` otherwise), as for a sweep.
+- The **frame** `(T, N, B)` moves along the guide as in a sweep (spec/curves.md § The frame along the
+  path): fixed along a line, turned about the arc's axis by the arc's angle along an arc. `T` is the
+  tangent, `N` for an arc points to its centre and for a line is any fixed normal, and `B = T × N`.
+  A point of a section has the coordinates (n, w) along `N` and `B` in the frame at its end of the
+  guide.
+- **Corresponding points.** For circles, the points at the same angle about `T` in the two frames,
+  so that every section between is a circle. For polygons, vertex i of the first and vertex i + k of
+  the last, with both read in the same sense about `T` and k the shift that makes the sum of
+  |a_i − b_(i+k)|² in (n, w) least (`E5003` if two shifts make the same least sum); points of the
+  sides correspond by the fraction of their side.
+- At the fraction t of the guide's length the section is made of the points (1 − t) a + t b, for
+  each corresponding pair (a, b), placed in the frame at t. The solid is swept by these sections.
+
+The loft's faces are the two caps and one side face per side of the first section (one for a
+circle), named as for any loft; a kernel may store a circle's side in pieces, which are still one
+face (spec/naming.md § One face, several kernel faces).
 
 ## Detail features
 
@@ -220,11 +251,11 @@ by tag, semantic ID or query (`spec/naming.md`). Their results are named as list
 | Statement | Arguments |
 | --- | --- |
 | `hole h` | where: `on=<face or plane>` with `at=(x, y)` or `at=[(x, y), ...]` in the face's frame, or `from=<sketch>` whose `point` entities are the positions (and whose plane is used if `on` is left out); what: `d=<diameter>`, optional `type=simple\|counterbore\|countersink\|tapped` (inferred from the other arguments), `depth=<length>` or `end=through_all\|blind` (through if neither is given), `cbore_d`, `cbore_depth`, `csk_d`, `csk_angle` (included angle, default 90 deg), `thread="M8x1.25"`, flag `flip` |
-| `fillet f` | `edges=[...]` (edges, or faces for all their edges); `r=<length>` constant, or `r=(start, end)` varying linearly along each edge |
+| `fillet f` | `edges=[...]` (edges, or faces for all their edges); `r=<length>` constant, or `r=(start, end)` varying linearly along each edge from its start (§ Fillet geometry) |
 | `chamfer c` | `edges=[...]`; `d=<length>`, then optionally `d2=<length>` or `angle=<angle>` (the second distance is `d * tan(angle)`) |
 | `shell s` | `faces=[...]` to open (omit for a closed cavity), `thickness=<length>`, flag `outward` |
 | `draft d` | `faces=[...]`, `angle=<angle>`, `pull=<direction>`, `neutral=<plane or face>` |
-| `rib r` | `profile=<sketch>` (straight lines only), `thickness=<length>`, `direction=<in-plane direction>`, and `to=<plane or face>` or `reach=<length>` |
+| `rib r` | `profile=<sketch>` (a chain of straight lines; format 0.2 adds arcs and splines), `thickness=<length>`, `direction=<in-plane direction>`, and `to=<plane or face>` or `reach=<length>` |
 
 **Hole frames.** A planar face has the frame: origin where its plane is closest to the world
 origin, z along the outward normal, x horizontal (`Z cross n`; world X for horizontal faces), y
@@ -235,11 +266,26 @@ surface. A hole on a face starts 0.5 mm above the surface so the cut is clean; a
 **Tapped holes** are drilled at the tap drill diameter (`d` if given, otherwise from the thread:
 `M8` / `M8x1.25` give `nominal - pitch`, `1/2-13 UNC` gives `nominal - 1/tpi`) and the thread
 designation is stored as metadata in the manifest. A tapped hole may also have `cbore_d` and `cbore_depth`
-(for example the seal face of an O-ring port). Threads are cosmetic in Phase 1.
+(for example the seal face of an O-ring port). A tapped hole's thread is cosmetic. Format 0.2 adds the
+`thread` feature on any cylindrical or conical face, outside or inside, parallel or tapered, cosmetic or
+modeled, and the table of designations (draft): [threads.md](threads.md).
+
+Format 0.2 adds `groove` (seal and ring grooves, undercuts at shoulders, face grooves) and `keyway`
+(keyseats on shafts, keyways through bores), given by their dimensions (draft): [grooves.md](grooves.md).
 
 Format 0.2 adds a drill point (`point_angle=`), `thread_depth=`, clearance holes by screw size and fit
 (`clearance=`, `fit=`) and counterbores and countersinks by screw standard (`cbore_for=`, `csk_for=`),
 from tables that are part of the format (draft): [holes.md](holes.md).
+
+**Fillet geometry.** In every plane normal to a rounded edge, the round's section is the circular
+arc of radius `r` tangent to the traces of the edge's two faces in that plane; the round is the
+surface those arcs sweep, and the body loses (or, at a concave edge, gains) the material between the
+arc and the edge. With `r=(start, end)` the radius at the arc length `s` from the edge's start is
+`start + (end − start) · s / L`, L the edge's length. The start is the end of the edge that comes
+first when the coordinates (x, y, z) of its two ends in the part's frame, each rounded to 1e-6 mm, are
+compared in that order. Format 0.2 adds `start_at=` to choose the start, a radius given at several
+points, blends between faces that need not share an edge, and full rounds (draft):
+[fillets.md](fillets.md).
 
 **Chamfer distances.** `d` is measured on the adjacent face whose name sorts first, so the choice
 never depends on kernel numbering; `d2` on the other face.
@@ -250,6 +296,8 @@ faces turn about their intersection with the neutral plane.
 **Rib.** The rib region is the polygon of the centerline and its projection along `direction` onto the
 `to` plane (or moved by `reach`); it is extruded symmetrically by `thickness` about the sketch plane
 and added to the body. A centerline that already touches the base contributes no closing edge there.
+Format 0.2 adds centerlines with arcs and splines, webs (the centerline thickened in the sketch plane
+and extruded along the sketch normal) and draft on a rib's sides (draft): [ribs.md](ribs.md).
 
 ## Patterns
 
@@ -263,7 +311,9 @@ instances of a pattern (instance 1 cannot be skipped).
 | `circular_pattern p` | `of=`, `axis=<axis>`, `count=<n>`, optional `angle=<angle>` (default 360 deg: `count` evenly spaced copies; otherwise the copies span the angle with the last at its end), optional `skip` |
 | `mirror m` | `of=`, `plane=<plane or face>` (one mirrored copy) |
 
-A pattern of a pattern repeats every instance of the first pattern. Sketches may lie on a planar
+A pattern of a pattern repeats every instance of the first pattern, so patterns about several axes
+are patterns of patterns. Format 0.2 adds `point_pattern` (at a list of points) and `curve_pattern`
+(along a curve, by arc length) (draft): [patterns.md](patterns.md). Sketches may lie on a planar
 face (`sketch s on boss.cap_end { ... }`), and `to=` accepts a planar face as well as a plane.
 
 ## Bodies
@@ -277,7 +327,6 @@ bodies (spec/bodies.md). Without them a part has the one body `main` and everyth
 `import name = step("imports/x.step")` and `combine c with=name [at=(x, y, z)] [op=...]` bring a STEP
 solid into the part (spec/io.md).
 
-## Not yet
+## Vertices
 
-Ribs along arcs and circular patterns of several axes are not yet part of the format. Vertex
-references and queries are part of format 0.2 ([vertices.md](vertices.md)).
+Format 0.2 names vertices and adds vertex queries ([vertices.md](vertices.md)).

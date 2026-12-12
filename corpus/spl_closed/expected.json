@@ -1,0 +1,36 @@
+{
+  "note": "The outline is the periodic chord-length cubic through four points, the hole the uniform periodic cubic B-spline of a rectangle's corners (spec/sketch.md \u00a7 Splines); the plate is 8 mm thick.",
+  "codes": [],
+  "dof": 0,
+  "points": {
+    "outer.p2": [
+      70.0,
+      30.0
+    ],
+    "inner.p0": [
+      20.0,
+      10.0
+    ]
+  },
+  "volume_mm3": 27458.72239356958,
+  "area_mm2": 9074.552428282132,
+  "center_of_mass_mm": [
+    34.98973909709155,
+    16.565866900271416,
+    4.0
+  ],
+  "bbox_min_mm": [
+    -2.2347258980279543,
+    -14.400624830942483,
+    0.0
+  ],
+  "bbox_max_mm": [
+    71.92176974637476,
+    48.65493010165776,
+    8.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 4
+  }
+}

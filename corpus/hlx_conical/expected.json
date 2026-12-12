@@ -1,0 +1,29 @@
+{
+  "note": "A helix whose radius grows by tan 10 deg per unit of height, from 8 at z = 0 to 8 + 24 tan 10 deg at z = 24, 4 turns of pitch 6 measured along the axis. Its length is the integral of |P'(phi)|; a round wire of radius 1.2 gives volume 1.44 pi L. The build123d model sweeps a dense interpolation of the same helix (build123d's conical helix measures its pitch differently).",
+  "codes": [],
+  "volume_mm3": 1155.5085761112252,
+  "area_mm2": 1934.8954136943805,
+  "center_of_mass_mm": [
+    0.005589332040193073,
+    -0.33521021631967035,
+    12.82895312155778
+  ],
+  "bbox_min_mm": [
+    -12.90407768279317,
+    -13.168541397428601,
+    -1.1915450159905665
+  ],
+  "bbox_max_mm": [
+    13.431734545133311,
+    12.639615204819336,
+    25.196360444839577
+  ],
+  "topology": {
+    "solids": 1
+  },
+  "curves": {
+    "coil": {
+      "length_mm": 255.42347454608202
+    }
+  }
+}

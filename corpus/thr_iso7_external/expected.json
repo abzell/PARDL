@@ -1,0 +1,56 @@
+{
+  "note": "A cone from diameter 12.625 at z = 0 to 13.5625 at z = 15 (1:16). R1/4 (ISO 7-1): d = 13.157 at the gauge plane, 19 threads per inch, gauge length 6.0; d2 = d - h = 12.301. The thread starts at the small end, the disc from segment a: S = (0, 0, 0), a = +Z; the gauge plane at z = 6, where the cone is 13.0, between d2 and d.",
+  "codes": [],
+  "volume_mm3": 2020.6668724581184,
+  "area_mm2": 886.9819887928791,
+  "center_of_mass_mm": [
+    0.0,
+    0.0,
+    7.678921177890637
+  ],
+  "bbox_min_mm": [
+    -6.78125,
+    -6.78125,
+    0.0
+  ],
+  "bbox_max_mm": [
+    6.78125,
+    6.78125,
+    15.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 3
+  },
+  "threads": {
+    "t": {
+      "designation": "R1/4",
+      "family": "iso7",
+      "kind": "external",
+      "major_diameter_mm": 13.157,
+      "pitch_diameter_mm": 12.30098340306899,
+      "minor_diameter_mm": 11.444966806137979,
+      "pitch_mm": 1.3368421052631578,
+      "length_mm": 10.0,
+      "start_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "taper": 0.0625,
+      "gauge_mm": [
+        0.0,
+        0.0,
+        6.0
+      ],
+      "class": null,
+      "hand": "right",
+      "modeled": false
+    }
+  }
+}

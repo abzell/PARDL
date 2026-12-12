@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5002"
+  ],
+  "lines": [
+    13
+  ],
+  "fails": true,
+  "note": "The bands of the first and third lines, 4 apart, overlap: 6 thick needs 6 apart."
+}

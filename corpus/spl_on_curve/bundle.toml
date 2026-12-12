@@ -1,0 +1,5 @@
+format = "0.1"
+name = "spl_on_curve"
+entry = "parts/spl_on_curve.pdlprt"
+units = "mm"
+license = "Apache-2.0"

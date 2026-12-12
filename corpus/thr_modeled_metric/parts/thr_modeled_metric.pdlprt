@@ -1,0 +1,9 @@
+pardl 0.2
+
+part thr_modeled_metric "A modeled M24x2 thread on a rod" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=12 mm
+  }
+  extrude rod from s.c distance=60 mm
+  thread t on=rod.side(s.c) spec="M24x2" length=25 mm from=rod.cap_end class="6g" modeled
+}

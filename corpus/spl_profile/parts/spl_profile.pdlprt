@@ -1,0 +1,20 @@
+pardl 0.2
+
+part spl_profile "A spline flank with tangent joins" {
+  sketch s on plane.XY {
+    line base start=(0 mm, 0 mm) end=(40 mm, 0 mm)
+    spline flank through=[base.end, (55 mm, 3 mm), (62 mm, 30 mm)]
+    arc top center=(50 mm, 30 mm) start=flank.p2 end=(38 mm, 30 mm)
+    line back start=top.end end=(0 mm, 30 mm)
+    line side start=back.end end=base.start
+    constrain fix(base.start)
+    constrain fix(base.end)
+    constrain fix(top.center)
+    constrain fix(top.start)
+    constrain fix(top.end)
+    constrain fix(back.end)
+    constrain tangent(base, flank)
+    constrain tangent(flank, top)
+  }
+  extrude plate from s distance=10 mm
+}

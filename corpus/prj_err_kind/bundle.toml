@@ -1,0 +1,5 @@
+format = "0.1"
+name = "prj_err_kind"
+entry = "parts/prj_err_kind.pdlprt"
+units = "mm"
+license = "Apache-2.0"

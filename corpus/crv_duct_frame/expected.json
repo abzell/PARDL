@@ -1,0 +1,48 @@
+{
+  "note": "A 10 x 4 rectangle drawn on plane.XY, moved to the start of a path that leaves along +X: the start frame has x = Z cross X = +Y and y = +Z, so the 10 mm side lies along Y. The rotation-minimizing frame keeps it along Y around the first bend (about -Y) and turns it to -Z around the second (about -X). Volume A L, side area 28 L. The right side (U = +5) lies in the plane y = 5 along s1, b1 and s2: one face, named side(s.r.right, path.s1), so side(s.r.right, path.b1) is its alias; each of the four sides is three faces (a plane over two pieces and a bend, or a bend and a plane over two pieces), and the two ends: 14 faces.",
+  "codes": [],
+  "volume_mm3": 8599.114857512854,
+  "area_mm2": 6099.380400258998,
+  "center_of_mass_mm": [
+    51.50151973705325,
+    18.874481420145177,
+    46.07146253286652
+  ],
+  "bbox_min_mm": [
+    0.0,
+    -5.0,
+    -2.0
+  ],
+  "bbox_max_mm": [
+    62.0,
+    90.0,
+    85.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 14
+  },
+  "curves": {
+    "path": {
+      "length_mm": 214.97787143782134
+    }
+  },
+  "published": {
+    "wall": [
+      {
+        "type": "plane",
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "point_mm": [
+          44.30639817292303,
+          5.0,
+          18.377942443510037
+        ],
+        "area_mm2": 465.66370614359175
+      }
+    ]
+  }
+}

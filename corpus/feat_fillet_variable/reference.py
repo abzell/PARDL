@@ -4,26 +4,39 @@ from math import cos, sin, pi, tan, radians
 from build123d import *
 
 from OCP.BRepFilletAPI import BRepFilletAPI_MakeFillet
-box = Box(50, 30, 12, align=(Align.MIN, Align.MIN, Align.MIN))
-edge = [e for e in box.edges() if abs(e.center().Y) < 1e-6 and abs(e.center().Z - 12) < 1e-6][0]
-mk = BRepFilletAPI_MakeFillet(box.wrapped)
-first = edge.start_point()
-mk.Add(2.0, 5.0, edge.wrapped) if first.X < 1e-6 else mk.Add(5.0, 2.0, edge.wrapped)
-mk.Build()
-shape = Solid(mk.Shape())
+from OCP.OCP.collections import Array1_gp_Pnt2d
+from OCP.gp import gp_Pnt2d
+from OCP.BRep import BRep_Tool
+from OCP.TopExp import TopExp
+def var_fillet(shape, edge, start, law, n=3201):
+    # the kernel's spine starts at the edge's first vertex, its orientation in the shape ignored
+    p = BRep_Tool.Pnt_s(TopExp.FirstVertex_s(edge.wrapped, False))
+    flip = (p.X() - start[0]) ** 2 + (p.Y() - start[1]) ** 2 + (p.Z() - start[2]) ** 2 > 1e-12
+    arr = Array1_gp_Pnt2d(1, n)
+    for i in range(n):
+        t = i / (n - 1)
+        arr.SetValue(i + 1, gp_Pnt2d(t, law(1 - t if flip else t)))
+    mk = BRepFilletAPI_MakeFillet(shape.wrapped)
+    mk.Add(arr, edge.wrapped)
+    mk.Build()
+    return Solid(mk.Shape())
+shape = Box(50, 30, 12, align=(Align.MIN, Align.MIN, Align.MIN))
+shape = var_fillet(shape, [e for e in shape.edges() if abs(e.center().Y) < 1e-6 and abs(e.center().Z - 12) < 1e-6][0], (0, 0, 12), lambda t: float(__import__('numpy').interp(t, [0, 1], [2.0, 5.0])))
 
 from OCP.BRepGProp import BRepGProp
 from OCP.GProp import GProp_GProps
-# integrate to a relative precision of 1e-12 (the default quadrature is only good to about 1e-6)
 _v, _a = GProp_GProps(), GProp_GProps()
 BRepGProp.VolumeProperties_s(shape.wrapped, _v, 1e-12, False)
 BRepGProp.SurfaceProperties_s(shape.wrapped, _a, 1e-12)
-bb = shape.bounding_box()
+from OCP.Bnd import Bnd_Box
+from OCP.BRepBndLib import BRepBndLib
+_b = Bnd_Box()
+BRepBndLib.AddOptimal_s(shape.wrapped, _b, False, False)
+_p0, _p1 = _b.CornerMin(), _b.CornerMax()
 c = _v.CentreOfMass()
 print(json.dumps({
     "volume_mm3": _v.Mass(), "area_mm2": _a.Mass(),
     "center_of_mass_mm": [c.X(), c.Y(), c.Z()],
-    "bbox_min_mm": [bb.min.X, bb.min.Y, bb.min.Z], "bbox_max_mm": [bb.max.X, bb.max.Y, bb.max.Z],
-    "topology": {"solids": len(shape.solids()), "faces": len(shape.faces()),
-                 "edges": len(shape.edges()), "vertices": len(shape.vertices())},
+    "bbox_min_mm": [_p0.X(), _p0.Y(), _p0.Z()], "bbox_max_mm": [_p1.X(), _p1.Y(), _p1.Z()],
+    "topology": {"solids": len(shape.solids()), "faces": len(shape.faces())},
 }))

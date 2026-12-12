@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "W5009"
+  ],
+  "lines": [
+    8
+  ],
+  "fails": false,
+  "note": "An M24 external thread needs a diameter from d2 = 22.051 to 24; the rod is 20. The part builds."
+}

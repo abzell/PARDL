@@ -13,7 +13,7 @@ Each kind of source file has its own extension:
 | --- | --- | --- |
 | `.pdlprt` | one `part` | parts, skeletons (layout parts, spec/assembly.md § Skeleton) and library parts |
 | `.pdlasm` | one `assembly` | assemblies and subassemblies |
-| `.pdldrw` | one `drawing` | drawings (Phase 4; `drawing` is a reserved word, spec/reserved.md) |
+| `.pdldrw` | one `drawing` | drawings (`drawing` is a reserved word, spec/reserved.md) |
 
 An archived bundle (spec/bundle.md § Archive) uses `.pdlz`.
 

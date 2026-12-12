@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E3005"
+  ],
+  "lines": [
+    11
+  ],
+  "fails": true,
+  "note": "A projection takes edges and faces of the part, not a datum (spec/projection.md \u00a7 The statement)."
+}

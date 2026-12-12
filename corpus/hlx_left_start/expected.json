@@ -1,0 +1,30 @@
+{
+  "note": "start= gives the radius (10, its distance to Z), the height (z = 5 at the start) and the start angle (+Y); height 20 at pitch 4 is 5 turns; left hand turns clockwise seen from +Z, so the helix goes from +Y toward +X. A wire of radius 1: volume pi L, L = 5 sqrt((20 pi)^2 + 16).",
+  "codes": [],
+  "volume_mm3": 988.9584177812836,
+  "area_mm2": 1984.2000208697468,
+  "center_of_mass_mm": [
+    -1.0677417460494743e-15,
+    -1.702574921680572e-16,
+    15.000000000000004
+  ],
+  "bbox_min_mm": [
+    -11.0,
+    -11.0,
+    4.002020284813218
+  ],
+  "bbox_max_mm": [
+    11.0,
+    11.0,
+    25.997979715186784
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 3
+  },
+  "curves": {
+    "coil": {
+      "length_mm": 314.7952414044621
+    }
+  }
+}

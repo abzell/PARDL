@@ -1,0 +1,25 @@
+{
+  "note": "The torus's axis is parallel to n, so its silhouette is the circles of radius R + r = 24 and R - r = 16 in its middle plane. Both are centered at the origin; the radius orders them (e0 is the inner). As a profile they bound an annulus, extruded 3 high. The tube dips below z = 3 by a disk segment, which Pappus's theorem revolves about the axis at radius 20.",
+  "codes": [],
+  "volume_mm3": 8097.583853410084,
+  "area_mm2": 3999.4934458923235,
+  "center_of_mass_mm": [
+    0.0,
+    0.0,
+    4.1264978955724825
+  ],
+  "bbox_min_mm": [
+    -24.0,
+    -24.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    24.0,
+    24.0,
+    9.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 6
+  }
+}

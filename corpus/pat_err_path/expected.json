@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5002"
+  ],
+  "lines": [
+    15
+  ],
+  "fails": true,
+  "note": "An ellipse is not a path of a curve pattern."
+}

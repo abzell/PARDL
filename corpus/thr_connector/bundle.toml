@@ -1,0 +1,5 @@
+format = "0.1"
+name = "thr_connector"
+entry = "parts/thr_connector.pdlprt"
+units = "mm"
+license = "Apache-2.0"

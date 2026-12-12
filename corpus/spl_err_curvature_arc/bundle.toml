@@ -1,0 +1,5 @@
+format = "0.1"
+name = "spl_err_curvature_arc"
+entry = "parts/spl_err_curvature_arc.pdlprt"
+units = "mm"
+license = "Apache-2.0"

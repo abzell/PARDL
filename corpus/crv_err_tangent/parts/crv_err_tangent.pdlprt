@@ -1,0 +1,5 @@
+pardl 0.2
+
+part crv_err_tangent "A zero tangent" {
+  curve3d p spline through=[(0 mm, 0 mm, 0 mm), (20 mm, 0 mm, 30 mm)] start_tangent=(0, 0, 0)
+}

@@ -1,0 +1,13 @@
+pardl 0.2
+
+part fil_err_round_apart "A side that does not meet the middle" {
+  sketch base on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=100 mm h=60 mm
+  }
+  extrude plate from base.r distance=10 mm
+  sketch k on plate.cap_end {
+    rect r corner=(10 mm, 26 mm) w=80 mm h=8 mm
+  }
+  extrude web from k.r distance=20 mm
+  fillet f side_a=plate.side(base.r.bottom) middle=web.cap_end side_b=web.side(k.r.top) full_round
+}

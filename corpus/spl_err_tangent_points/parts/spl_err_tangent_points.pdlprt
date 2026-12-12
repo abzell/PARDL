@@ -1,0 +1,7 @@
+pardl 0.2
+
+part spl_err_tangent_points "An end tangent on a control spline" {
+  sketch k on plane.XY {
+    spline s points=[(0 mm, 0 mm), (30 mm, 10 mm), (60 mm, 0 mm)] start_tangent=0 deg
+  }
+}

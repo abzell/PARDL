@@ -1,0 +1,16 @@
+pardl 0.2
+
+part pat_sketch_points "Holes at the points of a sketch, one skipped" {
+  sketch base on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=100 mm h=40 mm
+  }
+  extrude plate from base.r distance=10 mm
+  hole h on=plate.cap_end at=(10 mm, 10 mm) d=6 mm end=through_all
+  sketch layout on plane.XY {
+    point p1 at=(10 mm, 10 mm)
+    point p2 at=(30 mm, 10 mm)
+    point p3 at=(50 mm, 20 mm)
+    point p4 at=(90 mm, 30 mm)
+  }
+  point_pattern vents of=h from=layout skip=[3]
+}

@@ -1,0 +1,9 @@
+pardl 0.2
+
+part thr_modeled_pipe "A modeled full-length G thread" {
+  sketch s on plane.YZ {
+    circle c center=(0 mm, 0 mm) r=10.4 mm
+  }
+  extrude stud from s.c distance=30 mm
+  thread t on=stud.side(s.c) spec="G1/2" length=full modeled
+}

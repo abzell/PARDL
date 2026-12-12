@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "W5009"
+  ],
+  "lines": [
+    11
+  ],
+  "fails": false,
+  "note": "The cone grows 0.8 in diameter over 10 mm, a taper of 0.08; NPT has 1/16 = 0.0625. Its diameter at the gauge plane, 21.142, is in range, so this is the one warning. The part builds."
+}

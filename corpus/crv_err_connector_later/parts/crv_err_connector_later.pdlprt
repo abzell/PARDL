@@ -1,0 +1,11 @@
+pardl 0.2
+
+part crv_err_connector_later "A curve through a connector declared after it" {
+  sketch b on plane.XY {
+    rect r corner=(-30 mm, -20 mm) w=60 mm h=40 mm
+  }
+  extrude base from b.r distance=20 mm
+  hole port on=base.cap_end at=(10 mm, 0 mm) d=8 mm end=through_all
+  curve3d line polyline points=[seat, (10 mm, 0 mm, 60 mm)]
+  connector seat from=port
+}

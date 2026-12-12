@@ -1,0 +1,7 @@
+pardl 0.1
+
+part spl_err_version_end_tangent "An end tangent under format 0.1" {
+  sketch k on plane.XY {
+    spline s through=[(0 mm, 0 mm), (30 mm, 10 mm), (60 mm, 0 mm)] start_tangent=0 deg
+  }
+}

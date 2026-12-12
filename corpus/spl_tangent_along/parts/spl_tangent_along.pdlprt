@@ -1,0 +1,29 @@
+pardl 0.2
+
+part spl_tangent_along "Lines and a circle tangent along splines" {
+  sketch s on plane.XY {
+    spline arch points=[(0 mm, 0 mm), (10 mm, 30 mm), (30 mm, 30 mm), (40 mm, 0 mm)]
+    spline hill through=[(60 mm, 0 mm), (70 mm, 20 mm), (85 mm, 25 mm), (100 mm, 5 mm)]
+    line l start=(0 mm, 25 mm) end=(40 mm, 25 mm) construction
+    line m start=(60 mm, 30 mm) end=(100 mm, 30 mm) construction
+    circle k center=(30 mm, 10 mm) r=6 mm
+    constrain fix(arch.p0)
+    constrain fix(arch.p1)
+    constrain fix(arch.p2)
+    constrain fix(arch.p3)
+    constrain fix(hill.p0)
+    constrain fix(hill.p1)
+    constrain fix(hill.p2)
+    constrain fix(hill.p3)
+    constrain horizontal(l)
+    constrain vertical(l.start, arch.p0)
+    constrain vertical(l.end, arch.p3)
+    constrain tangent(l, arch)
+    constrain horizontal(m)
+    constrain vertical(m.start, hill.p0)
+    constrain vertical(m.end, hill.p3)
+    constrain tangent(m, hill)
+    constrain vertical(k.center, arch.p2)
+    constrain tangent(k, arch)
+  }
+}

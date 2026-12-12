@@ -1,0 +1,5 @@
+format = "0.1"
+name = "crv_duct_frame"
+entry = "parts/crv_duct_frame.pdlprt"
+units = "mm"
+license = "Apache-2.0"

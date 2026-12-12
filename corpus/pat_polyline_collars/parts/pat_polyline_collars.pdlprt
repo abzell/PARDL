@@ -1,0 +1,15 @@
+pardl 0.2
+
+part pat_polyline_collars "Collars along a hose, through its bend" {
+  curve3d hose polyline points=[(0 mm, 0 mm, 0 mm), (0 mm, 0 mm, 80 mm), (80 mm, 0 mm, 80 mm)] bend=20 mm
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=5 mm
+  }
+  sweep rod from s.c path=hose
+  plane low from=plane.XY offset=14 mm
+  sketch k on low {
+    circle c center=(0 mm, 0 mm) r=8 mm
+  }
+  extrude collar from k.c distance=2 mm
+  curve_pattern collars of=collar path=hose count=3 spacing=40 mm start=15 mm orient=tangent
+}

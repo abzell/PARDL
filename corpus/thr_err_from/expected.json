@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5001"
+  ],
+  "lines": [
+    12
+  ],
+  "fails": true,
+  "note": "pin.cap_end is the plane z = 80; the rod's side runs from z = 0 to 60, so the thread would not start at an end of it."
+}

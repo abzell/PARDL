@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5002"
+  ],
+  "lines": [
+    12
+  ],
+  "fails": true,
+  "note": "The plate's top, given as faces=, reaches both sides of the plane y = 34: neither convex nor concave."
+}

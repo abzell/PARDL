@@ -1,0 +1,55 @@
+"""Independent build123d model of the same part (CI only; never part of the product)."""
+import json
+from math import cos, sin, pi, tan, radians
+from build123d import *
+
+from OCP.BRepOffsetAPI import BRepOffsetAPI_MakePipeShell
+from OCP.gp import gp_Dir
+
+
+def thread_cut(profile, pitch, length, lefthand, origin, x_dir, z_dir):
+    # the profile's screw motion: swept along a helix with a fixed binormal (the axis), so it keeps
+    # its attitude to the axis; from one pitch before the start to one after the end, then cut to
+    # the thread's length
+    r = min(v.X for v in profile.vertices())
+    h = Helix(pitch=pitch, height=length + 2 * pitch, radius=r, center=(0, 0, -pitch), lefthand=lefthand)
+    mk = BRepOffsetAPI_MakePipeShell(Wire([h]).wrapped)
+    mk.SetMode(gp_Dir(0, 0, 1))
+    mk.SetTolerance(1e-7, 1e-7, 1e-7)
+    mk.SetMaxDegree(14)
+    mk.SetMaxSegments(1000)
+    mk.Add((Pos(0, 0, -pitch) * profile).wrapped)
+    mk.Build()
+    mk.MakeSolid()
+    swept = Solid(mk.Shape()) & Cylinder(1000, length, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    return Plane(origin=origin, x_dir=x_dir, z_dir=z_dir).location * swept
+
+
+shape = Cylinder(12, 60, align=(Align.CENTER, Align.CENTER, Align.MIN))
+profile = Wire([
+        Edge.make_line(Vector(10.917468245269452, 0, 0.25), Vector(12.1, 0, 0.932735026918962)),
+        Edge.make_line(Vector(12.1, 0, 0.932735026918962), Vector(12.1, 0, -0.932735026918962)),
+        Edge.make_line(Vector(12.1, 0, -0.932735026918962), Vector(10.917468245269452, 0, -0.25)),
+        Edge.make_line(Vector(10.917468245269452, 0, -0.25), Vector(10.917468245269452, 0, 0.25)),
+    ])
+shape -= thread_cut(profile, 2.0, 25.0, False, (0.0, 0.0, 60.0), (1.0, 0.0, 0.0), (0.0, 0.0, -1.0))
+
+from OCP.BRepGProp import BRepGProp
+from OCP.GProp import GProp_GProps
+_v, _a = GProp_GProps(), GProp_GProps()
+BRepGProp.VolumeProperties_s(shape.wrapped, _v, 1e-12, False)
+BRepGProp.SurfaceProperties_s(shape.wrapped, _a, 1e-12)
+from OCP.Bnd import Bnd_Box
+from OCP.BRepBndLib import BRepBndLib
+# the box of the geometry, without the tolerances of its edges and vertices
+_b = Bnd_Box()
+BRepBndLib.AddOptimal_s(shape.wrapped, _b, False, False)
+_p0, _p1 = _b.CornerMin(), _b.CornerMax()
+c = _v.CentreOfMass()
+print(json.dumps({
+    "volume_mm3": _v.Mass(), "area_mm2": _a.Mass(),
+    "center_of_mass_mm": [c.X(), c.Y(), c.Z()],
+    "bbox_min_mm": [_p0.X(), _p0.Y(), _p0.Z()], "bbox_max_mm": [_p1.X(), _p1.Y(), _p1.Z()],
+    "topology": {"solids": len(shape.solids()), "faces": len(shape.faces())},
+    "connectors": globals().get("connectors", {}),
+}))

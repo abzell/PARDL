@@ -1,0 +1,25 @@
+{
+  "note": "A closed chain runs counterclockwise, so its left is the inside: offset_a0 is the face of radius 18, offset_b0 that of radius 22. The ring splits the plate's top in two.",
+  "codes": [],
+  "volume_mm3": 35026.54824574367,
+  "area_mm2": 16113.274122871835,
+  "center_of_mass_mm": [
+    50.00000000000001,
+    30.000000000000004,
+    3.5763010839259226
+  ],
+  "bbox_min_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    100.0,
+    60.0,
+    15.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 10
+  }
+}

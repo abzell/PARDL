@@ -1,0 +1,15 @@
+pardl 0.2
+
+part rib_draft_direction "A drafted rib along a direction" {
+  sketch base on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=100 mm h=60 mm
+  }
+  extrude plate from base.r distance=5 mm
+  plane top from=plane.XY offset=5 mm
+  plane mid from=plane.XZ offset=-30 mm
+  sketch s on mid {
+    line l start=(20 mm, 25 mm) end=(80 mm, 25 mm)
+  }
+  rib stiffener profile=s thickness=6 mm direction=-Z to=top draft=3 deg
+  tag face_a = stiffener.cap_start
+}

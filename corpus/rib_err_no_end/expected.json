@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5001"
+  ],
+  "lines": [
+    11
+  ],
+  "fails": true,
+  "note": "A web needs reach= or to=."
+}

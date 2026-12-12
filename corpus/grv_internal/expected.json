@@ -1,0 +1,25 @@
+{
+  "note": "A block 40 x 40 x 30 with a through bore of diameter 20. The bore's wall is internal: the groove's floor is at rho = 10 + 2.4 = 12.4, from zeta = 8 to 11.6 below the top (S = (0, 0, 30), a = -Z), corner radii 0.2 and breaks of 0.2. The bore's wall is cut in two.",
+  "codes": [],
+  "volume_mm3": 37966.01351121467,
+  "area_mm2": 9620.677962341475,
+  "center_of_mass_mm": [
+    0.0,
+    0.0,
+    14.916559995303503
+  ],
+  "bbox_min_mm": [
+    -20.0,
+    -20.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    20.0,
+    20.0,
+    30.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 15
+  }
+}

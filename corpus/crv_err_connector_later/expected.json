@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E2103"
+  ],
+  "lines": [
+    9
+  ],
+  "fails": true,
+  "note": "A connector that a curve uses is evaluated where the curve is declared, so it must be declared before the curve."
+}

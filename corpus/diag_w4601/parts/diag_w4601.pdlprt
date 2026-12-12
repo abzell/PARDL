@@ -1,4 +1,4 @@
-pardl 0.2
+pardl 0.1
 
 part diag_w4601 "Projected geometry" {
   sketch s on plane.XY {

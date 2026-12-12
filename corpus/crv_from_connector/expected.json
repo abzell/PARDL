@@ -1,0 +1,29 @@
+{
+  "note": "The connector seat of the through hole port is at the centre of its entry, (10, 0, 20), z out of the material. It is the curve's first point: the connector is declared before the curve and rests only on features before it, so it is evaluated there. align=start puts the disc of radius 6 at (10, 0, 20) normal to +Z; it covers the hole (radius 4) and rests on the top face. The centreline is 25 + 25 straight plus a quarter circle of radius 15. Volume 60 x 40 x 20 - 320 pi + 36 pi L; area 8800 + 160 pi + 12 pi L.",
+  "codes": [],
+  "volume_mm3": 55314.35031560702,
+  "area_mm2": 12075.874812826285,
+  "center_of_mass_mm": [
+    2.972195130286144,
+    0.0,
+    15.870474061398278
+  ],
+  "bbox_min_mm": [
+    -30.0,
+    -20.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    50.0,
+    20.0,
+    66.0
+  ],
+  "topology": {
+    "solids": 1
+  },
+  "curves": {
+    "line": {
+      "length_mm": 73.56194490192345
+    }
+  }
+}

@@ -1,0 +1,16 @@
+pardl 0.2
+
+part prj_err_miss "A silhouette that misses the face" {
+  sketch bs on plane.XZ {
+    arc a center=(0 mm, 0 mm) start=(5 mm, 12 mm) end=(0 mm, 13 mm)
+    line l start=a.end end=(0 mm, 0 mm)
+    line m start=l.end end=a.start
+    constrain fix(a.center)
+    constrain fix(a.start)
+    constrain fix(a.end)
+  }
+  revolve cap from bs axis=axis.Z
+  sketch u on plane.XY {
+    project p edges=cap.side(bs.a) mode=silhouette
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5002"
+  ],
+  "lines": [
+    39
+  ],
+  "fails": true,
+  "note": "The guide starts at z = 5, not in the plane of the first section."
+}

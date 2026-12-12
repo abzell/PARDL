@@ -1,0 +1,5 @@
+format = "0.1"
+name = "prj_silhouette_rod"
+entry = "parts/prj_silhouette_rod.pdlprt"
+units = "mm"
+license = "Apache-2.0"

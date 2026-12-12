@@ -1,0 +1,7 @@
+pardl 0.2
+
+part spl_err_tangent_closed "An end tangent on a closed spline" {
+  sketch k on plane.XY {
+    spline s through=[(0 mm, 0 mm), (30 mm, 10 mm), (60 mm, 0 mm)] end_tangent=0 deg closed
+  }
+}

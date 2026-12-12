@@ -1,0 +1,5 @@
+format = "0.1"
+name = "thr_iso7_external"
+entry = "parts/thr_iso7_external.pdlprt"
+units = "mm"
+license = "Apache-2.0"

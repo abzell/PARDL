@@ -1,0 +1,9 @@
+pardl 0.2
+
+part grv_full_radius "A groove whose corner radii meet" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=12 mm
+  }
+  extrude rod from s.c distance=60 mm
+  groove ring on=rod.side(s.c) from=rod.cap_start at=4 mm width=1.6 mm depth=1.2 mm r=0.8 mm
+}

@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "W4102"
+  ],
+  "lines": [
+    11
+  ],
+  "fails": false,
+  "note": "Projected geometry has no degrees of freedom: fixing it adds nothing (spec/projection.md \u00a7 Referring to the pieces)."
+}

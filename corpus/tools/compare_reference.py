@@ -80,6 +80,8 @@ def main():
             if not close_rel(got[key], exp[key]):
                 problems.append(f"{key}: build123d {got[key]!r} vs expected {exp[key]!r}")
         for key in ("center_of_mass_mm", "bbox_min_mm", "bbox_max_mm"):
+            if key not in exp:
+                continue
             for a, b in zip(got[key], exp[key]):
                 if not close_abs(a, b):
                     problems.append(f"{key}: build123d {got[key]} vs expected {exp[key]}")

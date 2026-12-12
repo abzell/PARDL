@@ -1,0 +1,21 @@
+pardl 0.2
+
+part prj_silhouette_ball "A foot under a ball's outline" {
+  sketch ps on plane.XY {
+    circle c center=(0 mm, 0 mm) r=5 mm
+    constrain fix(c.center)
+  }
+  extrude post from ps.c distance=30 mm
+  sketch bs on plane.XZ {
+    arc a center=(0 mm, 30 mm) start=(0 mm, 18 mm) end=(0 mm, 42 mm)
+    line l start=a.end end=a.start
+    constrain fix(a.center)
+    constrain fix(a.start)
+    constrain fix(a.end)
+  }
+  revolve ball from bs axis=axis.Z
+  sketch foot on plane.XY {
+    project rim edges=[ball.side(bs.a)] mode=silhouette profile
+  }
+  extrude base from foot distance=4 mm
+}

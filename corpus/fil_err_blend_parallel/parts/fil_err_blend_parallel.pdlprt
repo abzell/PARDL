@@ -1,0 +1,9 @@
+pardl 0.2
+
+part fil_err_blend_parallel "A blend between parallel faces" {
+  sketch base on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=100 mm h=60 mm
+  }
+  extrude plate from base.r distance=10 mm
+  fillet f faces=[plate.cap_end] to=[plate.cap_start] r=2 mm
+}

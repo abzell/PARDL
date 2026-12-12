@@ -1,0 +1,9 @@
+pardl 0.2
+
+part crv_err_align "align= with a value other than start" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=2 mm
+  }
+  curve3d p polyline points=[(0 mm, 0 mm, 0 mm), (0 mm, 0 mm, 40 mm)]
+  sweep w from s.c path=p align=end
+}

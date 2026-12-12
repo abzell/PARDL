@@ -1,0 +1,5 @@
+format = "0.1"
+name = "pat_circle_tangent"
+entry = "parts/pat_circle_tangent.pdlprt"
+units = "mm"
+license = "Apache-2.0"

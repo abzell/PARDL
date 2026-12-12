@@ -1,0 +1,5 @@
+format = "0.1"
+name = "rib_err_draft_angle"
+entry = "parts/rib_err_draft_angle.pdlprt"
+units = "mm"
+license = "Apache-2.0"

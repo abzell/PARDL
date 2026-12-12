@@ -1,0 +1,40 @@
+{
+  "note": "The flank is the natural cubic spline with chord-length parameters through (40, 0), its middle point and (62, 30). Tangent to the base, it leaves horizontally; tangent to the arc about (50, 30), it arrives vertically. Those two equations fix the middle point (spec/spline-constraints.md \u00a7 Tangent at a shared end). The plate is the profile extruded 10 mm.",
+  "codes": [],
+  "dof": 0,
+  "points": {
+    "flank.p1": [
+      54.99507762231,
+      2.164087298355
+    ],
+    "flank.p0": [
+      40.0,
+      0.0
+    ],
+    "flank.p2": [
+      62.0,
+      30.0
+    ]
+  },
+  "volume_mm3": 20288.348215650563,
+  "area_mm2": 5966.664616395364,
+  "center_of_mass_mm": [
+    32.33229209465656,
+    17.533590687653817,
+    5.0
+  ],
+  "bbox_min_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    62.0,
+    42.0,
+    10.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 7
+  }
+}

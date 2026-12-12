@@ -1,0 +1,9 @@
+pardl 0.2
+
+part hlx_left_start "A left-hand spring that starts at a given point" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=1 mm
+  }
+  helix coil axis=axis.Z start=(0 mm, 10 mm, 5 mm) pitch=4 mm height=20 mm hand=left
+  sweep spring from s.c path=coil align=start
+}

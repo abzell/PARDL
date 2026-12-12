@@ -1,0 +1,10 @@
+pardl 0.2
+
+part fil_variable_start_at "Variable fillets started where the model says" {
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=50 mm h=30 mm
+  }
+  extrude boss from s.r distance=12 mm
+  fillet taper edges=[edge(boss.cap_end & boss.side(s.r.bottom))] r=(2 mm, 5 mm) start_at=boss.side(s.r.right)
+  fillet post edges=[edge(boss.side(s.r.right) & boss.side(s.r.top))] r=(1 mm, 3 mm) start_at=(50 mm, 30 mm, 12 mm)
+}

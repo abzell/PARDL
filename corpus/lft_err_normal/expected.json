@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5002"
+  ],
+  "lines": [
+    39
+  ],
+  "fails": true,
+  "note": "The guide leans from Z, so the sections' planes are not normal to it."
+}

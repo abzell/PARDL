@@ -1,0 +1,19 @@
+{
+  "note": "The spline leaves at 60 deg and arrives at -30 deg, with unit derivatives there (spec/sketch.md \u00a7 Splines). The horizontal line touches its highest point. The 20 mm line continues it from its end at -30 deg (spec/spline-constraints.md \u00a7 End tangents).",
+  "codes": [],
+  "dof": 0,
+  "points": {
+    "top.start": [
+      0.0,
+      10.229980399516
+    ],
+    "top.end": [
+      60.0,
+      10.229980399516
+    ],
+    "exit.end": [
+      77.320508075689,
+      -10.0
+    ]
+  }
+}

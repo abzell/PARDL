@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E4003"
+  ],
+  "lines": [
+    7
+  ],
+  "fails": true,
+  "note": "A line and an arc never have the same curvature; `curvature` needs a spline (spec/spline-constraints.md \u00a7 Curvature at a join)."
+}

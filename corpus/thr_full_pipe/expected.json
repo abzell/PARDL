@@ -1,0 +1,52 @@
+{
+  "note": "A stud of diameter 20.6 from x = -25 to 0. length=full covers the face; without from= the thread starts at the end with the lower coordinate along the axis oriented with its first nonzero component positive, +X: S = (-25, 0, 0), a = (1, 0, 0), length 25. G1/2 (ISO 228-1): d = 20.955, 14 threads per inch, h = 2H/3 = 0.640327 P, d2 = 19.793, d1 = 18.631; 20.6 lies between d2 and d.",
+  "codes": [],
+  "volume_mm3": 8332.28911548353,
+  "area_mm2": 2284.5033458374264,
+  "center_of_mass_mm": [
+    -12.5,
+    0.0,
+    0.0
+  ],
+  "bbox_min_mm": [
+    -25.0,
+    -10.3,
+    -10.3
+  ],
+  "bbox_max_mm": [
+    0.0,
+    10.3,
+    10.3
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 3
+  },
+  "threads": {
+    "g": {
+      "designation": "G1/2",
+      "family": "pipe",
+      "kind": "external",
+      "major_diameter_mm": 20.955,
+      "pitch_diameter_mm": 19.79326318987934,
+      "minor_diameter_mm": 18.631526379758682,
+      "pitch_mm": 1.8142857142857143,
+      "length_mm": 25.0,
+      "start_mm": [
+        -25.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "taper": 0,
+      "gauge_mm": null,
+      "class": "A",
+      "hand": "left",
+      "modeled": false
+    }
+  }
+}

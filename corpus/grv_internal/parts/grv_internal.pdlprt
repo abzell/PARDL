@@ -1,0 +1,10 @@
+pardl 0.2
+
+part grv_internal "A seal groove in a bore" {
+  sketch b on plane.XY {
+    rect r corner=(-20 mm, -20 mm) w=40 mm h=40 mm
+  }
+  extrude block from b.r distance=30 mm
+  hole bore on=block.cap_end at=(0 mm, 0 mm) d=20 mm end=through_all
+  groove port on=bore.wall from=block.cap_end at=8 mm width=3.6 mm depth=2.4 mm r=0.2 mm break=0.2 mm
+}

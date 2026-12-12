@@ -13,7 +13,7 @@ rod_clevis/                 bundle directory
   imports/                  STEP files brought in with `import` (spec/io.md)
 ```
 
-Phase 2 adds `assemblies/`, `skeletons/`, `library/` and `bundle.lock` (spec/assembly.md).
+Format 0.2 adds `assemblies/`, `skeletons/`, `library/` and `bundle.lock` (spec/assembly.md).
 
 ## `bundle.toml`
 

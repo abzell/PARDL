@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5001"
+  ],
+  "lines": [
+    4
+  ],
+  "fails": true,
+  "note": "Exactly two of pitch=, turns= and height=."
+}

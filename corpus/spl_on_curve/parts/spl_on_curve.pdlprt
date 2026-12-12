@@ -1,0 +1,29 @@
+pardl 0.2
+
+part spl_on_curve "Points on splines" {
+  sketch s on plane.XY {
+    spline quad points=[(0 mm, 0 mm), (20 mm, 30 mm), (40 mm, 0 mm)]
+    spline fit through=[(0 mm, 40 mm), (20 mm, 65 mm), (45 mm, 50 mm), (60 mm, 70 mm)]
+    spline ring points=[(80 mm, 0 mm), (110 mm, 0 mm), (110 mm, 30 mm), (80 mm, 30 mm)] closed
+    point q1 at=(15 mm, 12 mm)
+    point q2 at=(30 mm, 60 mm)
+    point q3 at=(95 mm, 28 mm)
+    constrain fix(quad.p0)
+    constrain fix(quad.p1)
+    constrain fix(quad.p2)
+    constrain fix(fit.p0)
+    constrain fix(fit.p1)
+    constrain fix(fit.p2)
+    constrain fix(fit.p3)
+    constrain fix(ring.p0)
+    constrain fix(ring.p1)
+    constrain fix(ring.p2)
+    constrain fix(ring.p3)
+    constrain on_curve(q1, quad)
+    constrain on_curve(q2, fit)
+    constrain on_curve(q3, ring)
+    constrain hdistance(quad.p0, q1) = 15 mm
+    constrain hdistance(fit.p0, q2) = 30 mm
+    constrain hdistance(ring.p3, q3) = 15 mm
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "note": "The chain starts at (20, 10) and turns left at (80, 10): the bands of half width 3 overlap inside the corner (a 3 x 3 square counted twice) and the round join adds a quarter disk outside it. The ends are square.",
+  "codes": [],
+  "volume_mm3": 37176.82300164692,
+  "area_mm2": 16128.548667764615,
+  "center_of_mass_mm": [
+    52.3125884114842,
+    27.68117732843607,
+    4.1408878055905
+  ],
+  "bbox_min_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    100.0,
+    60.0,
+    17.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 14
+  }
+}

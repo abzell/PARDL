@@ -1,0 +1,9 @@
+pardl 0.2
+
+part crv_rod_spline "A rod along a spline with end tangents" {
+  sketch s on plane.YZ {
+    circle c center=(0 mm, 0 mm) r=3 mm
+  }
+  curve3d cable spline through=[(0 mm, 0 mm, 0 mm), (50 mm, 20 mm, 10 mm), (90 mm, 0 mm, 40 mm), (120 mm, 30 mm, 60 mm)] start_tangent=+X end_tangent=+Z
+  sweep rod from s.c path=cable
+}

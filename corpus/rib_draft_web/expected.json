@@ -1,0 +1,25 @@
+{
+  "note": "The sides lean 5 deg toward each other above the plate's top, the neutral plane: 6 thick at the top of the plate and 6 - 40 tan 5 deg at the top of the web.",
+  "codes": [],
+  "volume_mm3": 35100.27207537783,
+  "area_mm2": 15969.203886821077,
+  "center_of_mass_mm": [
+    49.99999999999999,
+    29.999999999999996,
+    4.116919314422094
+  ],
+  "bbox_min_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    100.0,
+    60.0,
+    25.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 11
+  }
+}

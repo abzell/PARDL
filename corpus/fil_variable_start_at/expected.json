@@ -1,0 +1,25 @@
+{
+  "note": "The edge along X starts at the face x = 50 (its end there is nearest), so 2 mm is at x = 50 and 5 mm at x = 0, the reverse of feat_fillet_variable. The vertical edge at (50, 30) starts at the point (50, 30, 12): 1 mm at the top, 3 mm at the bottom (without start_at= the bottom would be the start).",
+  "codes": [],
+  "volume_mm3": 17849.349510705008,
+  "area_mm2": 4826.310748826982,
+  "center_of_mass_mm": [
+    25.0372928362205,
+    15.101353564729063,
+    5.961079259930052
+  ],
+  "bbox_min_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    50.0,
+    30.0,
+    12.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 8
+  }
+}

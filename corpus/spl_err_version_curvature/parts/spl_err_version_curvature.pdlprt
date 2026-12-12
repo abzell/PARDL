@@ -1,0 +1,9 @@
+pardl 0.1
+
+part spl_err_version_curvature "Curvature under format 0.1" {
+  sketch k on plane.XY {
+    spline s through=[(0 mm, 0 mm), (30 mm, 10 mm), (60 mm, 0 mm)]
+    line l start=(-20 mm, 0 mm) end=s.p0
+    constrain curvature(l, s)
+  }
+}

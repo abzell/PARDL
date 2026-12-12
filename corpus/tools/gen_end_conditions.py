@@ -272,7 +272,7 @@ invalid("ext_err_symmetric", "symmetric with to=",
 invalid("ext_err_draft", "A draft up to a curved face",
         HOUSING + sk("s", "rect r corner=(5 mm, -5 mm) w=10 mm h=10 mm")
         + "  extrude e from s.r to=housing.side(h.c) draft=2 deg\n",
-        "E5003", "extrude e", "A drafted extrusion up to a face is not yet supported.")
+        "E5003", "extrude e", "draft= takes distance= or to= a plane parallel to the profile, not a face.")
 invalid("ext_err_first", "to_next on the first solid feature",
         sk("s", "rect r corner=(0 mm, 0 mm) w=10 mm h=10 mm") + "  extrude e from s.r to_next\n",
         "E5006", "extrude e", "There is no body yet to find the next face of.")

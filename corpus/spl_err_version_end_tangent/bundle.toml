@@ -1,0 +1,5 @@
+format = "0.1"
+name = "spl_err_version_end_tangent"
+entry = "parts/spl_err_version_end_tangent.pdlprt"
+units = "mm"
+license = "Apache-2.0"

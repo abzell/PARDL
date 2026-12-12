@@ -1,0 +1,16 @@
+pardl 0.2
+
+part feat_fillet_faces "A rib with a full round and a blend at its foot" {
+  sketch base on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=100 mm h=60 mm
+  }
+  extrude plate from base.r distance=10 mm
+  sketch k on plate.cap_end {
+    rect r corner=(10 mm, 26 mm) w=80 mm h=8 mm
+  }
+  extrude web from k.r distance=20 mm
+  fillet crest side_a=web.side(k.r.bottom) middle=web.cap_end side_b=web.side(k.r.top) full_round
+  fillet root faces=[web.side(k.r.top)] to=[plate.cap_end] r=3 mm
+  tag crest_round = crest.face(web.side(k.r.bottom) & web.side(k.r.top))
+  tag root_round = root.face(web.side(k.r.top) & plate.cap_end)
+}

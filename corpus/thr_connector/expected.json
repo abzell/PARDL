@@ -1,0 +1,98 @@
+{
+  "note": "A rod of diameter 24 along +X from x = 0 to 60. The thread starts at the end cap: S = (60, 0, 0), a = -X. connector from=<thread>: origin at S, z = -a = +X (out of the thread), x by the hole-frame rule, world Z x z = +Y, and y = z x x = +Z.",
+  "codes": [],
+  "volume_mm3": 27143.36052701581,
+  "area_mm2": 5428.672105403162,
+  "center_of_mass_mm": [
+    30.0,
+    0.0,
+    0.0
+  ],
+  "bbox_min_mm": [
+    0.0,
+    -12.0,
+    -12.0
+  ],
+  "bbox_max_mm": [
+    60.0,
+    12.0,
+    12.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 3
+  },
+  "threads": {
+    "rod_end": {
+      "designation": "M24x2",
+      "family": "metric",
+      "kind": "external",
+      "major_diameter_mm": 24.0,
+      "pitch_diameter_mm": 22.700961894323342,
+      "minor_diameter_mm": 21.834936490538905,
+      "pitch_mm": 2.0,
+      "length_mm": 30.0,
+      "start_mm": [
+        60.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "taper": 0,
+      "gauge_mm": null,
+      "class": null,
+      "hand": "right",
+      "modeled": false
+    }
+  },
+  "connectors": {
+    "origin": {
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "tip": {
+      "origin_mm": [
+        60.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "z": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

@@ -1,0 +1,5 @@
+format = "0.1"
+name = "spl_err_closed_two"
+entry = "parts/spl_err_closed_two.pdlprt"
+units = "mm"
+license = "Apache-2.0"

@@ -1,0 +1,12 @@
+pardl 0.2
+
+part thr_npt_external "A full-length NPT thread on a nipple" {
+  sketch s on plane.XZ {
+    line a start=(0 mm, 0 mm) end=(10.246 mm, 0 mm)
+    line b start=(10.246 mm, 0 mm) end=(10.871 mm, 20 mm)
+    line c start=(10.871 mm, 20 mm) end=(0 mm, 20 mm)
+    line e start=(0 mm, 20 mm) end=(0 mm, 0 mm)
+  }
+  revolve nipple from s axis=axis.Z
+  thread inlet on=nipple.side(s.b) spec="1/2-14 NPT" length=full
+}

@@ -1,0 +1,25 @@
+{
+  "note": "A hub 50 x 50 x 30 with a bore of diameter 30. The keyway runs through the bore's length: 8 wide, its floor 3.3 beyond the bore's crest line, at u = 18.3; dir = +Z, x = +X, angle 90 deg: u = +Y. Both caps lose the keyway's cross-section; the bore's wall stays one face.",
+  "codes": [],
+  "volume_mm3": 52959.11583552046,
+  "area_mm2": 12585.691656660723,
+  "center_of_mass_mm": [
+    0.0,
+    -0.26108441921393505,
+    15.0
+  ],
+  "bbox_min_mm": [
+    -25.0,
+    -25.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    25.0,
+    25.0,
+    30.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 10
+  }
+}

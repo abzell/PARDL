@@ -1,0 +1,10 @@
+pardl 0.2
+
+part thr_connector "A connector at the start of a thread" {
+  sketch s on plane.YZ {
+    circle c center=(0 mm, 0 mm) r=12 mm
+  }
+  extrude rod from s.c distance=60 mm
+  thread rod_end on=rod.side(s.c) spec="M24x2" length=30 mm from=rod.cap_end
+  connector tip from=rod_end
+}

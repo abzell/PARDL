@@ -1,0 +1,41 @@
+{
+  "note": "The rod of thr_external_metric with the thread modeled, 25 mm (12.5 turns) from the end cap: S = (0, 0, 60), a = -Z, x = +X by the hole-frame rule, y = a x x = -Y. The space of the ISO 68-1 basic profile (root P/4 wide on d1/2 = 10.917, flanks at 30 deg) moves by P = 2 per right-hand turn. Removed volume (L/P) int 2 pi rho w(rho) d rho; area: the rod less the strip the space opens in its side, plus the flanks (L/P) 2 pi int sqrt(rho^2 (1 + tan^2 30) + (P/2pi)^2) d rho, the root, less the space's cross-section in the end cap and plus it in the end face at z = 35. After 12.5 turns the cross-section's centroid has gone round to the other side, so the centre of mass moves off the axis along y.",
+  "codes": [],
+  "volume_mm3": 26037.750088503202,
+  "area_mm2": 6458.632577317028,
+  "center_of_mass_mm": [
+    1.4092493076480408e-18,
+    0.005739192962873373,
+    29.256918028316367
+  ],
+  "topology": {
+    "solids": 1
+  },
+  "threads": {
+    "t": {
+      "designation": "M24x2",
+      "family": "metric",
+      "kind": "external",
+      "major_diameter_mm": 24.0,
+      "pitch_diameter_mm": 22.700961894323342,
+      "minor_diameter_mm": 21.834936490538905,
+      "pitch_mm": 2.0,
+      "length_mm": 25.0,
+      "start_mm": [
+        0.0,
+        0.0,
+        60.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "taper": 0,
+      "gauge_mm": null,
+      "class": "6g",
+      "hand": "right",
+      "modeled": true
+    }
+  }
+}

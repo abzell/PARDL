@@ -1,0 +1,25 @@
+{
+  "note": "A shaft of diameter 30 along +Z, 0 to 80. The keyseat starts 10 mm from the end cap (S = (0, 0, 80), a = -Z) and is 40 long overall, 10 wide, its floor 5 below the crest line at u = 10; dir = +Z, so x = +X and u = +X at angle 0. Its plan is a slot with half-circle ends of radius 5. Volume int l(v) h(v) dv with h(v) = sqrt(R^2 - v^2) - (R - depth) and l(v) the slot's length at v.",
+  "codes": [],
+  "volume_mm3": 54757.3472170767,
+  "area_mm2": 9338.778380599286,
+  "center_of_mass_mm": [
+    -0.4047548451773991,
+    0.0,
+    39.672862065352035
+  ],
+  "bbox_min_mm": [
+    -15.0,
+    -15.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    15.0,
+    15.0,
+    80.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 8
+  }
+}

@@ -1,0 +1,5 @@
+format = "0.1"
+name = "rib_draft_direction"
+entry = "parts/rib_draft_direction.pdlprt"
+units = "mm"
+license = "Apache-2.0"

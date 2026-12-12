@@ -6,5 +6,5 @@
     10
   ],
   "fails": false,
-  "note": "The solver ignores projected geometry, which the kernel resolves (spec/sketch.md \u00a7 Entities)."
+  "note": "Under format 0.1 the solver ignores projected geometry (spec/sketch.md \u00a7 Entities; format 0.2 solves the sketch with it, spec/projection.md)."
 }

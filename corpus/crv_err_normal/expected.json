@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5002"
+  ],
+  "lines": [
+    8
+  ],
+  "fails": true,
+  "note": "The path leaves along +X and the circle lies in plane.XY: without align=start the profile must lie in the plane normal to the path at its start."
+}

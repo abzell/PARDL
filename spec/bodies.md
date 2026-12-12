@@ -83,7 +83,7 @@ Cuts a body in two by a plane: `<name>.above`, on the side the plane's normal po
 outward normal), and `<name>.below`. The split body ends. Each half may hold several solids. The
 faces each half has on the plane are `<name>.cut`; every other face keeps its ID, and a face cut in
 two is in both halves under the same ID. A plane that leaves either half without a solid is
-`E5004`. Splitting by another body is not yet part of the format.
+`E5004`.
 
 ## `delete_body`
 

@@ -1,0 +1,5 @@
+format = "0.1"
+name = "rib_err_modes"
+entry = "parts/rib_err_modes.pdlprt"
+units = "mm"
+license = "Apache-2.0"

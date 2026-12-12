@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E4001"
+  ],
+  "lines": [
+    5
+  ],
+  "fails": true,
+  "note": "Consecutive equal points have no chord-length parameter between them (spec/sketch.md \u00a7 Splines)."
+}

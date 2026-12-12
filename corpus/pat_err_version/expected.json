@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E0103"
+  ],
+  "lines": [
+    12
+  ],
+  "fails": true,
+  "note": "point_pattern is a keyword from format 0.2."
+}

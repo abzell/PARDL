@@ -1,0 +1,5 @@
+pardl 0.2
+
+part hlx_err_taper "A taper that closes the helix to its axis" {
+  helix h axis=axis.Z radius=4 mm pitch=10 mm turns=3 taper=-10 deg
+}

@@ -1,0 +1,5 @@
+format = "0.1"
+name = "fil_round_taper"
+entry = "parts/fil_round_taper.pdlprt"
+units = "mm"
+license = "Apache-2.0"

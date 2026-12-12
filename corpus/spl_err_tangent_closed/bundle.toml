@@ -1,0 +1,5 @@
+format = "0.1"
+name = "spl_err_tangent_closed"
+entry = "parts/spl_err_tangent_closed.pdlprt"
+units = "mm"
+license = "Apache-2.0"

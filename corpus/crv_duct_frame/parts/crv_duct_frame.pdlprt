@@ -1,0 +1,10 @@
+pardl 0.2
+
+part crv_duct_frame "A flat duct moved to the start of a polyline, carried without twist" {
+  sketch s on plane.XY {
+    rect r center=(0 mm, 0 mm) w=10 mm h=4 mm
+  }
+  curve3d path polyline points=[(0 mm, 0 mm, 0 mm), (60 mm, 0 mm, 0 mm), (60 mm, 0 mm, 80 mm), (60 mm, 90 mm, 80 mm)] bend=[20 mm, 15 mm]
+  sweep duct from s.r path=path align=start
+  publish wall = duct.side(s.r.right, path.b1)
+}

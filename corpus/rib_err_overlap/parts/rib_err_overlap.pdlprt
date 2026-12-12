@@ -1,0 +1,14 @@
+pardl 0.2
+
+part rib_err_overlap "A web that overlaps itself" {
+  sketch base on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=100 mm h=60 mm
+  }
+  extrude plate from base.r distance=5 mm
+  sketch w on plate.cap_end {
+    line a start=(20 mm, 20 mm) end=(80 mm, 20 mm)
+    line b start=(80 mm, 20 mm) end=(80 mm, 24 mm)
+    line c start=(80 mm, 24 mm) end=(20 mm, 24 mm)
+  }
+  rib r profile=w thickness=6 mm thicken=normal reach=10 mm
+}

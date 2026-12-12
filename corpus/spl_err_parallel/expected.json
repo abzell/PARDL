@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E4003"
+  ],
+  "lines": [
+    7
+  ],
+  "fails": true,
+  "note": "`parallel` takes two lines (spec/spline-constraints.md \u00a7 Constraints with splines)."
+}

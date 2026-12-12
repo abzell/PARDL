@@ -49,8 +49,11 @@ keywords are **gated by the header**:
 - A statement that starts with a keyword newer than the header is `E0103` ("requires format
   *v*"). Its fix hint changes the version number in the header; a migration does the same and also
   renames clashing names.
-- An implementation that does not support a keyword's statement yet (for example while the chapter
-  is a draft) reports it as `E0001` (not yet supported), the same as a reserved word.
+- An implementation that does not implement a keyword's statement (a statement of a draft chapter)
+  reports it as `E0001` (unsupported statement), the same as a reserved word.
+- A keyword added to a version that files already use as a name may be **soft**: it starts a
+  statement where a statement starts, but it is not reserved, so it may still be declared as a name
+  and used in expressions, in every version (`E1104` does not apply). The table marks soft keywords.
 
 | Keyword | Context | Introduced | Chapter | Status |
 | --- | --- | --- | --- | --- |
@@ -59,6 +62,10 @@ keywords are **gated by the header**:
 | `publish` | part | 0.2 | [features.md](features.md) § Published geometry | normative |
 | `uses` | part | 0.2 | [assembly.md](assembly.md) § Skeleton | normative |
 | `boolean`, `split`, `delete_body`, `move` | part | 0.2 | [bodies.md](bodies.md) | normative |
+| `curve3d`, `helix` | part | 0.2 | [curves.md](curves.md) | draft |
+| `thread` (soft) | part | 0.2 | [threads.md](threads.md) | draft |
+| `groove` (soft), `keyway` | part | 0.2 | [grooves.md](grooves.md) | draft |
+| `point_pattern`, `curve_pattern` | part | 0.2 | [patterns.md](patterns.md) | draft |
 
 A change to the format that adds a part-level keyword adds a row to this table. Keywords that only
 have a meaning inside a new block (for example `ground` inside `assembly`) cannot clash with older files and need no row.

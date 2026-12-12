@@ -1,0 +1,5 @@
+format = "0.1"
+name = "rib_err_turns_back"
+entry = "parts/rib_err_turns_back.pdlprt"
+units = "mm"
+license = "Apache-2.0"

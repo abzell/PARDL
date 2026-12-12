@@ -1,0 +1,18 @@
+pardl 0.2
+
+part spl_end_tangent "End tangents of an interpolating spline" {
+  sketch s on plane.XY {
+    spline bow through=[(0 mm, 0 mm), (30 mm, 10 mm), (60 mm, 0 mm)] start_tangent=60 deg end_tangent=-30 deg
+    line top start=(0 mm, 20 mm) end=(60 mm, 20 mm) construction
+    line exit start=bow.p2 end=(75 mm, -12 mm)
+    constrain fix(bow.p0)
+    constrain fix(bow.p1)
+    constrain fix(bow.p2)
+    constrain horizontal(top)
+    constrain vertical(top.start, bow.p0)
+    constrain vertical(top.end, bow.p2)
+    constrain tangent(top, bow)
+    constrain tangent(bow, exit)
+    constrain distance(exit) = 20 mm
+  }
+}

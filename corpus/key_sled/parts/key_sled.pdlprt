@@ -1,0 +1,9 @@
+pardl 0.2
+
+part key_sled "A sled-runner keyseat at 30 deg" {
+  sketch s on plane.YZ {
+    circle c center=(0 mm, 0 mm) r=15 mm
+  }
+  extrude shaft from s.c distance=80 mm
+  keyway k on=shaft.side(s.c) from=shaft.cap_start at=20 mm length=25 mm width=8 mm depth=4 mm end=sled cutter_d=40 mm angle=30 deg
+}

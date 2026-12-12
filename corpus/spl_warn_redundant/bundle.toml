@@ -1,0 +1,5 @@
+format = "0.1"
+name = "spl_warn_redundant"
+entry = "parts/spl_warn_redundant.pdlprt"
+units = "mm"
+license = "Apache-2.0"

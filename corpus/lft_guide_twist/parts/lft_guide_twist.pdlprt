@@ -1,0 +1,15 @@
+pardl 0.1
+
+part lft_guide_twist "A square loft along an arc that turns by 30 deg" {
+  plane stop from=plane.XZ offset=-60 mm
+  sketch start on plane.YZ {
+    polygon g center=(0 mm, 0 mm) sides=4 r=10 mm angle=45 deg
+  }
+  sketch end on stop {
+    polygon g center=(60 mm, 0 mm) sides=4 r=5 mm angle=105 deg
+  }
+  sketch spine on plane.XY {
+    arc a center=(0 mm, 60 mm) start=(0 mm, 0 mm) end=(60 mm, 60 mm)
+  }
+  loft elbow sections=[start.g, end.g] guides=[spine.a]
+}

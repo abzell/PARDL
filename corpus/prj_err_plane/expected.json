@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5002"
+  ],
+  "lines": [
+    10
+  ],
+  "fails": true,
+  "note": "A plane has no silhouette (spec/projection.md \u00a7 Silhouettes)."
+}

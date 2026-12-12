@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5008"
+  ],
+  "lines": [
+    4
+  ],
+  "fails": true,
+  "note": "The corner turns 90 deg, so the bend needs t = 40 mm on each leg; the first leg is 30 mm. The message names corner Q1 and the largest radius that fits, 30 mm."
+}

@@ -1,0 +1,7 @@
+pardl 0.2
+
+part spl_err_closed_two "A closed spline of two points" {
+  sketch k on plane.XY {
+    spline s points=[(0 mm, 0 mm), (30 mm, 10 mm)] closed
+  }
+}

@@ -1,0 +1,16 @@
+pardl 0.2
+
+part pat_circle_tangent "Tabs round a circle, turned with it" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=50 mm
+  }
+  extrude disc from s.c distance=10 mm
+  sketch t on disc.cap_end {
+    rect r center=(44 mm, 0 mm) w=4 mm h=10 mm
+  }
+  extrude tab from t.r distance=5 mm
+  sketch ring on plane.XY {
+    circle c center=(0 mm, 0 mm) r=40 mm
+  }
+  curve_pattern tabs of=tab path=ring.c count=4 orient=tangent skip=[2]
+}

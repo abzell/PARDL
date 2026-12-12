@@ -1,0 +1,5 @@
+format = "0.1"
+name = "thr_err_taper_start"
+entry = "parts/thr_err_taper_start.pdlprt"
+units = "mm"
+license = "Apache-2.0"

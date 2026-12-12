@@ -1,0 +1,12 @@
+pardl 0.2
+
+part spl_err_conflict "A tangent against an end tangent and an angle" {
+  sketch k on plane.XY {
+    spline s through=[(0 mm, 0 mm), (30 mm, 10 mm), (60 mm, 0 mm)] start_tangent=0 deg
+    line l start=(-20 mm, -5 mm) end=s.p0
+    line ref start=(0 mm, -20 mm) end=(60 mm, -20 mm)
+    constrain horizontal(ref)
+    constrain tangent(l, s)
+    constrain angle(l, ref) = 30 deg
+  }
+}

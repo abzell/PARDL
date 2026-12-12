@@ -1,0 +1,23 @@
+pardl 0.2
+
+part feat_rib_arc "A plate with an arc rib and an arc web" {
+  sketch base on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=100 mm h=60 mm
+  }
+  extrude plate from base.r distance=5 mm
+  plane top from=plane.XY offset=5 mm
+  plane front from=plane.XZ offset=-10 mm
+  sketch g on front {
+    arc a start=(65 mm, 25 mm) end=(35 mm, 25 mm) through=(50 mm, 30 mm)
+  }
+  rib gusset profile=g thickness=4 mm direction=-Z to=top
+  sketch w on plate.cap_end {
+    arc a center=(50 mm, 30 mm) start=(50 mm + 20 mm * sqrt(3) / 2, 40 mm) end=(50 mm - 20 mm * sqrt(3) / 2, 40 mm)
+  }
+  rib wall profile=w thickness=4 mm thicken=normal reach=15 mm
+  tag crown = gusset.side(top0)
+  tag foot_left = gusset.side(end0)
+  tag outside = wall.side(offset_a0)
+  tag inside = wall.side(offset_b0)
+  tag start = wall.side(end0)
+}

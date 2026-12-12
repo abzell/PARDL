@@ -1,0 +1,41 @@
+{
+  "note": "The port of thr_internal_unified with a left-hand thread modeled 12 mm down from the top (7.56 turns of P = 1.5875). The space of an internal thread is a tooth of the basic profile, its crest P/8 wide on d/2 = 9.525; the bore's wall (diameter 17.5, between d1 and d2) cuts it where the tooth is wider. Left hand: the space turns clockwise seen from the tip of a = -Z as it goes down.",
+  "codes": [],
+  "volume_mm3": 26974.328020576562,
+  "area_mm2": 7430.868076224512,
+  "center_of_mass_mm": [
+    0.0003652362451720151,
+    -0.001946001598241395,
+    9.968101785008326
+  ],
+  "topology": {
+    "solids": 1
+  },
+  "threads": {
+    "t": {
+      "designation": "3/4-16 UNF",
+      "family": "unified",
+      "kind": "internal",
+      "major_diameter_mm": 19.049999999999997,
+      "pitch_diameter_mm": 18.01888850361915,
+      "minor_diameter_mm": 17.331480839365252,
+      "pitch_mm": 1.5875,
+      "length_mm": 12.0,
+      "start_mm": [
+        0.0,
+        0.0,
+        20.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "taper": 0,
+      "gauge_mm": null,
+      "class": null,
+      "hand": "left",
+      "modeled": true
+    }
+  }
+}

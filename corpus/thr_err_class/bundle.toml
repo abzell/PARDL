@@ -1,0 +1,5 @@
+format = "0.1"
+name = "thr_err_class"
+entry = "parts/thr_err_class.pdlprt"
+units = "mm"
+license = "Apache-2.0"

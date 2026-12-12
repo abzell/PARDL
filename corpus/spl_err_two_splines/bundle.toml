@@ -1,0 +1,5 @@
+format = "0.1"
+name = "spl_err_two_splines"
+entry = "parts/spl_err_two_splines.pdlprt"
+units = "mm"
+license = "Apache-2.0"

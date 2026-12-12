@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5003"
+  ],
+  "lines": [
+    39
+  ],
+  "fails": true,
+  "note": "A square and a triangle have different numbers of sides."
+}

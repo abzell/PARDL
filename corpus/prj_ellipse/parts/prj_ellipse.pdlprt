@@ -1,0 +1,24 @@
+pardl 0.2
+
+part prj_ellipse "A tilted circle projected as an ellipse" {
+  sketch side on plane.XZ {
+    line a start=(0 mm, 0 mm) end=(60 mm, 0 mm)
+    line b start=a.end end=(60 mm, 5 mm)
+    line c start=b.end end=(0 mm, 50 mm)
+    line d start=c.end end=a.start
+    constrain fix(a.start)
+    constrain fix(a.end)
+    constrain fix(b.end)
+    constrain fix(c.end)
+  }
+  extrude wedge from side distance=50 mm symmetric
+  sketch pad on wedge.side(side.c) {
+    circle c center=(0 mm, 0 mm) r=10 mm
+    constrain fix(c.center)
+  }
+  extrude boss from pad.c distance=10 mm
+  sketch low on plane.XY {
+    project rim edges=boss.cap_end profile
+  }
+  extrude pocket from low distance=4 mm op=subtract
+}

@@ -40,7 +40,7 @@ Every diagnostic has:
 
 | Code | Meaning |
 | --- | --- |
-| E0001 | feature not yet supported (a keyword reserved for a later phase, or introduced by the declared format version but not implemented yet) |
+| E0001 | unsupported statement: it starts with a reserved word (spec/reserved.md), or with a keyword of a draft chapter that the implementation does not implement |
 | E0101 | unsupported format major version |
 | W0102 | format minor version is newer than supported |
 | E0103 | a statement starts with a keyword of a newer format version than the header declares (hint: update the header, or migrate the file, spec/versioning.md) |
@@ -99,11 +99,13 @@ Every diagnostic has:
 | E3005 | reference resolves to the wrong kind of entity |
 | E5001 | invalid feature argument (unknown, missing, misplaced or conflicting) |
 | E5002 | reference does not resolve to the right kind of geometry |
-| E5003 | feature not yet supported |
+| E5003 | a construct the format does not allow there: an argument combination, a feature kind, or a reference the declared version does not have |
 | E5004 | the kernel failed to build the feature |
 | E5005 | profile problem (open chain, self-intersection, empty sketch) |
 | E5006 | the first solid feature must add material, or the feature needs an existing body |
 | E5007 | an extrusion's end is not reached over the whole profile (the message gives the share reached), no face is next, or two are |
+| E5008 | a 3D curve cannot be built: two consecutive points are the same, a corner turns back, a bend does not fit (the message names the corner and the largest radius that fits), or a helix's radius is or reaches zero (draft, spec/curves.md) |
+| W5009 | a cosmetic thread's face does not fit the thread: a diameter outside the thread's range (external: pitch to major diameter; internal: minor to pitch diameter; for a tapered thread at the gauge plane), or a cone whose taper is not 1:16; the message names both (draft, spec/threads.md) |
 | E6001 | reference to an unknown instance, connector, published entity or datum (with nearest names) |
 | E6002 | referenced file not found, outside the bundle, or not a part / assembly as the call says |
 | W6003 | a file reachable from the entry differs from `bundle.lock` or is not listed in it (the message names the file) |
