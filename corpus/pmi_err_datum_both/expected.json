@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7011"
+  ],
+  "lines": [
+    21
+  ],
+  "fails": true,
+  "note": "A is a datum feature already; a label has a datum feature or targets, not both."
+}

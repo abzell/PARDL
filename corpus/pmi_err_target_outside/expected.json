@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7012"
+  ],
+  "lines": [
+    20
+  ],
+  "fails": true,
+  "note": "(95, 50) lies on the other piece of the top face, right of the slot."
+}

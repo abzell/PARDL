@@ -1,6 +1,6 @@
 # Product and manufacturing information (PMI)
 
-Status: **draft** (format 0.2, #56, #57). Decisions: ADR 0049, ADR 0050.
+Status: **draft** (format 0.2, #56, #57, #58). Decisions: ADR 0049, ADR 0050, ADR 0051.
 
 PMI is what a part needs besides its shape to be made and inspected: tolerances, datums, geometric
 tolerances, surface finish and notes. In PARDL it lives in the part file, in one `pmi` block, and every
@@ -45,6 +45,9 @@ their own (§ General tolerances): `iso_2768_f`, `iso_2768_m`, `iso_2768_c` or `
 medium, coarse, very coarse). Any other value is `E2501`. It applies under both standards: an ASME
 drawing that names ISO 2768-1 in its title block means the same.
 
+A tool reports the block as its `standard`, its `general` (or `null`), the datums it establishes
+(`datums`, § Datums) and its items in the order written, less those suppressed (§ Configurations).
+
 The block is evaluated **after the last feature and after the connectors**, once for each
 configuration that is built, wherever it stands in the part. Its expressions may use the part's
 parameters (with the configuration's values) and its references may name any feature, tag, datum or
@@ -67,6 +70,9 @@ Every item is one line inside the block: `<kind> <name> <arguments>`.
 | `note` | `text=`, optional `on=` | § Notes |
 | `size` | `on=`, optional `nominal=`, at most one tolerance (`pm=`, `dev=`, `limits=`, `class=`), optional flag `envelope` or `independency` | § Sizes |
 | `angle` | `on=`, one tolerance (`pm=`, `dev=`, `limits=`) | § Angles |
+| `datum_feature` | `on=` | § Datums |
+| `datum_target` | `on=`, one of the flags `point`, `line`, `circle`, `rect` and its arguments | § Datum targets |
+| `datum_system` | `datums=` | § Datum reference frames |
 
 ## Targets
 
@@ -256,6 +262,115 @@ are not applied to angle items: an angle states its tolerance.
 
 **Result:** `nominal_deg`, `upper_deg`, `lower_deg`, `min_deg`, `max_deg` and `tolerance`.
 
+## Datums
+
+```
+datum_feature a on=base.cap_start
+datum_feature b on=pin
+datum_feature c on=[slot.side(g.c.left), slot.side(g.c.right)]
+datum_feature d on=bolts
+```
+
+A `datum_feature` makes its target a datum feature and establishes the datum of its **label**, the
+item's name: one or two of the letters `a` to `z` except `i`, `o` and `q` (`E7011`), reported in
+capitals (`a` is datum A, `aa` datum AA). The rule is the same under both standards, so a part's labels
+read alike under either. A label is established once in a part: by one `datum_feature` or by datum
+targets (§ Datum targets), not both (`E7011`).
+
+`on=` is required (`E7001`) and takes faces or holes (a connector is `E7003`). What it resolves to
+decides the datum:
+
+| Datum feature | Datum | `type` |
+| --- | --- | --- |
+| faces that all lie on one plane | that plane | `"plane"` |
+| faces that all lie on one cylindrical surface, or a hole with one feature of size | the cylinder's axis | `"axis"` |
+| faces that all lie on two parallel planes with opposite normals (a width, § Sizes) | the centre plane between them | `"center_plane"` |
+| holes with two or more features of size whose axes are parallel and not all the same line | the pattern: the axis through the centroid of their axes, parallel to them, and its clocking direction | `"pattern"` |
+
+Anything else (faces on two planes that meet, a cone, holes whose axes are not parallel) is
+`E7012`. A tool reports each established datum under `datums`, by its label in capitals:
+
+| Key | Value |
+| --- | --- |
+| `type` | as in the table |
+| `point_mm` | for a plane or centre plane, its point closest to the part's origin; for an axis, the axis's point closest to it; for a pattern, the centroid of those points of its axes |
+| `direction` | a plane datum from faces or targets: the faces' normal reversed, pointing into the material; an axis, a centre plane or a pattern: the unit vector of its line or normal whose first component that is not zero (x, then y, then z, beyond 1e-9) is positive |
+| `clock` | for a pattern, the unit vector perpendicular to its axis from the centroid towards the axis of the first of its features (in the order of § Targets) that does not pass through it; otherwise `null` |
+
+The item itself is reported with its `label` and its targets (`on`).
+
+### Datum targets
+
+```
+datum_target f1 on=base.cap_end#1 point at=(10 mm, 50 mm)
+datum_target f2 on=base.cap_end#2 circle at=(80 mm, 50 mm) d=6 mm
+datum_target f3 on=base.cap_end#1 line from=(5 mm, 5 mm) to=(30 mm, 5 mm)
+datum_target g1 on=base.side(s.r.bottom) rect at=(30 mm, 10 mm) w=10 mm h=6 mm
+```
+
+A datum target is a point, a line or an area of a face that establishes a datum where the whole face
+should not (a casting, a forging). Its name is the label of the datum followed by a number from 1
+without leading zeros: `f1`, `f2`, `aa3` (`E7011` otherwise). The targets of one label establish its
+datum together.
+
+`on=` is one planar face (a reference that resolves to several faces, a hole or a connector is `E7003`;
+a face that is not planar `E7012`). Exactly one of these flags gives its shape (none or two are
+`E7001`); the positions are in the face's frame (spec/features.md § Hole frames):
+
+| Flag | Arguments | Reported |
+| --- | --- | --- |
+| `point` | `at=(u, v)` | `points_mm`: the point |
+| `line` | `from=(u, v)`, `to=(u, v)`, not the same point (`E7001`) | `points_mm`: the two ends |
+| `circle` | `at=(u, v)` the centre, `d=<length>` positive (`E7001`) | `points_mm`: the centre; `d_mm` |
+| `rect` | `at=(u, v)` the centre, `w=` and `h=` positive (`E7001`), along the frame's x and y | `points_mm`: the centre; `w_mm`, `h_mm`; `x`: the frame's x |
+
+Every point written (`at=`, `from=`, `to=`) lies on its face, inside its boundary (`E7012`). The targets
+of one label lie on faces of one plane (`E7012`); their datum is that plane, of type `"plane"`, with the
+direction into the material as for a planar datum feature. A target is reported with its `label`, its
+face (`on`), `shape` (the flag) and the keys of its shape.
+
+### Datum reference frames
+
+```
+datum_system abc datums=[a, b, c]
+```
+
+A datum reference frame orders one to three datums as primary, secondary and tertiary. `datums=` is a list of
+labels written as identifiers, one to three of them (`E7001` for none, `E7014` for more); a label the
+block does not establish is `E7013`, and a label listed twice is `E7014`.
+
+The frame is derived from the datums' geometry: a plane or centre plane gives a plane (its point and
+direction), an axis a line, and a pattern a line and its clocking direction.
+
+1. **z** is the direction of the primary datum.
+2. **x** is set by the first datum, in order, that can set it:
+   - a pattern sets it, as its clocking direction with its component along z removed;
+   - a plane whose direction is not parallel to z: its direction with the component along z removed;
+   - a line not parallel to z: its direction with the component along z removed;
+   - a line parallel to z, when the datums before it fix the origin in both directions perpendicular to
+     z (an axis or a pattern before it): the direction, perpendicular to z, from that origin (step 3)
+     towards the line, if the line does not pass through it. After a primary plane alone, a line
+     parallel to z fixes the origin but not x: rotation about the line stays free.
+   **y** is z × x. Directions are unit vectors; "parallel" means within 1e-9 of it.
+3. **The origin** is the point closest to the part's origin that lies on every datum, each datum
+   constraining only what the datums before it leave free: a plane constrains the origin along its
+   direction, a line in the two directions perpendicular to it, and a constraint along a direction that
+   the earlier ones already fix is dropped. (In linear algebra: the rows are the constraint directions in
+   order, each orthogonalised against the rows before it and dropped when nothing remains; the origin is
+   the solution of least norm.)
+4. Every datum after the primary must constrain the origin in a direction the datums before it leave
+   free, or set x; a datum that does neither is `E7014` (a plane parallel to the primary, a second axis
+   on the same line).
+
+A tool reports the frame with `datums` (the labels in capitals, in order), `origin_mm`, `x`, `y` and
+`z` (`x` and `y` are `null` when no datum sets x), `translations` (the number of directions in which
+the origin is constrained, 0 to 3) and `rotations` (2 when x is not set, 3 when it is).
+
+### Datums in configurations
+
+A datum whose datum feature or targets are suppressed (§ Configurations) is not established in that
+configuration, and every item that refers to it is suppressed with it (`I7001`), not an error.
+
 ## Fits
 
 A fit pairs a hole's size and a shaft's size in an assembly and reports the clearance between them. It
@@ -287,7 +402,7 @@ configuration is left out of it, with the information `I7001`.
 ```
 pmi_decl  = "pmi" , { named_arg } , "{" , { pmi_item } , "}" ;   (* a part_item *)
 pmi_item  = pmi_kind , IDENT , { arg } ;
-pmi_kind  = "note" | "size" | "angle" ;
+pmi_kind  = "note" | "size" | "angle" | "datum_feature" | "datum_target" | "datum_system" ;
 fit_decl  = "fit" , IDENT , { named_arg } ;                      (* an assembly item *)
 ```
 
@@ -304,6 +419,9 @@ level more, and `}`. Items keep their order. The arguments of an item follow the
 | `note` | text, on |
 | `size` | on, nominal, pm, dev, limits, class, envelope, independency |
 | `angle` | on, pm, dev, limits |
+| `datum_feature` | on |
+| `datum_target` | on, point, line, circle, rect, at, from, to, d, w, h |
+| `datum_system` | datums |
 | `fit` (assembly) | hole, shaft |
 
 ## Diagnostics
@@ -320,6 +438,10 @@ level more, and `}`. Items keep their order. The arguments of an item follow the
 | `E7008` | a tolerance class that is not in the table: not of the form, an unknown letter or grade, a nominal size outside the table, or a hole class on an external size or a shaft class on an internal one |
 | `E7009` | a size without a tolerance and no general tolerance for it: no `general=`, or a nominal size outside the class's rows |
 | `E7010` | a fit whose hole is not an internal size or whose shaft is not an external one, whose items measure differently or have different nominal sizes, or that names an item that is not a size |
+| `E7011` | a datum label or a datum target's name not of its form, or a label established both by a datum feature and by targets |
+| `E7012` | a datum feature that establishes no datum (faces on two planes that meet, a cone, holes whose axes are not parallel), a datum target on a face that is not planar, a target point outside its face, or targets of one label on faces of different planes |
+| `E7013` | a datum reference to a label that the block does not establish |
+| `E7014` | a datum reference frame with more than three datums, a label listed twice, or a datum that constrains nothing the datums before it leave free |
 | `I7001` | a PMI item or a fit is suppressed with the feature, connector or instance it refers to (information) |
 
 ## Versions
@@ -332,6 +454,7 @@ statement, and an assembly may still declare it as a name. The units `um` and `u
 ## Conformance
 
 The cases `corpus/pmi_*` give every target form with the names it must resolve to, the PMI of each
-configuration and of each parameter set of a sweep, and one case per diagnostic: `pmi_sizes` the forms
+configuration and of each parameter set of a sweep, and one case per diagnostic: `pmi_datums` every kind of datum feature, datum targets of every
+shape and datum reference frames, `pmi_sizes` the forms
 of sizes and angles, `pmi_classes` tolerance classes across the table, `asm_fit` fits of the three
 types.

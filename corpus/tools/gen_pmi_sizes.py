@@ -523,7 +523,7 @@ def plate_pmi(l, w, m):
         angle("square", ["base.cap_start", "base.side(s.r.left)"], 90.0, 0.5, -0.5, "pm"),
         angle("bevel", ["base.cap_start", CH_FACE], 135.0, 1.0, 0.0, "dev"),
     ]
-    return {"standard": "iso_1101_2017", "general": "iso_2768_m", "items": items}
+    return {"standard": "iso_1101_2017", "general": "iso_2768_m", "datums": {}, "items": items}
 
 
 def pmi_sizes():
@@ -647,7 +647,7 @@ def pmi_classes():
         "bbox_min_mm": [0, 0, 0],
         "bbox_max_mm": [L_CL, W_CL, T_CL + H_CL],
         "topology": {"solids": 1},
-        "pmi": {"standard": "asme_y14_5_2018", "general": None, "items": items},
+        "pmi": {"standard": "asme_y14_5_2018", "general": None, "datums": {}, "items": items},
         "baseline": ["area_mm2", "center_of_mass_mm"],
     }
     bundle(name, {f"parts/{name}.pdlprt": source(name, "Tolerance classes across the ISO 286 table", body)},

@@ -149,6 +149,10 @@ Every diagnostic has:
 | E7008 | a tolerance class not in the ISO 286 table: not of the form, an unknown letter or grade, a nominal size outside the table, or a hole class on an external size or a shaft class on an internal one (draft, spec/pmi.md) |
 | E7009 | a size without a tolerance and no general tolerance for it: no `general=`, or a nominal size outside the class's rows (draft, spec/pmi.md) |
 | E7010 | a fit whose hole is not an internal size or whose shaft is not an external one, whose items measure differently or have different nominal sizes, or that names an item that is not a size (draft, spec/pmi.md) |
+| E7011 | a datum label or a datum target's name not of its form, or a label established both by a datum feature and by targets (draft, spec/pmi.md) |
+| E7012 | a datum feature that establishes no datum, a datum target on a face that is not planar or a target point outside its face, or targets of one label on different planes (draft, spec/pmi.md) |
+| E7013 | a datum reference to a label that the PMI block does not establish (draft, spec/pmi.md) |
+| E7014 | a datum reference frame with more than three datums, a label listed twice, or a datum that constrains nothing the datums before it leave free (draft, spec/pmi.md) |
 | I7001 | a PMI item or a fit is suppressed with the feature, connector or instance it refers to (information; draft, spec/pmi.md) |
 
 ## Recovery (recommended)

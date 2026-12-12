@@ -27,6 +27,15 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   result gains `general`. Thirty cases from `tools/gen_pmi_sizes.py`: `pmi_sizes`, `pmi_classes`,
   `asm_fit` and their invalid cases.
 
+- Datums (draft, format 0.2; #58, ADR 0051 proposed). `spec/pmi.md`: `datum_feature <label> on=...`
+  (labels of one or two letters without I, O and Q, reported in capitals) establishes a plane, an
+  axis, a centre plane or a pattern of holes from what its target resolves to; `datum_target` items
+  (`point`, `line`, `circle`, `rect`, positioned in the face's hole frame) establish the plane they lie
+  on; `datum_system <name> datums=[...]` derives a datum reference frame by fixed rules (z from the
+  primary, x from the first datum that can set it, the origin of least norm on the datums in order of
+  precedence) and reports it with its fixed translations and rotations. The PMI result gains `datums`.
+  Codes `E7011` to `E7014`. Twenty-two cases from `tools/gen_pmi_datums.py`.
+
 - Spline constraints (format 0.2; #73, ADR 0048). `spec/spline-constraints.md`: a
   sketch spline is a curve argument: `on_curve`, `tangent` with lines, arcs and circles at a shared end
   or anywhere along it, `tangent` between splines at a shared end, and the new `curvature(a, b)` (G2 at

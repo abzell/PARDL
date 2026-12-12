@@ -1,0 +1,1750 @@
+{
+  "note": "A plate l by 60 by 20 with a pin hole, four bolt holes and a slot w wide across the top, which splits the top face. Datum features of every type: A the bottom (a plane, its direction into the material), B the pin hole (an axis), C the slot's walls (the centre plane), D the bolt holes (a pattern, clocked towards the first hole), E a side. Datums F and G from targets of every shape on the two pieces of the top and on a side, positioned in each face's hole frame. Six frames: A|B leaves rotation free, A|B|C, A|D clocked by the pattern, the 3-2-1 frame F|G|E, B alone, and B|C. The configuration bare suppresses the pattern, its datum feature and the frame A|D (I7001); the sweep moves C and D.",
+  "volume_mm3": 113167.25696262045,
+  "area_mm2": 20653.008700703103,
+  "center_of_mass_mm": [
+    49.76681083381855,
+    30.000000000000004,
+    9.80117924032186
+  ],
+  "bbox_min_mm": [
+    0,
+    0,
+    0
+  ],
+  "bbox_max_mm": [
+    100.0,
+    60.0,
+    20.0
+  ],
+  "topology": {
+    "solids": 1
+  },
+  "pmi": {
+    "standard": "asme_y14_5_2018",
+    "general": null,
+    "datums": {
+      "A": {
+        "type": "plane",
+        "point_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "clock": null
+      },
+      "B": {
+        "type": "axis",
+        "point_mm": [
+          20.0,
+          30.0,
+          0.0
+        ],
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "clock": null
+      },
+      "C": {
+        "type": "center_plane",
+        "point_mm": [
+          50.0,
+          0.0,
+          0.0
+        ],
+        "direction": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "clock": null
+      },
+      "D": {
+        "type": "pattern",
+        "point_mm": [
+          82.5,
+          30.0,
+          0.0
+        ],
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "clock": [
+          -0.4472135955,
+          -0.894427191,
+          0.0
+        ]
+      },
+      "E": {
+        "type": "plane",
+        "point_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "clock": null
+      },
+      "F": {
+        "type": "plane",
+        "point_mm": [
+          0.0,
+          0.0,
+          20.0
+        ],
+        "direction": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "clock": null
+      },
+      "G": {
+        "type": "plane",
+        "point_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "clock": null
+      }
+    },
+    "items": [
+      {
+        "name": "a",
+        "kind": "datum_feature",
+        "label": "A",
+        "on": {
+          "faces": [
+            "base.cap_start"
+          ]
+        }
+      },
+      {
+        "name": "b",
+        "kind": "datum_feature",
+        "label": "B",
+        "on": {
+          "features": [
+            [
+              "pin.wall"
+            ]
+          ]
+        }
+      },
+      {
+        "name": "c",
+        "kind": "datum_feature",
+        "label": "C",
+        "on": {
+          "faces": [
+            "slot.side(g.c.left)",
+            "slot.side(g.c.right)"
+          ]
+        }
+      },
+      {
+        "name": "d",
+        "kind": "datum_feature",
+        "label": "D",
+        "on": {
+          "features": [
+            [
+              "bolts.p1.wall"
+            ],
+            [
+              "bolts.p2.wall"
+            ],
+            [
+              "bolts.p3.wall"
+            ],
+            [
+              "bolts.p4.wall"
+            ]
+          ]
+        }
+      },
+      {
+        "name": "e",
+        "kind": "datum_feature",
+        "label": "E",
+        "on": {
+          "faces": [
+            "base.side(s.r.left)"
+          ]
+        }
+      },
+      {
+        "name": "f1",
+        "kind": "datum_target",
+        "label": "F",
+        "on": {
+          "faces": [
+            "base.cap_end#1"
+          ]
+        },
+        "shape": "point",
+        "points_mm": [
+          [
+            10.0,
+            50.0,
+            20.0
+          ]
+        ]
+      },
+      {
+        "name": "f2",
+        "kind": "datum_target",
+        "label": "F",
+        "on": {
+          "faces": [
+            "base.cap_end#2"
+          ]
+        },
+        "shape": "circle",
+        "points_mm": [
+          [
+            95.0,
+            5.0,
+            20.0
+          ]
+        ],
+        "d_mm": 6.0
+      },
+      {
+        "name": "f3",
+        "kind": "datum_target",
+        "label": "F",
+        "on": {
+          "faces": [
+            "base.cap_end#1"
+          ]
+        },
+        "shape": "line",
+        "points_mm": [
+          [
+            5.0,
+            5.0,
+            20.0
+          ],
+          [
+            30.0,
+            5.0,
+            20.0
+          ]
+        ]
+      },
+      {
+        "name": "g1",
+        "kind": "datum_target",
+        "label": "G",
+        "on": {
+          "faces": [
+            "base.side(s.r.bottom)"
+          ]
+        },
+        "shape": "rect",
+        "points_mm": [
+          [
+            30.0,
+            0.0,
+            10.0
+          ]
+        ],
+        "w_mm": 10.0,
+        "h_mm": 6.0,
+        "x": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "g2",
+        "kind": "datum_target",
+        "label": "G",
+        "on": {
+          "faces": [
+            "base.side(s.r.bottom)"
+          ]
+        },
+        "shape": "point",
+        "points_mm": [
+          [
+            95.0,
+            0.0,
+            10.0
+          ]
+        ]
+      },
+      {
+        "name": "drf_ab",
+        "kind": "datum_system",
+        "datums": [
+          "A",
+          "B"
+        ],
+        "origin_mm": [
+          20.0,
+          30.0,
+          0.0
+        ],
+        "x": null,
+        "y": null,
+        "z": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "translations": 3,
+        "rotations": 2
+      },
+      {
+        "name": "drf_abc",
+        "kind": "datum_system",
+        "datums": [
+          "A",
+          "B",
+          "C"
+        ],
+        "origin_mm": [
+          20.0,
+          30.0,
+          0.0
+        ],
+        "x": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "z": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "translations": 3,
+        "rotations": 3
+      },
+      {
+        "name": "drf_ad",
+        "kind": "datum_system",
+        "datums": [
+          "A",
+          "D"
+        ],
+        "origin_mm": [
+          82.5,
+          30.0,
+          0.0
+        ],
+        "x": [
+          -0.4472135955,
+          -0.894427191,
+          0.0
+        ],
+        "y": [
+          0.894427191,
+          -0.4472135955,
+          0.0
+        ],
+        "z": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "translations": 3,
+        "rotations": 3
+      },
+      {
+        "name": "drf_fge",
+        "kind": "datum_system",
+        "datums": [
+          "F",
+          "G",
+          "E"
+        ],
+        "origin_mm": [
+          0.0,
+          0.0,
+          20.0
+        ],
+        "x": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "y": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "z": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "translations": 3,
+        "rotations": 3
+      },
+      {
+        "name": "drf_b",
+        "kind": "datum_system",
+        "datums": [
+          "B"
+        ],
+        "origin_mm": [
+          20.0,
+          30.0,
+          0.0
+        ],
+        "x": null,
+        "y": null,
+        "z": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "translations": 2,
+        "rotations": 2
+      },
+      {
+        "name": "drf_bc",
+        "kind": "datum_system",
+        "datums": [
+          "B",
+          "C"
+        ],
+        "origin_mm": [
+          20.0,
+          30.0,
+          0.0
+        ],
+        "x": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "z": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "translations": 2,
+        "rotations": 3
+      }
+    ]
+  },
+  "configs": {
+    "bare": {
+      "pmi": {
+        "standard": "asme_y14_5_2018",
+        "general": null,
+        "datums": {
+          "A": {
+            "type": "plane",
+            "point_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "clock": null
+          },
+          "B": {
+            "type": "axis",
+            "point_mm": [
+              20.0,
+              30.0,
+              0.0
+            ],
+            "direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "clock": null
+          },
+          "C": {
+            "type": "center_plane",
+            "point_mm": [
+              50.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "clock": null
+          },
+          "E": {
+            "type": "plane",
+            "point_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "clock": null
+          },
+          "F": {
+            "type": "plane",
+            "point_mm": [
+              0.0,
+              0.0,
+              20.0
+            ],
+            "direction": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "clock": null
+          },
+          "G": {
+            "type": "plane",
+            "point_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "clock": null
+          }
+        },
+        "items": [
+          {
+            "name": "a",
+            "kind": "datum_feature",
+            "label": "A",
+            "on": {
+              "faces": [
+                "base.cap_start"
+              ]
+            }
+          },
+          {
+            "name": "b",
+            "kind": "datum_feature",
+            "label": "B",
+            "on": {
+              "features": [
+                [
+                  "pin.wall"
+                ]
+              ]
+            }
+          },
+          {
+            "name": "c",
+            "kind": "datum_feature",
+            "label": "C",
+            "on": {
+              "faces": [
+                "slot.side(g.c.left)",
+                "slot.side(g.c.right)"
+              ]
+            }
+          },
+          {
+            "name": "e",
+            "kind": "datum_feature",
+            "label": "E",
+            "on": {
+              "faces": [
+                "base.side(s.r.left)"
+              ]
+            }
+          },
+          {
+            "name": "f1",
+            "kind": "datum_target",
+            "label": "F",
+            "on": {
+              "faces": [
+                "base.cap_end#1"
+              ]
+            },
+            "shape": "point",
+            "points_mm": [
+              [
+                10.0,
+                50.0,
+                20.0
+              ]
+            ]
+          },
+          {
+            "name": "f2",
+            "kind": "datum_target",
+            "label": "F",
+            "on": {
+              "faces": [
+                "base.cap_end#2"
+              ]
+            },
+            "shape": "circle",
+            "points_mm": [
+              [
+                95.0,
+                5.0,
+                20.0
+              ]
+            ],
+            "d_mm": 6.0
+          },
+          {
+            "name": "f3",
+            "kind": "datum_target",
+            "label": "F",
+            "on": {
+              "faces": [
+                "base.cap_end#1"
+              ]
+            },
+            "shape": "line",
+            "points_mm": [
+              [
+                5.0,
+                5.0,
+                20.0
+              ],
+              [
+                30.0,
+                5.0,
+                20.0
+              ]
+            ]
+          },
+          {
+            "name": "g1",
+            "kind": "datum_target",
+            "label": "G",
+            "on": {
+              "faces": [
+                "base.side(s.r.bottom)"
+              ]
+            },
+            "shape": "rect",
+            "points_mm": [
+              [
+                30.0,
+                0.0,
+                10.0
+              ]
+            ],
+            "w_mm": 10.0,
+            "h_mm": 6.0,
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "g2",
+            "kind": "datum_target",
+            "label": "G",
+            "on": {
+              "faces": [
+                "base.side(s.r.bottom)"
+              ]
+            },
+            "shape": "point",
+            "points_mm": [
+              [
+                95.0,
+                0.0,
+                10.0
+              ]
+            ]
+          },
+          {
+            "name": "drf_ab",
+            "kind": "datum_system",
+            "datums": [
+              "A",
+              "B"
+            ],
+            "origin_mm": [
+              20.0,
+              30.0,
+              0.0
+            ],
+            "x": null,
+            "y": null,
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "translations": 3,
+            "rotations": 2
+          },
+          {
+            "name": "drf_abc",
+            "kind": "datum_system",
+            "datums": [
+              "A",
+              "B",
+              "C"
+            ],
+            "origin_mm": [
+              20.0,
+              30.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "translations": 3,
+            "rotations": 3
+          },
+          {
+            "name": "drf_fge",
+            "kind": "datum_system",
+            "datums": [
+              "F",
+              "G",
+              "E"
+            ],
+            "origin_mm": [
+              0.0,
+              0.0,
+              20.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "translations": 3,
+            "rotations": 3
+          },
+          {
+            "name": "drf_b",
+            "kind": "datum_system",
+            "datums": [
+              "B"
+            ],
+            "origin_mm": [
+              20.0,
+              30.0,
+              0.0
+            ],
+            "x": null,
+            "y": null,
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "translations": 2,
+            "rotations": 2
+          },
+          {
+            "name": "drf_bc",
+            "kind": "datum_system",
+            "datums": [
+              "B",
+              "C"
+            ],
+            "origin_mm": [
+              20.0,
+              30.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "translations": 2,
+            "rotations": 3
+          }
+        ]
+      },
+      "info": [
+        "I7001",
+        "I7001"
+      ]
+    }
+  },
+  "baseline": [
+    "area_mm2",
+    "center_of_mass_mm"
+  ],
+  "sweeps": [
+    {
+      "set": {
+        "l": "80 mm",
+        "w": "12 mm"
+      },
+      "volume_mm3": 88567.25696262045,
+      "pmi": {
+        "standard": "asme_y14_5_2018",
+        "general": null,
+        "datums": {
+          "A": {
+            "type": "plane",
+            "point_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "clock": null
+          },
+          "B": {
+            "type": "axis",
+            "point_mm": [
+              20.0,
+              30.0,
+              0.0
+            ],
+            "direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "clock": null
+          },
+          "C": {
+            "type": "center_plane",
+            "point_mm": [
+              40.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "clock": null
+          },
+          "D": {
+            "type": "pattern",
+            "point_mm": [
+              62.5,
+              30.0,
+              0.0
+            ],
+            "direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "clock": [
+              -0.4472135955,
+              -0.894427191,
+              0.0
+            ]
+          },
+          "E": {
+            "type": "plane",
+            "point_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "clock": null
+          },
+          "F": {
+            "type": "plane",
+            "point_mm": [
+              0.0,
+              0.0,
+              20.0
+            ],
+            "direction": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "clock": null
+          },
+          "G": {
+            "type": "plane",
+            "point_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "clock": null
+          }
+        },
+        "items": [
+          {
+            "name": "a",
+            "kind": "datum_feature",
+            "label": "A",
+            "on": {
+              "faces": [
+                "base.cap_start"
+              ]
+            }
+          },
+          {
+            "name": "b",
+            "kind": "datum_feature",
+            "label": "B",
+            "on": {
+              "features": [
+                [
+                  "pin.wall"
+                ]
+              ]
+            }
+          },
+          {
+            "name": "c",
+            "kind": "datum_feature",
+            "label": "C",
+            "on": {
+              "faces": [
+                "slot.side(g.c.left)",
+                "slot.side(g.c.right)"
+              ]
+            }
+          },
+          {
+            "name": "d",
+            "kind": "datum_feature",
+            "label": "D",
+            "on": {
+              "features": [
+                [
+                  "bolts.p1.wall"
+                ],
+                [
+                  "bolts.p2.wall"
+                ],
+                [
+                  "bolts.p3.wall"
+                ],
+                [
+                  "bolts.p4.wall"
+                ]
+              ]
+            }
+          },
+          {
+            "name": "e",
+            "kind": "datum_feature",
+            "label": "E",
+            "on": {
+              "faces": [
+                "base.side(s.r.left)"
+              ]
+            }
+          },
+          {
+            "name": "f1",
+            "kind": "datum_target",
+            "label": "F",
+            "on": {
+              "faces": [
+                "base.cap_end#1"
+              ]
+            },
+            "shape": "point",
+            "points_mm": [
+              [
+                10.0,
+                50.0,
+                20.0
+              ]
+            ]
+          },
+          {
+            "name": "f2",
+            "kind": "datum_target",
+            "label": "F",
+            "on": {
+              "faces": [
+                "base.cap_end#2"
+              ]
+            },
+            "shape": "circle",
+            "points_mm": [
+              [
+                75.0,
+                5.0,
+                20.0
+              ]
+            ],
+            "d_mm": 6.0
+          },
+          {
+            "name": "f3",
+            "kind": "datum_target",
+            "label": "F",
+            "on": {
+              "faces": [
+                "base.cap_end#1"
+              ]
+            },
+            "shape": "line",
+            "points_mm": [
+              [
+                5.0,
+                5.0,
+                20.0
+              ],
+              [
+                30.0,
+                5.0,
+                20.0
+              ]
+            ]
+          },
+          {
+            "name": "g1",
+            "kind": "datum_target",
+            "label": "G",
+            "on": {
+              "faces": [
+                "base.side(s.r.bottom)"
+              ]
+            },
+            "shape": "rect",
+            "points_mm": [
+              [
+                30.0,
+                0.0,
+                10.0
+              ]
+            ],
+            "w_mm": 10.0,
+            "h_mm": 6.0,
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "g2",
+            "kind": "datum_target",
+            "label": "G",
+            "on": {
+              "faces": [
+                "base.side(s.r.bottom)"
+              ]
+            },
+            "shape": "point",
+            "points_mm": [
+              [
+                75.0,
+                0.0,
+                10.0
+              ]
+            ]
+          },
+          {
+            "name": "drf_ab",
+            "kind": "datum_system",
+            "datums": [
+              "A",
+              "B"
+            ],
+            "origin_mm": [
+              20.0,
+              30.0,
+              0.0
+            ],
+            "x": null,
+            "y": null,
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "translations": 3,
+            "rotations": 2
+          },
+          {
+            "name": "drf_abc",
+            "kind": "datum_system",
+            "datums": [
+              "A",
+              "B",
+              "C"
+            ],
+            "origin_mm": [
+              20.0,
+              30.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "translations": 3,
+            "rotations": 3
+          },
+          {
+            "name": "drf_ad",
+            "kind": "datum_system",
+            "datums": [
+              "A",
+              "D"
+            ],
+            "origin_mm": [
+              62.5,
+              30.0,
+              0.0
+            ],
+            "x": [
+              -0.4472135955,
+              -0.894427191,
+              0.0
+            ],
+            "y": [
+              0.894427191,
+              -0.4472135955,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "translations": 3,
+            "rotations": 3
+          },
+          {
+            "name": "drf_fge",
+            "kind": "datum_system",
+            "datums": [
+              "F",
+              "G",
+              "E"
+            ],
+            "origin_mm": [
+              0.0,
+              0.0,
+              20.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "translations": 3,
+            "rotations": 3
+          },
+          {
+            "name": "drf_b",
+            "kind": "datum_system",
+            "datums": [
+              "B"
+            ],
+            "origin_mm": [
+              20.0,
+              30.0,
+              0.0
+            ],
+            "x": null,
+            "y": null,
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "translations": 2,
+            "rotations": 2
+          },
+          {
+            "name": "drf_bc",
+            "kind": "datum_system",
+            "datums": [
+              "B",
+              "C"
+            ],
+            "origin_mm": [
+              20.0,
+              30.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "translations": 2,
+            "rotations": 3
+          }
+        ]
+      }
+    },
+    {
+      "set": {
+        "l": "120 mm",
+        "w": "8 mm"
+      },
+      "volume_mm3": 137767.25696262045,
+      "pmi": {
+        "standard": "asme_y14_5_2018",
+        "general": null,
+        "datums": {
+          "A": {
+            "type": "plane",
+            "point_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "clock": null
+          },
+          "B": {
+            "type": "axis",
+            "point_mm": [
+              20.0,
+              30.0,
+              0.0
+            ],
+            "direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "clock": null
+          },
+          "C": {
+            "type": "center_plane",
+            "point_mm": [
+              60.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "clock": null
+          },
+          "D": {
+            "type": "pattern",
+            "point_mm": [
+              102.5,
+              30.0,
+              0.0
+            ],
+            "direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "clock": [
+              -0.4472135955,
+              -0.894427191,
+              0.0
+            ]
+          },
+          "E": {
+            "type": "plane",
+            "point_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "clock": null
+          },
+          "F": {
+            "type": "plane",
+            "point_mm": [
+              0.0,
+              0.0,
+              20.0
+            ],
+            "direction": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "clock": null
+          },
+          "G": {
+            "type": "plane",
+            "point_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "clock": null
+          }
+        },
+        "items": [
+          {
+            "name": "a",
+            "kind": "datum_feature",
+            "label": "A",
+            "on": {
+              "faces": [
+                "base.cap_start"
+              ]
+            }
+          },
+          {
+            "name": "b",
+            "kind": "datum_feature",
+            "label": "B",
+            "on": {
+              "features": [
+                [
+                  "pin.wall"
+                ]
+              ]
+            }
+          },
+          {
+            "name": "c",
+            "kind": "datum_feature",
+            "label": "C",
+            "on": {
+              "faces": [
+                "slot.side(g.c.left)",
+                "slot.side(g.c.right)"
+              ]
+            }
+          },
+          {
+            "name": "d",
+            "kind": "datum_feature",
+            "label": "D",
+            "on": {
+              "features": [
+                [
+                  "bolts.p1.wall"
+                ],
+                [
+                  "bolts.p2.wall"
+                ],
+                [
+                  "bolts.p3.wall"
+                ],
+                [
+                  "bolts.p4.wall"
+                ]
+              ]
+            }
+          },
+          {
+            "name": "e",
+            "kind": "datum_feature",
+            "label": "E",
+            "on": {
+              "faces": [
+                "base.side(s.r.left)"
+              ]
+            }
+          },
+          {
+            "name": "f1",
+            "kind": "datum_target",
+            "label": "F",
+            "on": {
+              "faces": [
+                "base.cap_end#1"
+              ]
+            },
+            "shape": "point",
+            "points_mm": [
+              [
+                10.0,
+                50.0,
+                20.0
+              ]
+            ]
+          },
+          {
+            "name": "f2",
+            "kind": "datum_target",
+            "label": "F",
+            "on": {
+              "faces": [
+                "base.cap_end#2"
+              ]
+            },
+            "shape": "circle",
+            "points_mm": [
+              [
+                115.0,
+                5.0,
+                20.0
+              ]
+            ],
+            "d_mm": 6.0
+          },
+          {
+            "name": "f3",
+            "kind": "datum_target",
+            "label": "F",
+            "on": {
+              "faces": [
+                "base.cap_end#1"
+              ]
+            },
+            "shape": "line",
+            "points_mm": [
+              [
+                5.0,
+                5.0,
+                20.0
+              ],
+              [
+                30.0,
+                5.0,
+                20.0
+              ]
+            ]
+          },
+          {
+            "name": "g1",
+            "kind": "datum_target",
+            "label": "G",
+            "on": {
+              "faces": [
+                "base.side(s.r.bottom)"
+              ]
+            },
+            "shape": "rect",
+            "points_mm": [
+              [
+                30.0,
+                0.0,
+                10.0
+              ]
+            ],
+            "w_mm": 10.0,
+            "h_mm": 6.0,
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "g2",
+            "kind": "datum_target",
+            "label": "G",
+            "on": {
+              "faces": [
+                "base.side(s.r.bottom)"
+              ]
+            },
+            "shape": "point",
+            "points_mm": [
+              [
+                115.0,
+                0.0,
+                10.0
+              ]
+            ]
+          },
+          {
+            "name": "drf_ab",
+            "kind": "datum_system",
+            "datums": [
+              "A",
+              "B"
+            ],
+            "origin_mm": [
+              20.0,
+              30.0,
+              0.0
+            ],
+            "x": null,
+            "y": null,
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "translations": 3,
+            "rotations": 2
+          },
+          {
+            "name": "drf_abc",
+            "kind": "datum_system",
+            "datums": [
+              "A",
+              "B",
+              "C"
+            ],
+            "origin_mm": [
+              20.0,
+              30.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "translations": 3,
+            "rotations": 3
+          },
+          {
+            "name": "drf_ad",
+            "kind": "datum_system",
+            "datums": [
+              "A",
+              "D"
+            ],
+            "origin_mm": [
+              102.5,
+              30.0,
+              0.0
+            ],
+            "x": [
+              -0.4472135955,
+              -0.894427191,
+              0.0
+            ],
+            "y": [
+              0.894427191,
+              -0.4472135955,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "translations": 3,
+            "rotations": 3
+          },
+          {
+            "name": "drf_fge",
+            "kind": "datum_system",
+            "datums": [
+              "F",
+              "G",
+              "E"
+            ],
+            "origin_mm": [
+              0.0,
+              0.0,
+              20.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "translations": 3,
+            "rotations": 3
+          },
+          {
+            "name": "drf_b",
+            "kind": "datum_system",
+            "datums": [
+              "B"
+            ],
+            "origin_mm": [
+              20.0,
+              30.0,
+              0.0
+            ],
+            "x": null,
+            "y": null,
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "translations": 2,
+            "rotations": 2
+          },
+          {
+            "name": "drf_bc",
+            "kind": "datum_system",
+            "datums": [
+              "B",
+              "C"
+            ],
+            "origin_mm": [
+              20.0,
+              30.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "translations": 2,
+            "rotations": 3
+          }
+        ]
+      }
+    }
+  ]
+}

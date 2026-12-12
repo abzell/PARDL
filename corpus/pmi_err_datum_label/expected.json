@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7011"
+  ],
+  "lines": [
+    20
+  ],
+  "fails": true,
+  "note": "I, O and Q are not datum labels."
+}

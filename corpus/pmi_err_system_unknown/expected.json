@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7013"
+  ],
+  "lines": [
+    21
+  ],
+  "fails": true,
+  "note": "No item establishes datum Z."
+}

@@ -23,6 +23,7 @@
   "pmi": {
     "standard": "iso_1101_2017",
     "general": "iso_2768_m",
+    "datums": {},
     "items": [
       {
         "name": "bore_d",
@@ -246,6 +247,7 @@
       "pmi": {
         "standard": "iso_1101_2017",
         "general": "iso_2768_m",
+        "datums": {},
         "items": [
           {
             "name": "bore_d",
@@ -465,6 +467,7 @@
       "pmi": {
         "standard": "iso_1101_2017",
         "general": "iso_2768_m",
+        "datums": {},
         "items": [
           {
             "name": "bore_d",

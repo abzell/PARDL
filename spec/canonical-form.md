@@ -79,6 +79,9 @@ Formatting is idempotent: `format(format(x)) == format(x)` for every input that 
 | note (in `pmi`) | text, on (draft, spec/pmi.md) |
 | size (in `pmi`) | on, nominal, pm, dev, limits, class, envelope, independency (draft, spec/pmi.md) |
 | angle (in `pmi`) | on, pm, dev, limits (draft, spec/pmi.md) |
+| datum_feature (in `pmi`) | on (draft, spec/pmi.md) |
+| datum_target (in `pmi`) | on, point, line, circle, rect, at, from, to, d, w, h (draft, spec/pmi.md) |
+| datum_system (in `pmi`) | datums (draft, spec/pmi.md) |
 | fit (in an assembly) | hole, shaft (draft, spec/pmi.md § Fits) |
 | instance | config, rev, at, rotate, bom, item, weldment, then the flag `flexible`; then the override block; then `@hint(...)` |
 | pattern | of, follow, dir, axis, count, spacing, angle, skip |

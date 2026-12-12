@@ -1,0 +1,5 @@
+format = "0.1"
+name = "pmi_err_datum_label_long"
+entry = "parts/pmi_err_datum_label_long.pdlprt"
+units = "mm"
+license = "Apache-2.0"
