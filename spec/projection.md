@@ -1,6 +1,6 @@
 # Projected geometry
 
-Status: **draft** (format 0.2, #72). Decisions: ADR 0047.
+Status: **normative** (format 0.2, #72). Decisions: ADR 0047.
 
 A sketch can hold geometry of the part built so far: edges of the model and the outlines of curved
 faces, projected orthogonally onto the sketch plane. Projected geometry is fixed. Other entities can be

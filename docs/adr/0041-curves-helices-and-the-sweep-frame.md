@@ -1,6 +1,6 @@
 # 0041. 3D curves, helices and the frame of a sweep
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-11
 
 ## Context

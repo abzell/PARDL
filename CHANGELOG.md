@@ -6,7 +6,7 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
-- Spline constraints (draft, format 0.2; #73, ADR 0048 proposed). `spec/spline-constraints.md`: a
+- Spline constraints (format 0.2; #73, ADR 0048). `spec/spline-constraints.md`: a
   sketch spline is a curve argument: `on_curve`, `tangent` with lines, arcs and circles at a shared end
   or anywhere along it, `tangent` between splines at a shared end, and the new `curvature(a, b)` (G2 at
   a join). Contact parameters are found from the geometry and never stored. `start_tangent=` and
@@ -15,7 +15,7 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   for closed control points, the chord-length cubic of `curve3d` for interpolation (periodic when
   closed). Twenty-one `spl_*` cases from `tools/gen_spline_constraints.py`.
 
-- Projected geometry (draft, format 0.2; #72, ADR 0047 proposed). `spec/projection.md`: `project
+- Projected geometry (format 0.2; #72, ADR 0047). `spec/projection.md`: `project
   <name> edges=<references> mode=edges|silhouette` with the flag `profile` projects edges, faces'
   boundaries and the silhouettes of cylinders, cones, spheres and tori orthogonally onto the sketch:
   lines, points, circles, arcs, ellipses, elliptic arcs and exact curves, ordered, merged and named
@@ -25,7 +25,7 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   `side(<sketch>.<proj>.e<k>)`. Under format 0.1 `project` keeps `W4601`. Twenty `prj_*` cases and
   `sketch_project` from `tools/gen_projection.py`; `diag_w4601` is now a format 0.1 case.
 
-- Ribs and webs (draft, format 0.2; #24, ADR 0046 proposed). `spec/ribs.md`: a rib's centerline may
+- Ribs and webs (format 0.2; #24, ADR 0046). `spec/ribs.md`: a rib's centerline may
   hold arcs and splines; its chain order (from the free end first by x, then y; a closed chain
   counterclockwise) fixes which side is which. Along `direction=`, the rib fills the region between the
   chain and its foot (`to=` or `reach=`) and must not turn back or cross the foot; `thicken=normal`
@@ -34,7 +34,7 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   and for a web `side(offset_a<k>)`, `side(offset_b<k>)`, `side(join<k>)`. Nineteen `rib_*` cases
   and `feat_rib_arc` from `tools/gen_ribs.py`.
 
-- Fillet extras (draft, format 0.2; #22, ADR 0045 proposed). `spec/fillets.md`: `start_at=<point,
+- Fillet extras (format 0.2; #22, ADR 0045). `spec/fillets.md`: `start_at=<point,
   vertex or face>` chooses which end of each edge starts a variable radius; `r=[(t, r), ...]` gives
   radii at fractions of the edge's length, linear between them; `fillet <name> faces=[...] to=[...]
   r=` blends two sets of coplanar faces that need not share an edge (convex: removes; concave: adds),
@@ -43,14 +43,14 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   cases and `feat_fillet_faces` from `tools/gen_fillets.py`; `feat_fillet_variable` is computed
   independently and asserts which end has which radius.
 
-- Point and curve patterns (draft, format 0.2; #21, ADR 0044 proposed). `spec/patterns.md`:
+- Point and curve patterns (format 0.2; #21, ADR 0044). `spec/patterns.md`:
   `point_pattern <name> of= on= points=` or `from=<sketch>` (instance k moved by P_k - P_1) and
   `curve_pattern <name> of= path= count= spacing=equal|<length> start= orient=fixed|tangent` along a
   sketch line, arc, circle or chain, a 3D curve, a helix or one of their pieces; `orient=tangent` carries
   the instance with the path's rotation-minimizing frame. Both take `skip=`; instances are named
   `<pattern>.i<k>`. Thirteen `pat_*` cases from `tools/gen_point_patterns.py`.
 
-- Grooves and keyways (draft, format 0.2; #19, #20, ADR 0043 proposed). `spec/grooves.md`: `groove
+- Grooves and keyways (format 0.2; #19, #20, ADR 0043). `spec/grooves.md`: `groove
   <name> on=<cylindrical face> from= at= width= depth= r= break=` (a radial groove on a shaft or in a
   bore, with corner radii and 45 deg mouth chamfers), the flag `undercut` (from a shoulder, with a corner
   radius and a run-out cone at `runout=`), `groove <name> on=<planar face> center= d= width= depth=`
@@ -75,7 +75,7 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   parameter `thread` stay valid. New code `W5009` (a face that does not fit the thread: its diameter
   or its taper) and expected key `threads`. Twenty-nine `thr_*` cases from `tools/gen_threads.py`.
 
-- 3D curves, helices and sweeps along them (draft, format 0.2; #14, #15, ADR 0041 proposed).
+- 3D curves, helices and sweeps along them (format 0.2; #14, #15, ADR 0041).
   `spec/curves.md`: `curve3d polyline points= bend=` (straight legs joined by circular bends, one radius
   or one per corner; pieces `s1`, `b1`, `s2`, ...), `curve3d spline through=` (a C2 cubic through the
   points by chord length, with optional end tangents, else natural ends) and `helix` (`radius=` or

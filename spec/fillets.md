@@ -1,6 +1,6 @@
 # Fillet extras
 
-Status: **draft** (format 0.2, #22). Decisions: ADR 0045.
+Status: **normative** (format 0.2, #22). Decisions: ADR 0045.
 
 Format 0.1 rounds edges with a constant radius or one that varies from one end of each edge to the
 other (spec/features.md § Fillet geometry). This chapter adds a way to choose which end is the start,

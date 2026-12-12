@@ -1,6 +1,6 @@
 # 0046. Ribs along arcs and splines, webs and draft
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-11
 
 ## Context

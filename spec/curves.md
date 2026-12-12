@@ -1,6 +1,6 @@
 # 3D curves and helices
 
-Status: **draft** (format 0.2, #14, #15). Decisions: ADR 0041.
+Status: **normative** (format 0.2, #14, #15). Decisions: ADR 0041.
 
 Format 0.1 sweeps along a sketch, so every path is planar. This chapter adds curves in space, for
 tubes, hoses, wires and springs: a polyline with bends, an interpolating spline and a helix. Each is
@@ -149,14 +149,9 @@ it is named by its first piece along the path, and the names of the later pieces
 `radius`, `start`, `pitch`, `turns`, `height`, `hand`, `taper`. `sweep` gains `align` after `guide`
 (spec/canonical-form.md § Argument order table).
 
-## Grammar (draft)
+## Grammar
 
-```ebnf
-curve3d_stmt = "curve3d" , IDENT , ( "polyline" | "spline" ) , { arg } , [ suppress_clause ] ;
-helix_stmt   = "helix" , IDENT , { arg } , [ suppress_clause ] ;
-```
-
-Both are part items, like `ref_geom_stmt`; `arg` is as in spec/grammar.ebnf.
+`curve3d_stmt` and `helix_stmt` are part items of spec/grammar.ebnf.
 
 ## Versions
 
