@@ -73,7 +73,7 @@ CONFIG = "\n  config bare { suppress row }\n"
 
 
 def note(name, text, on):
-    return {"name": name, "kind": "note", "text": text, "on": on}
+    return {"name": name, "kind": "note", "text": text, "flag": None, "on": on}
 
 
 def items(with_row=True):
@@ -93,7 +93,7 @@ def items(with_row=True):
 
 
 def pmi(with_row=True):
-    return {"standard": "iso_1101_2017", "general": None, "datums": {}, "items": items(with_row)}
+    return {"standard": "iso_1101_2017", "general": None, "datums": {}, "threads": [], "items": items(with_row)}
 
 
 def volume(l):
@@ -223,7 +223,7 @@ def notes_only():
     expected = {
         "note": "A part with no feature: its notes attach to the whole part. The text is reported after the "
                 "string's escapes are read, and a string parameter gives its value. ASME as the standard.",
-        "pmi": {"standard": "asme_y14_5_2018", "general": None, "datums": {}, "items": [
+        "pmi": {"standard": "asme_y14_5_2018", "general": None, "datums": {}, "threads": [], "items": [
             note("edges", "Break all edges \"0.2 mm\" max", {"part": True}),
             note("heat", "Hardened 50 to 55 HRC", {"part": True}),
         ]},

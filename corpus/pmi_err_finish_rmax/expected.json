@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7001"
+  ],
+  "lines": [
+    16
+  ],
+  "fails": true,
+  "note": "rmax= is not less than rz=: E7001."
+}

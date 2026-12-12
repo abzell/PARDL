@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7021"
+  ],
+  "lines": [
+    17
+  ],
+  "fails": true,
+  "note": "A block has at most one finish without on=: E7021 at the second."
+}

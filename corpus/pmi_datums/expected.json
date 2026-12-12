@@ -127,6 +127,7 @@
         "clock": null
       }
     },
+    "threads": [],
     "items": [
       {
         "name": "a",
@@ -553,6 +554,7 @@
             "clock": null
           }
         },
+        "threads": [],
         "items": [
           {
             "name": "a",
@@ -961,6 +963,7 @@
             "clock": null
           }
         },
+        "threads": [],
         "items": [
           {
             "name": "a",
@@ -1410,6 +1413,7 @@
             "clock": null
           }
         },
+        "threads": [],
         "items": [
           {
             "name": "a",

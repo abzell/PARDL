@@ -405,7 +405,7 @@ def pmi(l, w, faces, hits, with_bolts=True):
         except NotAFrame:
             continue
         raise AssertionError(bad)
-    return {"standard": "asme_y14_5_2018", "general": None, "datums": ds, "items": items}
+    return {"standard": "asme_y14_5_2018", "general": None, "datums": ds, "threads": [], "items": items}
 
 
 def probes(l):

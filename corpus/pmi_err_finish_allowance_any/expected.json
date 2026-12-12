@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7001"
+  ],
+  "lines": [
+    16
+  ],
+  "fails": true,
+  "note": "allowance= goes only with process=removal, and the default is any: E7001."
+}

@@ -329,7 +329,7 @@ def plate_pmi(l, w, faces, check_frames=True):
         assert fr["pos_slot"]["origin_mm"] == [20, 30, 0] and fr["pos_slot"]["x"] is None
         assert fr["pos"]["origin_mm"] == [20, 30, 0] and fr["pos"]["x"] == [1.0, 0, 0] and fr["pos"]["y"] == [0, 1.0, 0]
         assert fr["flat"] is None
-    return {"standard": "asme_y14_5_2018", "general": None, "datums": public(ds), "items": items}
+    return {"standard": "asme_y14_5_2018", "general": None, "datums": public(ds), "threads": [], "items": items}
 
 
 def plate_block(rows, standard="asme_y14_5_2018", extra=()):
@@ -474,7 +474,7 @@ def pmi_gdt_shaft():
         "bbox_min_mm": [-15.0, -15.0, 0],
         "bbox_max_mm": [15.0, 15.0, 80.0],
         "topology": {"solids": 1},
-        "pmi": {"standard": "iso_1101_2017", "general": None, "datums": public(ds), "items": items},
+        "pmi": {"standard": "iso_1101_2017", "general": None, "datums": public(ds), "threads": [], "items": items},
         "baseline": ["area_mm2", "center_of_mass_mm"],
     }
     bundle(name, source(name, "Feature control frames on a shaft", SHAFT + "\n" + shaft_block(rows)),
@@ -515,7 +515,7 @@ def symmetry_pmi(l, w, faces):
                          "rotations": 2}, fr["sym"]
     assert fr["pos"] == {"origin_mm": [l / 2, 0, 0], "x": [1.0, 0, 0], "y": [0, 1.0, 0], "z": [0, 0, 1.0],
                          "translations": 2, "rotations": 3}, fr["pos"]
-    return {"standard": "iso_1101_2017", "general": None, "datums": public(ds), "items": items}, rows
+    return {"standard": "iso_1101_2017", "general": None, "datums": public(ds), "threads": [], "items": items}, rows
 
 
 def pmi_gdt_symmetry():

@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7001"
+  ],
+  "lines": [
+    16
+  ],
+  "fails": true,
+  "note": "A flag is an integer: E7001."
+}

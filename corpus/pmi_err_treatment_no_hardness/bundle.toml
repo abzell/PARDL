@@ -1,0 +1,5 @@
+format = "0.1"
+name = "pmi_err_treatment_no_hardness"
+entry = "parts/pmi_err_treatment_no_hardness.pdlprt"
+units = "mm"
+license = "Apache-2.0"

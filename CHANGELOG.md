@@ -46,6 +46,15 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   ISO only, the statistical symbol ASME only. Codes `E7015` to `E7020`. Thirty-nine cases from
   `tools/gen_pmi_gdt.py`.
 
+- Surface texture, treatments, flagged notes, threads and welds as PMI (draft, format 0.2; #60, ADR 0053
+  proposed). `spec/pmi.md`: `finish` items (Ra, Rz, Rmax, the process symbol, the lay, the method and
+  the machining allowance, after ISO 21920-1 and ASME Y14.36), one of them without `on=` as the part
+  default and every face in at most one; `treatment` items (through, case and coating processes, a
+  hardness range or minimum with its scale, a case depth or a coating thickness); `flag=` on notes;
+  every thread feature and tapped hole listed in the block's `threads`; an assembly's weld table as its
+  weld PMI. Codes `E7021` and `E7022`; the PMI result gains `threads` and a note `flag`. Thirty-one cases
+  from `tools/gen_pmi_finish.py`.
+
 - Spline constraints (format 0.2; #73, ADR 0048). `spec/spline-constraints.md`: a
   sketch spline is a curve argument: `on_curve`, `tangent` with lines, arcs and circles at a shared end
   or anywhere along it, `tangent` between splines at a shared end, and the new `curvature(a, b)` (G2 at

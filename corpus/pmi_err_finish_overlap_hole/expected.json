@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7021"
+  ],
+  "lines": [
+    17
+  ],
+  "fails": true,
+  "note": "A feature of size and its wall named as a face are the same face: E7021 at the second."
+}

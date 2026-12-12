@@ -1,0 +1,5 @@
+format = "0.1"
+name = "pmi_finish_block"
+entry = "parts/pmi_finish_block.pdlprt"
+units = "mm"
+license = "Apache-2.0"

@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7022"
+  ],
+  "lines": [
+    17
+  ],
+  "fails": true,
+  "note": "Two notes with the same flag number: E7022 at the second."
+}

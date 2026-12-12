@@ -1,0 +1,29 @@
+pardl 0.2
+
+part pmi_finish_rod "Finish, treatments and threads of a piston rod" {
+  param l = 200 mm range(150 mm, 250 mm)
+
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=12.5 mm
+  }
+  extrude rod from s.c distance=l
+  sketch t on rod.cap_end {
+    circle c center=(0 mm, 0 mm) r=10 mm
+  }
+  extrude stud from t.c distance=30 mm
+  thread rod_end on=stud.side(t.c) spec="M20x1.5" length=25 mm from=stud.cap_end class="6g"
+  hole tap on=rod.cap_start at=(0 mm, 0 mm) thread="M8" depth=20 mm thread_depth=16 mm
+
+  pmi standard=iso_1101_2017 {
+    finish base ra=3.2 um process=removal
+    finish rod_f on=rod.side(s.c) ra=0.2 um rz=1.6 um rmax=2.5 um process=removal lay=parallel method="ground"
+    finish ends on=[rod.cap_start, stud.cap_end] ra=1.6 um process=removal lay=circular method="faced"
+    finish tap_f on=tap ra=6.3 um
+    treatment hard on=rod.side(s.c) process=induction_hardening hardness=[55, 60] scale=hrc depth=1.5 mm
+    treatment chrome on=rod.side(s.c) process=hard_chrome hardness=[850] scale=hv thickness=25 um text="ISO 6158"
+    treatment relief process=stress_relieving text="2 h at 600 degC"
+    note burrs text="Remove all burrs and sharp edges" flag=1
+    note polish text="Polish after plating" on=rod.side(s.c) flag=2
+    note mark text="Mark the part number here" on=rod.cap_start
+  }
+}

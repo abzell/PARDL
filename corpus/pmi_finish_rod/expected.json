@@ -1,0 +1,572 @@
+{
+  "note": "A piston rod in ISO. A part default finish with exceptions: the rod ground (Ra, Rz and Rmax, lay and method), both ends faced, the tapped hole as a feature of size. The rod induction hardened (a hardness range in HRC and a case depth) and hard chromed (a minimum in HV and a thickness); the part stress relieved. Flagged notes 1 and 2 and a plain note. The threads: the stud's M20x1.5 6g, 25 mm, and the M8 tapped hole, 16 mm of thread in 20 (tap drill 6.75). The sweep of the length keeps every name.",
+  "volume_mm3": 106883.85430905448,
+  "area_mm2": 18998.781572584274,
+  "center_of_mass_mm": [
+    -9.019738201915077e-16,
+    -9.102689868254796e-16,
+    110.74308126130927
+  ],
+  "bbox_min_mm": [
+    -12.5,
+    -12.5,
+    0
+  ],
+  "bbox_max_mm": [
+    12.5,
+    12.5,
+    230.0
+  ],
+  "topology": {
+    "solids": 1
+  },
+  "pmi": {
+    "standard": "iso_1101_2017",
+    "general": null,
+    "datums": {},
+    "threads": [
+      {
+        "name": "rod_end",
+        "on": {
+          "faces": [
+            "stud.side(t.c)"
+          ]
+        },
+        "designation": "M20x1.5",
+        "kind": "external",
+        "class": "6g",
+        "length_mm": 25.0
+      },
+      {
+        "name": "tap",
+        "on": {
+          "features": [
+            [
+              "tap.wall"
+            ]
+          ]
+        },
+        "designation": "M8",
+        "kind": "internal",
+        "class": null,
+        "length_mm": 16.0
+      }
+    ],
+    "items": [
+      {
+        "name": "base",
+        "kind": "finish",
+        "ra_um": 3.2,
+        "rz_um": null,
+        "rmax_um": null,
+        "process": "removal",
+        "lay": null,
+        "method": null,
+        "allowance_mm": null,
+        "on": {
+          "part": true
+        }
+      },
+      {
+        "name": "rod_f",
+        "kind": "finish",
+        "ra_um": 0.2,
+        "rz_um": 1.6,
+        "rmax_um": 2.5,
+        "process": "removal",
+        "lay": "parallel",
+        "method": "ground",
+        "allowance_mm": null,
+        "on": {
+          "faces": [
+            "rod.side(s.c)"
+          ]
+        }
+      },
+      {
+        "name": "ends",
+        "kind": "finish",
+        "ra_um": 1.6,
+        "rz_um": null,
+        "rmax_um": null,
+        "process": "removal",
+        "lay": "circular",
+        "method": "faced",
+        "allowance_mm": null,
+        "on": {
+          "faces": [
+            "rod.cap_start",
+            "stud.cap_end"
+          ]
+        }
+      },
+      {
+        "name": "tap_f",
+        "kind": "finish",
+        "ra_um": 6.3,
+        "rz_um": null,
+        "rmax_um": null,
+        "process": "any",
+        "lay": null,
+        "method": null,
+        "allowance_mm": null,
+        "on": {
+          "features": [
+            [
+              "tap.wall"
+            ]
+          ]
+        }
+      },
+      {
+        "name": "hard",
+        "kind": "treatment",
+        "process": "induction_hardening",
+        "hardness_min": 55.0,
+        "hardness_max": 60.0,
+        "scale": "hrc",
+        "depth_mm": 1.5,
+        "thickness_mm": null,
+        "text": null,
+        "on": {
+          "faces": [
+            "rod.side(s.c)"
+          ]
+        }
+      },
+      {
+        "name": "chrome",
+        "kind": "treatment",
+        "process": "hard_chrome",
+        "hardness_min": 850.0,
+        "hardness_max": null,
+        "scale": "hv",
+        "depth_mm": null,
+        "thickness_mm": 0.025,
+        "text": "ISO 6158",
+        "on": {
+          "faces": [
+            "rod.side(s.c)"
+          ]
+        }
+      },
+      {
+        "name": "relief",
+        "kind": "treatment",
+        "process": "stress_relieving",
+        "hardness_min": null,
+        "hardness_max": null,
+        "scale": null,
+        "depth_mm": null,
+        "thickness_mm": null,
+        "text": "2 h at 600 degC",
+        "on": {
+          "part": true
+        }
+      },
+      {
+        "name": "burrs",
+        "kind": "note",
+        "text": "Remove all burrs and sharp edges",
+        "flag": 1,
+        "on": {
+          "part": true
+        }
+      },
+      {
+        "name": "polish",
+        "kind": "note",
+        "text": "Polish after plating",
+        "flag": 2,
+        "on": {
+          "faces": [
+            "rod.side(s.c)"
+          ]
+        }
+      },
+      {
+        "name": "mark",
+        "kind": "note",
+        "text": "Mark the part number here",
+        "flag": null,
+        "on": {
+          "faces": [
+            "rod.cap_start"
+          ]
+        }
+      }
+    ]
+  },
+  "baseline": [
+    "area_mm2",
+    "center_of_mass_mm"
+  ],
+  "sweeps": [
+    {
+      "set": {
+        "l": "150 mm"
+      },
+      "volume_mm3": 82340.16170288423,
+      "pmi": {
+        "standard": "iso_1101_2017",
+        "general": null,
+        "datums": {},
+        "threads": [
+          {
+            "name": "rod_end",
+            "on": {
+              "faces": [
+                "stud.side(t.c)"
+              ]
+            },
+            "designation": "M20x1.5",
+            "kind": "external",
+            "class": "6g",
+            "length_mm": 25.0
+          },
+          {
+            "name": "tap",
+            "on": {
+              "features": [
+                [
+                  "tap.wall"
+                ]
+              ]
+            },
+            "designation": "M8",
+            "kind": "internal",
+            "class": null,
+            "length_mm": 16.0
+          }
+        ],
+        "items": [
+          {
+            "name": "base",
+            "kind": "finish",
+            "ra_um": 3.2,
+            "rz_um": null,
+            "rmax_um": null,
+            "process": "removal",
+            "lay": null,
+            "method": null,
+            "allowance_mm": null,
+            "on": {
+              "part": true
+            }
+          },
+          {
+            "name": "rod_f",
+            "kind": "finish",
+            "ra_um": 0.2,
+            "rz_um": 1.6,
+            "rmax_um": 2.5,
+            "process": "removal",
+            "lay": "parallel",
+            "method": "ground",
+            "allowance_mm": null,
+            "on": {
+              "faces": [
+                "rod.side(s.c)"
+              ]
+            }
+          },
+          {
+            "name": "ends",
+            "kind": "finish",
+            "ra_um": 1.6,
+            "rz_um": null,
+            "rmax_um": null,
+            "process": "removal",
+            "lay": "circular",
+            "method": "faced",
+            "allowance_mm": null,
+            "on": {
+              "faces": [
+                "rod.cap_start",
+                "stud.cap_end"
+              ]
+            }
+          },
+          {
+            "name": "tap_f",
+            "kind": "finish",
+            "ra_um": 6.3,
+            "rz_um": null,
+            "rmax_um": null,
+            "process": "any",
+            "lay": null,
+            "method": null,
+            "allowance_mm": null,
+            "on": {
+              "features": [
+                [
+                  "tap.wall"
+                ]
+              ]
+            }
+          },
+          {
+            "name": "hard",
+            "kind": "treatment",
+            "process": "induction_hardening",
+            "hardness_min": 55.0,
+            "hardness_max": 60.0,
+            "scale": "hrc",
+            "depth_mm": 1.5,
+            "thickness_mm": null,
+            "text": null,
+            "on": {
+              "faces": [
+                "rod.side(s.c)"
+              ]
+            }
+          },
+          {
+            "name": "chrome",
+            "kind": "treatment",
+            "process": "hard_chrome",
+            "hardness_min": 850.0,
+            "hardness_max": null,
+            "scale": "hv",
+            "depth_mm": null,
+            "thickness_mm": 0.025,
+            "text": "ISO 6158",
+            "on": {
+              "faces": [
+                "rod.side(s.c)"
+              ]
+            }
+          },
+          {
+            "name": "relief",
+            "kind": "treatment",
+            "process": "stress_relieving",
+            "hardness_min": null,
+            "hardness_max": null,
+            "scale": null,
+            "depth_mm": null,
+            "thickness_mm": null,
+            "text": "2 h at 600 degC",
+            "on": {
+              "part": true
+            }
+          },
+          {
+            "name": "burrs",
+            "kind": "note",
+            "text": "Remove all burrs and sharp edges",
+            "flag": 1,
+            "on": {
+              "part": true
+            }
+          },
+          {
+            "name": "polish",
+            "kind": "note",
+            "text": "Polish after plating",
+            "flag": 2,
+            "on": {
+              "faces": [
+                "rod.side(s.c)"
+              ]
+            }
+          },
+          {
+            "name": "mark",
+            "kind": "note",
+            "text": "Mark the part number here",
+            "flag": null,
+            "on": {
+              "faces": [
+                "rod.cap_start"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "set": {
+        "l": "250 mm"
+      },
+      "volume_mm3": 131427.54691522475,
+      "pmi": {
+        "standard": "iso_1101_2017",
+        "general": null,
+        "datums": {},
+        "threads": [
+          {
+            "name": "rod_end",
+            "on": {
+              "faces": [
+                "stud.side(t.c)"
+              ]
+            },
+            "designation": "M20x1.5",
+            "kind": "external",
+            "class": "6g",
+            "length_mm": 25.0
+          },
+          {
+            "name": "tap",
+            "on": {
+              "features": [
+                [
+                  "tap.wall"
+                ]
+              ]
+            },
+            "designation": "M8",
+            "kind": "internal",
+            "class": null,
+            "length_mm": 16.0
+          }
+        ],
+        "items": [
+          {
+            "name": "base",
+            "kind": "finish",
+            "ra_um": 3.2,
+            "rz_um": null,
+            "rmax_um": null,
+            "process": "removal",
+            "lay": null,
+            "method": null,
+            "allowance_mm": null,
+            "on": {
+              "part": true
+            }
+          },
+          {
+            "name": "rod_f",
+            "kind": "finish",
+            "ra_um": 0.2,
+            "rz_um": 1.6,
+            "rmax_um": 2.5,
+            "process": "removal",
+            "lay": "parallel",
+            "method": "ground",
+            "allowance_mm": null,
+            "on": {
+              "faces": [
+                "rod.side(s.c)"
+              ]
+            }
+          },
+          {
+            "name": "ends",
+            "kind": "finish",
+            "ra_um": 1.6,
+            "rz_um": null,
+            "rmax_um": null,
+            "process": "removal",
+            "lay": "circular",
+            "method": "faced",
+            "allowance_mm": null,
+            "on": {
+              "faces": [
+                "rod.cap_start",
+                "stud.cap_end"
+              ]
+            }
+          },
+          {
+            "name": "tap_f",
+            "kind": "finish",
+            "ra_um": 6.3,
+            "rz_um": null,
+            "rmax_um": null,
+            "process": "any",
+            "lay": null,
+            "method": null,
+            "allowance_mm": null,
+            "on": {
+              "features": [
+                [
+                  "tap.wall"
+                ]
+              ]
+            }
+          },
+          {
+            "name": "hard",
+            "kind": "treatment",
+            "process": "induction_hardening",
+            "hardness_min": 55.0,
+            "hardness_max": 60.0,
+            "scale": "hrc",
+            "depth_mm": 1.5,
+            "thickness_mm": null,
+            "text": null,
+            "on": {
+              "faces": [
+                "rod.side(s.c)"
+              ]
+            }
+          },
+          {
+            "name": "chrome",
+            "kind": "treatment",
+            "process": "hard_chrome",
+            "hardness_min": 850.0,
+            "hardness_max": null,
+            "scale": "hv",
+            "depth_mm": null,
+            "thickness_mm": 0.025,
+            "text": "ISO 6158",
+            "on": {
+              "faces": [
+                "rod.side(s.c)"
+              ]
+            }
+          },
+          {
+            "name": "relief",
+            "kind": "treatment",
+            "process": "stress_relieving",
+            "hardness_min": null,
+            "hardness_max": null,
+            "scale": null,
+            "depth_mm": null,
+            "thickness_mm": null,
+            "text": "2 h at 600 degC",
+            "on": {
+              "part": true
+            }
+          },
+          {
+            "name": "burrs",
+            "kind": "note",
+            "text": "Remove all burrs and sharp edges",
+            "flag": 1,
+            "on": {
+              "part": true
+            }
+          },
+          {
+            "name": "polish",
+            "kind": "note",
+            "text": "Polish after plating",
+            "flag": 2,
+            "on": {
+              "faces": [
+                "rod.side(s.c)"
+              ]
+            }
+          },
+          {
+            "name": "mark",
+            "kind": "note",
+            "text": "Mark the part number here",
+            "flag": null,
+            "on": {
+              "faces": [
+                "rod.cap_start"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

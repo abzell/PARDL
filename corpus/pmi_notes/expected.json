@@ -4,11 +4,13 @@
     "standard": "asme_y14_5_2018",
     "general": null,
     "datums": {},
+    "threads": [],
     "items": [
       {
         "name": "edges",
         "kind": "note",
         "text": "Break all edges \"0.2 mm\" max",
+        "flag": null,
         "on": {
           "part": true
         }
@@ -17,6 +19,7 @@
         "name": "heat",
         "kind": "note",
         "text": "Hardened 50 to 55 HRC",
+        "flag": null,
         "on": {
           "part": true
         }

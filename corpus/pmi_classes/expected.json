@@ -24,6 +24,7 @@
     "standard": "asme_y14_5_2018",
     "general": null,
     "datums": {},
+    "threads": [],
     "items": [
       {
         "name": "h1_d",

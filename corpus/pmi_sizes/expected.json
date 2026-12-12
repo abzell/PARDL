@@ -24,6 +24,7 @@
     "standard": "iso_1101_2017",
     "general": "iso_2768_m",
     "datums": {},
+    "threads": [],
     "items": [
       {
         "name": "bore_d",
@@ -248,6 +249,7 @@
         "standard": "iso_1101_2017",
         "general": "iso_2768_m",
         "datums": {},
+        "threads": [],
         "items": [
           {
             "name": "bore_d",
@@ -468,6 +470,7 @@
         "standard": "iso_1101_2017",
         "general": "iso_2768_m",
         "datums": {},
+        "threads": [],
         "items": [
           {
             "name": "bore_d",

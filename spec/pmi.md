@@ -1,6 +1,7 @@
 # Product and manufacturing information (PMI)
 
-Status: **draft** (format 0.2, #56, #57, #58, #59). Decisions: ADR 0049, ADR 0050, ADR 0051, ADR 0052.
+Status: **draft** (format 0.2, #56, #57, #58, #59, #60). Decisions: ADR 0049, ADR 0050, ADR 0051, ADR 0052,
+ADR 0053.
 
 PMI is what a part needs besides its shape to be made and inspected: tolerances, datums, geometric
 tolerances, surface finish and notes. In PARDL it lives in the part file, in one `pmi` block, and every
@@ -46,7 +47,8 @@ medium, coarse, very coarse). Any other value is `E2501`. It applies under both 
 drawing that names ISO 2768-1 in its title block means the same.
 
 A tool reports the block as its `standard`, its `general` (or `null`), the datums it establishes
-(`datums`, § Datums) and its items in the order written, less those suppressed (§ Configurations).
+(`datums`, § Datums), the part's threads (`threads`, § Threads) and its items in the order written,
+less those suppressed (§ Configurations).
 
 The block is evaluated **after the last feature and after the connectors**, once for each
 configuration that is built, wherever it stands in the part. Its expressions may use the part's
@@ -67,13 +69,15 @@ Every item is one line inside the block: `<kind> <name> <arguments>`.
 
 | Kind | Arguments | Section |
 | --- | --- | --- |
-| `note` | `text=`, optional `on=` | § Notes |
+| `note` | `text=`, optional `on=` and `flag=` | § Notes |
 | `size` | `on=`, optional `nominal=`, at most one tolerance (`pm=`, `dev=`, `limits=`, `class=`), optional flag `envelope` or `independency` | § Sizes |
 | `angle` | `on=`, one tolerance (`pm=`, `dev=`, `limits=`) | § Angles |
 | `datum_feature` | `on=` | § Datums |
 | `datum_target` | `on=`, one of the flags `point`, `line`, `circle`, `rect` and its arguments | § Datum targets |
 | `datum_system` | `datums=` | § Datum reference frames |
 | `gdt` | `on=`, one characteristic, its modifiers and `datums=` | § Feature control frames |
+| `finish` | optional `on=`, `ra=`, `rz=`, `rmax=`, `process=`, `lay=`, `method=`, `allowance=` | § Surface texture |
+| `treatment` | `process=`, optional `on=`, `hardness=`, `scale=`, `depth=`, `thickness=`, `text=` | § Treatments |
 
 ## Targets
 
@@ -131,12 +135,18 @@ the item.
 note burrs  text="Remove all burrs and sharp edges"
 note hard   text=hardness on=pin.wall
 note pocket text="Leave as cast" on=[cast.side(s.r.left), cast.side(s.r.right)]
+note chips  text="Ports free of chips" on=ports flag=1
 ```
 
 A note is text attached to the whole part, to faces, to features of size or to frames (every form of
 § Targets). `text=` is a string literal or a string parameter, not empty (`E7001`; a value of another
 type is `E2202`). The text is reported as written, after the string's escapes are read
 (spec/lexical.md).
+
+`flag=` makes it a **flagged note**: a drawing shows the note's number in a flag (a triangle in ASME,
+a box in ISO practice) at each of its targets and lists the note under that number. The number is an
+integer from 1 to 99 (`E7001` otherwise); two notes of the block with the same number are `E7022`. A
+note reports `text`, `flag` (the number, or `null`) and `on`.
 
 ## Sizes
 
@@ -497,6 +507,91 @@ the list of faces it covers.
 | `projected_mm`, `unequal_mm` | the values, or `null` |
 | `free_state`, `tangent_plane`, `statistical` | whether the flag is given |
 
+## Surface texture
+
+```
+finish base   ra=3.2 um process=removal
+finish bore_f on=bore ra=0.4 um rz=3.2 um process=removal lay=crossed method="honed" allowance=0.05 mm
+finish raw    on=[block.side(s.r.left), block.side(s.r.right)] ra=12.5 um process=no_removal
+```
+
+A `finish` item is a surface texture requirement: ISO 21920-1:2021 (the indication; ISO 1302:2002
+before it) under `iso_1101_2017`, ASME Y14.36-2018 under `asme_y14_5_2018`. Both write the same
+values next to the same symbol, so the item is the same under both standards.
+
+| Argument | Value |
+| --- | --- |
+| `on=` | faces or features of size (§ Targets; frames are `E7003`); omitted, the **part default** (below) |
+| `ra=` | the arithmetic mean height Ra: a length greater than 0 |
+| `rz=` | the maximum height Rz (the mean over the sampling lengths): a length greater than 0 |
+| `rmax=` | the largest single maximum height (Rmax in ASME Y14.36, Rz1max in ISO 21920-2): a length greater than 0, not less than `rz=` |
+| `process=` | `any` (the basic symbol: any process), `removal` (material removal required) or `no_removal` (material removal prohibited); default `any` |
+| `lay=` | the direction of the lay, by its symbol: `parallel` (=), `perpendicular` (⊥), `crossed` (X), `multidirectional` (M), `circular` (C), `radial` (R), `particulate` (P); optional |
+| `method=` | the manufacturing method written above the symbol (`"ground"`, `"honed"`): a string, not empty; optional |
+| `allowance=` | the machining allowance: a length greater than 0; only with `process=removal` |
+
+At least one of `ra=`, `rz=` and `rmax=` is required. A value outside its rule, an unknown `process=` or
+`lay=` word aside (`E2501`), is `E7001`. Roughness is written in `um` or `uin` (spec/units.md); any length
+unit is accepted and converted.
+
+**Part default and exceptions.** A `finish` without `on=` applies to every face of the part that no
+other `finish` names: the drawing shows it once near the title block, with the exceptions' symbols in
+brackets. A block has at most one part default, and a face is named by at most one `finish` (through a
+face, a tag, a query or a feature of size): a second part default, and a face that two finishes name,
+are `E7021`.
+
+A finish reports `ra_um`, `rz_um` and `rmax_um` (in micrometres, `null` where not given), `process`,
+`lay` (or `null`), `method` (or `null`), `allowance_mm` (or `null`) and `on`.
+
+## Treatments
+
+```
+treatment hard   on=rod.side(s.c) process=induction_hardening hardness=[55, 60] scale=hrc depth=1.5 mm
+treatment chrome on=rod.side(s.c) process=hard_chrome thickness=25 um hardness=[850] scale=hv
+treatment relief process=stress_relieving text="2 h at 600 °C"
+```
+
+A `treatment` item is a heat treatment or a coating in structured form, where a note would carry the
+same text. `on=` takes the forms of a finish (frames are `E7003`); omitted, the whole part.
+`process=` is required and is one of:
+
+| Group | Processes | Takes |
+| --- | --- | --- |
+| through | `hardening`, `annealing`, `normalizing`, `stress_relieving`, `tempering` | neither `depth=` nor `thickness=` |
+| case | `case_hardening`, `carburizing`, `induction_hardening`, `flame_hardening`, `nitriding`, `nitrocarburizing` | `depth=`: the case depth, optional |
+| coating | `hard_chrome`, `zinc_plating`, `nickel_plating`, `anodizing`, `hard_anodizing`, `phosphating`, `black_oxide`, `painting` | `thickness=`: the coating thickness, optional |
+
+Another process is `E2501`; `depth=` or `thickness=` on a process of another group is `E7001`.
+
+- `hardness=` is a list of one number, the minimum, or of two, the least and the greatest (the second
+  not less than the first); every number is greater than 0. `scale=` names its scale: `hrc`, `hrb`,
+  `hra` (Rockwell, ISO 6508; at most 100), `hv` (Vickers, ISO 6507) or `hbw` (Brinell, ISO 6506). Each
+  of `hardness=` and `scale=` requires the other.
+- `depth=` and `thickness=` are lengths greater than 0.
+- `text=` is a string, not empty: the specification or conditions that the structure does not hold.
+
+A value outside its rule is `E7001`, another scale `E2501`. A treatment reports `process`,
+`hardness_min`, `hardness_max` (the second number, or `null`), `scale`, `depth_mm`, `thickness_mm`,
+`text` (each `null` where not given) and `on`.
+
+## Threads
+
+A part's threads are PMI without an item: the block's result lists every **thread feature**
+(spec/threads.md) and every **tapped hole** (spec/features.md, `thread=`) of the part, in the order of
+the features, less those a configuration suppresses (they are left out without information). Each is
+reported as:
+
+| Key | Value |
+| --- | --- |
+| `name` | the feature's name |
+| `on` | a thread feature: `{ "faces": [ face ] }`; a tapped hole, its pattern or mirror: `{ "features": [ ... ] }`, its features of size as § Targets lists them |
+| `designation` | the thread's `spec=` or the hole's `thread=` |
+| `kind` | `external` or `internal` (a tapped hole: `internal`) |
+| `class` | a thread feature's `class=`, or `null`; a tapped hole has none |
+| `length_mm` | a thread feature's length (spec/threads.md § Result); a tapped hole's `thread_depth=`, else its `depth=`, else, through, the length of its wall along its axis |
+
+A drawing shows them as thread callouts; an item may refer to them like to any face or hole.
+
 ## Fits
 
 A fit pairs a hole's size and a shaft's size in an assembly and reports the clearance between them. It
@@ -523,12 +618,21 @@ within 0.000001 mm; anything else, and an item that is not a size, is `E7010`.
 A negative clearance is an interference. A fit whose hole or shaft instance is suppressed in a
 configuration is left out of it, with the information `I7001`.
 
+## Welds
+
+An assembly's welds (spec/assembly.md § Welds) are its weld PMI: each weld is a callout after ISO 2553
+and AWS A2.4 on the common edges of its two instances, and its row of the weld table
+(spec/assembly.md § The weld table) is its result. Exports write each weld as a weld symbol on those
+edges, with its type, size or throat, length and pitch, and the flags `all_around` and `field`. They
+take no item in a part's `pmi` block.
+
 ## Grammar (draft)
 
 ```
 pmi_decl  = "pmi" , { named_arg } , "{" , { pmi_item } , "}" ;   (* a part_item *)
 pmi_item  = pmi_kind , IDENT , { arg } ;
-pmi_kind  = "note" | "size" | "angle" | "datum_feature" | "datum_target" | "datum_system" | "gdt" ;
+pmi_kind  = "note" | "size" | "angle" | "datum_feature" | "datum_target" | "datum_system" | "gdt"
+          | "finish" | "treatment" ;
 datum_ref = IDENT , [ "-" , IDENT ] , [ "max" | "least" ] ;    (* in datums= and composite= *)
 fit_decl  = "fit" , IDENT , { named_arg } ;                      (* an assembly item *)
 ```
@@ -543,13 +647,15 @@ level more, and `}`. Items keep their order. The arguments of an item follow the
 
 | Item | Order |
 | --- | --- |
-| `note` | text, on |
+| `note` | text, on, flag |
 | `size` | on, nominal, pm, dev, limits, class, envelope, independency |
 | `angle` | on, pm, dev, limits |
 | `datum_feature` | on |
 | `datum_target` | on, point, line, circle, rect, at, from, to, d, w, h |
 | `datum_system` | datums |
 | `gdt` | on, the characteristic, dia, mmc, lmc, datums, composite, projected, unequal, tangent_plane, free_state, statistical |
+| `finish` | on, ra, rz, rmax, process, lay, method, allowance |
+| `treatment` | on, process, hardness, scale, depth, thickness, text |
 | `fit` (assembly) | hole, shaft |
 
 ## Diagnostics
@@ -576,6 +682,8 @@ level more, and `}`. Items keep their order. The arguments of an item follow the
 | `E7018` | a characteristic or modifier of the other standard: `concentricity` or `symmetry` under ASME, `statistical` under ISO |
 | `E7019` | a composite frame on a characteristic other than position and profile, or a lower segment whose tolerance is not smaller or whose datums do not repeat the first datums of the segment above |
 | `E7020` | an orientation tolerance whose feature does not lie at the orientation it names to its primary datum in the model |
+| `E7021` | a second `finish` without `on=`, or a face that two finishes name |
+| `E7022` | two notes of the block with the same `flag=` number |
 | `I7001` | a PMI item or a fit is suppressed with the feature, connector or instance it refers to (information) |
 
 ## Versions
@@ -588,7 +696,8 @@ statement, and an assembly may still declare it as a name. The units `um` and `u
 ## Conformance
 
 The cases `corpus/pmi_*` give every target form with the names it must resolve to, the PMI of each
-configuration and of each parameter set of a sweep, and one case per diagnostic: `pmi_gdt_plate`, `pmi_gdt_shaft` and `pmi_gdt_symmetry` feature control
+configuration and of each parameter set of a sweep, and one case per diagnostic: `pmi_finish_rod` and `pmi_finish_block` surface texture, treatments, flagged
+notes and threads on hydraulic parts, `pmi_gdt_plate`, `pmi_gdt_shaft` and `pmi_gdt_symmetry` feature control
 frames of every characteristic and modifier, `pmi_datums` every kind of datum feature, datum targets of every
 shape and datum reference frames, `pmi_sizes` the forms
 of sizes and angles, `pmi_classes` tolerance classes across the table, `asm_fit` fits of the three

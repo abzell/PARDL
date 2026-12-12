@@ -159,6 +159,8 @@ Every diagnostic has:
 | E7018 | a characteristic or modifier of the other standard: `concentricity` or `symmetry` under ASME, `statistical` under ISO (draft, spec/pmi.md) |
 | E7019 | a composite frame on a characteristic other than position and profile, or a lower segment that is not smaller or does not repeat the datums above it (draft, spec/pmi.md) |
 | E7020 | an orientation tolerance whose feature does not lie at the orientation it names to its primary datum (draft, spec/pmi.md) |
+| E7021 | a second `finish` without `on=`, or a face that two finishes name (draft, spec/pmi.md) |
+| E7022 | two notes of a `pmi` block with the same `flag=` number (draft, spec/pmi.md) |
 | I7001 | a PMI item or a fit is suppressed with the feature, connector or instance it refers to (information; draft, spec/pmi.md) |
 
 ## Recovery (recommended)
