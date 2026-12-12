@@ -59,18 +59,18 @@ Formatting is idempotent: `format(format(x)) == format(x)` for every input that 
 | slot | start, end, center, w, length |
 | rect | on, corner, center, w, h |
 | polygon | center, sides, d, r |
-| project | edges, mode, then the flag `profile` (draft, spec/projection.md) |
+| project | edges, mode, then the flag `profile` (spec/projection.md) |
 | plane | from, offset, angle, about, through |
 | axis | through, from, direction |
 | csys | origin, x, y |
-| curve3d | the kind (`polyline`, `spline`), then points, bend, through, start_tangent, end_tangent (draft, spec/curves.md) |
-| helix | axis, radius, start, pitch, turns, height, hand, taper (draft, spec/curves.md) |
+| curve3d | the kind (`polyline`, `spline`), then points, bend, through, start_tangent, end_tangent (spec/curves.md) |
+| helix | axis, radius, start, pitch, turns, height, hand, taper (spec/curves.md) |
 | thread | on, spec, length, from, class, hand, then the flag `modeled` (draft, spec/threads.md) |
-| groove | on, center, d, from, at, width, depth, r, break, runout, then the flag `undercut` (draft, spec/grooves.md) |
-| keyway | on, from, at, length, width, depth, end, cutter_d, angle (draft, spec/grooves.md) |
+| groove | on, center, d, from, at, width, depth, r, break, runout, then the flag `undercut` (spec/grooves.md) |
+| keyway | on, from, at, length, width, depth, end, cutter_d, angle (spec/grooves.md) |
 | extrude | distance, depth, to, to_body, offset, draft, op, body, new_body, affects (in an assembly) |
 | revolve | axis, angle, op, body, new_body |
-| sweep | path, guide, align, op, body, new_body; `align` is draft (spec/curves.md) |
+| sweep | path, guide, align, op, body, new_body (`align`: spec/curves.md) |
 | loft | sections, guides, op, body, new_body |
 | hole | on, at, from, type, d, clearance, fit, thread, cbore_for, cbore_d, cbore_depth, csk_for, csk_d, csk_angle, depth, thread_depth, point_angle, end, flip, body, affects (in an assembly); `clearance`, `fit`, `cbore_for`, `csk_for`, `thread_depth` and `point_angle` are draft (spec/holes.md) |
 | connector | from, csys, origin, z, x, origin_at, rotate, offset, flip |
@@ -84,15 +84,15 @@ Formatting is idempotent: `format(format(x)) == format(x)` for every input that 
 | weld | between, type, size, throat, length, pitch, side, density, then the flags `all_around`, `field`, `bead` |
 | check | the kind and its references, then among, ignore, min_volume, min, over, from, to, steps |
 | mate | the value (`= ...`), then about, rotate, ratio, offset, radius, lead; then `drive` and the `drive_<coordinate>` arguments, `min` and the `min_<coordinate>` arguments, `max` and the `max_<coordinate>` arguments, each group in the joint's coordinate order ([assembly.md § Joints](assembly.md#joints)); then the flags `aligned`, `opposed`, `outside`, `inside`, `tangent` |
-| fillet | edges, faces, to, side_a, middle, side_b, r, start_at, body, then the flag `full_round` (the arguments after `edges` and `r` are draft, spec/fillets.md) |
+| fillet | edges, faces, to, side_a, middle, side_b, r, start_at, body, then the flag `full_round` (the arguments after `edges` and `r`: spec/fillets.md) |
 | chamfer | edges, d, d2, angle, body |
 | shell | faces, thickness, outward, body |
 | draft | faces, angle, pull, neutral, body |
-| rib | profile, thickness, direction, thicken, to, reach, draft, body (`thicken` and `draft` are draft, spec/ribs.md) |
+| rib | profile, thickness, direction, thicken, to, reach, draft, body (`thicken` and `draft`: spec/ribs.md) |
 | linear_pattern | of, dir, count, spacing, skip |
 | circular_pattern | of, axis, count, angle, skip |
-| point_pattern | of, on, points, from, skip (draft, spec/patterns.md) |
-| curve_pattern | of, path, count, spacing, start, orient, skip (draft, spec/patterns.md) |
+| point_pattern | of, on, points, from, skip (spec/patterns.md) |
+| curve_pattern | of, path, count, spacing, start, orient, skip (spec/patterns.md) |
 | mirror | of, plane |
 | combine | with, at, op, body, new_body |
 | boolean | op, target, tools |

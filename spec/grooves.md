@@ -1,6 +1,6 @@
 # Grooves and keyways
 
-Status: **draft** (format 0.2, #19, #20). Decisions: ADR 0043.
+Status: **normative** (format 0.2, #19, #20). Decisions: ADR 0043.
 
 A groove is a ring cut into a cylindrical face (a seal or retaining-ring groove, an undercut at a
 shoulder) or into a planar face around a centre (a face seal groove). A keyway is the slot for a

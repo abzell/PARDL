@@ -1,6 +1,6 @@
 # 0043. Grooves and keyways by their dimensions
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-11
 
 ## Context

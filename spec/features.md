@@ -176,7 +176,7 @@ rules.
 | `point p` | `at=(x, y, z)` | A 3D point. |
 | `axis a` | `through=[p1, p2]`; or `from=<point> direction=<(x, y, z) or axis>` | An axis. |
 | `csys c` | `origin`, `x`, `y` (a point, and two direction tuples) | A coordinate system, usable as a plane. |
-| `curve3d c`, `helix h` | format 0.2, draft: [curves.md](curves.md) | A polyline with bends, a spline, a helix: paths in space. |
+| `curve3d c`, `helix h` | format 0.2: [curves.md](curves.md) | A polyline with bends, a spline, a helix: paths in space. |
 
 Built in: `plane.XY`, `plane.YZ`, `plane.XZ`, `axis.X`, `axis.Y`, `axis.Z`, `origin`. Points are
 given as `(x, y, z)` lengths, the name of a `point`, or (format 0.2) a vertex reference
@@ -201,7 +201,7 @@ All solid features take `op=add|subtract|intersect` (default `add`). The first s
 | --- | --- |
 | `extrude e` | `from=` profile; **one** end condition: `distance=<length>`, `through_all`, or `to=<plane>`; optional `symmetric`, `distance2=<length>` (a second distance the other way, used with `distance`), `draft=<angle>` |
 | `revolve r` | `from=` profile; `axis=<axis>` (`axis.Z`, an `axis` feature, or a line of a sketch); `angle=<angle>` (default 360 deg) |
-| `sweep s` | `from=` profile; `path=` sketch (or entity) holding a chain, or (format 0.2, draft) a `curve3d`, `helix` or polyline piece; optional `guide=`; optional `align=start` (draft) |
+| `sweep s` | `from=` profile; `path=` sketch (or entity) holding a chain, or (format 0.2) a `curve3d`, `helix` or polyline piece; optional `guide=`; optional `align=start` (spec/curves.md) |
 | `loft l` | `sections=[a, b, ...]` (two or more single profiles); optional flag `ruled`; optional `guides=[g]` (one guide that the loft follows; see Guided loft below) |
 
 **End conditions.** A profile extrudes from its own plane along its normal. `distance` is signed; a
@@ -214,7 +214,7 @@ sides inward and cannot be combined with `symmetric` or `distance2`. Format 0.2 
 **Sweep.** The profile must lie at the start of the path, in a plane perpendicular to the path there
 (the kernel does not move it). A guide controls the orientation of the profile along the path; without
 one the profile is carried by the rotation-minimizing frame. Paths in space, `align=start` and the
-frame along a helix: [curves.md](curves.md) (draft).
+frame along a helix: [curves.md](curves.md).
 
 **Loft.** Sections must be single closed profiles. A smooth loft interpolates; `ruled` uses straight sides.
 
@@ -271,7 +271,7 @@ designation is stored as metadata in the manifest. A tapped hole may also have `
 modeled, and the table of designations (draft): [threads.md](threads.md).
 
 Format 0.2 adds `groove` (seal and ring grooves, undercuts at shoulders, face grooves) and `keyway`
-(keyseats on shafts, keyways through bores), given by their dimensions (draft): [grooves.md](grooves.md).
+(keyseats on shafts, keyways through bores), given by their dimensions: [grooves.md](grooves.md).
 
 Format 0.2 adds a drill point (`point_angle=`), `thread_depth=`, clearance holes by screw size and fit
 (`clearance=`, `fit=`) and counterbores and countersinks by screw standard (`cbore_for=`, `csk_for=`),
@@ -284,7 +284,7 @@ arc and the edge. With `r=(start, end)` the radius at the arc length `s` from th
 `start + (end − start) · s / L`, L the edge's length. The start is the end of the edge that comes
 first when the coordinates (x, y, z) of its two ends in the part's frame, each rounded to 1e-6 mm, are
 compared in that order. Format 0.2 adds `start_at=` to choose the start, a radius given at several
-points, blends between faces that need not share an edge, and full rounds (draft):
+points, blends between faces that need not share an edge, and full rounds:
 [fillets.md](fillets.md).
 
 **Chamfer distances.** `d` is measured on the adjacent face whose name sorts first, so the choice
@@ -297,7 +297,7 @@ faces turn about their intersection with the neutral plane.
 `to` plane (or moved by `reach`); it is extruded symmetrically by `thickness` about the sketch plane
 and added to the body. A centerline that already touches the base contributes no closing edge there.
 Format 0.2 adds centerlines with arcs and splines, webs (the centerline thickened in the sketch plane
-and extruded along the sketch normal) and draft on a rib's sides (draft): [ribs.md](ribs.md).
+and extruded along the sketch normal) and draft on a rib's sides: [ribs.md](ribs.md).
 
 ## Patterns
 
@@ -313,7 +313,7 @@ instances of a pattern (instance 1 cannot be skipped).
 
 A pattern of a pattern repeats every instance of the first pattern, so patterns about several axes
 are patterns of patterns. Format 0.2 adds `point_pattern` (at a list of points) and `curve_pattern`
-(along a curve, by arc length) (draft): [patterns.md](patterns.md). Sketches may lie on a planar
+(along a curve, by arc length): [patterns.md](patterns.md). Sketches may lie on a planar
 face (`sketch s on boss.cap_end { ... }`), and `to=` accepts a planar face as well as a plane.
 
 ## Bodies

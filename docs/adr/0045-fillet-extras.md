@@ -1,6 +1,6 @@
 # 0045. Fillet extras
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-11
 
 ## Context

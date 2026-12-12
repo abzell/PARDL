@@ -39,7 +39,9 @@ by following it.
 | [`GOVERNANCE.md`](GOVERNANCE.md) | Who decides, how the format changes and is released, extensions, use of the name |
 
 Status: format 0.2. Parts (Phase 1), including their connectors and published geometry, materials,
-several bodies, extrude end conditions and vertex references, are specified; hole extras are a draft. Of assemblies (Phase 2), files and placement, mates, joints, couplings, surface mates,
+several bodies, extrude end conditions, vertex references, 3D curves and helices, grooves and keyways, point and curve
+patterns, fillet extras, ribs and webs, projected geometry and spline constraints, are specified; hole extras and threads
+are drafts. Of assemblies (Phase 2), files and placement, mates, joints, couplings, surface mates,
 sub-assemblies, configurations, patterns and mirrors, skeletons, BOMs and mass properties are
 normative; the rest of `spec/assembly.md` is a draft. Later phases are drafts or planned.
 

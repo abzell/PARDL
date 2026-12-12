@@ -1,6 +1,6 @@
 # Ribs and webs
 
-Status: **draft** (format 0.2, #24). Decisions: ADR 0046.
+Status: **normative** (format 0.2, #24). Decisions: ADR 0046.
 
 Format 0.1 makes a rib from a centerline of straight lines, dropped along a direction in the sketch
 plane onto a plane and thickened across the sketch plane (spec/features.md § Rib). This chapter lets the

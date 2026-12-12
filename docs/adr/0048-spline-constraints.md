@@ -1,6 +1,6 @@
 # 0048. Splines as constrained curves
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-11
 
 ## Context
@@ -40,6 +40,6 @@ Format 0.1 files read as before: a spline named as a curve stays `E4003`.
 
 ## Consequences
 
-`spec/spline-constraints.md` (draft) and § Splines in spec/sketch.md, with rows in canonical-form.md.
+`spec/spline-constraints.md` and § Splines in spec/sketch.md, with rows in canonical-form.md.
 The corpus has `spl_*` cases from `tools/gen_spline_constraints.py`: solved coordinates computed from
 the definitions by an independent Newton solve, and extruded profiles checked against build123d.

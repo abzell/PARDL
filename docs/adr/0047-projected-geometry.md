@@ -1,6 +1,6 @@
 # 0047. Projected geometry in sketches
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-11
 
 ## Context
@@ -41,6 +41,6 @@ Under format 0.1 `project` keeps its old meaning (`W4601`), so files of that ver
 
 ## Consequences
 
-`spec/projection.md` (draft), with the rows in spec/sketch.md, naming.md and canonical-form.md. The
+`spec/projection.md`, with the rows in spec/sketch.md, naming.md and canonical-form.md. The
 corpus has `sketch_project` (a boss tangent to a projected rim, in a sweep of the rim's radius) and
 `prj_*` cases from `tools/gen_projection.py`.

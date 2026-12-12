@@ -1,6 +1,6 @@
 # Point and curve patterns
 
-Status: **draft** (format 0.2, #21). Decisions: ADR 0044.
+Status: **normative** (format 0.2, #21). Decisions: ADR 0044.
 
 Format 0.1 repeats a feature along a direction (`linear_pattern`), about an axis
 (`circular_pattern`) and in a plane (`mirror`), and a pattern of a pattern repeats every instance of

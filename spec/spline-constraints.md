@@ -1,6 +1,6 @@
 # Spline constraints
 
-Status: **draft** (format 0.2, #73). Decisions: ADR 0048.
+Status: **normative** (format 0.2, #73). Decisions: ADR 0048.
 
 From format 0.2 a sketch spline is a curve argument like a line or an arc. A point can lie on it,
 lines, arcs, circles and other splines can be tangent to it, and a join can have the same

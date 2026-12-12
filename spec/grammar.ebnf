@@ -35,6 +35,8 @@ part_item       = tolerance_decl
                 | import_decl
                 | sketch_decl
                 | ref_geom_stmt
+                | curve3d_stmt                                  (* format 0.2 *)
+                | helix_stmt                                    (* format 0.2 *)
                 | feature_stmt
                 | body_stmt                                     (* format 0.2 *)
                 | tag_decl
@@ -116,7 +118,13 @@ ref_geom_kw     = "plane" | "axis" | "point" | "csys" ;
 feature_stmt    = feature_kw , IDENT , { arg } , [ suppress_clause ] ;
 feature_kw      = "extrude" | "revolve" | "sweep" | "loft"
                 | "hole" | "fillet" | "chamfer" | "shell" | "draft" | "rib"
-                | "linear_pattern" | "circular_pattern" | "mirror" | "combine" ;
+                | "linear_pattern" | "circular_pattern" | "mirror" | "combine"
+                | "groove" | "keyway"                         (* format 0.2, spec/grooves.md; groove is soft *)
+                | "point_pattern" | "curve_pattern" ;         (* format 0.2, spec/patterns.md *)
+
+(* 3D curves and helices (format 0.2, spec/curves.md); their arguments are checked there. *)
+curve3d_stmt    = "curve3d" , IDENT , ( "polyline" | "spline" ) , { arg } , [ suppress_clause ] ;
+helix_stmt      = "helix" , IDENT , { arg } , [ suppress_clause ] ;
 
 (* Statements on whole bodies (format 0.2, spec/bodies.md); their arguments are checked there. *)
 body_stmt       = body_kw , IDENT , { arg } ;
