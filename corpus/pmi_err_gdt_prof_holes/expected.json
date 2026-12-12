@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7015"
+  ],
+  "lines": [
+    24
+  ],
+  "fails": true,
+  "note": "Profile applies to faces; name the walls."
+}

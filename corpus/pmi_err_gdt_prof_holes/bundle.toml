@@ -1,0 +1,5 @@
+format = "0.1"
+name = "pmi_err_gdt_prof_holes"
+entry = "parts/pmi_err_gdt_prof_holes.pdlprt"
+units = "mm"
+license = "Apache-2.0"

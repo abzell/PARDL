@@ -1,0 +1,26 @@
+pardl 0.2
+
+part pmi_err_gdt_self "A face toleranced to itself" {
+  param l = 100 mm range(80 mm, 120 mm)
+  param w = 10 mm range(8 mm, 12 mm)
+
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=l h=60 mm
+  }
+  extrude base from s.r distance=20 mm
+  hole pin on=base.cap_end at=(20 mm, 30 mm) d=10 mm end=through_all
+  hole bolts on=base.cap_end at=[(l - 25 mm, 15 mm), (l - 25 mm, 45 mm), (l - 10 mm, 45 mm), (l - 10 mm, 15 mm)] d=6 mm end=through_all
+  sketch g on base.cap_end {
+    rect c corner=(l / 2 - w / 2, -1 mm) w=w h=62 mm
+  }
+  extrude slot from g.c distance=-5 mm op=subtract
+  chamfer ch edges=[edge(base.cap_start & base.side(s.r.right))] d=3 mm
+  connector seat origin=base.cap_start z=-Z
+
+  pmi standard=asme_y14_5_2018 {
+    datum_feature a on=base.cap_start
+    datum_feature b on=pin
+    datum_feature c on=[slot.side(g.c.left), slot.side(g.c.right)]
+    gdt x on=base.cap_start parallelism=0.1 mm datums=[a]
+  }
+}

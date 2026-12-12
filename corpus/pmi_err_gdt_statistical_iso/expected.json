@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7018"
+  ],
+  "lines": [
+    20
+  ],
+  "fails": true,
+  "note": "ISO 1101 has no statistical tolerance."
+}

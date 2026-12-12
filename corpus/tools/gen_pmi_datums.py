@@ -546,5 +546,6 @@ def invalid_cases():
         "A frame needs at least one datum.")
 
 
-valid()
-invalid_cases()
+if __name__ == "__main__":   # gen_pmi_gdt.py imports the datum rules
+    valid()
+    invalid_cases()

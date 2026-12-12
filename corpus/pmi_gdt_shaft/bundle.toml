@@ -1,0 +1,5 @@
+format = "0.1"
+name = "pmi_gdt_shaft"
+entry = "parts/pmi_gdt_shaft.pdlprt"
+units = "mm"
+license = "Apache-2.0"

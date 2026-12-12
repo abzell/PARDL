@@ -1,0 +1,5 @@
+format = "0.1"
+name = "pmi_err_gdt_mmc_lmc"
+entry = "parts/pmi_err_gdt_mmc_lmc.pdlprt"
+units = "mm"
+license = "Apache-2.0"

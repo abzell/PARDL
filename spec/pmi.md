@@ -1,6 +1,6 @@
 # Product and manufacturing information (PMI)
 
-Status: **draft** (format 0.2, #56, #57, #58). Decisions: ADR 0049, ADR 0050, ADR 0051.
+Status: **draft** (format 0.2, #56, #57, #58, #59). Decisions: ADR 0049, ADR 0050, ADR 0051, ADR 0052.
 
 PMI is what a part needs besides its shape to be made and inspected: tolerances, datums, geometric
 tolerances, surface finish and notes. In PARDL it lives in the part file, in one `pmi` block, and every
@@ -73,6 +73,7 @@ Every item is one line inside the block: `<kind> <name> <arguments>`.
 | `datum_feature` | `on=` | § Datums |
 | `datum_target` | `on=`, one of the flags `point`, `line`, `circle`, `rect` and its arguments | § Datum targets |
 | `datum_system` | `datums=` | § Datum reference frames |
+| `gdt` | `on=`, one characteristic, its modifiers and `datums=` | § Feature control frames |
 
 ## Targets
 
@@ -371,6 +372,131 @@ the origin is constrained, 0 to 3) and `rotations` (2 when x is not set, 3 when 
 A datum whose datum feature or targets are suppressed (§ Configurations) is not established in that
 configuration, and every item that refers to it is suppressed with it (`I7001`), not an error.
 
+## Feature control frames
+
+```
+gdt flat     on=base.cap_start flatness=0.05 mm
+gdt perp_pin on=pin perpendicularity=0.02 mm dia mmc datums=[a]
+gdt pos      on=bolts position=0.2 mm dia mmc datums=[a, b max, c]
+gdt pattern  on=bolts position=0.4 mm dia datums=[a, b, c] composite=[(0.1 mm, [a])]
+gdt prof     on=[base.side(s.r.right), ch.face(base.cap_start & base.side(s.r.right))] profile_surface=0.2 mm datums=[a, b, c] unequal=0.05 mm
+gdt run      on=mid.side(m.c) circular_runout=0.02 mm datums=[a - b]
+```
+
+A `gdt` item is one feature control frame: a geometric characteristic with its tolerance, the feature it
+applies to, its modifiers and its datum references. `on=` is required (`E7001`); the item takes exactly
+one characteristic as an argument whose value is the tolerance, a positive length (none, two or a value
+that is not positive are `E7001`).
+
+| Characteristic | Kind | Datums |
+| --- | --- | --- |
+| `straightness`, `flatness`, `circularity`, `cylindricity` | form | none |
+| `parallelism`, `perpendicularity`, `angularity` | orientation | one or more |
+| `position` | location | one or more (a lower segment of a composite frame may have none) |
+| `concentricity`, `symmetry` | location; ISO only | one or more |
+| `profile_line`, `profile_surface` | profile | optional |
+| `circular_runout`, `total_runout` | runout | one or more, the primary an axis |
+
+`concentricity` and `symmetry` are not part of ASME Y14.5-2018, and `statistical` is not part of ISO
+1101; under the other standard they are `E7018`.
+
+### The toleranced feature
+
+The targets of § Targets decide the feature, as for sizes and datums:
+
+| `on=` | `feature` |
+| --- | --- |
+| faces that all lie on one plane | `"plane"` |
+| faces that all lie on one cylindrical surface, or a hole with one feature of size | `"cylinder"` |
+| faces that all lie on two parallel planes with opposite normals | `"width"` |
+| holes with two or more features of size | `"pattern"` (with their `count`) |
+| any other faces | `"surface"` |
+
+A connector is `E7003`. Which characteristic applies to which feature, and what it controls
+(`applies_to`), is fixed; any other pairing is `E7015`:
+
+| Characteristic | `plane` | `cylinder` | `width` | `pattern` | `surface` |
+| --- | --- | --- | --- | --- | --- |
+| `straightness` | surface (line elements) | surface; with `dia` the axis | | | |
+| `flatness` | surface | | centre plane (the derived median plane) | | |
+| `circularity`, `cylindricity` | | surface | | | |
+| `parallelism`, `perpendicularity`, `angularity` | surface | axis | centre plane | axes | |
+| `position` | | axis | centre plane | axes | |
+| `concentricity` | | axis | | | |
+| `symmetry` | | | centre plane | | |
+| `profile_line`, `profile_surface` | surface | surface | surface | | surface |
+| `circular_runout`, `total_runout` | surface | surface | | | |
+
+### Datum references
+
+`datums=[<ref>, ...]` lists one to three datum references in the order primary, secondary, tertiary.
+A reference is a label (`a`), or a common datum of two labels (`a - b`, reported `"A-B"`), optionally
+followed by `max` (the maximum material boundary, Ⓜ) or `least` (the least material boundary, Ⓛ).
+Labels and the frame follow § Datum reference frames: an unknown label is `E7013`; more than three
+references, a label used twice, or a reference that constrains nothing new is `E7014`.
+
+- A common datum joins two datums of the same type that lie on one line (two axes) or one plane (two
+  planes or two centre planes); it is that line or plane, with the direction of the first. Anything
+  else is `E7016`.
+- `max` and `least` apply to datum features of size (an axis, a centre plane, a pattern); on a plane
+  they are `E7017`. They do not change the frame.
+- A form tolerance with datums, an orientation, location or runout tolerance without them, a runout
+  whose primary datum is not an axis, and a frame whose datum feature is the toleranced feature itself
+  (the same faces or holes) are `E7016`.
+
+### Modifiers
+
+| Modifier | Meaning | Allowed (otherwise `E7017`) |
+| --- | --- | --- |
+| `dia` | a cylindrical tolerance zone (⌀) | where `applies_to` is an axis |
+| `mmc`, `lmc` | the tolerance applies at maximum or least material condition (Ⓜ, Ⓛ); at most one (`E7001`); without them, regardless of feature size | where `applies_to` is an axis or a centre plane, except for concentricity, symmetry and runout |
+| `projected=<length>` | a projected tolerance zone of that height (Ⓟ), positive (`E7001`) | position and orientation of a `cylinder` or `pattern` |
+| `unequal=<length>` | an unequally disposed profile zone, shifted that much outside the material (UZ); from 0 to the tolerance (`E7001`) | profile |
+| `tangent_plane` | the tangent plane of the surface is controlled (Ⓣ) | orientation of a `plane` |
+| `free_state` | in the free state (Ⓕ) | everywhere |
+| `statistical` | a statistical tolerance (ST), ASME only (`E7018`) | everywhere |
+
+### Orientation in the model
+
+An orientation tolerance states how its feature lies to its primary datum, and the model must agree
+(`E7020` otherwise). The angle between the feature and the primary datum is computed from their
+directions (a plane's normal, an axis's or a pattern's direction, a centre plane's normal): between two
+planes or two lines `acos(|d1 · d2|)`, between a plane and a line `90° − acos(|n · d|)`; 0° means
+parallel. `parallelism` requires 0°, `perpendicularity` 90°, and `angularity` an angle strictly between
+them, all within 0.000001°. A tool reports the angle as `angle_deg`, the basic angle of an angularity
+tolerance.
+
+### Composite frames
+
+`composite=[(<tolerance>, [<ref>, ...]), ...]` adds the lower segments of a composite frame to a
+`position` or a profile tolerance (on another characteristic it is `E7019`). Each segment's tolerance
+is smaller than the one above it, and its datum references repeat the first references of the segment
+above, in the same order and with the same modifiers (none for a `position` segment is allowed);
+otherwise `E7019`. A lower segment controls the orientation and the spacing of the features, not their
+location (ASME Y14.5-2018 composite tolerancing; under ISO the same frame reads as two frames, the
+lower with a pattern requirement). Two single-segment frames, which constrain independently, are written
+as two `gdt` items.
+
+The extent of a profile is its targets: a profile between two points or all around a view is written as
+the list of faces it covers.
+
+### Result
+
+| Key | Value |
+| --- | --- |
+| `characteristic` | the characteristic as written |
+| `feature`, `count` | the toleranced feature (§ The toleranced feature) and the number of its features of size (1 unless a pattern) |
+| `applies_to` | `"surface"`, `"axis"` or `"center_plane"` |
+| `tolerance_mm` | the tolerance |
+| `zone` | `"diameter"` with `dia`, otherwise `"width"` |
+| `material` | `"mmc"`, `"lmc"` or `null` |
+| `datums` | `[ { "label": "A", "modifier": "max" \| "least" \| null } ]` |
+| `frame` | the datum reference frame of the datums (§ Datum reference frames: `origin_mm`, `x`, `y`, `z`, `translations`, `rotations`), or `null` without datums |
+| `angle_deg` | for an orientation tolerance, the angle to the primary datum; otherwise `null` |
+| `composite` | `[ { "tolerance_mm", "datums" } ]`, empty without lower segments |
+| `projected_mm`, `unequal_mm` | the values, or `null` |
+| `free_state`, `tangent_plane`, `statistical` | whether the flag is given |
+
 ## Fits
 
 A fit pairs a hole's size and a shaft's size in an assembly and reports the clearance between them. It
@@ -402,7 +528,8 @@ configuration is left out of it, with the information `I7001`.
 ```
 pmi_decl  = "pmi" , { named_arg } , "{" , { pmi_item } , "}" ;   (* a part_item *)
 pmi_item  = pmi_kind , IDENT , { arg } ;
-pmi_kind  = "note" | "size" | "angle" | "datum_feature" | "datum_target" | "datum_system" ;
+pmi_kind  = "note" | "size" | "angle" | "datum_feature" | "datum_target" | "datum_system" | "gdt" ;
+datum_ref = IDENT , [ "-" , IDENT ] , [ "max" | "least" ] ;    (* in datums= and composite= *)
 fit_decl  = "fit" , IDENT , { named_arg } ;                      (* an assembly item *)
 ```
 
@@ -422,6 +549,7 @@ level more, and `}`. Items keep their order. The arguments of an item follow the
 | `datum_feature` | on |
 | `datum_target` | on, point, line, circle, rect, at, from, to, d, w, h |
 | `datum_system` | datums |
+| `gdt` | on, the characteristic, dia, mmc, lmc, datums, composite, projected, unequal, tangent_plane, free_state, statistical |
 | `fit` (assembly) | hole, shaft |
 
 ## Diagnostics
@@ -442,6 +570,12 @@ level more, and `}`. Items keep their order. The arguments of an item follow the
 | `E7012` | a datum feature that establishes no datum (faces on two planes that meet, a cone, holes whose axes are not parallel), a datum target on a face that is not planar, a target point outside its face, or targets of one label on faces of different planes |
 | `E7013` | a datum reference to a label that the block does not establish |
 | `E7014` | a datum reference frame with more than three datums, a label listed twice, or a datum that constrains nothing the datums before it leave free |
+| `E7015` | a characteristic that does not apply to the toleranced feature (§ The toleranced feature) |
+| `E7016` | datum references a characteristic does not allow or lacks, a runout whose primary datum is not an axis, a frame whose datum is the toleranced feature itself, or a common datum of two datums that are not one line or plane |
+| `E7017` | a modifier where it is not allowed: `dia`, `mmc`, `lmc`, `projected`, `unequal`, `tangent_plane`, or `max` / `least` on a datum that is not a feature of size |
+| `E7018` | a characteristic or modifier of the other standard: `concentricity` or `symmetry` under ASME, `statistical` under ISO |
+| `E7019` | a composite frame on a characteristic other than position and profile, or a lower segment whose tolerance is not smaller or whose datums do not repeat the first datums of the segment above |
+| `E7020` | an orientation tolerance whose feature does not lie at the orientation it names to its primary datum in the model |
 | `I7001` | a PMI item or a fit is suppressed with the feature, connector or instance it refers to (information) |
 
 ## Versions
@@ -454,7 +588,8 @@ statement, and an assembly may still declare it as a name. The units `um` and `u
 ## Conformance
 
 The cases `corpus/pmi_*` give every target form with the names it must resolve to, the PMI of each
-configuration and of each parameter set of a sweep, and one case per diagnostic: `pmi_datums` every kind of datum feature, datum targets of every
+configuration and of each parameter set of a sweep, and one case per diagnostic: `pmi_gdt_plate`, `pmi_gdt_shaft` and `pmi_gdt_symmetry` feature control
+frames of every characteristic and modifier, `pmi_datums` every kind of datum feature, datum targets of every
 shape and datum reference frames, `pmi_sizes` the forms
 of sizes and angles, `pmi_classes` tolerance classes across the table, `asm_fit` fits of the three
 types.

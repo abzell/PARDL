@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7016"
+  ],
+  "lines": [
+    24
+  ],
+  "fails": true,
+  "note": "Position needs a datum."
+}

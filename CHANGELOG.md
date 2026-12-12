@@ -36,6 +36,16 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   precedence) and reports it with its fixed translations and rotations. The PMI result gains `datums`.
   Codes `E7011` to `E7014`. Twenty-two cases from `tools/gen_pmi_datums.py`.
 
+- Feature control frames (draft, format 0.2; #59, ADR 0052 proposed). `spec/pmi.md`:
+  `gdt <name> on=... <characteristic>=<tol>` for the form, orientation, location, runout and profile
+  characteristics, with `dia`, `mmc` or `lmc`, `datums=[...]` (datum references with MMB or LMB and
+  common datums `a - b`), `composite=[...]`, `projected=`, `unequal=`, `tangent_plane`, `free_state` and
+  `statistical`. The toleranced feature's type (a plane, a cylinder, a width, a pattern or a surface)
+  decides which characteristics apply and what the zone applies to; the frame's datums give its datum
+  reference frame; an orientation frame must match the model's angle. Concentricity and symmetry are
+  ISO only, the statistical symbol ASME only. Codes `E7015` to `E7020`. Thirty-nine cases from
+  `tools/gen_pmi_gdt.py`.
+
 - Spline constraints (format 0.2; #73, ADR 0048). `spec/spline-constraints.md`: a
   sketch spline is a curve argument: `on_curve`, `tangent` with lines, arcs and circles at a shared end
   or anywhere along it, `tangent` between splines at a shared end, and the new `curvature(a, b)` (G2 at

@@ -1,0 +1,5 @@
+format = "0.1"
+name = "pmi_gdt_plate"
+entry = "parts/pmi_gdt_plate.pdlprt"
+units = "mm"
+license = "Apache-2.0"

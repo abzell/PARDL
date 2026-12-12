@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7001"
+  ],
+  "lines": [
+    24
+  ],
+  "fails": true,
+  "note": "The tolerance is positive."
+}
