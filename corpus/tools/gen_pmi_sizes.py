@@ -791,9 +791,11 @@ def invalid_cases():
     one("pmi_err_general_range", "A size below the rows of the general class",
         "size x on=pin", "E7009", "ISO 2768-1 v has no value up to 3 mm; the hole is 2 mm.",
         head="  pmi standard=iso_1101_2017 general=iso_2768_v {", body=SMALL)
-    one("pmi_err_general", "An unknown general tolerance",
-        "size x on=bore", "E2501", "general= is one of iso_2768_f, m, c and v.",
-        head="  pmi standard=iso_1101_2017 general=iso_2768_x {")
+    # an argument of the block is reported at the block's line
+    invalid("pmi_err_general", "An unknown general tolerance", ["size x on=bore"],
+            "pmi standard=iso_1101_2017 general=iso_2768_x {", "E2501",
+            "general= is one of iso_2768_f, m, c and v.",
+            head="  pmi standard=iso_1101_2017 general=iso_2768_x {")
     one("pmi_err_two_tolerances", "A size with two tolerances",
         "size x on=bore pm=0.1 mm class=\"H7\"", "E7001", "A size takes at most one tolerance.")
     one("pmi_err_dev_order", "Deviations in the wrong order",

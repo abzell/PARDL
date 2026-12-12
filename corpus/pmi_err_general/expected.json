@@ -3,7 +3,7 @@
     "E2501"
   ],
   "lines": [
-    26
+    25
   ],
   "fails": true,
   "note": "general= is one of iso_2768_f, m, c and v."
