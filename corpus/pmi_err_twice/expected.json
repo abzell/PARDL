@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7005"
+  ],
+  "lines": [
+    24
+  ],
+  "fails": true,
+  "note": "The tag top is base.cap_end#2, so the list names it twice."
+}

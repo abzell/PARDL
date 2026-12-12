@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7004"
+  ],
+  "lines": [
+    25
+  ],
+  "fails": true,
+  "note": "Item names are unique within the block."
+}

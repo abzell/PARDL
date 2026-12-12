@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E2501"
+  ],
+  "lines": [
+    23
+  ],
+  "fails": true,
+  "note": "The standard is asme_y14_5_2018 or iso_1101_2017."
+}

@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7002"
+  ],
+  "lines": [
+    27
+  ],
+  "fails": true,
+  "note": "A part has at most one pmi block."
+}

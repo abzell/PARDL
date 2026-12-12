@@ -6,6 +6,15 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
+- PMI block and attachment (draft, format 0.2; #56, ADR 0049 proposed). `spec/pmi.md`: one
+  `pmi standard=asme_y14_5_2018|iso_1101_2017 { ... }` block per part, evaluated after the last feature
+  and the connectors; items `<kind> <name> ...` with names of their own scope. `on=` attaches an item to
+  the whole part, to faces (a split face named without an ordinal means all its pieces), to holes and
+  their patterns and mirrors as features of size, or to connectors; targets are reported by the
+  persistent names they resolve to. `note` items. Units `um` and `uin`; codes `E7001` to `E7005` and
+  `I7001`; `pmi` leaves the reserved words in format 0.2. Eighteen `pmi_*` cases from
+  `tools/gen_pmi.py`.
+
 - Spline constraints (format 0.2; #73, ADR 0048). `spec/spline-constraints.md`: a
   sketch spline is a curve argument: `on_curve`, `tangent` with lines, arcs and circles at a shared end
   or anywhere along it, `tangent` between splines at a shared end, and the new `curvature(a, b)` (G2 at

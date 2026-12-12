@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7001"
+  ],
+  "lines": [
+    23
+  ],
+  "fails": true,
+  "note": "standard= is required."
+}

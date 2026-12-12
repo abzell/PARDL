@@ -35,6 +35,7 @@ Every diagnostic has:
 | E4xxx | Sketches and constraints |
 | E5xxx | Features and geometry |
 | E6xxx | Assemblies and connectors (spec/assembly.md: the codes listed here are normative, the others draft) |
+| E7xxx, I7xxx | Product and manufacturing information (draft, spec/pmi.md) |
 
 ## Codes
 
@@ -138,6 +139,12 @@ Every diagnostic has:
 | E6301 | no solution near the start and no conflicting set, or an `angle` whose directions are parallel to `about=` at the solution |
 | I6203 | joint coordinates at a limit (information) |
 | E6302 | a driving value is outside its joint coordinate's limits, after it is taken into the coordinate's window |
+| E7001 | an invalid PMI argument: unknown, missing, given twice, a flag where a value is needed, or a value outside its rule (draft, spec/pmi.md) |
+| E7002 | a part with more than one `pmi` block (draft, spec/pmi.md) |
+| E7003 | a PMI target of a form the item does not accept, a list that mixes forms, or a feature that is not a hole or a pattern or mirror of one (draft, spec/pmi.md) |
+| E7004 | a PMI item name used twice in the block (draft, spec/pmi.md) |
+| E7005 | a PMI item's targets name the same face, feature of size or connector twice (draft, spec/pmi.md) |
+| I7001 | a PMI item is suppressed with the feature or connector it refers to (information; draft, spec/pmi.md) |
 
 ## Recovery (recommended)
 

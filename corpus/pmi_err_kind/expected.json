@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E1201"
+  ],
+  "lines": [
+    24
+  ],
+  "fails": true,
+  "note": "remark is not a PMI item kind."
+}

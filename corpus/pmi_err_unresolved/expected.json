@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E3001"
+  ],
+  "lines": [
+    24
+  ],
+  "fails": true,
+  "note": "The rectangle has no segment middle."
+}
