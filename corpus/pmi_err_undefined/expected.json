@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E2102"
+  ],
+  "lines": [
+    26
+  ],
+  "fails": true,
+  "note": "tol is not a parameter of the part; a value of an item may use any of them."
+}

@@ -798,6 +798,9 @@ def invalid_cases():
             head="  pmi standard=iso_1101_2017 general=iso_2768_x {")
     one("pmi_err_two_tolerances", "A size with two tolerances",
         "size x on=bore pm=0.1 mm class=\"H7\"", "E7001", "A size takes at most one tolerance.")
+    one("pmi_err_undefined", "A tolerance that names nothing",
+        "size x on=bore pm=tol", "E2102",
+        "tol is not a parameter of the part; a value of an item may use any of them.")
     one("pmi_err_dev_order", "Deviations in the wrong order",
         "size x on=bore dev=(-0.1 mm, 0.1 mm)", "E7001", "dev= is (upper, lower), upper above lower.")
     one("pmi_err_pm", "A zero tolerance",

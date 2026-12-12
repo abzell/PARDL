@@ -52,8 +52,9 @@ less those suppressed (§ Configurations).
 
 The block is evaluated **after the last feature and after the connectors**, once for each
 configuration that is built, wherever it stands in the part. Its expressions may use the part's
-parameters (with the configuration's values) and its references may name any feature, tag, datum or
-connector of the part.
+parameters (with the configuration's values), declared anywhere in the part, and its references may
+name any feature, tag, datum or connector of the part. A name in a value that is none of the part's
+names is `E2102`, found without regenerating the part.
 
 ## Items
 
