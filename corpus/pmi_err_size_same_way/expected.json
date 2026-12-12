@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7006"
+  ],
+  "lines": [
+    26
+  ],
+  "fails": true,
+  "note": "The left side and the slot's right wall are parallel but their normals point the same way, so they bound no feature of size."
+}

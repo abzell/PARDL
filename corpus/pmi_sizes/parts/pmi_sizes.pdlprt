@@ -1,0 +1,37 @@
+pardl 0.2
+
+part pmi_sizes "Sizes and angles of a plate" {
+  param l = 100 mm range(80 mm, 120 mm)
+  param w = 10 mm range(8 mm, 12 mm)
+
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=l h=60 mm
+  }
+  extrude base from s.r distance=20 mm
+  sketch b on base.cap_end {
+    circle c center=(l - 12 mm, 30 mm) r=7.99425 mm
+  }
+  extrude boss from b.c distance=10 mm
+  hole bore on=base.cap_end at=(15 mm, 40 mm) d=20 mm end=through_all
+  hole press on=base.cap_end at=(15 mm, 12 mm) d=10 mm end=through_all
+  hole bolts on=base.cap_end at=[(28 mm, 48 mm), (28 mm, 12 mm)] d=6.6 mm end=through_all
+  sketch g on base.cap_end {
+    rect c corner=(l / 2 - w / 2, -1 mm) w=w h=62 mm
+  }
+  extrude slot from g.c distance=-5 mm op=subtract
+  chamfer ch edges=[edge(base.cap_start & base.side(s.r.right))] d=3 mm
+  connector seat origin=base.cap_start z=-Z
+
+  pmi standard=iso_1101_2017 general=iso_2768_m {
+    size bore_d on=bore class="H7"
+    size press_d on=press class="R7" envelope
+    size pin_d on=boss.side(b.c) nominal=16 mm class="g6"
+    size slot_w on=[slot.side(g.c.left), slot.side(g.c.right)] class="P9"
+    size thick on=[base.cap_start, base.cap_end]
+    size length on=[base.side(s.r.left), base.side(s.r.right)] limits=(l - 0.1 mm, l + 0.1 mm)
+    size width on=[base.side(s.r.bottom), base.side(s.r.top)] dev=(0 mm, -0.1 mm) envelope
+    size bolts_d on=bolts pm=0.1 mm
+    angle square on=[base.cap_start, base.side(s.r.left)] pm=0.5 deg
+    angle bevel on=[base.cap_start, ch.face(base.cap_start & base.side(s.r.right))] dev=(1 deg, 0 deg)
+  }
+}

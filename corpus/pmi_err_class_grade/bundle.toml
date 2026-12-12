@@ -1,0 +1,5 @@
+format = "0.1"
+name = "pmi_err_class_grade"
+entry = "parts/pmi_err_class_grade.pdlprt"
+units = "mm"
+license = "Apache-2.0"

@@ -1,0 +1,18 @@
+pardl 0.2
+
+part housing "A housing with three bores" {
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=150 mm h=60 mm
+  }
+  extrude base from s.r distance=25 mm
+  hole a on=base.cap_end at=(30 mm, 30 mm) d=20 mm end=through_all
+  hole b on=base.cap_end at=(75 mm, 30 mm) d=30 mm end=through_all
+  hole c on=base.cap_end at=(120 mm, 30 mm) d=20 mm end=through_all
+
+  pmi standard=iso_1101_2017 {
+    size a_d on=a class="H7"
+    size b_d on=b class="H7"
+    size c_d on=c class="H7"
+    angle corner on=[base.cap_start, base.side(s.r.left)] pm=1 deg
+  }
+}

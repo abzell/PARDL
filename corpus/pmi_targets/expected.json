@@ -22,6 +22,7 @@
   },
   "pmi": {
     "standard": "iso_1101_2017",
+    "general": null,
     "items": [
       {
         "name": "burrs",
@@ -121,6 +122,7 @@
     "bare": {
       "pmi": {
         "standard": "iso_1101_2017",
+        "general": null,
         "items": [
           {
             "name": "burrs",
@@ -228,6 +230,7 @@
       ],
       "pmi": {
         "standard": "iso_1101_2017",
+        "general": null,
         "items": [
           {
             "name": "burrs",
@@ -341,6 +344,7 @@
       ],
       "pmi": {
         "standard": "iso_1101_2017",
+        "general": null,
         "items": [
           {
             "name": "burrs",

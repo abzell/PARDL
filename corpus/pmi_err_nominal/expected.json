@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7007"
+  ],
+  "lines": [
+    26
+  ],
+  "fails": true,
+  "note": "19.9 H7 allows 19.9 to 19.921 mm; the model's bore is 20 mm."
+}

@@ -1,6 +1,6 @@
 # Product and manufacturing information (PMI)
 
-Status: **draft** (format 0.2, #56). Decisions: ADR 0049.
+Status: **draft** (format 0.2, #56, #57). Decisions: ADR 0049, ADR 0050.
 
 PMI is what a part needs besides its shape to be made and inspected: tolerances, datums, geometric
 tolerances, surface finish and notes. In PARDL it lives in the part file, in one `pmi` block, and every
@@ -14,7 +14,9 @@ part plate "Mounting plate" {
   hole bolts on=base.cap_end at=[(10 mm, 10 mm), (70 mm, 10 mm)] d=6.6 mm end=through_all
   connector seat origin=base.cap_start z=-Z
 
-  pmi standard=iso_1101_2017 {
+  pmi standard=iso_1101_2017 general=iso_2768_m {
+    size bolt_d on=bolts class="H11"
+    size thick on=[base.cap_start, base.cap_end]
     note burrs text="Remove all burrs and sharp edges"
     note top text="Machined after welding" on=base.cap_end
     note holes text="Drilled together with the frame" on=bolts
@@ -38,6 +40,11 @@ stand anywhere in the part's body, and the canonical form does not move it.
 Any other value is `E2501`. The standard decides the rules on which the two systems differ; each
 section of this chapter names them where they apply.
 
+`general=` is optional and names the general tolerances for linear sizes that carry no tolerance of
+their own (§ General tolerances): `iso_2768_f`, `iso_2768_m`, `iso_2768_c` or `iso_2768_v` (fine,
+medium, coarse, very coarse). Any other value is `E2501`. It applies under both standards: an ASME
+drawing that names ISO 2768-1 in its title block means the same.
+
 The block is evaluated **after the last feature and after the connectors**, once for each
 configuration that is built, wherever it stands in the part. Its expressions may use the part's
 parameters (with the configuration's values) and its references may name any feature, tag, datum or
@@ -58,6 +65,8 @@ Every item is one line inside the block: `<kind> <name> <arguments>`.
 | Kind | Arguments | Section |
 | --- | --- | --- |
 | `note` | `text=`, optional `on=` | § Notes |
+| `size` | `on=`, optional `nominal=`, at most one tolerance (`pm=`, `dev=`, `limits=`, `class=`), optional flag `envelope` or `independency` | § Sizes |
+| `angle` | `on=`, one tolerance (`pm=`, `dev=`, `limits=`) | § Angles |
 
 ## Targets
 
@@ -122,25 +131,180 @@ A note is text attached to the whole part, to faces, to features of size or to f
 type is `E2202`). The text is reported as written, after the string's escapes are read
 (spec/lexical.md).
 
+## Sizes
+
+```
+size bore_d  on=bore class="H7"
+size pin_d   on=boss.side(b.c) nominal=16 mm class="g6"
+size slot_w  on=[slot.side(g.c.left), slot.side(g.c.right)] class="P9"
+size thick   on=[base.cap_start, base.cap_end]
+size length  on=[base.side(s.r.left), base.side(s.r.right)] limits=(l - 0.1 mm, l + 0.1 mm)
+size width   on=[base.side(s.r.bottom), base.side(s.r.top)] dev=(0 mm, -0.1 mm) envelope
+size bolts_d on=bolts pm=0.1 mm
+```
+
+A size gives a linear size of a feature of size its limits. `on=` is required (`E7001`) and is one
+feature of size, in one of three forms (any other target form is `E7003`):
+
+| `on=` | Measure | Internal |
+| --- | --- | --- |
+| a hole, or a pattern or mirror of one, or a list of them | `diameter` of the hole's `wall`, the same for every feature (`count` of them) | yes |
+| faces that all lie on one cylindrical surface | `diameter` of the cylinder | when the faces' normals point towards the axis (a bore) |
+| faces that all lie on two parallel planes, with opposite normals | `width`: the distance between the planes | when the normals point towards each other (a slot) |
+
+Faces that lie on no single cylinder and on no such pair of planes, two planes whose normals point the
+same way, and holes of different diameters are `E7006`. A cylinder is one surface when the axes and
+radii of its faces agree within the modeling tolerance; the same holds for a plane. The `count` is the
+number of features of size (§ Targets); for faces it is 1.
+
+**The nominal size.** Without `nominal=`, the nominal size is the model's size rounded to 0.000001 mm
+(so a model drawn at the nominal size gives it exactly). `nominal=<length>` states it instead, for a
+model drawn at another size, such as the middle of the tolerance; the model's size must then lie
+within the limits that follow from it (`E7007`). `nominal=` with `limits=` is `E7001`.
+
+**The tolerance**, at most one of these (two are `E7001`):
+
+| Argument | Limits |
+| --- | --- |
+| `pm=<length>` | nominal ± the value; the value is positive (`E7001`) |
+| `dev=(<upper>, <lower>)` | nominal + upper, nominal + lower; upper above lower (`E7001`) |
+| `limits=(<min>, <max>)` | as written; 0 < min < max (`E7001`); the deviations are taken from the nominal |
+| `class="<class>"` | the ISO 286 tolerance class (§ Tolerance classes), a string literal or a string parameter (a value of another type is `E2202`) |
+| none | the block's general tolerance (§ General tolerances) |
+
+The lengths are expressions of the part's parameters (§ The block). The limits are computed in
+millimetres, without rounding.
+
+**Envelope.** Under ASME (`asme_y14_5_2018`) the envelope requirement applies to every size (Rule #1);
+the flag `independency` lifts it from one size. Under ISO (`iso_1101_2017`) a size is independent of
+form (ISO 8015); the flag `envelope` requires the envelope for one size (ISO 14405-1, (E)). The flag of
+the other standard, which only restates its default, is `E7001`.
+
+**Result.** A tool reports each size with its targets and these keys:
+
+| Key | Value |
+| --- | --- |
+| `measure` | `"diameter"` or `"width"` |
+| `internal` | `true` for a hole or a slot, `false` for a shaft or a tab |
+| `count` | the number of features of size |
+| `nominal_mm` | the nominal size |
+| `upper_mm`, `lower_mm` | the upper and lower deviation |
+| `min_mm`, `max_mm` | the limits of size |
+| `tolerance` | `"pm"`, `"dev"`, `"limits"`, `"class"` or `"general"`: where the limits come from |
+| `class` | the class as written, or `null` |
+| `envelope` | whether the envelope requirement applies |
+
+## Tolerance classes
+
+A class is a fundamental deviation (letters) and a standard tolerance grade (a number from 1 to 18),
+written without a space: `H7`, `g6`, `JS9`. Capitals are classes of holes and apply to internal
+sizes, small letters classes of shafts and apply to external ones. The values come from the table
+`spec/tables/tolerances.toml`, section `iso_286` (ISO 286-1), which lists nominal sizes from over
+0 mm up to and including 500 mm. A size range runs from over the previous end up to and including its
+own; `IT` is the grade's tolerance and `D` the nominal size, both looked up in the table.
+
+| Shafts | Upper deviation `es` | Lower deviation `ei` | Grades |
+| --- | --- | --- | --- |
+| `c` `d` `e` `f` `g` `h` | the table's value | es − IT | 1 to 18 |
+| `js` | +IT/2 | −IT/2 | 1 to 18 |
+| `k` | ei + IT | the table's value for the grades 4 to 7, 0 for the others | 1 to 18 |
+| `m` `n` `p` `r` `s` | ei + IT | the table's value | 1 to 18 |
+
+| Holes | Lower deviation `EI` | Upper deviation `ES` | Grades |
+| --- | --- | --- | --- |
+| `C` `D` `E` `F` `G` `H` | −es of the small letter | EI + IT | 1 to 18 |
+| `JS` | −IT/2 | +IT/2 | 1 to 18 |
+| `K` | ES − IT | −ei of `k` (the value of the grades 4 to 7) + Δ | 3 to 8 |
+| `M` `N` | ES − IT | −ei of the small letter + Δ | 3 to 8 |
+| `N` | ES − IT | 0; for D ≤ 3 mm, −ei of `n` | 9 to 18 |
+| `P` `R` `S` | ES − IT | −ei of the small letter + Δ | 3 to 7 |
+| `P` `R` `S` | ES − IT | −ei of the small letter | 8 to 18 |
+
+Δ is the grade's tolerance less the tolerance of the grade below it, in the same size range
+(IT7 − IT6 for a class of grade 7), and 0 for D ≤ 3 mm. A class that is not of this form, a letter or
+grade outside these tables, a nominal size outside the table, and a hole class on an external size or
+a shaft class on an internal one are `E7008`.
+
+Inch fits (ANSI B4.1 classes such as RC, LC, LT, LN and FN) have no class here: an inch size is
+written with `limits=` or `dev=` in inch units, which give its limits exactly.
+
+## General tolerances
+
+A size without a tolerance takes the general tolerance of the block's `general=`: ± the value of the
+class in `spec/tables/tolerances.toml`, section `iso_2768_1.linear` (ISO 2768-1, linear sizes), for the
+row whose range holds the nominal size. A size without a tolerance in a block without `general=`, and
+a nominal size outside the rows of the class (below 0.5 mm, above 4000 mm, `iso_2768_f` above
+2000 mm, `iso_2768_v` up to 3 mm) are `E7009`. The general tolerance covers lengths and widths alike;
+it gives `tolerance` `"general"`.
+
+## Angles
+
+```
+angle square on=[base.cap_start, base.side(s.r.left)] pm=0.5 deg
+angle bevel  on=[base.cap_start, ch.face(base.cap_start & base.side(s.r.right))] dev=(1 deg, 0 deg)
+```
+
+An angle gives the angle between two planar faces its limits. `on=` is required (`E7001`): faces that
+all lie on two planes which are not parallel (anything else is `E7006`; another target form `E7003`).
+The angle is 180° less the angle between the two planes' outward normals, so it lies between 0° and
+180°: 90° at the corner of a block, 135° between a face and a 45° chamfer on it.
+
+An angle needs one tolerance (none or two are `E7001`): `pm=<angle>`, `dev=(<upper>, <lower>)` or
+`limits=(<min>, <max>)`, with the rules of § Sizes; `class=`, `nominal=` and the flags are `E7001`.
+The nominal angle is the model's, rounded to 0.000001°. The general angular tolerances of ISO 2768-1
+are not applied to angle items: an angle states its tolerance.
+
+**Result:** `nominal_deg`, `upper_deg`, `lower_deg`, `min_deg`, `max_deg` and `tolerance`.
+
+## Fits
+
+A fit pairs a hole's size and a shaft's size in an assembly and reports the clearance between them. It
+is an assembly statement (spec/assembly.md § Statements):
+
+```
+fit guide hole=housing.pmi.bore_d shaft=pin.pmi.d
+```
+
+The name shares the assembly's name scope (`E2101`). `hole=` and `shaft=` are both required, and an
+argument a fit does not take is `E7001`; they name a size item of an instance's part:
+`<instance>[.<instance> ...].pmi.<item>`. The item is evaluated in the instance's configuration, with
+its overrides. An instance or item that does not exist is `E6001`. The hole's item must be an
+internal size and the shaft's an external one, both diameters or both widths, of the same nominal size
+within 0.000001 mm; anything else, and an item that is not a size, is `E7010`.
+
+| Key | Value |
+| --- | --- |
+| `hole`, `shaft` | the items as written |
+| `min_clearance_mm` | the hole's minimum less the shaft's maximum |
+| `max_clearance_mm` | the hole's maximum less the shaft's minimum |
+| `type` | `"clearance"` when the minimum clearance is 0 or more, `"interference"` when the maximum clearance is 0 or less, `"transition"` otherwise |
+
+A negative clearance is an interference. A fit whose hole or shaft instance is suppressed in a
+configuration is left out of it, with the information `I7001`.
+
 ## Grammar (draft)
 
 ```
 pmi_decl  = "pmi" , { named_arg } , "{" , { pmi_item } , "}" ;   (* a part_item *)
 pmi_item  = pmi_kind , IDENT , { arg } ;
-pmi_kind  = "note" ;
+pmi_kind  = "note" | "size" | "angle" ;
+fit_decl  = "fit" , IDENT , { named_arg } ;                      (* an assembly item *)
 ```
 
-`pmi` is a keyword of format 0.2 (spec/versioning.md); the item kinds are keywords only inside the
-block.
+`pmi` is a keyword of format 0.2 and `fit` a soft keyword of assemblies (spec/versioning.md); the item
+kinds are keywords only inside the block.
 
 ## Canonical form
 
-The block is written like a sketch: `pmi standard=<standard> {`, one item per line indented one
+The block is written like a sketch: `pmi standard=<standard> general=<general> {`, one item per line indented one
 level more, and `}`. Items keep their order. The arguments of an item follow the order of its kind:
 
 | Item | Order |
 | --- | --- |
 | `note` | text, on |
+| `size` | on, nominal, pm, dev, limits, class, envelope, independency |
+| `angle` | on, pm, dev, limits |
+| `fit` (assembly) | hole, shaft |
 
 ## Diagnostics
 
@@ -151,14 +315,23 @@ level more, and `}`. Items keep their order. The arguments of an item follow the
 | `E7003` | a target of a form the item does not accept, a list that mixes forms, or a feature that is not a hole or a pattern or mirror of one |
 | `E7004` | a PMI item name used twice in the block |
 | `E7005` | an item's targets name the same face, feature of size or connector twice |
-| `I7001` | a PMI item is suppressed with the feature or connector it refers to (information) |
+| `E7006` | the targets of a size or an angle are not one feature it measures: faces not on one cylinder or on two parallel planes with opposite normals, holes of different diameters, or an angle's faces not on two planes that meet |
+| `E7007` | with `nominal=`, the model's size lies outside the limits of the size |
+| `E7008` | a tolerance class that is not in the table: not of the form, an unknown letter or grade, a nominal size outside the table, or a hole class on an external size or a shaft class on an internal one |
+| `E7009` | a size without a tolerance and no general tolerance for it: no `general=`, or a nominal size outside the class's rows |
+| `E7010` | a fit whose hole is not an internal size or whose shaft is not an external one, whose items measure differently or have different nominal sizes, or that names an item that is not a size |
+| `I7001` | a PMI item or a fit is suppressed with the feature, connector or instance it refers to (information) |
 
 ## Versions
 
 `pmi` is a keyword from format 0.2; under a `pardl 0.1` header it stays a reserved word
-(spec/reserved.md, `E0001`). The units `um` and `uin` are format 0.2 (spec/units.md).
+(spec/reserved.md, `E0001`). `fit` is a soft keyword of assemblies (spec/versioning.md): it starts a
+statement, and an assembly may still declare it as a name. The units `um` and `uin` are format 0.2
+(spec/units.md). The tables are `spec/tables/tolerances.toml`, version 1.
 
 ## Conformance
 
 The cases `corpus/pmi_*` give every target form with the names it must resolve to, the PMI of each
-configuration and of each parameter set of a sweep, and one case per diagnostic.
+configuration and of each parameter set of a sweep, and one case per diagnostic: `pmi_sizes` the forms
+of sizes and angles, `pmi_classes` tolerance classes across the table, `asm_fit` fits of the three
+types.

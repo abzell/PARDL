@@ -1,0 +1,68 @@
+pardl 0.2
+
+part pmi_classes "Tolerance classes across the ISO 286 table" {
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=1700 mm h=1200 mm
+  }
+  extrude base from s.r distance=30 mm
+  sketch b on base.cap_end {
+    circle c1 center=(21.5 mm, 900 mm) r=1.5 mm
+    circle c2 center=(40 mm, 900 mm) r=2 mm
+    circle c3 center=(64 mm, 900 mm) r=7 mm
+    circle c4 center=(95 mm, 900 mm) r=9 mm
+    circle c5 center=(129 mm, 900 mm) r=10 mm
+    circle c6 center=(169 mm, 900 mm) r=15 mm
+    circle c7 center=(216.5 mm, 900 mm) r=17.5 mm
+    circle c8 center=(284 mm, 900 mm) r=35 mm
+    circle c9 center=(389 mm, 900 mm) r=55 mm
+    circle c10 center=(519 mm, 900 mm) r=60 mm
+    circle c11 center=(674 mm, 900 mm) r=80 mm
+    circle c12 center=(894 mm, 900 mm) r=125 mm
+    circle c13 center=(1284 mm, 900 mm) r=250 mm
+  }
+  extrude bosses from b distance=10 mm
+  hole h1 on=base.cap_end at=(21 mm, 280 mm) d=2 mm end=through_all
+  hole h2 on=base.cap_end at=(38.5 mm, 280 mm) d=3 mm end=through_all
+  hole h3 on=base.cap_end at=(57.5 mm, 280 mm) d=5 mm end=through_all
+  hole h4 on=base.cap_end at=(79 mm, 280 mm) d=8 mm end=through_all
+  hole h5 on=base.cap_end at=(104 mm, 280 mm) d=12 mm end=through_all
+  hole h6 on=base.cap_end at=(134 mm, 280 mm) d=18 mm end=through_all
+  hole h7 on=base.cap_end at=(170.5 mm, 280 mm) d=25 mm end=through_all
+  hole h8 on=base.cap_end at=(218 mm, 280 mm) d=40 mm end=through_all
+  hole h9 on=base.cap_end at=(283 mm, 280 mm) d=60 mm end=through_all
+  hole h10 on=base.cap_end at=(378 mm, 280 mm) d=100 mm end=through_all
+  hole h11 on=base.cap_end at=(518 mm, 280 mm) d=150 mm end=through_all
+  hole h12 on=base.cap_end at=(708 mm, 280 mm) d=200 mm end=through_all
+  hole h13 on=base.cap_end at=(973 mm, 280 mm) d=300 mm end=through_all
+  hole h14 on=base.cap_end at=(1363 mm, 280 mm) d=450 mm end=through_all
+
+  pmi standard=asme_y14_5_2018 {
+    size h1_d on=h1 class="H7"
+    size h2_d on=h2 class="N7"
+    size h3_d on=h3 class="K7"
+    size h4_d on=h4 class="M6"
+    size h5_d on=h5 class="N9"
+    size h6_d on=h6 class="E8"
+    size h7_d on=h7 class="P7"
+    size h8_d on=h8 class="R7"
+    size h9_d on=h9 class="S7"
+    size h10_d on=h10 class="JS8"
+    size h11_d on=h11 class="F8"
+    size h12_d on=h12 class="G7"
+    size h13_d on=h13 class="C11"
+    size h14_d on=h14 class="D9"
+    size c1_d on=bosses.side(b.c1) class="c11"
+    size c2_d on=bosses.side(b.c2) class="js6"
+    size c3_d on=bosses.side(b.c3) class="f7"
+    size c4_d on=bosses.side(b.c4) class="g6"
+    size c5_d on=bosses.side(b.c5) class="k6"
+    size c6_d on=bosses.side(b.c6) class="h11"
+    size c7_d on=bosses.side(b.c7) class="m6"
+    size c8_d on=bosses.side(b.c8) class="n6"
+    size c9_d on=bosses.side(b.c9) class="p6"
+    size c10_d on=bosses.side(b.c10) class="d9"
+    size c11_d on=bosses.side(b.c11) class="r6"
+    size c12_d on=bosses.side(b.c12) class="s6"
+    size c13_d on=bosses.side(b.c13) class="e8"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7006"
+  ],
+  "lines": [
+    26
+  ],
+  "fails": true,
+  "note": "The two faces of an angle meet."
+}

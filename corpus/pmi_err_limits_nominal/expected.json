@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7001"
+  ],
+  "lines": [
+    26
+  ],
+  "fails": true,
+  "note": "Limits do not take nominal=."
+}

@@ -2,6 +2,7 @@
   "note": "A part with no feature: its notes attach to the whole part. The text is reported after the string's escapes are read, and a string parameter gives its value. ASME as the standard.",
   "pmi": {
     "standard": "asme_y14_5_2018",
+    "general": null,
     "items": [
       {
         "name": "edges",

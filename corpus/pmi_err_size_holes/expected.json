@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7006"
+  ],
+  "lines": [
+    26
+  ],
+  "fails": true,
+  "note": "The bore is 20 mm and the press hole 10 mm."
+}

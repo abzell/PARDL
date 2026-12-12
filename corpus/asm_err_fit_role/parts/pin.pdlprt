@@ -1,0 +1,15 @@
+pardl 0.2
+
+part pin "A pin of a given diameter and class" {
+  param d = 20 mm
+  param cls = "g6"
+
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=d / 2
+  }
+  extrude body from s.c distance=40 mm
+
+  pmi standard=iso_1101_2017 {
+    size dia on=body.side(s.c) class=cls
+  }
+}

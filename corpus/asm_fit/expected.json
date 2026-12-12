@@ -1,0 +1,84 @@
+{
+  "note": "A housing with three H7 bores and three instances of one pin part, overridden to 30 mm p6 and to k6: the fits report the least and the greatest clearance (negative: an interference) and the type. The configuration no_c suppresses a pin and its fit (I7001).",
+  "codes": [],
+  "fails": false,
+  "fits": [
+    {
+      "name": "sliding",
+      "hole": "housing.pmi.a_d",
+      "shaft": "pin_a.pmi.dia",
+      "min_clearance_mm": 0.0070000000000014495,
+      "max_clearance_mm": 0.04100000000000037,
+      "type": "clearance"
+    },
+    {
+      "name": "pressed",
+      "hole": "housing.pmi.b_d",
+      "shaft": "pin_b.pmi.dia",
+      "min_clearance_mm": -0.03500000000000014,
+      "max_clearance_mm": -0.0009999999999976694,
+      "type": "interference"
+    },
+    {
+      "name": "located",
+      "hole": "housing.pmi.c_d",
+      "shaft": "pin_c.pmi.dia",
+      "min_clearance_mm": -0.015000000000000568,
+      "max_clearance_mm": 0.019000000000001904,
+      "type": "transition"
+    }
+  ],
+  "configs": {
+    "all": {
+      "fits": [
+        {
+          "name": "sliding",
+          "hole": "housing.pmi.a_d",
+          "shaft": "pin_a.pmi.dia",
+          "min_clearance_mm": 0.0070000000000014495,
+          "max_clearance_mm": 0.04100000000000037,
+          "type": "clearance"
+        },
+        {
+          "name": "pressed",
+          "hole": "housing.pmi.b_d",
+          "shaft": "pin_b.pmi.dia",
+          "min_clearance_mm": -0.03500000000000014,
+          "max_clearance_mm": -0.0009999999999976694,
+          "type": "interference"
+        },
+        {
+          "name": "located",
+          "hole": "housing.pmi.c_d",
+          "shaft": "pin_c.pmi.dia",
+          "min_clearance_mm": -0.015000000000000568,
+          "max_clearance_mm": 0.019000000000001904,
+          "type": "transition"
+        }
+      ]
+    },
+    "no_c": {
+      "fits": [
+        {
+          "name": "sliding",
+          "hole": "housing.pmi.a_d",
+          "shaft": "pin_a.pmi.dia",
+          "min_clearance_mm": 0.0070000000000014495,
+          "max_clearance_mm": 0.04100000000000037,
+          "type": "clearance"
+        },
+        {
+          "name": "pressed",
+          "hole": "housing.pmi.b_d",
+          "shaft": "pin_b.pmi.dia",
+          "min_clearance_mm": -0.03500000000000014,
+          "max_clearance_mm": -0.0009999999999976694,
+          "type": "interference"
+        }
+      ],
+      "info": [
+        "I7001"
+      ]
+    }
+  }
+}

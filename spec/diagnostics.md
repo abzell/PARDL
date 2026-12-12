@@ -107,7 +107,7 @@ Every diagnostic has:
 | E5007 | an extrusion's end is not reached over the whole profile (the message gives the share reached), no face is next, or two are |
 | E5008 | a 3D curve cannot be built: two consecutive points are the same, a corner turns back, a bend does not fit (the message names the corner and the largest radius that fits), or a helix's radius is or reaches zero (spec/curves.md) |
 | W5009 | a cosmetic thread's face does not fit the thread: a diameter outside the thread's range (external: pitch to major diameter; internal: minor to pitch diameter; for a tapered thread at the gauge plane), or a cone whose taper is not 1:16; the message names both (draft, spec/threads.md) |
-| E6001 | reference to an unknown instance, connector, published entity or datum (with nearest names) |
+| E6001 | reference to an unknown instance, connector, published entity, datum or PMI item (with nearest names) |
 | E6002 | referenced file not found, outside the bundle, or not a part / assembly as the call says |
 | W6003 | a file reachable from the entry differs from `bundle.lock` or is not listed in it (the message names the file) |
 | E6003 | the same as `W6003` in strict mode, and a missing or unreadable `bundle.lock` in strict mode |
@@ -144,7 +144,12 @@ Every diagnostic has:
 | E7003 | a PMI target of a form the item does not accept, a list that mixes forms, or a feature that is not a hole or a pattern or mirror of one (draft, spec/pmi.md) |
 | E7004 | a PMI item name used twice in the block (draft, spec/pmi.md) |
 | E7005 | a PMI item's targets name the same face, feature of size or connector twice (draft, spec/pmi.md) |
-| I7001 | a PMI item is suppressed with the feature or connector it refers to (information; draft, spec/pmi.md) |
+| E7006 | the targets of a size or an angle are not one feature it measures: faces not on one cylinder or on two parallel planes with opposite normals, holes of different diameters, or an angle's faces not on two planes that meet (draft, spec/pmi.md) |
+| E7007 | a size with `nominal=` whose model size lies outside its limits (draft, spec/pmi.md) |
+| E7008 | a tolerance class not in the ISO 286 table: not of the form, an unknown letter or grade, a nominal size outside the table, or a hole class on an external size or a shaft class on an internal one (draft, spec/pmi.md) |
+| E7009 | a size without a tolerance and no general tolerance for it: no `general=`, or a nominal size outside the class's rows (draft, spec/pmi.md) |
+| E7010 | a fit whose hole is not an internal size or whose shaft is not an external one, whose items measure differently or have different nominal sizes, or that names an item that is not a size (draft, spec/pmi.md) |
+| I7001 | a PMI item or a fit is suppressed with the feature, connector or instance it refers to (information; draft, spec/pmi.md) |
 
 ## Recovery (recommended)
 

@@ -247,6 +247,7 @@ assembly boom_cylinder "Boom cylinder, 110 bore, 900 stroke" {
 | `explode` | `explode <name> { step move=[<ref>, ...] along=<direction> \| radial=<line> distance=<length> ... }`: an exploded view (§ Exploded views) |
 | assembly features | `sketch`, `hole`, `extrude ... op=subtract` with `affects=[...]`, and patterns of them (§ Assembly-level features) |
 | `tag` | `tag <name> = <reference>`: a local name for an instance path |
+| `fit` | `fit <name> hole=<instance>.pmi.<size> shaft=<instance>.pmi.<size>`: the clearance between a hole's and a shaft's size (draft, spec/pmi.md § Fits) |
 
 ### Instances
 

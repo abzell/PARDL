@@ -1,0 +1,12 @@
+pardl 0.2
+
+part pmi_err_class_size "A class on a size beyond the table" {
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=600 mm h=60 mm
+  }
+  extrude base from s.r distance=20 mm
+
+  pmi standard=iso_1101_2017 general=iso_2768_m {
+    size x on=[base.side(s.r.left), base.side(s.r.right)] class="h9"
+  }
+}

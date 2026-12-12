@@ -1,0 +1,7 @@
+{
+  "note": "A 20 mm bore and a 30 mm pin have different nominal sizes.",
+  "codes": [
+    "E7010"
+  ],
+  "fails": true
+}

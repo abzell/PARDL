@@ -67,6 +67,7 @@ keywords are **gated by the header**:
 | `groove` (soft), `keyway` | part | 0.2 | [grooves.md](grooves.md) | normative |
 | `point_pattern`, `curve_pattern` | part | 0.2 | [patterns.md](patterns.md) | normative |
 | `pmi` | part | 0.2 | [pmi.md](pmi.md) | draft; under a `pardl 0.1` header a reserved word (spec/reserved.md) |
+| `fit` (soft) | assembly | 0.2 | [pmi.md](pmi.md) § Fits | draft |
 
 A change to the format that adds a part-level keyword adds a row to this table. Keywords that only
 have a meaning inside a new block (for example `ground` inside `assembly`) cannot clash with older files and need no row.

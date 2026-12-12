@@ -15,6 +15,18 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   `I7001`; `pmi` leaves the reserved words in format 0.2. Eighteen `pmi_*` cases from
   `tools/gen_pmi.py`.
 
+- Sizes, angles, tolerance classes and fits (draft, format 0.2; #57, ADR 0050 proposed). `spec/pmi.md`:
+  `size` items on a hole, faces on one cylinder or two opposed parallel planes (diameter or width,
+  internal or external, a count for several holes), with `pm=`, `dev=`, `limits=`, an ISO 286 `class=`
+  or the block's `general=iso_2768_f|m|c|v`, an optional `nominal=` and the flags `envelope` (ISO) and
+  `independency` (ASME); `angle` items between two planar faces; the assembly statement
+  `fit <name> hole=... shaft=...` (a soft keyword) with the least and greatest clearance and the type.
+  The table `spec/tables/tolerances.toml` (version 1): ISO 286 grades IT1 to IT18 and the fundamental
+  deviations c to s up to 500 mm, and the ISO 2768-1 linear general tolerances. Inch sizes are written
+  with limits or deviations. Codes `E7006` to `E7010`; `E6001` also covers an unknown PMI item; the PMI
+  result gains `general`. Thirty cases from `tools/gen_pmi_sizes.py`: `pmi_sizes`, `pmi_classes`,
+  `asm_fit` and their invalid cases.
+
 - Spline constraints (format 0.2; #73, ADR 0048). `spec/spline-constraints.md`: a
   sketch spline is a curve argument: `on_curve`, `tangent` with lines, arcs and circles at a shared end
   or anywhere along it, `tangent` between splines at a shared end, and the new `curvature(a, b)` (G2 at

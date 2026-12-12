@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7006"
+  ],
+  "lines": [
+    26
+  ],
+  "fails": true,
+  "note": "A width needs two parallel planes; these meet at a right angle."
+}
