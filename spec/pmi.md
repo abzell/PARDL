@@ -578,9 +578,11 @@ A value outside its rule is `E7001`, another scale `E2501`. A treatment reports 
 ## Threads
 
 A part's threads are PMI without an item: the block's result lists every **thread feature**
-(spec/threads.md) and every **tapped hole** (spec/features.md, `thread=`) of the part, in the order of
-the features, less those a configuration suppresses (they are left out without information). Each is
-reported as:
+(spec/threads.md), every **tapped hole** (spec/features.md, `thread=`) and every pattern or mirror of a
+tapped hole (also nested) of the part, in the order of the features, less those a configuration
+suppresses (they are left out without information). A pattern or mirror is listed with every feature
+of size it makes, the original's included, so a tapped hole and its pattern are two entries: the
+hole's callout and the pattern's (`4x M18x1.5`). Each is reported as:
 
 | Key | Value |
 | --- | --- |

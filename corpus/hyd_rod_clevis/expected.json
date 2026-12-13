@@ -42,7 +42,488 @@
         70.0,
         29.0,
         20.0
-      ]
+      ],
+      "pmi": {
+        "standard": "iso_1101_2017",
+        "general": "iso_2768_m",
+        "datums": {
+          "A": {
+            "type": "plane",
+            "point_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "clock": null
+          },
+          "B": {
+            "type": "axis",
+            "point_mm": [
+              50.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "clock": null
+          }
+        },
+        "threads": [
+          {
+            "name": "rod_thread",
+            "on": {
+              "features": [
+                [
+                  "rod_thread.wall"
+                ]
+              ]
+            },
+            "designation": "M24x2",
+            "kind": "internal",
+            "class": null,
+            "length_mm": 28.0
+          }
+        ],
+        "items": [
+          {
+            "name": "a",
+            "kind": "datum_feature",
+            "label": "A",
+            "on": {
+              "faces": [
+                "body.side(side.outline.left)"
+              ]
+            }
+          },
+          {
+            "name": "b",
+            "kind": "datum_feature",
+            "label": "B",
+            "on": {
+              "features": [
+                [
+                  "pin_bore.wall#1",
+                  "pin_bore.wall#2"
+                ]
+              ]
+            }
+          },
+          {
+            "name": "drf_ab",
+            "kind": "datum_system",
+            "datums": [
+              "A",
+              "B"
+            ],
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "z": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "translations": 2,
+            "rotations": 3
+          },
+          {
+            "name": "bore",
+            "kind": "size",
+            "on": {
+              "features": [
+                [
+                  "pin_bore.wall#1",
+                  "pin_bore.wall#2"
+                ]
+              ]
+            },
+            "measure": "diameter",
+            "internal": true,
+            "count": 1,
+            "nominal_mm": 10.0,
+            "upper_mm": 0.036,
+            "lower_mm": 0.0,
+            "min_mm": 10.0,
+            "max_mm": 10.036,
+            "tolerance": "class",
+            "class": "H9",
+            "envelope": false
+          },
+          {
+            "name": "gap",
+            "kind": "size",
+            "on": {
+              "faces": [
+                "slot.side(fork.gap.top)",
+                "slot.side(fork.gap.bottom)"
+              ]
+            },
+            "measure": "width",
+            "internal": true,
+            "count": 1,
+            "nominal_mm": 26.0,
+            "upper_mm": 0.13,
+            "lower_mm": 0.0,
+            "min_mm": 26.0,
+            "max_mm": 26.13,
+            "tolerance": "class",
+            "class": "H11",
+            "envelope": false
+          },
+          {
+            "name": "width",
+            "kind": "size",
+            "on": {
+              "faces": [
+                "body.side(side.outline.top)",
+                "body.side(side.outline.bottom)"
+              ]
+            },
+            "measure": "width",
+            "internal": false,
+            "count": 1,
+            "nominal_mm": 58.0,
+            "upper_mm": 0.3,
+            "lower_mm": -0.3,
+            "min_mm": 57.7,
+            "max_mm": 58.3,
+            "tolerance": "general",
+            "class": null,
+            "envelope": false
+          },
+          {
+            "name": "bore_par",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "pin_bore.wall#1",
+                  "pin_bore.wall#2"
+                ]
+              ]
+            },
+            "characteristic": "parallelism",
+            "feature": "cylinder",
+            "count": 1,
+            "applies_to": "axis",
+            "tolerance_mm": 0.05,
+            "zone": "width",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": null,
+              "y": null,
+              "z": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "translations": 1,
+              "rotations": 2
+            },
+            "angle_deg": 0.0,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "bore_pos",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "pin_bore.wall#1",
+                  "pin_bore.wall#2"
+                ]
+              ]
+            },
+            "characteristic": "position",
+            "feature": "cylinder",
+            "count": 1,
+            "applies_to": "axis",
+            "tolerance_mm": 0.1,
+            "zone": "diameter",
+            "material": "mmc",
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": null,
+              "y": null,
+              "z": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "translations": 1,
+              "rotations": 2
+            },
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "rod_perp",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "rod_thread.wall"
+                ]
+              ]
+            },
+            "characteristic": "perpendicularity",
+            "feature": "cylinder",
+            "count": 1,
+            "applies_to": "axis",
+            "tolerance_mm": 0.05,
+            "zone": "diameter",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": null,
+              "y": null,
+              "z": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "translations": 1,
+              "rotations": 2
+            },
+            "angle_deg": 90.0,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "rod_pos",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "rod_thread.wall"
+                ]
+              ]
+            },
+            "characteristic": "position",
+            "feature": "cylinder",
+            "count": 1,
+            "applies_to": "axis",
+            "tolerance_mm": 0.2,
+            "zone": "diameter",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              },
+              {
+                "label": "B",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "y": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "z": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "translations": 2,
+              "rotations": 3
+            },
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "face_flat",
+            "kind": "gdt",
+            "on": {
+              "faces": [
+                "body.side(side.outline.left)"
+              ]
+            },
+            "characteristic": "flatness",
+            "feature": "plane",
+            "count": 1,
+            "applies_to": "surface",
+            "tolerance_mm": 0.02,
+            "zone": "width",
+            "material": null,
+            "datums": [],
+            "frame": null,
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "base",
+            "kind": "finish",
+            "ra_um": 6.3,
+            "rz_um": null,
+            "rmax_um": null,
+            "process": "removal",
+            "lay": null,
+            "method": null,
+            "allowance_mm": null,
+            "on": {
+              "part": true
+            }
+          },
+          {
+            "name": "bore_f",
+            "kind": "finish",
+            "ra_um": 1.6,
+            "rz_um": null,
+            "rmax_um": null,
+            "process": "removal",
+            "lay": null,
+            "method": "reamed",
+            "allowance_mm": null,
+            "on": {
+              "features": [
+                [
+                  "pin_bore.wall#1",
+                  "pin_bore.wall#2"
+                ]
+              ]
+            }
+          },
+          {
+            "name": "jaws",
+            "kind": "finish",
+            "ra_um": 3.2,
+            "rz_um": null,
+            "rmax_um": null,
+            "process": "removal",
+            "lay": "parallel",
+            "method": null,
+            "allowance_mm": null,
+            "on": {
+              "faces": [
+                "slot.side(fork.gap.top)",
+                "slot.side(fork.gap.bottom)"
+              ]
+            }
+          },
+          {
+            "name": "zinc",
+            "kind": "treatment",
+            "process": "zinc_plating",
+            "hardness_min": null,
+            "hardness_max": null,
+            "scale": null,
+            "depth_mm": null,
+            "thickness_mm": 0.008,
+            "text": null,
+            "on": {
+              "part": true
+            }
+          },
+          {
+            "name": "burrs",
+            "kind": "note",
+            "text": "Break all sharp edges",
+            "flag": 1,
+            "on": {
+              "part": true
+            }
+          },
+          {
+            "name": "mark",
+            "kind": "note",
+            "text": "Mark the part number here",
+            "flag": null,
+            "on": {
+              "faces": [
+                "body.side(side.outline.bottom)"
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "set": {
@@ -58,7 +539,488 @@
         70.0,
         29.0,
         20.0
-      ]
+      ],
+      "pmi": {
+        "standard": "iso_1101_2017",
+        "general": "iso_2768_m",
+        "datums": {
+          "A": {
+            "type": "plane",
+            "point_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "clock": null
+          },
+          "B": {
+            "type": "axis",
+            "point_mm": [
+              50.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "clock": null
+          }
+        },
+        "threads": [
+          {
+            "name": "rod_thread",
+            "on": {
+              "features": [
+                [
+                  "rod_thread.wall"
+                ]
+              ]
+            },
+            "designation": "M24x2",
+            "kind": "internal",
+            "class": null,
+            "length_mm": 28.0
+          }
+        ],
+        "items": [
+          {
+            "name": "a",
+            "kind": "datum_feature",
+            "label": "A",
+            "on": {
+              "faces": [
+                "body.side(side.outline.left)"
+              ]
+            }
+          },
+          {
+            "name": "b",
+            "kind": "datum_feature",
+            "label": "B",
+            "on": {
+              "features": [
+                [
+                  "pin_bore.wall#1",
+                  "pin_bore.wall#2"
+                ]
+              ]
+            }
+          },
+          {
+            "name": "drf_ab",
+            "kind": "datum_system",
+            "datums": [
+              "A",
+              "B"
+            ],
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "z": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "translations": 2,
+            "rotations": 3
+          },
+          {
+            "name": "bore",
+            "kind": "size",
+            "on": {
+              "features": [
+                [
+                  "pin_bore.wall#1",
+                  "pin_bore.wall#2"
+                ]
+              ]
+            },
+            "measure": "diameter",
+            "internal": true,
+            "count": 1,
+            "nominal_mm": 15.0,
+            "upper_mm": 0.043,
+            "lower_mm": 0.0,
+            "min_mm": 15.0,
+            "max_mm": 15.043,
+            "tolerance": "class",
+            "class": "H9",
+            "envelope": false
+          },
+          {
+            "name": "gap",
+            "kind": "size",
+            "on": {
+              "faces": [
+                "slot.side(fork.gap.top)",
+                "slot.side(fork.gap.bottom)"
+              ]
+            },
+            "measure": "width",
+            "internal": true,
+            "count": 1,
+            "nominal_mm": 26.0,
+            "upper_mm": 0.13,
+            "lower_mm": 0.0,
+            "min_mm": 26.0,
+            "max_mm": 26.13,
+            "tolerance": "class",
+            "class": "H11",
+            "envelope": false
+          },
+          {
+            "name": "width",
+            "kind": "size",
+            "on": {
+              "faces": [
+                "body.side(side.outline.top)",
+                "body.side(side.outline.bottom)"
+              ]
+            },
+            "measure": "width",
+            "internal": false,
+            "count": 1,
+            "nominal_mm": 58.0,
+            "upper_mm": 0.3,
+            "lower_mm": -0.3,
+            "min_mm": 57.7,
+            "max_mm": 58.3,
+            "tolerance": "general",
+            "class": null,
+            "envelope": false
+          },
+          {
+            "name": "bore_par",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "pin_bore.wall#1",
+                  "pin_bore.wall#2"
+                ]
+              ]
+            },
+            "characteristic": "parallelism",
+            "feature": "cylinder",
+            "count": 1,
+            "applies_to": "axis",
+            "tolerance_mm": 0.05,
+            "zone": "width",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": null,
+              "y": null,
+              "z": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "translations": 1,
+              "rotations": 2
+            },
+            "angle_deg": 0.0,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "bore_pos",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "pin_bore.wall#1",
+                  "pin_bore.wall#2"
+                ]
+              ]
+            },
+            "characteristic": "position",
+            "feature": "cylinder",
+            "count": 1,
+            "applies_to": "axis",
+            "tolerance_mm": 0.1,
+            "zone": "diameter",
+            "material": "mmc",
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": null,
+              "y": null,
+              "z": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "translations": 1,
+              "rotations": 2
+            },
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "rod_perp",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "rod_thread.wall"
+                ]
+              ]
+            },
+            "characteristic": "perpendicularity",
+            "feature": "cylinder",
+            "count": 1,
+            "applies_to": "axis",
+            "tolerance_mm": 0.05,
+            "zone": "diameter",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": null,
+              "y": null,
+              "z": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "translations": 1,
+              "rotations": 2
+            },
+            "angle_deg": 90.0,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "rod_pos",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "rod_thread.wall"
+                ]
+              ]
+            },
+            "characteristic": "position",
+            "feature": "cylinder",
+            "count": 1,
+            "applies_to": "axis",
+            "tolerance_mm": 0.2,
+            "zone": "diameter",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              },
+              {
+                "label": "B",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "y": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "z": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "translations": 2,
+              "rotations": 3
+            },
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "face_flat",
+            "kind": "gdt",
+            "on": {
+              "faces": [
+                "body.side(side.outline.left)"
+              ]
+            },
+            "characteristic": "flatness",
+            "feature": "plane",
+            "count": 1,
+            "applies_to": "surface",
+            "tolerance_mm": 0.02,
+            "zone": "width",
+            "material": null,
+            "datums": [],
+            "frame": null,
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "base",
+            "kind": "finish",
+            "ra_um": 6.3,
+            "rz_um": null,
+            "rmax_um": null,
+            "process": "removal",
+            "lay": null,
+            "method": null,
+            "allowance_mm": null,
+            "on": {
+              "part": true
+            }
+          },
+          {
+            "name": "bore_f",
+            "kind": "finish",
+            "ra_um": 1.6,
+            "rz_um": null,
+            "rmax_um": null,
+            "process": "removal",
+            "lay": null,
+            "method": "reamed",
+            "allowance_mm": null,
+            "on": {
+              "features": [
+                [
+                  "pin_bore.wall#1",
+                  "pin_bore.wall#2"
+                ]
+              ]
+            }
+          },
+          {
+            "name": "jaws",
+            "kind": "finish",
+            "ra_um": 3.2,
+            "rz_um": null,
+            "rmax_um": null,
+            "process": "removal",
+            "lay": "parallel",
+            "method": null,
+            "allowance_mm": null,
+            "on": {
+              "faces": [
+                "slot.side(fork.gap.top)",
+                "slot.side(fork.gap.bottom)"
+              ]
+            }
+          },
+          {
+            "name": "zinc",
+            "kind": "treatment",
+            "process": "zinc_plating",
+            "hardness_min": null,
+            "hardness_max": null,
+            "scale": null,
+            "depth_mm": null,
+            "thickness_mm": 0.008,
+            "text": null,
+            "on": {
+              "part": true
+            }
+          },
+          {
+            "name": "burrs",
+            "kind": "note",
+            "text": "Break all sharp edges",
+            "flag": 1,
+            "on": {
+              "part": true
+            }
+          },
+          {
+            "name": "mark",
+            "kind": "note",
+            "text": "Mark the part number here",
+            "flag": null,
+            "on": {
+              "faces": [
+                "body.side(side.outline.bottom)"
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "set": {
@@ -74,7 +1036,488 @@
         70.0,
         29.0,
         20.0
-      ]
+      ],
+      "pmi": {
+        "standard": "iso_1101_2017",
+        "general": "iso_2768_m",
+        "datums": {
+          "A": {
+            "type": "plane",
+            "point_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "clock": null
+          },
+          "B": {
+            "type": "axis",
+            "point_mm": [
+              50.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "clock": null
+          }
+        },
+        "threads": [
+          {
+            "name": "rod_thread",
+            "on": {
+              "features": [
+                [
+                  "rod_thread.wall"
+                ]
+              ]
+            },
+            "designation": "M24x2",
+            "kind": "internal",
+            "class": null,
+            "length_mm": 28.0
+          }
+        ],
+        "items": [
+          {
+            "name": "a",
+            "kind": "datum_feature",
+            "label": "A",
+            "on": {
+              "faces": [
+                "body.side(side.outline.left)"
+              ]
+            }
+          },
+          {
+            "name": "b",
+            "kind": "datum_feature",
+            "label": "B",
+            "on": {
+              "features": [
+                [
+                  "pin_bore.wall#1",
+                  "pin_bore.wall#2"
+                ]
+              ]
+            }
+          },
+          {
+            "name": "drf_ab",
+            "kind": "datum_system",
+            "datums": [
+              "A",
+              "B"
+            ],
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "z": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "translations": 2,
+            "rotations": 3
+          },
+          {
+            "name": "bore",
+            "kind": "size",
+            "on": {
+              "features": [
+                [
+                  "pin_bore.wall#1",
+                  "pin_bore.wall#2"
+                ]
+              ]
+            },
+            "measure": "diameter",
+            "internal": true,
+            "count": 1,
+            "nominal_mm": 20.0,
+            "upper_mm": 0.052,
+            "lower_mm": 0.0,
+            "min_mm": 20.0,
+            "max_mm": 20.052,
+            "tolerance": "class",
+            "class": "H9",
+            "envelope": false
+          },
+          {
+            "name": "gap",
+            "kind": "size",
+            "on": {
+              "faces": [
+                "slot.side(fork.gap.top)",
+                "slot.side(fork.gap.bottom)"
+              ]
+            },
+            "measure": "width",
+            "internal": true,
+            "count": 1,
+            "nominal_mm": 26.0,
+            "upper_mm": 0.13,
+            "lower_mm": 0.0,
+            "min_mm": 26.0,
+            "max_mm": 26.13,
+            "tolerance": "class",
+            "class": "H11",
+            "envelope": false
+          },
+          {
+            "name": "width",
+            "kind": "size",
+            "on": {
+              "faces": [
+                "body.side(side.outline.top)",
+                "body.side(side.outline.bottom)"
+              ]
+            },
+            "measure": "width",
+            "internal": false,
+            "count": 1,
+            "nominal_mm": 58.0,
+            "upper_mm": 0.3,
+            "lower_mm": -0.3,
+            "min_mm": 57.7,
+            "max_mm": 58.3,
+            "tolerance": "general",
+            "class": null,
+            "envelope": false
+          },
+          {
+            "name": "bore_par",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "pin_bore.wall#1",
+                  "pin_bore.wall#2"
+                ]
+              ]
+            },
+            "characteristic": "parallelism",
+            "feature": "cylinder",
+            "count": 1,
+            "applies_to": "axis",
+            "tolerance_mm": 0.05,
+            "zone": "width",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": null,
+              "y": null,
+              "z": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "translations": 1,
+              "rotations": 2
+            },
+            "angle_deg": 0.0,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "bore_pos",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "pin_bore.wall#1",
+                  "pin_bore.wall#2"
+                ]
+              ]
+            },
+            "characteristic": "position",
+            "feature": "cylinder",
+            "count": 1,
+            "applies_to": "axis",
+            "tolerance_mm": 0.1,
+            "zone": "diameter",
+            "material": "mmc",
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": null,
+              "y": null,
+              "z": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "translations": 1,
+              "rotations": 2
+            },
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "rod_perp",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "rod_thread.wall"
+                ]
+              ]
+            },
+            "characteristic": "perpendicularity",
+            "feature": "cylinder",
+            "count": 1,
+            "applies_to": "axis",
+            "tolerance_mm": 0.05,
+            "zone": "diameter",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": null,
+              "y": null,
+              "z": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "translations": 1,
+              "rotations": 2
+            },
+            "angle_deg": 90.0,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "rod_pos",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "rod_thread.wall"
+                ]
+              ]
+            },
+            "characteristic": "position",
+            "feature": "cylinder",
+            "count": 1,
+            "applies_to": "axis",
+            "tolerance_mm": 0.2,
+            "zone": "diameter",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              },
+              {
+                "label": "B",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "y": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "z": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "translations": 2,
+              "rotations": 3
+            },
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "face_flat",
+            "kind": "gdt",
+            "on": {
+              "faces": [
+                "body.side(side.outline.left)"
+              ]
+            },
+            "characteristic": "flatness",
+            "feature": "plane",
+            "count": 1,
+            "applies_to": "surface",
+            "tolerance_mm": 0.02,
+            "zone": "width",
+            "material": null,
+            "datums": [],
+            "frame": null,
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "base",
+            "kind": "finish",
+            "ra_um": 6.3,
+            "rz_um": null,
+            "rmax_um": null,
+            "process": "removal",
+            "lay": null,
+            "method": null,
+            "allowance_mm": null,
+            "on": {
+              "part": true
+            }
+          },
+          {
+            "name": "bore_f",
+            "kind": "finish",
+            "ra_um": 1.6,
+            "rz_um": null,
+            "rmax_um": null,
+            "process": "removal",
+            "lay": null,
+            "method": "reamed",
+            "allowance_mm": null,
+            "on": {
+              "features": [
+                [
+                  "pin_bore.wall#1",
+                  "pin_bore.wall#2"
+                ]
+              ]
+            }
+          },
+          {
+            "name": "jaws",
+            "kind": "finish",
+            "ra_um": 3.2,
+            "rz_um": null,
+            "rmax_um": null,
+            "process": "removal",
+            "lay": "parallel",
+            "method": null,
+            "allowance_mm": null,
+            "on": {
+              "faces": [
+                "slot.side(fork.gap.top)",
+                "slot.side(fork.gap.bottom)"
+              ]
+            }
+          },
+          {
+            "name": "zinc",
+            "kind": "treatment",
+            "process": "zinc_plating",
+            "hardness_min": null,
+            "hardness_max": null,
+            "scale": null,
+            "depth_mm": null,
+            "thickness_mm": 0.008,
+            "text": null,
+            "on": {
+              "part": true
+            }
+          },
+          {
+            "name": "burrs",
+            "kind": "note",
+            "text": "Break all sharp edges",
+            "flag": 1,
+            "on": {
+              "part": true
+            }
+          },
+          {
+            "name": "mark",
+            "kind": "note",
+            "text": "Mark the part number here",
+            "flag": null,
+            "on": {
+              "faces": [
+                "body.side(side.outline.bottom)"
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "set": {
@@ -90,7 +1533,488 @@
         70.0,
         29.0,
         20.0
-      ]
+      ],
+      "pmi": {
+        "standard": "iso_1101_2017",
+        "general": "iso_2768_m",
+        "datums": {
+          "A": {
+            "type": "plane",
+            "point_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "clock": null
+          },
+          "B": {
+            "type": "axis",
+            "point_mm": [
+              50.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "clock": null
+          }
+        },
+        "threads": [
+          {
+            "name": "rod_thread",
+            "on": {
+              "features": [
+                [
+                  "rod_thread.wall"
+                ]
+              ]
+            },
+            "designation": "M24x2",
+            "kind": "internal",
+            "class": null,
+            "length_mm": 28.0
+          }
+        ],
+        "items": [
+          {
+            "name": "a",
+            "kind": "datum_feature",
+            "label": "A",
+            "on": {
+              "faces": [
+                "body.side(side.outline.left)"
+              ]
+            }
+          },
+          {
+            "name": "b",
+            "kind": "datum_feature",
+            "label": "B",
+            "on": {
+              "features": [
+                [
+                  "pin_bore.wall#1",
+                  "pin_bore.wall#2"
+                ]
+              ]
+            }
+          },
+          {
+            "name": "drf_ab",
+            "kind": "datum_system",
+            "datums": [
+              "A",
+              "B"
+            ],
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "z": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "translations": 2,
+            "rotations": 3
+          },
+          {
+            "name": "bore",
+            "kind": "size",
+            "on": {
+              "features": [
+                [
+                  "pin_bore.wall#1",
+                  "pin_bore.wall#2"
+                ]
+              ]
+            },
+            "measure": "diameter",
+            "internal": true,
+            "count": 1,
+            "nominal_mm": 25.0,
+            "upper_mm": 0.052,
+            "lower_mm": 0.0,
+            "min_mm": 25.0,
+            "max_mm": 25.052,
+            "tolerance": "class",
+            "class": "H9",
+            "envelope": false
+          },
+          {
+            "name": "gap",
+            "kind": "size",
+            "on": {
+              "faces": [
+                "slot.side(fork.gap.top)",
+                "slot.side(fork.gap.bottom)"
+              ]
+            },
+            "measure": "width",
+            "internal": true,
+            "count": 1,
+            "nominal_mm": 26.0,
+            "upper_mm": 0.13,
+            "lower_mm": 0.0,
+            "min_mm": 26.0,
+            "max_mm": 26.13,
+            "tolerance": "class",
+            "class": "H11",
+            "envelope": false
+          },
+          {
+            "name": "width",
+            "kind": "size",
+            "on": {
+              "faces": [
+                "body.side(side.outline.top)",
+                "body.side(side.outline.bottom)"
+              ]
+            },
+            "measure": "width",
+            "internal": false,
+            "count": 1,
+            "nominal_mm": 58.0,
+            "upper_mm": 0.3,
+            "lower_mm": -0.3,
+            "min_mm": 57.7,
+            "max_mm": 58.3,
+            "tolerance": "general",
+            "class": null,
+            "envelope": false
+          },
+          {
+            "name": "bore_par",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "pin_bore.wall#1",
+                  "pin_bore.wall#2"
+                ]
+              ]
+            },
+            "characteristic": "parallelism",
+            "feature": "cylinder",
+            "count": 1,
+            "applies_to": "axis",
+            "tolerance_mm": 0.05,
+            "zone": "width",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": null,
+              "y": null,
+              "z": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "translations": 1,
+              "rotations": 2
+            },
+            "angle_deg": 0.0,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "bore_pos",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "pin_bore.wall#1",
+                  "pin_bore.wall#2"
+                ]
+              ]
+            },
+            "characteristic": "position",
+            "feature": "cylinder",
+            "count": 1,
+            "applies_to": "axis",
+            "tolerance_mm": 0.1,
+            "zone": "diameter",
+            "material": "mmc",
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": null,
+              "y": null,
+              "z": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "translations": 1,
+              "rotations": 2
+            },
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "rod_perp",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "rod_thread.wall"
+                ]
+              ]
+            },
+            "characteristic": "perpendicularity",
+            "feature": "cylinder",
+            "count": 1,
+            "applies_to": "axis",
+            "tolerance_mm": 0.05,
+            "zone": "diameter",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": null,
+              "y": null,
+              "z": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "translations": 1,
+              "rotations": 2
+            },
+            "angle_deg": 90.0,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "rod_pos",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "rod_thread.wall"
+                ]
+              ]
+            },
+            "characteristic": "position",
+            "feature": "cylinder",
+            "count": 1,
+            "applies_to": "axis",
+            "tolerance_mm": 0.2,
+            "zone": "diameter",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              },
+              {
+                "label": "B",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "y": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "z": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "translations": 2,
+              "rotations": 3
+            },
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "face_flat",
+            "kind": "gdt",
+            "on": {
+              "faces": [
+                "body.side(side.outline.left)"
+              ]
+            },
+            "characteristic": "flatness",
+            "feature": "plane",
+            "count": 1,
+            "applies_to": "surface",
+            "tolerance_mm": 0.02,
+            "zone": "width",
+            "material": null,
+            "datums": [],
+            "frame": null,
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "base",
+            "kind": "finish",
+            "ra_um": 6.3,
+            "rz_um": null,
+            "rmax_um": null,
+            "process": "removal",
+            "lay": null,
+            "method": null,
+            "allowance_mm": null,
+            "on": {
+              "part": true
+            }
+          },
+          {
+            "name": "bore_f",
+            "kind": "finish",
+            "ra_um": 1.6,
+            "rz_um": null,
+            "rmax_um": null,
+            "process": "removal",
+            "lay": null,
+            "method": "reamed",
+            "allowance_mm": null,
+            "on": {
+              "features": [
+                [
+                  "pin_bore.wall#1",
+                  "pin_bore.wall#2"
+                ]
+              ]
+            }
+          },
+          {
+            "name": "jaws",
+            "kind": "finish",
+            "ra_um": 3.2,
+            "rz_um": null,
+            "rmax_um": null,
+            "process": "removal",
+            "lay": "parallel",
+            "method": null,
+            "allowance_mm": null,
+            "on": {
+              "faces": [
+                "slot.side(fork.gap.top)",
+                "slot.side(fork.gap.bottom)"
+              ]
+            }
+          },
+          {
+            "name": "zinc",
+            "kind": "treatment",
+            "process": "zinc_plating",
+            "hardness_min": null,
+            "hardness_max": null,
+            "scale": null,
+            "depth_mm": null,
+            "thickness_mm": 0.008,
+            "text": null,
+            "on": {
+              "part": true
+            }
+          },
+          {
+            "name": "burrs",
+            "kind": "note",
+            "text": "Break all sharp edges",
+            "flag": 1,
+            "on": {
+              "part": true
+            }
+          },
+          {
+            "name": "mark",
+            "kind": "note",
+            "text": "Mark the part number here",
+            "flag": null,
+            "on": {
+              "faces": [
+                "body.side(side.outline.bottom)"
+              ]
+            }
+          }
+        ]
+      }
     },
     {
       "set": {
@@ -106,7 +2030,488 @@
         70.0,
         29.0,
         20.0
-      ]
+      ],
+      "pmi": {
+        "standard": "iso_1101_2017",
+        "general": "iso_2768_m",
+        "datums": {
+          "A": {
+            "type": "plane",
+            "point_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "clock": null
+          },
+          "B": {
+            "type": "axis",
+            "point_mm": [
+              50.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "clock": null
+          }
+        },
+        "threads": [
+          {
+            "name": "rod_thread",
+            "on": {
+              "features": [
+                [
+                  "rod_thread.wall"
+                ]
+              ]
+            },
+            "designation": "M24x2",
+            "kind": "internal",
+            "class": null,
+            "length_mm": 28.0
+          }
+        ],
+        "items": [
+          {
+            "name": "a",
+            "kind": "datum_feature",
+            "label": "A",
+            "on": {
+              "faces": [
+                "body.side(side.outline.left)"
+              ]
+            }
+          },
+          {
+            "name": "b",
+            "kind": "datum_feature",
+            "label": "B",
+            "on": {
+              "features": [
+                [
+                  "pin_bore.wall#1",
+                  "pin_bore.wall#2"
+                ]
+              ]
+            }
+          },
+          {
+            "name": "drf_ab",
+            "kind": "datum_system",
+            "datums": [
+              "A",
+              "B"
+            ],
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "z": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "translations": 2,
+            "rotations": 3
+          },
+          {
+            "name": "bore",
+            "kind": "size",
+            "on": {
+              "features": [
+                [
+                  "pin_bore.wall#1",
+                  "pin_bore.wall#2"
+                ]
+              ]
+            },
+            "measure": "diameter",
+            "internal": true,
+            "count": 1,
+            "nominal_mm": 28.0,
+            "upper_mm": 0.052,
+            "lower_mm": 0.0,
+            "min_mm": 28.0,
+            "max_mm": 28.052,
+            "tolerance": "class",
+            "class": "H9",
+            "envelope": false
+          },
+          {
+            "name": "gap",
+            "kind": "size",
+            "on": {
+              "faces": [
+                "slot.side(fork.gap.top)",
+                "slot.side(fork.gap.bottom)"
+              ]
+            },
+            "measure": "width",
+            "internal": true,
+            "count": 1,
+            "nominal_mm": 26.0,
+            "upper_mm": 0.13,
+            "lower_mm": 0.0,
+            "min_mm": 26.0,
+            "max_mm": 26.13,
+            "tolerance": "class",
+            "class": "H11",
+            "envelope": false
+          },
+          {
+            "name": "width",
+            "kind": "size",
+            "on": {
+              "faces": [
+                "body.side(side.outline.top)",
+                "body.side(side.outline.bottom)"
+              ]
+            },
+            "measure": "width",
+            "internal": false,
+            "count": 1,
+            "nominal_mm": 58.0,
+            "upper_mm": 0.3,
+            "lower_mm": -0.3,
+            "min_mm": 57.7,
+            "max_mm": 58.3,
+            "tolerance": "general",
+            "class": null,
+            "envelope": false
+          },
+          {
+            "name": "bore_par",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "pin_bore.wall#1",
+                  "pin_bore.wall#2"
+                ]
+              ]
+            },
+            "characteristic": "parallelism",
+            "feature": "cylinder",
+            "count": 1,
+            "applies_to": "axis",
+            "tolerance_mm": 0.05,
+            "zone": "width",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": null,
+              "y": null,
+              "z": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "translations": 1,
+              "rotations": 2
+            },
+            "angle_deg": 0.0,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "bore_pos",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "pin_bore.wall#1",
+                  "pin_bore.wall#2"
+                ]
+              ]
+            },
+            "characteristic": "position",
+            "feature": "cylinder",
+            "count": 1,
+            "applies_to": "axis",
+            "tolerance_mm": 0.1,
+            "zone": "diameter",
+            "material": "mmc",
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": null,
+              "y": null,
+              "z": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "translations": 1,
+              "rotations": 2
+            },
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "rod_perp",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "rod_thread.wall"
+                ]
+              ]
+            },
+            "characteristic": "perpendicularity",
+            "feature": "cylinder",
+            "count": 1,
+            "applies_to": "axis",
+            "tolerance_mm": 0.05,
+            "zone": "diameter",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": null,
+              "y": null,
+              "z": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "translations": 1,
+              "rotations": 2
+            },
+            "angle_deg": 90.0,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "rod_pos",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "rod_thread.wall"
+                ]
+              ]
+            },
+            "characteristic": "position",
+            "feature": "cylinder",
+            "count": 1,
+            "applies_to": "axis",
+            "tolerance_mm": 0.2,
+            "zone": "diameter",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              },
+              {
+                "label": "B",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "y": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "z": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "translations": 2,
+              "rotations": 3
+            },
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "face_flat",
+            "kind": "gdt",
+            "on": {
+              "faces": [
+                "body.side(side.outline.left)"
+              ]
+            },
+            "characteristic": "flatness",
+            "feature": "plane",
+            "count": 1,
+            "applies_to": "surface",
+            "tolerance_mm": 0.02,
+            "zone": "width",
+            "material": null,
+            "datums": [],
+            "frame": null,
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "base",
+            "kind": "finish",
+            "ra_um": 6.3,
+            "rz_um": null,
+            "rmax_um": null,
+            "process": "removal",
+            "lay": null,
+            "method": null,
+            "allowance_mm": null,
+            "on": {
+              "part": true
+            }
+          },
+          {
+            "name": "bore_f",
+            "kind": "finish",
+            "ra_um": 1.6,
+            "rz_um": null,
+            "rmax_um": null,
+            "process": "removal",
+            "lay": null,
+            "method": "reamed",
+            "allowance_mm": null,
+            "on": {
+              "features": [
+                [
+                  "pin_bore.wall#1",
+                  "pin_bore.wall#2"
+                ]
+              ]
+            }
+          },
+          {
+            "name": "jaws",
+            "kind": "finish",
+            "ra_um": 3.2,
+            "rz_um": null,
+            "rmax_um": null,
+            "process": "removal",
+            "lay": "parallel",
+            "method": null,
+            "allowance_mm": null,
+            "on": {
+              "faces": [
+                "slot.side(fork.gap.top)",
+                "slot.side(fork.gap.bottom)"
+              ]
+            }
+          },
+          {
+            "name": "zinc",
+            "kind": "treatment",
+            "process": "zinc_plating",
+            "hardness_min": null,
+            "hardness_max": null,
+            "scale": null,
+            "depth_mm": null,
+            "thickness_mm": 0.008,
+            "text": null,
+            "on": {
+              "part": true
+            }
+          },
+          {
+            "name": "burrs",
+            "kind": "note",
+            "text": "Break all sharp edges",
+            "flag": 1,
+            "on": {
+              "part": true
+            }
+          },
+          {
+            "name": "mark",
+            "kind": "note",
+            "text": "Mark the part number here",
+            "flag": null,
+            "on": {
+              "faces": [
+                "body.side(side.outline.bottom)"
+              ]
+            }
+          }
+        ]
+      }
     }
   ],
   "builds": [
@@ -377,7 +2782,969 @@
           }
         ]
       },
-      "info": []
+      "info": [],
+      "pmi": {
+        "standard": "iso_1101_2017",
+        "general": "iso_2768_m",
+        "datums": {
+          "A": {
+            "type": "plane",
+            "point_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "clock": null
+          },
+          "B": {
+            "type": "axis",
+            "point_mm": [
+              50.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "clock": null
+          }
+        },
+        "threads": [
+          {
+            "name": "rod_thread",
+            "on": {
+              "features": [
+                [
+                  "rod_thread.wall"
+                ]
+              ]
+            },
+            "designation": "M30x2",
+            "kind": "internal",
+            "class": null,
+            "length_mm": 28.0
+          }
+        ],
+        "items": [
+          {
+            "name": "a",
+            "kind": "datum_feature",
+            "label": "A",
+            "on": {
+              "faces": [
+                "body.side(side.outline.left)"
+              ]
+            }
+          },
+          {
+            "name": "b",
+            "kind": "datum_feature",
+            "label": "B",
+            "on": {
+              "features": [
+                [
+                  "pin_bore.wall#1",
+                  "pin_bore.wall#2"
+                ]
+              ]
+            }
+          },
+          {
+            "name": "drf_ab",
+            "kind": "datum_system",
+            "datums": [
+              "A",
+              "B"
+            ],
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "z": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "translations": 2,
+            "rotations": 3
+          },
+          {
+            "name": "bore",
+            "kind": "size",
+            "on": {
+              "features": [
+                [
+                  "pin_bore.wall#1",
+                  "pin_bore.wall#2"
+                ]
+              ]
+            },
+            "measure": "diameter",
+            "internal": true,
+            "count": 1,
+            "nominal_mm": 25.0,
+            "upper_mm": 0.052,
+            "lower_mm": 0.0,
+            "min_mm": 25.0,
+            "max_mm": 25.052,
+            "tolerance": "class",
+            "class": "H9",
+            "envelope": false
+          },
+          {
+            "name": "gap",
+            "kind": "size",
+            "on": {
+              "faces": [
+                "slot.side(fork.gap.top)",
+                "slot.side(fork.gap.bottom)"
+              ]
+            },
+            "measure": "width",
+            "internal": true,
+            "count": 1,
+            "nominal_mm": 26.0,
+            "upper_mm": 0.13,
+            "lower_mm": 0.0,
+            "min_mm": 26.0,
+            "max_mm": 26.13,
+            "tolerance": "class",
+            "class": "H11",
+            "envelope": false
+          },
+          {
+            "name": "width",
+            "kind": "size",
+            "on": {
+              "faces": [
+                "body.side(side.outline.top)",
+                "body.side(side.outline.bottom)"
+              ]
+            },
+            "measure": "width",
+            "internal": false,
+            "count": 1,
+            "nominal_mm": 66.0,
+            "upper_mm": 0.3,
+            "lower_mm": -0.3,
+            "min_mm": 65.7,
+            "max_mm": 66.3,
+            "tolerance": "general",
+            "class": null,
+            "envelope": false
+          },
+          {
+            "name": "bore_par",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "pin_bore.wall#1",
+                  "pin_bore.wall#2"
+                ]
+              ]
+            },
+            "characteristic": "parallelism",
+            "feature": "cylinder",
+            "count": 1,
+            "applies_to": "axis",
+            "tolerance_mm": 0.05,
+            "zone": "width",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": null,
+              "y": null,
+              "z": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "translations": 1,
+              "rotations": 2
+            },
+            "angle_deg": 0.0,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "bore_pos",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "pin_bore.wall#1",
+                  "pin_bore.wall#2"
+                ]
+              ]
+            },
+            "characteristic": "position",
+            "feature": "cylinder",
+            "count": 1,
+            "applies_to": "axis",
+            "tolerance_mm": 0.1,
+            "zone": "diameter",
+            "material": "mmc",
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": null,
+              "y": null,
+              "z": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "translations": 1,
+              "rotations": 2
+            },
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "rod_perp",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "rod_thread.wall"
+                ]
+              ]
+            },
+            "characteristic": "perpendicularity",
+            "feature": "cylinder",
+            "count": 1,
+            "applies_to": "axis",
+            "tolerance_mm": 0.05,
+            "zone": "diameter",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": null,
+              "y": null,
+              "z": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "translations": 1,
+              "rotations": 2
+            },
+            "angle_deg": 90.0,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "rod_pos",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "rod_thread.wall"
+                ]
+              ]
+            },
+            "characteristic": "position",
+            "feature": "cylinder",
+            "count": 1,
+            "applies_to": "axis",
+            "tolerance_mm": 0.2,
+            "zone": "diameter",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              },
+              {
+                "label": "B",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "y": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "z": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "translations": 2,
+              "rotations": 3
+            },
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "face_flat",
+            "kind": "gdt",
+            "on": {
+              "faces": [
+                "body.side(side.outline.left)"
+              ]
+            },
+            "characteristic": "flatness",
+            "feature": "plane",
+            "count": 1,
+            "applies_to": "surface",
+            "tolerance_mm": 0.02,
+            "zone": "width",
+            "material": null,
+            "datums": [],
+            "frame": null,
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "base",
+            "kind": "finish",
+            "ra_um": 6.3,
+            "rz_um": null,
+            "rmax_um": null,
+            "process": "removal",
+            "lay": null,
+            "method": null,
+            "allowance_mm": null,
+            "on": {
+              "part": true
+            }
+          },
+          {
+            "name": "bore_f",
+            "kind": "finish",
+            "ra_um": 1.6,
+            "rz_um": null,
+            "rmax_um": null,
+            "process": "removal",
+            "lay": null,
+            "method": "reamed",
+            "allowance_mm": null,
+            "on": {
+              "features": [
+                [
+                  "pin_bore.wall#1",
+                  "pin_bore.wall#2"
+                ]
+              ]
+            }
+          },
+          {
+            "name": "jaws",
+            "kind": "finish",
+            "ra_um": 3.2,
+            "rz_um": null,
+            "rmax_um": null,
+            "process": "removal",
+            "lay": "parallel",
+            "method": null,
+            "allowance_mm": null,
+            "on": {
+              "faces": [
+                "slot.side(fork.gap.top)",
+                "slot.side(fork.gap.bottom)"
+              ]
+            }
+          },
+          {
+            "name": "zinc",
+            "kind": "treatment",
+            "process": "zinc_plating",
+            "hardness_min": null,
+            "hardness_max": null,
+            "scale": null,
+            "depth_mm": null,
+            "thickness_mm": 0.008,
+            "text": null,
+            "on": {
+              "part": true
+            }
+          },
+          {
+            "name": "burrs",
+            "kind": "note",
+            "text": "Break all sharp edges",
+            "flag": 1,
+            "on": {
+              "part": true
+            }
+          },
+          {
+            "name": "mark",
+            "kind": "note",
+            "text": "Mark the part number here",
+            "flag": null,
+            "on": {
+              "faces": [
+                "body.side(side.outline.bottom)"
+              ]
+            }
+          }
+        ]
+      }
     }
+  },
+  "pmi": {
+    "standard": "iso_1101_2017",
+    "general": "iso_2768_m",
+    "datums": {
+      "A": {
+        "type": "plane",
+        "point_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "clock": null
+      },
+      "B": {
+        "type": "axis",
+        "point_mm": [
+          50.0,
+          0.0,
+          0.0
+        ],
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "clock": null
+      }
+    },
+    "threads": [
+      {
+        "name": "rod_thread",
+        "on": {
+          "features": [
+            [
+              "rod_thread.wall"
+            ]
+          ]
+        },
+        "designation": "M24x2",
+        "kind": "internal",
+        "class": null,
+        "length_mm": 28.0
+      }
+    ],
+    "items": [
+      {
+        "name": "a",
+        "kind": "datum_feature",
+        "label": "A",
+        "on": {
+          "faces": [
+            "body.side(side.outline.left)"
+          ]
+        }
+      },
+      {
+        "name": "b",
+        "kind": "datum_feature",
+        "label": "B",
+        "on": {
+          "features": [
+            [
+              "pin_bore.wall#1",
+              "pin_bore.wall#2"
+            ]
+          ]
+        }
+      },
+      {
+        "name": "drf_ab",
+        "kind": "datum_system",
+        "datums": [
+          "A",
+          "B"
+        ],
+        "origin_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "x": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "y": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "z": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "translations": 2,
+        "rotations": 3
+      },
+      {
+        "name": "bore",
+        "kind": "size",
+        "on": {
+          "features": [
+            [
+              "pin_bore.wall#1",
+              "pin_bore.wall#2"
+            ]
+          ]
+        },
+        "measure": "diameter",
+        "internal": true,
+        "count": 1,
+        "nominal_mm": 20.0,
+        "upper_mm": 0.052,
+        "lower_mm": 0.0,
+        "min_mm": 20.0,
+        "max_mm": 20.052,
+        "tolerance": "class",
+        "class": "H9",
+        "envelope": false
+      },
+      {
+        "name": "gap",
+        "kind": "size",
+        "on": {
+          "faces": [
+            "slot.side(fork.gap.top)",
+            "slot.side(fork.gap.bottom)"
+          ]
+        },
+        "measure": "width",
+        "internal": true,
+        "count": 1,
+        "nominal_mm": 26.0,
+        "upper_mm": 0.13,
+        "lower_mm": 0.0,
+        "min_mm": 26.0,
+        "max_mm": 26.13,
+        "tolerance": "class",
+        "class": "H11",
+        "envelope": false
+      },
+      {
+        "name": "width",
+        "kind": "size",
+        "on": {
+          "faces": [
+            "body.side(side.outline.top)",
+            "body.side(side.outline.bottom)"
+          ]
+        },
+        "measure": "width",
+        "internal": false,
+        "count": 1,
+        "nominal_mm": 58.0,
+        "upper_mm": 0.3,
+        "lower_mm": -0.3,
+        "min_mm": 57.7,
+        "max_mm": 58.3,
+        "tolerance": "general",
+        "class": null,
+        "envelope": false
+      },
+      {
+        "name": "bore_par",
+        "kind": "gdt",
+        "on": {
+          "features": [
+            [
+              "pin_bore.wall#1",
+              "pin_bore.wall#2"
+            ]
+          ]
+        },
+        "characteristic": "parallelism",
+        "feature": "cylinder",
+        "count": 1,
+        "applies_to": "axis",
+        "tolerance_mm": 0.05,
+        "zone": "width",
+        "material": null,
+        "datums": [
+          {
+            "label": "A",
+            "modifier": null
+          }
+        ],
+        "frame": {
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": null,
+          "y": null,
+          "z": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "translations": 1,
+          "rotations": 2
+        },
+        "angle_deg": 0.0,
+        "composite": [],
+        "projected_mm": null,
+        "unequal_mm": null,
+        "free_state": false,
+        "tangent_plane": false,
+        "statistical": false
+      },
+      {
+        "name": "bore_pos",
+        "kind": "gdt",
+        "on": {
+          "features": [
+            [
+              "pin_bore.wall#1",
+              "pin_bore.wall#2"
+            ]
+          ]
+        },
+        "characteristic": "position",
+        "feature": "cylinder",
+        "count": 1,
+        "applies_to": "axis",
+        "tolerance_mm": 0.1,
+        "zone": "diameter",
+        "material": "mmc",
+        "datums": [
+          {
+            "label": "A",
+            "modifier": null
+          }
+        ],
+        "frame": {
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": null,
+          "y": null,
+          "z": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "translations": 1,
+          "rotations": 2
+        },
+        "angle_deg": null,
+        "composite": [],
+        "projected_mm": null,
+        "unequal_mm": null,
+        "free_state": false,
+        "tangent_plane": false,
+        "statistical": false
+      },
+      {
+        "name": "rod_perp",
+        "kind": "gdt",
+        "on": {
+          "features": [
+            [
+              "rod_thread.wall"
+            ]
+          ]
+        },
+        "characteristic": "perpendicularity",
+        "feature": "cylinder",
+        "count": 1,
+        "applies_to": "axis",
+        "tolerance_mm": 0.05,
+        "zone": "diameter",
+        "material": null,
+        "datums": [
+          {
+            "label": "A",
+            "modifier": null
+          }
+        ],
+        "frame": {
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": null,
+          "y": null,
+          "z": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "translations": 1,
+          "rotations": 2
+        },
+        "angle_deg": 90.0,
+        "composite": [],
+        "projected_mm": null,
+        "unequal_mm": null,
+        "free_state": false,
+        "tangent_plane": false,
+        "statistical": false
+      },
+      {
+        "name": "rod_pos",
+        "kind": "gdt",
+        "on": {
+          "features": [
+            [
+              "rod_thread.wall"
+            ]
+          ]
+        },
+        "characteristic": "position",
+        "feature": "cylinder",
+        "count": 1,
+        "applies_to": "axis",
+        "tolerance_mm": 0.2,
+        "zone": "diameter",
+        "material": null,
+        "datums": [
+          {
+            "label": "A",
+            "modifier": null
+          },
+          {
+            "label": "B",
+            "modifier": null
+          }
+        ],
+        "frame": {
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "z": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "translations": 2,
+          "rotations": 3
+        },
+        "angle_deg": null,
+        "composite": [],
+        "projected_mm": null,
+        "unequal_mm": null,
+        "free_state": false,
+        "tangent_plane": false,
+        "statistical": false
+      },
+      {
+        "name": "face_flat",
+        "kind": "gdt",
+        "on": {
+          "faces": [
+            "body.side(side.outline.left)"
+          ]
+        },
+        "characteristic": "flatness",
+        "feature": "plane",
+        "count": 1,
+        "applies_to": "surface",
+        "tolerance_mm": 0.02,
+        "zone": "width",
+        "material": null,
+        "datums": [],
+        "frame": null,
+        "angle_deg": null,
+        "composite": [],
+        "projected_mm": null,
+        "unequal_mm": null,
+        "free_state": false,
+        "tangent_plane": false,
+        "statistical": false
+      },
+      {
+        "name": "base",
+        "kind": "finish",
+        "ra_um": 6.3,
+        "rz_um": null,
+        "rmax_um": null,
+        "process": "removal",
+        "lay": null,
+        "method": null,
+        "allowance_mm": null,
+        "on": {
+          "part": true
+        }
+      },
+      {
+        "name": "bore_f",
+        "kind": "finish",
+        "ra_um": 1.6,
+        "rz_um": null,
+        "rmax_um": null,
+        "process": "removal",
+        "lay": null,
+        "method": "reamed",
+        "allowance_mm": null,
+        "on": {
+          "features": [
+            [
+              "pin_bore.wall#1",
+              "pin_bore.wall#2"
+            ]
+          ]
+        }
+      },
+      {
+        "name": "jaws",
+        "kind": "finish",
+        "ra_um": 3.2,
+        "rz_um": null,
+        "rmax_um": null,
+        "process": "removal",
+        "lay": "parallel",
+        "method": null,
+        "allowance_mm": null,
+        "on": {
+          "faces": [
+            "slot.side(fork.gap.top)",
+            "slot.side(fork.gap.bottom)"
+          ]
+        }
+      },
+      {
+        "name": "zinc",
+        "kind": "treatment",
+        "process": "zinc_plating",
+        "hardness_min": null,
+        "hardness_max": null,
+        "scale": null,
+        "depth_mm": null,
+        "thickness_mm": 0.008,
+        "text": null,
+        "on": {
+          "part": true
+        }
+      },
+      {
+        "name": "burrs",
+        "kind": "note",
+        "text": "Break all sharp edges",
+        "flag": 1,
+        "on": {
+          "part": true
+        }
+      },
+      {
+        "name": "mark",
+        "kind": "note",
+        "text": "Mark the part number here",
+        "flag": null,
+        "on": {
+          "faces": [
+            "body.side(side.outline.bottom)"
+          ]
+        }
+      }
+    ]
   }
 }

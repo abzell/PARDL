@@ -116,5 +116,442 @@
         ]
       }
     ]
+  },
+  "pmi": {
+    "standard": "asme_y14_5_2018",
+    "general": null,
+    "datums": {
+      "A": {
+        "type": "plane",
+        "point_mm": [
+          0.0,
+          10.0,
+          0.0
+        ],
+        "direction": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "clock": null
+      },
+      "B": {
+        "type": "axis",
+        "point_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "clock": null
+      }
+    },
+    "threads": [
+      {
+        "name": "rod_thread",
+        "on": {
+          "features": [
+            [
+              "rod_thread.wall"
+            ]
+          ]
+        },
+        "designation": "M12x1.25",
+        "kind": "internal",
+        "class": null,
+        "length_mm": 24.0
+      }
+    ],
+    "items": [
+      {
+        "name": "a",
+        "kind": "datum_feature",
+        "label": "A",
+        "on": {
+          "faces": [
+            "eye.cap_start"
+          ]
+        }
+      },
+      {
+        "name": "b",
+        "kind": "datum_feature",
+        "label": "B",
+        "on": {
+          "features": [
+            [
+              "seat.wall"
+            ]
+          ]
+        }
+      },
+      {
+        "name": "drf_ab",
+        "kind": "datum_system",
+        "datums": [
+          "A",
+          "B"
+        ],
+        "origin_mm": [
+          0.0,
+          10.0,
+          0.0
+        ],
+        "x": null,
+        "y": null,
+        "z": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "translations": 3,
+        "rotations": 2
+      },
+      {
+        "name": "seat_d",
+        "kind": "size",
+        "on": {
+          "features": [
+            [
+              "seat.wall"
+            ]
+          ]
+        },
+        "measure": "diameter",
+        "internal": true,
+        "count": 1,
+        "nominal_mm": 32.0,
+        "upper_mm": 0.0,
+        "lower_mm": -0.025,
+        "min_mm": 31.975,
+        "max_mm": 32.0,
+        "tolerance": "class",
+        "class": "M7",
+        "envelope": true
+      },
+      {
+        "name": "eye_w",
+        "kind": "size",
+        "on": {
+          "faces": [
+            "eye.cap_start",
+            "eye.cap_end"
+          ]
+        },
+        "measure": "width",
+        "internal": false,
+        "count": 1,
+        "nominal_mm": 20.0,
+        "upper_mm": 0.1,
+        "lower_mm": -0.1,
+        "min_mm": 19.9,
+        "max_mm": 20.1,
+        "tolerance": "pm",
+        "class": null,
+        "envelope": true
+      },
+      {
+        "name": "shank",
+        "kind": "size",
+        "on": {
+          "faces": [
+            "shank.side(shank_sk.c)"
+          ]
+        },
+        "measure": "diameter",
+        "internal": false,
+        "count": 1,
+        "nominal_mm": 18.0,
+        "upper_mm": 0.0,
+        "lower_mm": -0.1,
+        "min_mm": 17.9,
+        "max_mm": 18.0,
+        "tolerance": "dev",
+        "class": null,
+        "envelope": true
+      },
+      {
+        "name": "seat_perp",
+        "kind": "gdt",
+        "on": {
+          "features": [
+            [
+              "seat.wall"
+            ]
+          ]
+        },
+        "characteristic": "perpendicularity",
+        "feature": "cylinder",
+        "count": 1,
+        "applies_to": "axis",
+        "tolerance_mm": 0.02,
+        "zone": "diameter",
+        "material": null,
+        "datums": [
+          {
+            "label": "A",
+            "modifier": null
+          }
+        ],
+        "frame": {
+          "origin_mm": [
+            0.0,
+            10.0,
+            0.0
+          ],
+          "x": null,
+          "y": null,
+          "z": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "translations": 1,
+          "rotations": 2
+        },
+        "angle_deg": 90.0,
+        "composite": [],
+        "projected_mm": null,
+        "unequal_mm": null,
+        "free_state": false,
+        "tangent_plane": false,
+        "statistical": false
+      },
+      {
+        "name": "seat_cyl",
+        "kind": "gdt",
+        "on": {
+          "features": [
+            [
+              "seat.wall"
+            ]
+          ]
+        },
+        "characteristic": "cylindricity",
+        "feature": "cylinder",
+        "count": 1,
+        "applies_to": "surface",
+        "tolerance_mm": 0.01,
+        "zone": "width",
+        "material": null,
+        "datums": [],
+        "frame": null,
+        "angle_deg": null,
+        "composite": [],
+        "projected_mm": null,
+        "unequal_mm": null,
+        "free_state": false,
+        "tangent_plane": false,
+        "statistical": false
+      },
+      {
+        "name": "face_par",
+        "kind": "gdt",
+        "on": {
+          "faces": [
+            "eye.cap_end"
+          ]
+        },
+        "characteristic": "parallelism",
+        "feature": "plane",
+        "count": 1,
+        "applies_to": "surface",
+        "tolerance_mm": 0.05,
+        "zone": "width",
+        "material": null,
+        "datums": [
+          {
+            "label": "A",
+            "modifier": null
+          }
+        ],
+        "frame": {
+          "origin_mm": [
+            0.0,
+            10.0,
+            0.0
+          ],
+          "x": null,
+          "y": null,
+          "z": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "translations": 1,
+          "rotations": 2
+        },
+        "angle_deg": 0.0,
+        "composite": [],
+        "projected_mm": null,
+        "unequal_mm": null,
+        "free_state": false,
+        "tangent_plane": false,
+        "statistical": false
+      },
+      {
+        "name": "rod_pos",
+        "kind": "gdt",
+        "on": {
+          "features": [
+            [
+              "rod_thread.wall"
+            ]
+          ]
+        },
+        "characteristic": "position",
+        "feature": "cylinder",
+        "count": 1,
+        "applies_to": "axis",
+        "tolerance_mm": 0.1,
+        "zone": "diameter",
+        "material": "mmc",
+        "datums": [
+          {
+            "label": "A",
+            "modifier": null
+          },
+          {
+            "label": "B",
+            "modifier": null
+          }
+        ],
+        "frame": {
+          "origin_mm": [
+            0.0,
+            10.0,
+            0.0
+          ],
+          "x": null,
+          "y": null,
+          "z": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "translations": 3,
+          "rotations": 2
+        },
+        "angle_deg": null,
+        "composite": [],
+        "projected_mm": null,
+        "unequal_mm": null,
+        "free_state": false,
+        "tangent_plane": false,
+        "statistical": false
+      },
+      {
+        "name": "eye_prof",
+        "kind": "gdt",
+        "on": {
+          "faces": [
+            "eye.side(eye_sk.c)"
+          ]
+        },
+        "characteristic": "profile_surface",
+        "feature": "cylinder",
+        "count": 1,
+        "applies_to": "surface",
+        "tolerance_mm": 0.2,
+        "zone": "width",
+        "material": null,
+        "datums": [
+          {
+            "label": "A",
+            "modifier": null
+          },
+          {
+            "label": "B",
+            "modifier": null
+          }
+        ],
+        "frame": {
+          "origin_mm": [
+            0.0,
+            10.0,
+            0.0
+          ],
+          "x": null,
+          "y": null,
+          "z": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "translations": 3,
+          "rotations": 2
+        },
+        "angle_deg": null,
+        "composite": [],
+        "projected_mm": null,
+        "unequal_mm": null,
+        "free_state": false,
+        "tangent_plane": false,
+        "statistical": false
+      },
+      {
+        "name": "base",
+        "kind": "finish",
+        "ra_um": 3.175,
+        "rz_um": null,
+        "rmax_um": null,
+        "process": "removal",
+        "lay": null,
+        "method": null,
+        "allowance_mm": null,
+        "on": {
+          "part": true
+        }
+      },
+      {
+        "name": "seat_f",
+        "kind": "finish",
+        "ra_um": 0.8128,
+        "rz_um": null,
+        "rmax_um": null,
+        "process": "removal",
+        "lay": "circular",
+        "method": "honed",
+        "allowance_mm": null,
+        "on": {
+          "features": [
+            [
+              "seat.wall"
+            ]
+          ]
+        }
+      },
+      {
+        "name": "oxide",
+        "kind": "treatment",
+        "process": "black_oxide",
+        "hardness_min": null,
+        "hardness_max": null,
+        "scale": null,
+        "depth_mm": null,
+        "thickness_mm": null,
+        "text": null,
+        "on": {
+          "part": true
+        }
+      },
+      {
+        "name": "n1",
+        "kind": "note",
+        "text": "Bearing bore free of burrs",
+        "flag": 1,
+        "on": {
+          "features": [
+            [
+              "seat.wall"
+            ]
+          ]
+        }
+      }
+    ]
   }
 }

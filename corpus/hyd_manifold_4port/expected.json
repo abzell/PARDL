@@ -1,5 +1,5 @@
 {
-  "note": "A 120 x 60 x 40 block with a 12 mm gallery drilled from one end, an 8 mm cross drill, four M18x1.5 ports (a linear pattern) that meet the gallery, and four mounting holes (a pattern of a pattern).",
+  "note": "A 120 x 60 x 40 block with a 12 mm gallery drilled from one end, an 8 mm cross drill, four M18x1.5 ports (a linear pattern) that meet the gallery, and four mounting holes (a pattern of a pattern). The sweep of the length keeps every name and moves the general tolerance of the length into the next range.",
   "volume_mm3": 248128.1099425181,
   "area_mm2": 40139.991520604395,
   "center_of_mass_mm": [
@@ -26,6 +26,1044 @@
     "center_of_mass_mm",
     "bbox_min_mm",
     "bbox_max_mm"
+  ],
+  "sweeps": [
+    {
+      "set": {
+        "len": "130 mm"
+      },
+      "volume_mm3": 270997.1365872257,
+      "bbox_min_mm": [
+        -1.0000000133226763e-07,
+        -1.0000000088817842e-07,
+        0.0
+      ],
+      "bbox_max_mm": [
+        130.0,
+        60.0,
+        40.0000001
+      ],
+      "pmi": {
+        "standard": "iso_1101_2017",
+        "general": "iso_2768_m",
+        "datums": {
+          "A": {
+            "type": "plane",
+            "point_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "clock": null
+          },
+          "B": {
+            "type": "plane",
+            "point_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "clock": null
+          },
+          "C": {
+            "type": "plane",
+            "point_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "clock": null
+          }
+        },
+        "threads": [
+          {
+            "name": "port",
+            "on": {
+              "features": [
+                [
+                  "port.wall"
+                ]
+              ]
+            },
+            "designation": "M18x1.5",
+            "kind": "internal",
+            "class": null,
+            "length_mm": 26.0
+          },
+          {
+            "name": "ports",
+            "on": {
+              "features": [
+                [
+                  "port.wall"
+                ],
+                [
+                  "ports.i2.wall"
+                ],
+                [
+                  "ports.i3.wall"
+                ],
+                [
+                  "ports.i4.wall"
+                ]
+              ]
+            },
+            "designation": "M18x1.5",
+            "kind": "internal",
+            "class": null,
+            "length_mm": 26.0
+          }
+        ],
+        "items": [
+          {
+            "name": "a",
+            "kind": "datum_feature",
+            "label": "A",
+            "on": {
+              "faces": [
+                "block.cap_start"
+              ]
+            }
+          },
+          {
+            "name": "b",
+            "kind": "datum_feature",
+            "label": "B",
+            "on": {
+              "faces": [
+                "block.side(plan.r.left)"
+              ]
+            }
+          },
+          {
+            "name": "c",
+            "kind": "datum_feature",
+            "label": "C",
+            "on": {
+              "faces": [
+                "block.side(plan.r.bottom)"
+              ]
+            }
+          },
+          {
+            "name": "drf_abc",
+            "kind": "datum_system",
+            "datums": [
+              "A",
+              "B",
+              "C"
+            ],
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "translations": 3,
+            "rotations": 3
+          },
+          {
+            "name": "length",
+            "kind": "size",
+            "on": {
+              "faces": [
+                "block.side(plan.r.left)",
+                "block.side(plan.r.right)"
+              ]
+            },
+            "measure": "width",
+            "internal": false,
+            "count": 1,
+            "nominal_mm": 130.0,
+            "upper_mm": 0.5,
+            "lower_mm": -0.5,
+            "min_mm": 129.5,
+            "max_mm": 130.5,
+            "tolerance": "general",
+            "class": null,
+            "envelope": false
+          },
+          {
+            "name": "height",
+            "kind": "size",
+            "on": {
+              "faces": [
+                "block.cap_start",
+                "block.cap_end"
+              ]
+            },
+            "measure": "width",
+            "internal": false,
+            "count": 1,
+            "nominal_mm": 40.0,
+            "upper_mm": 0.3,
+            "lower_mm": -0.3,
+            "min_mm": 39.7,
+            "max_mm": 40.3,
+            "tolerance": "general",
+            "class": null,
+            "envelope": false
+          },
+          {
+            "name": "mount_d",
+            "kind": "size",
+            "on": {
+              "features": [
+                [
+                  "mount.wall"
+                ],
+                [
+                  "mount_row.i2.wall"
+                ]
+              ]
+            },
+            "measure": "diameter",
+            "internal": true,
+            "count": 2,
+            "nominal_mm": 9.0,
+            "upper_mm": 0.2,
+            "lower_mm": -0.2,
+            "min_mm": 8.8,
+            "max_mm": 9.2,
+            "tolerance": "pm",
+            "class": null,
+            "envelope": false
+          },
+          {
+            "name": "ports_pos",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "port.wall"
+                ],
+                [
+                  "ports.i2.wall"
+                ],
+                [
+                  "ports.i3.wall"
+                ],
+                [
+                  "ports.i4.wall"
+                ]
+              ]
+            },
+            "characteristic": "position",
+            "feature": "pattern",
+            "count": 4,
+            "applies_to": "axis",
+            "tolerance_mm": 0.2,
+            "zone": "diameter",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              },
+              {
+                "label": "B",
+                "modifier": null
+              },
+              {
+                "label": "C",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "y": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "z": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "translations": 3,
+              "rotations": 3
+            },
+            "angle_deg": null,
+            "composite": [
+              {
+                "tolerance_mm": 0.05,
+                "datums": [
+                  {
+                    "label": "A",
+                    "modifier": null
+                  }
+                ]
+              }
+            ],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "mount_pos",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "mount.wall"
+                ],
+                [
+                  "mount_row.i2.wall"
+                ]
+              ]
+            },
+            "characteristic": "position",
+            "feature": "pattern",
+            "count": 2,
+            "applies_to": "axis",
+            "tolerance_mm": 0.3,
+            "zone": "diameter",
+            "material": "mmc",
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              },
+              {
+                "label": "B",
+                "modifier": null
+              },
+              {
+                "label": "C",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "y": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "z": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "translations": 3,
+              "rotations": 3
+            },
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "seat_flat",
+            "kind": "gdt",
+            "on": {
+              "faces": [
+                "block.cap_start"
+              ]
+            },
+            "characteristic": "flatness",
+            "feature": "plane",
+            "count": 1,
+            "applies_to": "surface",
+            "tolerance_mm": 0.02,
+            "zone": "width",
+            "material": null,
+            "datums": [],
+            "frame": null,
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "top_par",
+            "kind": "gdt",
+            "on": {
+              "faces": [
+                "block.cap_end"
+              ]
+            },
+            "characteristic": "parallelism",
+            "feature": "plane",
+            "count": 1,
+            "applies_to": "surface",
+            "tolerance_mm": 0.05,
+            "zone": "width",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": null,
+              "y": null,
+              "z": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "translations": 1,
+              "rotations": 2
+            },
+            "angle_deg": 0.0,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "base",
+            "kind": "finish",
+            "ra_um": 3.2,
+            "rz_um": null,
+            "rmax_um": null,
+            "process": "removal",
+            "lay": null,
+            "method": null,
+            "allowance_mm": null,
+            "on": {
+              "part": true
+            }
+          },
+          {
+            "name": "spots",
+            "kind": "finish",
+            "ra_um": 1.6,
+            "rz_um": null,
+            "rmax_um": null,
+            "process": "removal",
+            "lay": null,
+            "method": null,
+            "allowance_mm": null,
+            "on": {
+              "features": [
+                [
+                  "port.wall"
+                ],
+                [
+                  "ports.i2.wall"
+                ],
+                [
+                  "ports.i3.wall"
+                ],
+                [
+                  "ports.i4.wall"
+                ]
+              ]
+            }
+          },
+          {
+            "name": "anodize",
+            "kind": "treatment",
+            "process": "hard_anodizing",
+            "hardness_min": null,
+            "hardness_max": null,
+            "scale": null,
+            "depth_mm": null,
+            "thickness_mm": 0.025,
+            "text": null,
+            "on": {
+              "part": true
+            }
+          },
+          {
+            "name": "plugs",
+            "kind": "note",
+            "text": "Plug the gallery and the cross drill after cleaning",
+            "flag": 1,
+            "on": {
+              "connectors": [
+                "gallery_plug",
+                "cross_plug"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "set": {
+        "len": "160 mm"
+      },
+      "volume_mm3": 339604.21652134845,
+      "bbox_min_mm": [
+        -1.0000000133226763e-07,
+        -1.0000000088817842e-07,
+        0.0
+      ],
+      "bbox_max_mm": [
+        160.0,
+        60.0,
+        40.0000001
+      ],
+      "pmi": {
+        "standard": "iso_1101_2017",
+        "general": "iso_2768_m",
+        "datums": {
+          "A": {
+            "type": "plane",
+            "point_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "clock": null
+          },
+          "B": {
+            "type": "plane",
+            "point_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "clock": null
+          },
+          "C": {
+            "type": "plane",
+            "point_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "clock": null
+          }
+        },
+        "threads": [
+          {
+            "name": "port",
+            "on": {
+              "features": [
+                [
+                  "port.wall"
+                ]
+              ]
+            },
+            "designation": "M18x1.5",
+            "kind": "internal",
+            "class": null,
+            "length_mm": 26.0
+          },
+          {
+            "name": "ports",
+            "on": {
+              "features": [
+                [
+                  "port.wall"
+                ],
+                [
+                  "ports.i2.wall"
+                ],
+                [
+                  "ports.i3.wall"
+                ],
+                [
+                  "ports.i4.wall"
+                ]
+              ]
+            },
+            "designation": "M18x1.5",
+            "kind": "internal",
+            "class": null,
+            "length_mm": 26.0
+          }
+        ],
+        "items": [
+          {
+            "name": "a",
+            "kind": "datum_feature",
+            "label": "A",
+            "on": {
+              "faces": [
+                "block.cap_start"
+              ]
+            }
+          },
+          {
+            "name": "b",
+            "kind": "datum_feature",
+            "label": "B",
+            "on": {
+              "faces": [
+                "block.side(plan.r.left)"
+              ]
+            }
+          },
+          {
+            "name": "c",
+            "kind": "datum_feature",
+            "label": "C",
+            "on": {
+              "faces": [
+                "block.side(plan.r.bottom)"
+              ]
+            }
+          },
+          {
+            "name": "drf_abc",
+            "kind": "datum_system",
+            "datums": [
+              "A",
+              "B",
+              "C"
+            ],
+            "origin_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "x": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "y": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "z": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "translations": 3,
+            "rotations": 3
+          },
+          {
+            "name": "length",
+            "kind": "size",
+            "on": {
+              "faces": [
+                "block.side(plan.r.left)",
+                "block.side(plan.r.right)"
+              ]
+            },
+            "measure": "width",
+            "internal": false,
+            "count": 1,
+            "nominal_mm": 160.0,
+            "upper_mm": 0.5,
+            "lower_mm": -0.5,
+            "min_mm": 159.5,
+            "max_mm": 160.5,
+            "tolerance": "general",
+            "class": null,
+            "envelope": false
+          },
+          {
+            "name": "height",
+            "kind": "size",
+            "on": {
+              "faces": [
+                "block.cap_start",
+                "block.cap_end"
+              ]
+            },
+            "measure": "width",
+            "internal": false,
+            "count": 1,
+            "nominal_mm": 40.0,
+            "upper_mm": 0.3,
+            "lower_mm": -0.3,
+            "min_mm": 39.7,
+            "max_mm": 40.3,
+            "tolerance": "general",
+            "class": null,
+            "envelope": false
+          },
+          {
+            "name": "mount_d",
+            "kind": "size",
+            "on": {
+              "features": [
+                [
+                  "mount.wall"
+                ],
+                [
+                  "mount_row.i2.wall"
+                ]
+              ]
+            },
+            "measure": "diameter",
+            "internal": true,
+            "count": 2,
+            "nominal_mm": 9.0,
+            "upper_mm": 0.2,
+            "lower_mm": -0.2,
+            "min_mm": 8.8,
+            "max_mm": 9.2,
+            "tolerance": "pm",
+            "class": null,
+            "envelope": false
+          },
+          {
+            "name": "ports_pos",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "port.wall"
+                ],
+                [
+                  "ports.i2.wall"
+                ],
+                [
+                  "ports.i3.wall"
+                ],
+                [
+                  "ports.i4.wall"
+                ]
+              ]
+            },
+            "characteristic": "position",
+            "feature": "pattern",
+            "count": 4,
+            "applies_to": "axis",
+            "tolerance_mm": 0.2,
+            "zone": "diameter",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              },
+              {
+                "label": "B",
+                "modifier": null
+              },
+              {
+                "label": "C",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "y": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "z": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "translations": 3,
+              "rotations": 3
+            },
+            "angle_deg": null,
+            "composite": [
+              {
+                "tolerance_mm": 0.05,
+                "datums": [
+                  {
+                    "label": "A",
+                    "modifier": null
+                  }
+                ]
+              }
+            ],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "mount_pos",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "mount.wall"
+                ],
+                [
+                  "mount_row.i2.wall"
+                ]
+              ]
+            },
+            "characteristic": "position",
+            "feature": "pattern",
+            "count": 2,
+            "applies_to": "axis",
+            "tolerance_mm": 0.3,
+            "zone": "diameter",
+            "material": "mmc",
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              },
+              {
+                "label": "B",
+                "modifier": null
+              },
+              {
+                "label": "C",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "y": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "z": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "translations": 3,
+              "rotations": 3
+            },
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "seat_flat",
+            "kind": "gdt",
+            "on": {
+              "faces": [
+                "block.cap_start"
+              ]
+            },
+            "characteristic": "flatness",
+            "feature": "plane",
+            "count": 1,
+            "applies_to": "surface",
+            "tolerance_mm": 0.02,
+            "zone": "width",
+            "material": null,
+            "datums": [],
+            "frame": null,
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "top_par",
+            "kind": "gdt",
+            "on": {
+              "faces": [
+                "block.cap_end"
+              ]
+            },
+            "characteristic": "parallelism",
+            "feature": "plane",
+            "count": 1,
+            "applies_to": "surface",
+            "tolerance_mm": 0.05,
+            "zone": "width",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": null,
+              "y": null,
+              "z": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "translations": 1,
+              "rotations": 2
+            },
+            "angle_deg": 0.0,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "base",
+            "kind": "finish",
+            "ra_um": 3.2,
+            "rz_um": null,
+            "rmax_um": null,
+            "process": "removal",
+            "lay": null,
+            "method": null,
+            "allowance_mm": null,
+            "on": {
+              "part": true
+            }
+          },
+          {
+            "name": "spots",
+            "kind": "finish",
+            "ra_um": 1.6,
+            "rz_um": null,
+            "rmax_um": null,
+            "process": "removal",
+            "lay": null,
+            "method": null,
+            "allowance_mm": null,
+            "on": {
+              "features": [
+                [
+                  "port.wall"
+                ],
+                [
+                  "ports.i2.wall"
+                ],
+                [
+                  "ports.i3.wall"
+                ],
+                [
+                  "ports.i4.wall"
+                ]
+              ]
+            }
+          },
+          {
+            "name": "anodize",
+            "kind": "treatment",
+            "process": "hard_anodizing",
+            "hardness_min": null,
+            "hardness_max": null,
+            "scale": null,
+            "depth_mm": null,
+            "thickness_mm": 0.025,
+            "text": null,
+            "on": {
+              "part": true
+            }
+          },
+          {
+            "name": "plugs",
+            "kind": "note",
+            "text": "Plug the gallery and the cross drill after cleaning",
+            "flag": 1,
+            "on": {
+              "connectors": [
+                "gallery_plug",
+                "cross_plug"
+              ]
+            }
+          }
+        ]
+      }
+    }
   ],
   "connectors": {
     "port_face.i1": {
@@ -292,5 +1330,507 @@
         1.0
       ]
     }
+  },
+  "pmi": {
+    "standard": "iso_1101_2017",
+    "general": "iso_2768_m",
+    "datums": {
+      "A": {
+        "type": "plane",
+        "point_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "clock": null
+      },
+      "B": {
+        "type": "plane",
+        "point_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "clock": null
+      },
+      "C": {
+        "type": "plane",
+        "point_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "clock": null
+      }
+    },
+    "threads": [
+      {
+        "name": "port",
+        "on": {
+          "features": [
+            [
+              "port.wall"
+            ]
+          ]
+        },
+        "designation": "M18x1.5",
+        "kind": "internal",
+        "class": null,
+        "length_mm": 26.0
+      },
+      {
+        "name": "ports",
+        "on": {
+          "features": [
+            [
+              "port.wall"
+            ],
+            [
+              "ports.i2.wall"
+            ],
+            [
+              "ports.i3.wall"
+            ],
+            [
+              "ports.i4.wall"
+            ]
+          ]
+        },
+        "designation": "M18x1.5",
+        "kind": "internal",
+        "class": null,
+        "length_mm": 26.0
+      }
+    ],
+    "items": [
+      {
+        "name": "a",
+        "kind": "datum_feature",
+        "label": "A",
+        "on": {
+          "faces": [
+            "block.cap_start"
+          ]
+        }
+      },
+      {
+        "name": "b",
+        "kind": "datum_feature",
+        "label": "B",
+        "on": {
+          "faces": [
+            "block.side(plan.r.left)"
+          ]
+        }
+      },
+      {
+        "name": "c",
+        "kind": "datum_feature",
+        "label": "C",
+        "on": {
+          "faces": [
+            "block.side(plan.r.bottom)"
+          ]
+        }
+      },
+      {
+        "name": "drf_abc",
+        "kind": "datum_system",
+        "datums": [
+          "A",
+          "B",
+          "C"
+        ],
+        "origin_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "x": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "z": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "translations": 3,
+        "rotations": 3
+      },
+      {
+        "name": "length",
+        "kind": "size",
+        "on": {
+          "faces": [
+            "block.side(plan.r.left)",
+            "block.side(plan.r.right)"
+          ]
+        },
+        "measure": "width",
+        "internal": false,
+        "count": 1,
+        "nominal_mm": 120.0,
+        "upper_mm": 0.3,
+        "lower_mm": -0.3,
+        "min_mm": 119.7,
+        "max_mm": 120.3,
+        "tolerance": "general",
+        "class": null,
+        "envelope": false
+      },
+      {
+        "name": "height",
+        "kind": "size",
+        "on": {
+          "faces": [
+            "block.cap_start",
+            "block.cap_end"
+          ]
+        },
+        "measure": "width",
+        "internal": false,
+        "count": 1,
+        "nominal_mm": 40.0,
+        "upper_mm": 0.3,
+        "lower_mm": -0.3,
+        "min_mm": 39.7,
+        "max_mm": 40.3,
+        "tolerance": "general",
+        "class": null,
+        "envelope": false
+      },
+      {
+        "name": "mount_d",
+        "kind": "size",
+        "on": {
+          "features": [
+            [
+              "mount.wall"
+            ],
+            [
+              "mount_row.i2.wall"
+            ]
+          ]
+        },
+        "measure": "diameter",
+        "internal": true,
+        "count": 2,
+        "nominal_mm": 9.0,
+        "upper_mm": 0.2,
+        "lower_mm": -0.2,
+        "min_mm": 8.8,
+        "max_mm": 9.2,
+        "tolerance": "pm",
+        "class": null,
+        "envelope": false
+      },
+      {
+        "name": "ports_pos",
+        "kind": "gdt",
+        "on": {
+          "features": [
+            [
+              "port.wall"
+            ],
+            [
+              "ports.i2.wall"
+            ],
+            [
+              "ports.i3.wall"
+            ],
+            [
+              "ports.i4.wall"
+            ]
+          ]
+        },
+        "characteristic": "position",
+        "feature": "pattern",
+        "count": 4,
+        "applies_to": "axis",
+        "tolerance_mm": 0.2,
+        "zone": "diameter",
+        "material": null,
+        "datums": [
+          {
+            "label": "A",
+            "modifier": null
+          },
+          {
+            "label": "B",
+            "modifier": null
+          },
+          {
+            "label": "C",
+            "modifier": null
+          }
+        ],
+        "frame": {
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "translations": 3,
+          "rotations": 3
+        },
+        "angle_deg": null,
+        "composite": [
+          {
+            "tolerance_mm": 0.05,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              }
+            ]
+          }
+        ],
+        "projected_mm": null,
+        "unequal_mm": null,
+        "free_state": false,
+        "tangent_plane": false,
+        "statistical": false
+      },
+      {
+        "name": "mount_pos",
+        "kind": "gdt",
+        "on": {
+          "features": [
+            [
+              "mount.wall"
+            ],
+            [
+              "mount_row.i2.wall"
+            ]
+          ]
+        },
+        "characteristic": "position",
+        "feature": "pattern",
+        "count": 2,
+        "applies_to": "axis",
+        "tolerance_mm": 0.3,
+        "zone": "diameter",
+        "material": "mmc",
+        "datums": [
+          {
+            "label": "A",
+            "modifier": null
+          },
+          {
+            "label": "B",
+            "modifier": null
+          },
+          {
+            "label": "C",
+            "modifier": null
+          }
+        ],
+        "frame": {
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "translations": 3,
+          "rotations": 3
+        },
+        "angle_deg": null,
+        "composite": [],
+        "projected_mm": null,
+        "unequal_mm": null,
+        "free_state": false,
+        "tangent_plane": false,
+        "statistical": false
+      },
+      {
+        "name": "seat_flat",
+        "kind": "gdt",
+        "on": {
+          "faces": [
+            "block.cap_start"
+          ]
+        },
+        "characteristic": "flatness",
+        "feature": "plane",
+        "count": 1,
+        "applies_to": "surface",
+        "tolerance_mm": 0.02,
+        "zone": "width",
+        "material": null,
+        "datums": [],
+        "frame": null,
+        "angle_deg": null,
+        "composite": [],
+        "projected_mm": null,
+        "unequal_mm": null,
+        "free_state": false,
+        "tangent_plane": false,
+        "statistical": false
+      },
+      {
+        "name": "top_par",
+        "kind": "gdt",
+        "on": {
+          "faces": [
+            "block.cap_end"
+          ]
+        },
+        "characteristic": "parallelism",
+        "feature": "plane",
+        "count": 1,
+        "applies_to": "surface",
+        "tolerance_mm": 0.05,
+        "zone": "width",
+        "material": null,
+        "datums": [
+          {
+            "label": "A",
+            "modifier": null
+          }
+        ],
+        "frame": {
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": null,
+          "y": null,
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "translations": 1,
+          "rotations": 2
+        },
+        "angle_deg": 0.0,
+        "composite": [],
+        "projected_mm": null,
+        "unequal_mm": null,
+        "free_state": false,
+        "tangent_plane": false,
+        "statistical": false
+      },
+      {
+        "name": "base",
+        "kind": "finish",
+        "ra_um": 3.2,
+        "rz_um": null,
+        "rmax_um": null,
+        "process": "removal",
+        "lay": null,
+        "method": null,
+        "allowance_mm": null,
+        "on": {
+          "part": true
+        }
+      },
+      {
+        "name": "spots",
+        "kind": "finish",
+        "ra_um": 1.6,
+        "rz_um": null,
+        "rmax_um": null,
+        "process": "removal",
+        "lay": null,
+        "method": null,
+        "allowance_mm": null,
+        "on": {
+          "features": [
+            [
+              "port.wall"
+            ],
+            [
+              "ports.i2.wall"
+            ],
+            [
+              "ports.i3.wall"
+            ],
+            [
+              "ports.i4.wall"
+            ]
+          ]
+        }
+      },
+      {
+        "name": "anodize",
+        "kind": "treatment",
+        "process": "hard_anodizing",
+        "hardness_min": null,
+        "hardness_max": null,
+        "scale": null,
+        "depth_mm": null,
+        "thickness_mm": 0.025,
+        "text": null,
+        "on": {
+          "part": true
+        }
+      },
+      {
+        "name": "plugs",
+        "kind": "note",
+        "text": "Plug the gallery and the cross drill after cleaning",
+        "flag": 1,
+        "on": {
+          "connectors": [
+            "gallery_plug",
+            "cross_plug"
+          ]
+        }
+      }
+    ]
   }
 }

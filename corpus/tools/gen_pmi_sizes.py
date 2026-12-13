@@ -830,11 +830,12 @@ def invalid_cases():
     asm_err("asm_err_fit_argument", "fit x hole=housing.pmi.a_d", "E7001", "A fit needs shaft=.")
 
 
-check_it()
-check_formulas()
-check_rules()
-print(f"ISO 286: {check_published()} published values agree; the grades and deviations follow ISO 286-1")
-pmi_sizes()
-pmi_classes()
-asm_fit()
-invalid_cases()
+if __name__ == "__main__":   # gen_pmi_hydraulic.py imports the tables and sizes
+    check_it()
+    check_formulas()
+    check_rules()
+    print(f"ISO 286: {check_published()} published values agree; the grades and deviations follow ISO 286-1")
+    pmi_sizes()
+    pmi_classes()
+    asm_fit()
+    invalid_cases()
