@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7019"
+  ],
+  "lines": [
+    24
+  ],
+  "fails": true,
+  "note": "A lower segment repeats the first datums above it: [a], not [b]."
+}

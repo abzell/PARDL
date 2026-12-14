@@ -1,0 +1,20 @@
+pardl 0.2
+
+assembly asm_fit "Three pins in a housing: a clearance, an interference and a transition fit" {
+  instance housing = part("../parts/housing.pdlprt")
+  instance pin_a = part("../parts/pin.pdlprt") at=(30 mm, 30 mm, 0 mm)
+  instance pin_b = part("../parts/pin.pdlprt") at=(75 mm, 30 mm, 0 mm) { d = 30 mm; cls = "p6" }
+  instance pin_c = part("../parts/pin.pdlprt") at=(120 mm, 30 mm, 0 mm) { cls = "k6" }
+
+  ground housing
+  ground pin_a
+  ground pin_b
+  ground pin_c
+
+  fit sliding hole=housing.pmi.a_d shaft=pin_a.pmi.dia
+  fit pressed hole=housing.pmi.b_d shaft=pin_b.pmi.dia
+  fit located hole=housing.pmi.c_d shaft=pin_c.pmi.dia
+
+  config default all { }
+  config no_c { suppress pin_c }
+}

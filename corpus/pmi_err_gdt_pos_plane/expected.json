@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7015"
+  ],
+  "lines": [
+    24
+  ],
+  "fails": true,
+  "note": "Position applies to features of size; a plane is located by profile."
+}

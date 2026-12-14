@@ -222,6 +222,44 @@ _o, _side = face_frame(planar_face(shape, [1, 0, 0], (50, 0, 20)))
 connectors['port_face'] = _frame(circle_centre(shape, 8.25, (50, 0, 20)), _side)
 _o, _n = face_frame(planar_face(shape, [0, 0, -1], (0, 0, 0)))
 connectors['seat'] = _frame(_o, _n)
+NOMINALS = {"bore_d": ["dia", [0, 0, 0], [0, 0, 1], 45, 52], "thick": ["width", [45, 0, 0], [45, 0, 40], [0, 0, 1]], "tie_d": ["dia", [36, 36, 0], [0, 0, 1], 0, 1000]}
+def _cyl_dia(p, d, lo, hi):
+    rs = set()
+    for f in shape.faces():
+        if f.geom_type != GeomType.CYLINDER:
+            continue
+        ax = f.axis_of_rotation
+        a = [ax.direction.X, ax.direction.Y, ax.direction.Z]
+        if abs(abs(sum(x * y for x, y in zip(a, d))) - 1) > 1e-9:
+            continue
+        q = [ax.position.X - p[0], ax.position.Y - p[1], ax.position.Z - p[2]]
+        t = sum(x * y for x, y in zip(q, a))
+        if sum((x - t * y) ** 2 for x, y in zip(q, a)) ** 0.5 > 1e-6:
+            continue
+        if lo < 2 * f.radius < hi:
+            rs.add(round(f.radius, 9))
+    assert len(rs) == 1, (p, d, rs)
+    return 2 * rs.pop()
+def _plane_at(p, d):
+    out = set()
+    for f in shape.faces():
+        if f.geom_type != GeomType.PLANE:
+            continue
+        c = f.center(CenterOf.MASS)
+        n = f.normal_at(c)
+        if abs(abs(n.X * d[0] + n.Y * d[1] + n.Z * d[2]) - 1) > 1e-9:
+            continue
+        h = c.X * d[0] + c.Y * d[1] + c.Z * d[2]
+        if abs(h - (p[0] * d[0] + p[1] * d[1] + p[2] * d[2])) < 1e-6:
+            out.add(round(h, 9))
+    assert len(out) == 1, (p, d, out)
+    return out.pop()
+pmi_nominals = {}
+for _name, _m in NOMINALS.items():
+    if _m[0] == 'dia':
+        pmi_nominals[_name] = _cyl_dia(*_m[1:])
+    else:
+        pmi_nominals[_name] = abs(_plane_at(_m[2], _m[3]) - _plane_at(_m[1], _m[3]))
 print(json.dumps({
     "volume_mm3": _v.Mass(), "area_mm2": _a.Mass(),
     "center_of_mass_mm": [c.X(), c.Y(), c.Z()],
@@ -230,4 +268,5 @@ print(json.dumps({
                  "edges": len(shape.edges()), "vertices": len(shape.vertices())},
     "connectors": connectors,
     "published": published,
+    "pmi_nominals": pmi_nominals,
 }))

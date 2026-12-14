@@ -29,4 +29,22 @@ part rod_eye "Rod eye with a spherical bearing bore" {
   connector bearing origin=seat.wall z=seat.wall origin_at=middle
   connector rod from=rod_thread
   publish bearing_bore = seat.wall
+
+  pmi standard=asme_y14_5_2018 {
+    datum_feature a on=eye.cap_start
+    datum_feature b on=seat
+    datum_system drf_ab datums=[a, b]
+    size seat_d on=seat class="M7"
+    size eye_w on=[eye.cap_start, eye.cap_end] pm=0.1 mm
+    size shank on=shank.side(shank_sk.c) dev=(0 mm, -0.1 mm)
+    gdt seat_perp on=seat perpendicularity=0.02 mm dia datums=[a]
+    gdt seat_cyl on=seat cylindricity=0.01 mm
+    gdt face_par on=eye.cap_end parallelism=0.05 mm datums=[a]
+    gdt rod_pos on=rod_thread position=0.1 mm dia mmc datums=[a, b]
+    gdt eye_prof on=eye.side(eye_sk.c) profile_surface=0.2 mm datums=[a, b]
+    finish base ra=125 uin process=removal
+    finish seat_f on=seat ra=32 uin process=removal lay=circular method="honed"
+    treatment oxide process=black_oxide
+    note n1 text="Bearing bore free of burrs" on=seat flag=1
+  }
 }

@@ -5,6 +5,7 @@ For every corpus/<name>/reference.py: run it, and compare the printed properties
 expected.json at determinism tier T2 (requirements 8.2): volume and area to 1e-6 relative,
 center of mass and bounding box to 1e-5 mm (10 x the default modeling tolerance of 1e-6 mm);
 connector frames: origins to 1e-5 mm, axis components to 1e-9; published entities likewise;
+the nominal of every PMI size, where the reference measures them (`pmi_nominals`), to 1e-5 mm;
 topology: every count in expected.json exactly, counted by the rule of corpus/README.md § Topology.
 
 Usage: python3 corpus/tools/compare_reference.py [corpus_dir]
@@ -124,6 +125,15 @@ def main():
                         problems.append(f"bodies.{n}.{key}: build123d {b[key]} vs expected {eb[key]}")
                 if b.get("topology") != eb.get("topology"):
                     problems.append(f"bodies.{n}.topology: build123d {b.get('topology')} vs expected {eb.get('topology')}")
+        # PMI: the nominal of every size, measured on the model by the reference (corpus/README.md § PMI)
+        if "pmi_nominals" in got:
+            sizes = {i["name"]: i["nominal_mm"] for i in exp.get("pmi", {}).get("items", []) if i["kind"] == "size"}
+            if set(sizes) != set(got["pmi_nominals"]):
+                problems.append(f"pmi sizes: build123d measures {sorted(got['pmi_nominals'])}, expected {sorted(sizes)}")
+            for n, v in sizes.items():
+                g = got["pmi_nominals"].get(n)
+                if g is not None and not close_abs(g, v):
+                    problems.append(f"pmi.{n}.nominal_mm: build123d {g} vs expected {v}")
         for key, want in exp.get("topology", {}).items():
             have = got.get("topology", {}).get(key)
             if have != want:

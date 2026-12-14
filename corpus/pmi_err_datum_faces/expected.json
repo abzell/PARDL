@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7012"
+  ],
+  "lines": [
+    20
+  ],
+  "fails": true,
+  "note": "Two faces at a right angle are no plane, axis or centre plane."
+}

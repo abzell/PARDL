@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7017"
+  ],
+  "lines": [
+    24
+  ],
+  "fails": true,
+  "note": "A plane has no cylindrical zone."
+}

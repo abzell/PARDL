@@ -1,0 +1,5 @@
+format = "0.1"
+name = "pmi_err_gdt_perpendicular"
+entry = "parts/pmi_err_gdt_perpendicular.pdlprt"
+units = "mm"
+license = "Apache-2.0"

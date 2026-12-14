@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7001"
+  ],
+  "lines": [
+    16
+  ],
+  "fails": true,
+  "note": "hardness= holds one or two numbers: E7001."
+}

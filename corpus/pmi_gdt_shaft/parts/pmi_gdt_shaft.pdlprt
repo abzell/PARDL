@@ -1,0 +1,30 @@
+pardl 0.2
+
+part pmi_gdt_shaft "Feature control frames on a shaft" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=10 mm
+  }
+  extrude j1 from s.c distance=20 mm
+  sketch m on j1.cap_end {
+    circle c center=(0 mm, 0 mm) r=15 mm
+  }
+  extrude mid from m.c distance=40 mm
+  sketch t on mid.cap_end {
+    circle c center=(0 mm, 0 mm) r=10 mm
+  }
+  extrude j2 from t.c distance=20 mm
+
+  pmi standard=iso_1101_2017 {
+    datum_feature a on=j1.side(s.c)
+    datum_feature b on=j2.side(t.c)
+    gdt circ on=mid.side(m.c) circularity=0.005 mm
+    gdt cyl on=j1.side(s.c) cylindricity=0.01 mm
+    gdt axis on=j2.side(t.c) straightness=0.01 mm dia
+    gdt run on=mid.side(m.c) circular_runout=0.02 mm datums=[a - b]
+    gdt total on=j2.side(t.c) total_runout=0.03 mm datums=[a]
+    gdt face on=j1.cap_start circular_runout=0.02 mm datums=[a]
+    gdt conc on=mid.side(m.c) concentricity=0.02 mm dia datums=[a - b]
+    gdt perp_end on=j2.cap_end perpendicularity=0.02 mm datums=[a]
+    gdt prof on=mid.side(m.c) profile_surface=0.05 mm
+  }
+}

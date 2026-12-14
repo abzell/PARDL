@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E3005"
+  ],
+  "lines": [
+    24
+  ],
+  "fails": true,
+  "note": "Targets are faces, holes or connectors; an edge is the wrong kind."
+}

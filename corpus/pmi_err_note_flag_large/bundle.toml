@@ -1,0 +1,5 @@
+format = "0.1"
+name = "pmi_err_note_flag_large"
+entry = "parts/pmi_err_note_flag_large.pdlprt"
+units = "mm"
+license = "Apache-2.0"

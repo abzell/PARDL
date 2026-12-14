@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7018"
+  ],
+  "lines": [
+    24
+  ],
+  "fails": true,
+  "note": "ASME Y14.5-2018 has no symmetry."
+}

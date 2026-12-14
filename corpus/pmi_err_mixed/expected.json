@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7003"
+  ],
+  "lines": [
+    24
+  ],
+  "fails": true,
+  "note": "One list holds references of one form."
+}

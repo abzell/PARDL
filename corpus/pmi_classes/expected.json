@@ -1,0 +1,603 @@
+{
+  "note": "Tolerance classes of ISO 286 across the table, on 14 holes and 13 bosses of a plate: every letter that the table covers, the rules for holes (delta for K, M, N to grade 8 and for P, R, S to grade 7; N9 is 0 above 3 mm), and sizes at the ends of ranges (3, 18, 30, 120, 250 and 500 mm belong to the range they end). ASME, so every size has the envelope.",
+  "volume_mm3": 55375369.41052002,
+  "area_mm2": 3841925.1456102645,
+  "center_of_mass_mm": [
+    823.331585711858,
+    666.4212220876697,
+    16.056844574950663
+  ],
+  "bbox_min_mm": [
+    0,
+    0,
+    0
+  ],
+  "bbox_max_mm": [
+    1700.0,
+    1200.0,
+    40.0
+  ],
+  "topology": {
+    "solids": 1
+  },
+  "pmi": {
+    "standard": "asme_y14_5_2018",
+    "general": null,
+    "datums": {},
+    "threads": [],
+    "items": [
+      {
+        "name": "h1_d",
+        "kind": "size",
+        "on": {
+          "features": [
+            [
+              "h1.wall"
+            ]
+          ]
+        },
+        "measure": "diameter",
+        "internal": true,
+        "count": 1,
+        "nominal_mm": 2.0,
+        "upper_mm": 0.01,
+        "lower_mm": 0.0,
+        "min_mm": 2.0,
+        "max_mm": 2.01,
+        "tolerance": "class",
+        "class": "H7",
+        "envelope": true
+      },
+      {
+        "name": "h2_d",
+        "kind": "size",
+        "on": {
+          "features": [
+            [
+              "h2.wall"
+            ]
+          ]
+        },
+        "measure": "diameter",
+        "internal": true,
+        "count": 1,
+        "nominal_mm": 3.0,
+        "upper_mm": -0.004,
+        "lower_mm": -0.014,
+        "min_mm": 2.986,
+        "max_mm": 2.996,
+        "tolerance": "class",
+        "class": "N7",
+        "envelope": true
+      },
+      {
+        "name": "h3_d",
+        "kind": "size",
+        "on": {
+          "features": [
+            [
+              "h3.wall"
+            ]
+          ]
+        },
+        "measure": "diameter",
+        "internal": true,
+        "count": 1,
+        "nominal_mm": 5.0,
+        "upper_mm": 0.003,
+        "lower_mm": -0.009,
+        "min_mm": 4.991,
+        "max_mm": 5.003,
+        "tolerance": "class",
+        "class": "K7",
+        "envelope": true
+      },
+      {
+        "name": "h4_d",
+        "kind": "size",
+        "on": {
+          "features": [
+            [
+              "h4.wall"
+            ]
+          ]
+        },
+        "measure": "diameter",
+        "internal": true,
+        "count": 1,
+        "nominal_mm": 8.0,
+        "upper_mm": -0.003,
+        "lower_mm": -0.012,
+        "min_mm": 7.988,
+        "max_mm": 7.997,
+        "tolerance": "class",
+        "class": "M6",
+        "envelope": true
+      },
+      {
+        "name": "h5_d",
+        "kind": "size",
+        "on": {
+          "features": [
+            [
+              "h5.wall"
+            ]
+          ]
+        },
+        "measure": "diameter",
+        "internal": true,
+        "count": 1,
+        "nominal_mm": 12.0,
+        "upper_mm": 0.0,
+        "lower_mm": -0.043,
+        "min_mm": 11.957,
+        "max_mm": 12.0,
+        "tolerance": "class",
+        "class": "N9",
+        "envelope": true
+      },
+      {
+        "name": "h6_d",
+        "kind": "size",
+        "on": {
+          "features": [
+            [
+              "h6.wall"
+            ]
+          ]
+        },
+        "measure": "diameter",
+        "internal": true,
+        "count": 1,
+        "nominal_mm": 18.0,
+        "upper_mm": 0.059,
+        "lower_mm": 0.032,
+        "min_mm": 18.032,
+        "max_mm": 18.059,
+        "tolerance": "class",
+        "class": "E8",
+        "envelope": true
+      },
+      {
+        "name": "h7_d",
+        "kind": "size",
+        "on": {
+          "features": [
+            [
+              "h7.wall"
+            ]
+          ]
+        },
+        "measure": "diameter",
+        "internal": true,
+        "count": 1,
+        "nominal_mm": 25.0,
+        "upper_mm": -0.014,
+        "lower_mm": -0.035,
+        "min_mm": 24.965,
+        "max_mm": 24.986,
+        "tolerance": "class",
+        "class": "P7",
+        "envelope": true
+      },
+      {
+        "name": "h8_d",
+        "kind": "size",
+        "on": {
+          "features": [
+            [
+              "h8.wall"
+            ]
+          ]
+        },
+        "measure": "diameter",
+        "internal": true,
+        "count": 1,
+        "nominal_mm": 40.0,
+        "upper_mm": -0.025,
+        "lower_mm": -0.05,
+        "min_mm": 39.95,
+        "max_mm": 39.975,
+        "tolerance": "class",
+        "class": "R7",
+        "envelope": true
+      },
+      {
+        "name": "h9_d",
+        "kind": "size",
+        "on": {
+          "features": [
+            [
+              "h9.wall"
+            ]
+          ]
+        },
+        "measure": "diameter",
+        "internal": true,
+        "count": 1,
+        "nominal_mm": 60.0,
+        "upper_mm": -0.042,
+        "lower_mm": -0.072,
+        "min_mm": 59.928,
+        "max_mm": 59.958,
+        "tolerance": "class",
+        "class": "S7",
+        "envelope": true
+      },
+      {
+        "name": "h10_d",
+        "kind": "size",
+        "on": {
+          "features": [
+            [
+              "h10.wall"
+            ]
+          ]
+        },
+        "measure": "diameter",
+        "internal": true,
+        "count": 1,
+        "nominal_mm": 100.0,
+        "upper_mm": 0.027,
+        "lower_mm": -0.027,
+        "min_mm": 99.973,
+        "max_mm": 100.027,
+        "tolerance": "class",
+        "class": "JS8",
+        "envelope": true
+      },
+      {
+        "name": "h11_d",
+        "kind": "size",
+        "on": {
+          "features": [
+            [
+              "h11.wall"
+            ]
+          ]
+        },
+        "measure": "diameter",
+        "internal": true,
+        "count": 1,
+        "nominal_mm": 150.0,
+        "upper_mm": 0.106,
+        "lower_mm": 0.043,
+        "min_mm": 150.043,
+        "max_mm": 150.106,
+        "tolerance": "class",
+        "class": "F8",
+        "envelope": true
+      },
+      {
+        "name": "h12_d",
+        "kind": "size",
+        "on": {
+          "features": [
+            [
+              "h12.wall"
+            ]
+          ]
+        },
+        "measure": "diameter",
+        "internal": true,
+        "count": 1,
+        "nominal_mm": 200.0,
+        "upper_mm": 0.061,
+        "lower_mm": 0.015,
+        "min_mm": 200.015,
+        "max_mm": 200.061,
+        "tolerance": "class",
+        "class": "G7",
+        "envelope": true
+      },
+      {
+        "name": "h13_d",
+        "kind": "size",
+        "on": {
+          "features": [
+            [
+              "h13.wall"
+            ]
+          ]
+        },
+        "measure": "diameter",
+        "internal": true,
+        "count": 1,
+        "nominal_mm": 300.0,
+        "upper_mm": 0.65,
+        "lower_mm": 0.33,
+        "min_mm": 300.33,
+        "max_mm": 300.65,
+        "tolerance": "class",
+        "class": "C11",
+        "envelope": true
+      },
+      {
+        "name": "h14_d",
+        "kind": "size",
+        "on": {
+          "features": [
+            [
+              "h14.wall"
+            ]
+          ]
+        },
+        "measure": "diameter",
+        "internal": true,
+        "count": 1,
+        "nominal_mm": 450.0,
+        "upper_mm": 0.385,
+        "lower_mm": 0.23,
+        "min_mm": 450.23,
+        "max_mm": 450.385,
+        "tolerance": "class",
+        "class": "D9",
+        "envelope": true
+      },
+      {
+        "name": "c1_d",
+        "kind": "size",
+        "on": {
+          "faces": [
+            "bosses.side(b.c1)"
+          ]
+        },
+        "measure": "diameter",
+        "internal": false,
+        "count": 1,
+        "nominal_mm": 3.0,
+        "upper_mm": -0.06,
+        "lower_mm": -0.12,
+        "min_mm": 2.88,
+        "max_mm": 2.94,
+        "tolerance": "class",
+        "class": "c11",
+        "envelope": true
+      },
+      {
+        "name": "c2_d",
+        "kind": "size",
+        "on": {
+          "faces": [
+            "bosses.side(b.c2)"
+          ]
+        },
+        "measure": "diameter",
+        "internal": false,
+        "count": 1,
+        "nominal_mm": 4.0,
+        "upper_mm": 0.004,
+        "lower_mm": -0.004,
+        "min_mm": 3.996,
+        "max_mm": 4.004,
+        "tolerance": "class",
+        "class": "js6",
+        "envelope": true
+      },
+      {
+        "name": "c3_d",
+        "kind": "size",
+        "on": {
+          "faces": [
+            "bosses.side(b.c3)"
+          ]
+        },
+        "measure": "diameter",
+        "internal": false,
+        "count": 1,
+        "nominal_mm": 14.0,
+        "upper_mm": -0.016,
+        "lower_mm": -0.034,
+        "min_mm": 13.966,
+        "max_mm": 13.984,
+        "tolerance": "class",
+        "class": "f7",
+        "envelope": true
+      },
+      {
+        "name": "c4_d",
+        "kind": "size",
+        "on": {
+          "faces": [
+            "bosses.side(b.c4)"
+          ]
+        },
+        "measure": "diameter",
+        "internal": false,
+        "count": 1,
+        "nominal_mm": 18.0,
+        "upper_mm": -0.006,
+        "lower_mm": -0.017,
+        "min_mm": 17.983,
+        "max_mm": 17.994,
+        "tolerance": "class",
+        "class": "g6",
+        "envelope": true
+      },
+      {
+        "name": "c5_d",
+        "kind": "size",
+        "on": {
+          "faces": [
+            "bosses.side(b.c5)"
+          ]
+        },
+        "measure": "diameter",
+        "internal": false,
+        "count": 1,
+        "nominal_mm": 20.0,
+        "upper_mm": 0.015,
+        "lower_mm": 0.002,
+        "min_mm": 20.002,
+        "max_mm": 20.015,
+        "tolerance": "class",
+        "class": "k6",
+        "envelope": true
+      },
+      {
+        "name": "c6_d",
+        "kind": "size",
+        "on": {
+          "faces": [
+            "bosses.side(b.c6)"
+          ]
+        },
+        "measure": "diameter",
+        "internal": false,
+        "count": 1,
+        "nominal_mm": 30.0,
+        "upper_mm": 0.0,
+        "lower_mm": -0.13,
+        "min_mm": 29.87,
+        "max_mm": 30.0,
+        "tolerance": "class",
+        "class": "h11",
+        "envelope": true
+      },
+      {
+        "name": "c7_d",
+        "kind": "size",
+        "on": {
+          "faces": [
+            "bosses.side(b.c7)"
+          ]
+        },
+        "measure": "diameter",
+        "internal": false,
+        "count": 1,
+        "nominal_mm": 35.0,
+        "upper_mm": 0.025,
+        "lower_mm": 0.009,
+        "min_mm": 35.009,
+        "max_mm": 35.025,
+        "tolerance": "class",
+        "class": "m6",
+        "envelope": true
+      },
+      {
+        "name": "c8_d",
+        "kind": "size",
+        "on": {
+          "faces": [
+            "bosses.side(b.c8)"
+          ]
+        },
+        "measure": "diameter",
+        "internal": false,
+        "count": 1,
+        "nominal_mm": 70.0,
+        "upper_mm": 0.039,
+        "lower_mm": 0.02,
+        "min_mm": 70.02,
+        "max_mm": 70.039,
+        "tolerance": "class",
+        "class": "n6",
+        "envelope": true
+      },
+      {
+        "name": "c9_d",
+        "kind": "size",
+        "on": {
+          "faces": [
+            "bosses.side(b.c9)"
+          ]
+        },
+        "measure": "diameter",
+        "internal": false,
+        "count": 1,
+        "nominal_mm": 110.0,
+        "upper_mm": 0.059,
+        "lower_mm": 0.037,
+        "min_mm": 110.037,
+        "max_mm": 110.059,
+        "tolerance": "class",
+        "class": "p6",
+        "envelope": true
+      },
+      {
+        "name": "c10_d",
+        "kind": "size",
+        "on": {
+          "faces": [
+            "bosses.side(b.c10)"
+          ]
+        },
+        "measure": "diameter",
+        "internal": false,
+        "count": 1,
+        "nominal_mm": 120.0,
+        "upper_mm": -0.12,
+        "lower_mm": -0.207,
+        "min_mm": 119.793,
+        "max_mm": 119.88,
+        "tolerance": "class",
+        "class": "d9",
+        "envelope": true
+      },
+      {
+        "name": "c11_d",
+        "kind": "size",
+        "on": {
+          "faces": [
+            "bosses.side(b.c11)"
+          ]
+        },
+        "measure": "diameter",
+        "internal": false,
+        "count": 1,
+        "nominal_mm": 160.0,
+        "upper_mm": 0.09,
+        "lower_mm": 0.065,
+        "min_mm": 160.065,
+        "max_mm": 160.09,
+        "tolerance": "class",
+        "class": "r6",
+        "envelope": true
+      },
+      {
+        "name": "c12_d",
+        "kind": "size",
+        "on": {
+          "faces": [
+            "bosses.side(b.c12)"
+          ]
+        },
+        "measure": "diameter",
+        "internal": false,
+        "count": 1,
+        "nominal_mm": 250.0,
+        "upper_mm": 0.169,
+        "lower_mm": 0.14,
+        "min_mm": 250.14,
+        "max_mm": 250.169,
+        "tolerance": "class",
+        "class": "s6",
+        "envelope": true
+      },
+      {
+        "name": "c13_d",
+        "kind": "size",
+        "on": {
+          "faces": [
+            "bosses.side(b.c13)"
+          ]
+        },
+        "measure": "diameter",
+        "internal": false,
+        "count": 1,
+        "nominal_mm": 500.0,
+        "upper_mm": -0.135,
+        "lower_mm": -0.232,
+        "min_mm": 499.768,
+        "max_mm": 499.865,
+        "tolerance": "class",
+        "class": "e8",
+        "envelope": true
+      }
+    ]
+  },
+  "baseline": [
+    "area_mm2",
+    "center_of_mass_mm"
+  ]
+}

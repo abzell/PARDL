@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7001"
+  ],
+  "lines": [
+    16
+  ],
+  "fails": true,
+  "note": "method= is a string, not empty: E7001."
+}

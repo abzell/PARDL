@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7008"
+  ],
+  "lines": [
+    26
+  ],
+  "fails": true,
+  "note": "K covers the grades 3 to 8."
+}

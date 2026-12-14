@@ -1,0 +1,22 @@
+pardl 0.2
+
+part pmi_err_gdt_statistical_iso "A statistical tolerance under ISO" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=10 mm
+  }
+  extrude j1 from s.c distance=20 mm
+  sketch m on j1.cap_end {
+    circle c center=(0 mm, 0 mm) r=15 mm
+  }
+  extrude mid from m.c distance=40 mm
+  sketch t on mid.cap_end {
+    circle c center=(0 mm, 0 mm) r=10 mm
+  }
+  extrude j2 from t.c distance=20 mm
+
+  pmi standard=iso_1101_2017 {
+    datum_feature a on=j1.side(s.c)
+    datum_feature b on=j2.side(t.c)
+    gdt x on=mid.side(m.c) circularity=0.01 mm statistical
+  }
+}

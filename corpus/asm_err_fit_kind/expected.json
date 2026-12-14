@@ -1,0 +1,7 @@
+{
+  "note": "corner is an angle, not a size.",
+  "codes": [
+    "E7010"
+  ],
+  "fails": true
+}

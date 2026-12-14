@@ -1,0 +1,685 @@
+{
+  "note": "A plate l by 60 by 20 with a boss, a bore, a press-fit hole, two bolt holes, a slot w wide across the top (which splits the top face) and a chamfer on one bottom edge. Sizes of every form: classes on holes (H7; R7 with the envelope, by the special rule of ISO 286), on a boss drawn at the middle of 16 g6 with nominal=, and on the slot's width (P9); the thickness by the general tolerance (ISO 2768-1 m, both pieces of the top face); the length by limits that follow l; the width by deviations; the two bolt holes as one size of count 2. Angles of 90 deg and 135 deg (the chamfer). The sweep changes the slot to 8 mm and to 12 mm, where P9 takes the next size range.",
+  "volume_mm3": 109515.27067786704,
+  "area_mm2": 21079.942095960127,
+  "center_of_mass_mm": [
+    53.360806290804256,
+    29.684450223465756,
+    10.091731052792882
+  ],
+  "bbox_min_mm": [
+    0,
+    0,
+    0
+  ],
+  "bbox_max_mm": [
+    100.0,
+    60.0,
+    30.0
+  ],
+  "topology": {
+    "solids": 1
+  },
+  "pmi": {
+    "standard": "iso_1101_2017",
+    "general": "iso_2768_m",
+    "datums": {},
+    "threads": [],
+    "items": [
+      {
+        "name": "bore_d",
+        "kind": "size",
+        "on": {
+          "features": [
+            [
+              "bore.wall"
+            ]
+          ]
+        },
+        "measure": "diameter",
+        "internal": true,
+        "count": 1,
+        "nominal_mm": 20.0,
+        "upper_mm": 0.021,
+        "lower_mm": 0.0,
+        "min_mm": 20.0,
+        "max_mm": 20.021,
+        "tolerance": "class",
+        "class": "H7",
+        "envelope": false
+      },
+      {
+        "name": "press_d",
+        "kind": "size",
+        "on": {
+          "features": [
+            [
+              "press.wall"
+            ]
+          ]
+        },
+        "measure": "diameter",
+        "internal": true,
+        "count": 1,
+        "nominal_mm": 10.0,
+        "upper_mm": -0.013,
+        "lower_mm": -0.028,
+        "min_mm": 9.972,
+        "max_mm": 9.987,
+        "tolerance": "class",
+        "class": "R7",
+        "envelope": true
+      },
+      {
+        "name": "pin_d",
+        "kind": "size",
+        "on": {
+          "faces": [
+            "boss.side(b.c)"
+          ]
+        },
+        "measure": "diameter",
+        "internal": false,
+        "count": 1,
+        "nominal_mm": 16.0,
+        "upper_mm": -0.006,
+        "lower_mm": -0.017,
+        "min_mm": 15.983,
+        "max_mm": 15.994,
+        "tolerance": "class",
+        "class": "g6",
+        "envelope": false
+      },
+      {
+        "name": "slot_w",
+        "kind": "size",
+        "on": {
+          "faces": [
+            "slot.side(g.c.left)",
+            "slot.side(g.c.right)"
+          ]
+        },
+        "measure": "width",
+        "internal": true,
+        "count": 1,
+        "nominal_mm": 10.0,
+        "upper_mm": -0.015,
+        "lower_mm": -0.051,
+        "min_mm": 9.949,
+        "max_mm": 9.985,
+        "tolerance": "class",
+        "class": "P9",
+        "envelope": false
+      },
+      {
+        "name": "thick",
+        "kind": "size",
+        "on": {
+          "faces": [
+            "base.cap_start",
+            "base.cap_end#1",
+            "base.cap_end#2"
+          ]
+        },
+        "measure": "width",
+        "internal": false,
+        "count": 1,
+        "nominal_mm": 20.0,
+        "upper_mm": 0.2,
+        "lower_mm": -0.2,
+        "min_mm": 19.8,
+        "max_mm": 20.2,
+        "tolerance": "general",
+        "class": null,
+        "envelope": false
+      },
+      {
+        "name": "length",
+        "kind": "size",
+        "on": {
+          "faces": [
+            "base.side(s.r.left)",
+            "base.side(s.r.right)"
+          ]
+        },
+        "measure": "width",
+        "internal": false,
+        "count": 1,
+        "nominal_mm": 100.0,
+        "upper_mm": 0.09999999999999432,
+        "lower_mm": -0.09999999999999432,
+        "min_mm": 99.9,
+        "max_mm": 100.1,
+        "tolerance": "limits",
+        "class": null,
+        "envelope": false
+      },
+      {
+        "name": "width",
+        "kind": "size",
+        "on": {
+          "faces": [
+            "base.side(s.r.bottom)",
+            "base.side(s.r.top)"
+          ]
+        },
+        "measure": "width",
+        "internal": false,
+        "count": 1,
+        "nominal_mm": 60.0,
+        "upper_mm": 0.0,
+        "lower_mm": -0.1,
+        "min_mm": 59.9,
+        "max_mm": 60.0,
+        "tolerance": "dev",
+        "class": null,
+        "envelope": true
+      },
+      {
+        "name": "bolts_d",
+        "kind": "size",
+        "on": {
+          "features": [
+            [
+              "bolts.p1.wall"
+            ],
+            [
+              "bolts.p2.wall"
+            ]
+          ]
+        },
+        "measure": "diameter",
+        "internal": true,
+        "count": 2,
+        "nominal_mm": 6.6,
+        "upper_mm": 0.1,
+        "lower_mm": -0.1,
+        "min_mm": 6.5,
+        "max_mm": 6.699999999999999,
+        "tolerance": "pm",
+        "class": null,
+        "envelope": false
+      },
+      {
+        "name": "square",
+        "kind": "angle",
+        "on": {
+          "faces": [
+            "base.cap_start",
+            "base.side(s.r.left)"
+          ]
+        },
+        "nominal_deg": 90.0,
+        "upper_deg": 0.5,
+        "lower_deg": -0.5,
+        "min_deg": 89.5,
+        "max_deg": 90.5,
+        "tolerance": "pm"
+      },
+      {
+        "name": "bevel",
+        "kind": "angle",
+        "on": {
+          "faces": [
+            "base.cap_start",
+            "ch.face(base.cap_start & base.side(s.r.right))"
+          ]
+        },
+        "nominal_deg": 135.0,
+        "upper_deg": 1.0,
+        "lower_deg": 0.0,
+        "min_deg": 135.0,
+        "max_deg": 136.0,
+        "tolerance": "dev"
+      }
+    ]
+  },
+  "baseline": [
+    "area_mm2",
+    "center_of_mass_mm"
+  ],
+  "sweeps": [
+    {
+      "set": {
+        "l": "100 mm",
+        "w": "8 mm"
+      },
+      "volume_mm3": 110115.27067786704,
+      "pmi": {
+        "standard": "iso_1101_2017",
+        "general": "iso_2768_m",
+        "datums": {},
+        "threads": [],
+        "items": [
+          {
+            "name": "bore_d",
+            "kind": "size",
+            "on": {
+              "features": [
+                [
+                  "bore.wall"
+                ]
+              ]
+            },
+            "measure": "diameter",
+            "internal": true,
+            "count": 1,
+            "nominal_mm": 20.0,
+            "upper_mm": 0.021,
+            "lower_mm": 0.0,
+            "min_mm": 20.0,
+            "max_mm": 20.021,
+            "tolerance": "class",
+            "class": "H7",
+            "envelope": false
+          },
+          {
+            "name": "press_d",
+            "kind": "size",
+            "on": {
+              "features": [
+                [
+                  "press.wall"
+                ]
+              ]
+            },
+            "measure": "diameter",
+            "internal": true,
+            "count": 1,
+            "nominal_mm": 10.0,
+            "upper_mm": -0.013,
+            "lower_mm": -0.028,
+            "min_mm": 9.972,
+            "max_mm": 9.987,
+            "tolerance": "class",
+            "class": "R7",
+            "envelope": true
+          },
+          {
+            "name": "pin_d",
+            "kind": "size",
+            "on": {
+              "faces": [
+                "boss.side(b.c)"
+              ]
+            },
+            "measure": "diameter",
+            "internal": false,
+            "count": 1,
+            "nominal_mm": 16.0,
+            "upper_mm": -0.006,
+            "lower_mm": -0.017,
+            "min_mm": 15.983,
+            "max_mm": 15.994,
+            "tolerance": "class",
+            "class": "g6",
+            "envelope": false
+          },
+          {
+            "name": "slot_w",
+            "kind": "size",
+            "on": {
+              "faces": [
+                "slot.side(g.c.left)",
+                "slot.side(g.c.right)"
+              ]
+            },
+            "measure": "width",
+            "internal": true,
+            "count": 1,
+            "nominal_mm": 8.0,
+            "upper_mm": -0.015,
+            "lower_mm": -0.051,
+            "min_mm": 7.949,
+            "max_mm": 7.985,
+            "tolerance": "class",
+            "class": "P9",
+            "envelope": false
+          },
+          {
+            "name": "thick",
+            "kind": "size",
+            "on": {
+              "faces": [
+                "base.cap_start",
+                "base.cap_end#1",
+                "base.cap_end#2"
+              ]
+            },
+            "measure": "width",
+            "internal": false,
+            "count": 1,
+            "nominal_mm": 20.0,
+            "upper_mm": 0.2,
+            "lower_mm": -0.2,
+            "min_mm": 19.8,
+            "max_mm": 20.2,
+            "tolerance": "general",
+            "class": null,
+            "envelope": false
+          },
+          {
+            "name": "length",
+            "kind": "size",
+            "on": {
+              "faces": [
+                "base.side(s.r.left)",
+                "base.side(s.r.right)"
+              ]
+            },
+            "measure": "width",
+            "internal": false,
+            "count": 1,
+            "nominal_mm": 100.0,
+            "upper_mm": 0.09999999999999432,
+            "lower_mm": -0.09999999999999432,
+            "min_mm": 99.9,
+            "max_mm": 100.1,
+            "tolerance": "limits",
+            "class": null,
+            "envelope": false
+          },
+          {
+            "name": "width",
+            "kind": "size",
+            "on": {
+              "faces": [
+                "base.side(s.r.bottom)",
+                "base.side(s.r.top)"
+              ]
+            },
+            "measure": "width",
+            "internal": false,
+            "count": 1,
+            "nominal_mm": 60.0,
+            "upper_mm": 0.0,
+            "lower_mm": -0.1,
+            "min_mm": 59.9,
+            "max_mm": 60.0,
+            "tolerance": "dev",
+            "class": null,
+            "envelope": true
+          },
+          {
+            "name": "bolts_d",
+            "kind": "size",
+            "on": {
+              "features": [
+                [
+                  "bolts.p1.wall"
+                ],
+                [
+                  "bolts.p2.wall"
+                ]
+              ]
+            },
+            "measure": "diameter",
+            "internal": true,
+            "count": 2,
+            "nominal_mm": 6.6,
+            "upper_mm": 0.1,
+            "lower_mm": -0.1,
+            "min_mm": 6.5,
+            "max_mm": 6.699999999999999,
+            "tolerance": "pm",
+            "class": null,
+            "envelope": false
+          },
+          {
+            "name": "square",
+            "kind": "angle",
+            "on": {
+              "faces": [
+                "base.cap_start",
+                "base.side(s.r.left)"
+              ]
+            },
+            "nominal_deg": 90.0,
+            "upper_deg": 0.5,
+            "lower_deg": -0.5,
+            "min_deg": 89.5,
+            "max_deg": 90.5,
+            "tolerance": "pm"
+          },
+          {
+            "name": "bevel",
+            "kind": "angle",
+            "on": {
+              "faces": [
+                "base.cap_start",
+                "ch.face(base.cap_start & base.side(s.r.right))"
+              ]
+            },
+            "nominal_deg": 135.0,
+            "upper_deg": 1.0,
+            "lower_deg": 0.0,
+            "min_deg": 135.0,
+            "max_deg": 136.0,
+            "tolerance": "dev"
+          }
+        ]
+      }
+    },
+    {
+      "set": {
+        "l": "120 mm",
+        "w": "12 mm"
+      },
+      "volume_mm3": 132915.27067786703,
+      "pmi": {
+        "standard": "iso_1101_2017",
+        "general": "iso_2768_m",
+        "datums": {},
+        "threads": [],
+        "items": [
+          {
+            "name": "bore_d",
+            "kind": "size",
+            "on": {
+              "features": [
+                [
+                  "bore.wall"
+                ]
+              ]
+            },
+            "measure": "diameter",
+            "internal": true,
+            "count": 1,
+            "nominal_mm": 20.0,
+            "upper_mm": 0.021,
+            "lower_mm": 0.0,
+            "min_mm": 20.0,
+            "max_mm": 20.021,
+            "tolerance": "class",
+            "class": "H7",
+            "envelope": false
+          },
+          {
+            "name": "press_d",
+            "kind": "size",
+            "on": {
+              "features": [
+                [
+                  "press.wall"
+                ]
+              ]
+            },
+            "measure": "diameter",
+            "internal": true,
+            "count": 1,
+            "nominal_mm": 10.0,
+            "upper_mm": -0.013,
+            "lower_mm": -0.028,
+            "min_mm": 9.972,
+            "max_mm": 9.987,
+            "tolerance": "class",
+            "class": "R7",
+            "envelope": true
+          },
+          {
+            "name": "pin_d",
+            "kind": "size",
+            "on": {
+              "faces": [
+                "boss.side(b.c)"
+              ]
+            },
+            "measure": "diameter",
+            "internal": false,
+            "count": 1,
+            "nominal_mm": 16.0,
+            "upper_mm": -0.006,
+            "lower_mm": -0.017,
+            "min_mm": 15.983,
+            "max_mm": 15.994,
+            "tolerance": "class",
+            "class": "g6",
+            "envelope": false
+          },
+          {
+            "name": "slot_w",
+            "kind": "size",
+            "on": {
+              "faces": [
+                "slot.side(g.c.left)",
+                "slot.side(g.c.right)"
+              ]
+            },
+            "measure": "width",
+            "internal": true,
+            "count": 1,
+            "nominal_mm": 12.0,
+            "upper_mm": -0.018,
+            "lower_mm": -0.061,
+            "min_mm": 11.939,
+            "max_mm": 11.982,
+            "tolerance": "class",
+            "class": "P9",
+            "envelope": false
+          },
+          {
+            "name": "thick",
+            "kind": "size",
+            "on": {
+              "faces": [
+                "base.cap_start",
+                "base.cap_end#1",
+                "base.cap_end#2"
+              ]
+            },
+            "measure": "width",
+            "internal": false,
+            "count": 1,
+            "nominal_mm": 20.0,
+            "upper_mm": 0.2,
+            "lower_mm": -0.2,
+            "min_mm": 19.8,
+            "max_mm": 20.2,
+            "tolerance": "general",
+            "class": null,
+            "envelope": false
+          },
+          {
+            "name": "length",
+            "kind": "size",
+            "on": {
+              "faces": [
+                "base.side(s.r.left)",
+                "base.side(s.r.right)"
+              ]
+            },
+            "measure": "width",
+            "internal": false,
+            "count": 1,
+            "nominal_mm": 120.0,
+            "upper_mm": 0.09999999999999432,
+            "lower_mm": -0.09999999999999432,
+            "min_mm": 119.9,
+            "max_mm": 120.1,
+            "tolerance": "limits",
+            "class": null,
+            "envelope": false
+          },
+          {
+            "name": "width",
+            "kind": "size",
+            "on": {
+              "faces": [
+                "base.side(s.r.bottom)",
+                "base.side(s.r.top)"
+              ]
+            },
+            "measure": "width",
+            "internal": false,
+            "count": 1,
+            "nominal_mm": 60.0,
+            "upper_mm": 0.0,
+            "lower_mm": -0.1,
+            "min_mm": 59.9,
+            "max_mm": 60.0,
+            "tolerance": "dev",
+            "class": null,
+            "envelope": true
+          },
+          {
+            "name": "bolts_d",
+            "kind": "size",
+            "on": {
+              "features": [
+                [
+                  "bolts.p1.wall"
+                ],
+                [
+                  "bolts.p2.wall"
+                ]
+              ]
+            },
+            "measure": "diameter",
+            "internal": true,
+            "count": 2,
+            "nominal_mm": 6.6,
+            "upper_mm": 0.1,
+            "lower_mm": -0.1,
+            "min_mm": 6.5,
+            "max_mm": 6.699999999999999,
+            "tolerance": "pm",
+            "class": null,
+            "envelope": false
+          },
+          {
+            "name": "square",
+            "kind": "angle",
+            "on": {
+              "faces": [
+                "base.cap_start",
+                "base.side(s.r.left)"
+              ]
+            },
+            "nominal_deg": 90.0,
+            "upper_deg": 0.5,
+            "lower_deg": -0.5,
+            "min_deg": 89.5,
+            "max_deg": 90.5,
+            "tolerance": "pm"
+          },
+          {
+            "name": "bevel",
+            "kind": "angle",
+            "on": {
+              "faces": [
+                "base.cap_start",
+                "ch.face(base.cap_start & base.side(s.r.right))"
+              ]
+            },
+            "nominal_deg": 135.0,
+            "upper_deg": 1.0,
+            "lower_deg": 0.0,
+            "min_deg": 135.0,
+            "max_deg": 136.0,
+            "tolerance": "dev"
+          }
+        ]
+      }
+    }
+  ]
+}

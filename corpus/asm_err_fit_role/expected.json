@@ -1,0 +1,7 @@
+{
+  "note": "The hole of a fit is an internal size; the pin is external.",
+  "codes": [
+    "E7010"
+  ],
+  "fails": true
+}

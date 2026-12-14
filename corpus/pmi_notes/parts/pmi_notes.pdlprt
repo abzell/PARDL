@@ -1,0 +1,10 @@
+pardl 0.2
+
+part pmi_notes "General notes on a part without features, in ASME" {
+  param label = "Hardened 50 to 55 HRC"
+
+  pmi standard=asme_y14_5_2018 {
+    note edges text="Break all edges \"0.2 mm\" max"
+    note heat text=label
+  }
+}

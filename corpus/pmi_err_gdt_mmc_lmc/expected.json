@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7001"
+  ],
+  "lines": [
+    24
+  ],
+  "fails": true,
+  "note": "mmc or lmc, not both."
+}

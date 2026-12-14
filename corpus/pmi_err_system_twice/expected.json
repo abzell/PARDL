@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7014"
+  ],
+  "lines": [
+    21
+  ],
+  "fails": true,
+  "note": "A is listed twice."
+}

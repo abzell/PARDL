@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7009"
+  ],
+  "lines": [
+    11
+  ],
+  "fails": true,
+  "note": "ISO 2768-1 v has no value up to 3 mm; the hole is 2 mm."
+}

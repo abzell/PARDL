@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7020"
+  ],
+  "lines": [
+    24
+  ],
+  "fails": true,
+  "note": "At 90 deg the tolerance is perpendicularity."
+}

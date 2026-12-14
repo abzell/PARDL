@@ -6,6 +6,55 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
+- PMI block and attachment (format 0.2; #56, ADR 0049). `spec/pmi.md`: one
+  `pmi standard=asme_y14_5_2018|iso_1101_2017 { ... }` block per part, evaluated after the last feature
+  and the connectors; items `<kind> <name> ...` with names of their own scope. `on=` attaches an item to
+  the whole part, to faces (a split face named without an ordinal means all its pieces), to holes and
+  their patterns and mirrors as features of size, or to connectors; targets are reported by the
+  persistent names they resolve to. `note` items. Units `um` and `uin`; codes `E7001` to `E7005` and
+  `I7001`; `pmi` leaves the reserved words in format 0.2. Eighteen `pmi_*` cases from
+  `tools/gen_pmi.py`.
+
+- Sizes, angles, tolerance classes and fits (format 0.2; #57, ADR 0050). `spec/pmi.md`:
+  `size` items on a hole, faces on one cylinder or two opposed parallel planes (diameter or width,
+  internal or external, a count for several holes), with `pm=`, `dev=`, `limits=`, an ISO 286 `class=`
+  or the block's `general=iso_2768_f|m|c|v`, an optional `nominal=` and the flags `envelope` (ISO) and
+  `independency` (ASME); `angle` items between two planar faces; the assembly statement
+  `fit <name> hole=... shaft=...` (a soft keyword) with the least and greatest clearance and the type.
+  The table `spec/tables/tolerances.toml` (version 1): ISO 286 grades IT1 to IT18 and the fundamental
+  deviations c to s up to 500 mm, and the ISO 2768-1 linear general tolerances. Inch sizes are written
+  with limits or deviations. Codes `E7006` to `E7010`; `E6001` also covers an unknown PMI item; the PMI
+  result gains `general`. Thirty cases from `tools/gen_pmi_sizes.py`: `pmi_sizes`, `pmi_classes`,
+  `asm_fit` and their invalid cases.
+
+- Datums (format 0.2; #58, ADR 0051). `spec/pmi.md`: `datum_feature <label> on=...`
+  (labels of one or two letters without I, O and Q, reported in capitals) establishes a plane, an
+  axis, a centre plane or a pattern of holes from what its target resolves to; `datum_target` items
+  (`point`, `line`, `circle`, `rect`, positioned in the face's hole frame) establish the plane they lie
+  on; `datum_system <name> datums=[...]` derives a datum reference frame by fixed rules (z from the
+  primary, x from the first datum that can set it, the origin of least norm on the datums in order of
+  precedence) and reports it with its fixed translations and rotations. The PMI result gains `datums`.
+  Codes `E7011` to `E7014`. Twenty-two cases from `tools/gen_pmi_datums.py`.
+
+- Feature control frames (format 0.2; #59, ADR 0052). `spec/pmi.md`:
+  `gdt <name> on=... <characteristic>=<tol>` for the form, orientation, location, runout and profile
+  characteristics, with `dia`, `mmc` or `lmc`, `datums=[...]` (datum references with MMB or LMB and
+  common datums `a - b`), `composite=[...]`, `projected=`, `unequal=`, `tangent_plane`, `free_state` and
+  `statistical`. The toleranced feature's type (a plane, a cylinder, a width, a pattern or a surface)
+  decides which characteristics apply and what the zone applies to; the frame's datums give its datum
+  reference frame; an orientation frame must match the model's angle. Concentricity and symmetry are
+  ISO only, the statistical symbol ASME only. Codes `E7015` to `E7020`. Thirty-nine cases from
+  `tools/gen_pmi_gdt.py`.
+
+- Surface texture, treatments, flagged notes, threads and welds as PMI (format 0.2; #60, ADR 0053).
+  `spec/pmi.md`: `finish` items (Ra, Rz, Rmax, the process symbol, the lay, the method and the machining
+  allowance, after ISO 21920-1 and ASME Y14.36), one of them without `on=` as the part
+  default and every face in at most one; `treatment` items (through, case and coating processes, a
+  hardness range or minimum with its scale, a case depth or a coating thickness); `flag=` on notes;
+  every thread feature and tapped hole listed in the block's `threads`; an assembly's weld table as its
+  weld PMI. Codes `E7021` and `E7022`; the PMI result gains `threads` and a note `flag`. Thirty-one cases
+  from `tools/gen_pmi_finish.py`.
+
 - Spline constraints (format 0.2; #73, ADR 0048). `spec/spline-constraints.md`: a
   sketch spline is a curve argument: `on_curve`, `tangent` with lines, arcs and circles at a shared end
   or anywhere along it, `tangent` between splines at a shared end, and the new `curvature(a, b)` (G2 at

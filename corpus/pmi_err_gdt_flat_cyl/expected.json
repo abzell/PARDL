@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7015"
+  ],
+  "lines": [
+    24
+  ],
+  "fails": true,
+  "note": "Flatness applies to a plane or a width."
+}

@@ -29,4 +29,22 @@ part manifold_4port "Four-port manifold block with cross-drilled galleries" {
   connector cross_plug from=cross
   connector mount_bolt from=mount_grid
   connector base origin=block.cap_start z=block.cap_start
+
+  pmi standard=iso_1101_2017 general=iso_2768_m {
+    datum_feature a on=block.cap_start
+    datum_feature b on=block.side(plan.r.left)
+    datum_feature c on=block.side(plan.r.bottom)
+    datum_system drf_abc datums=[a, b, c]
+    size length on=[block.side(plan.r.left), block.side(plan.r.right)]
+    size height on=[block.cap_start, block.cap_end]
+    size mount_d on=mount_row pm=0.2 mm
+    gdt ports_pos on=ports position=0.2 mm dia datums=[a, b, c] composite=[(0.05 mm, [a])]
+    gdt mount_pos on=mount_row position=0.3 mm dia mmc datums=[a, b, c]
+    gdt seat_flat on=block.cap_start flatness=0.02 mm
+    gdt top_par on=block.cap_end parallelism=0.05 mm datums=[a]
+    finish base ra=3.2 um process=removal
+    finish spots on=ports ra=1.6 um process=removal
+    treatment anodize process=hard_anodizing thickness=25 um
+    note plugs text="Plug the gallery and the cross drill after cleaning" on=[gallery_plug, cross_plug] flag=1
+  }
 }

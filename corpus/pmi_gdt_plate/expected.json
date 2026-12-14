@@ -1,0 +1,2242 @@
+{
+  "note": "The plate of pmi_datums with a chamfer, in ASME. Datums A (the bottom), B (the pin hole) and C (the slot's centre plane). Form: flatness of the bottom and, in the free state, of both pieces of the top; straightness of a side and, with dia, mmc and statistical, of the pin's axis. Orientation: parallelism of the top, perpendicularity of the pin's axis (dia, mmc) and of a side (tangent plane), angularity of the chamfer at 45 deg. Location: position of the four bolt holes with B at its maximum material boundary, as a composite frame, with a projected zone, and of the slot's centre plane at mmc. Profile of a surface over two faces with an unequal zone, and of a line. Every frame reports its datum reference frame.",
+  "volume_mm3": 112897.25696262045,
+  "area_mm2": 20538.56714193026,
+  "center_of_mass_mm": [
+    49.649066953829795,
+    30.000000000000004,
+    9.82222774458865
+  ],
+  "bbox_min_mm": [
+    0,
+    0,
+    0
+  ],
+  "bbox_max_mm": [
+    100.0,
+    60.0,
+    20.0
+  ],
+  "topology": {
+    "solids": 1
+  },
+  "pmi": {
+    "standard": "asme_y14_5_2018",
+    "general": null,
+    "datums": {
+      "A": {
+        "type": "plane",
+        "point_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "clock": null
+      },
+      "B": {
+        "type": "axis",
+        "point_mm": [
+          20.0,
+          30.0,
+          0.0
+        ],
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "clock": null
+      },
+      "C": {
+        "type": "center_plane",
+        "point_mm": [
+          50.0,
+          0.0,
+          0.0
+        ],
+        "direction": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "clock": null
+      }
+    },
+    "threads": [],
+    "items": [
+      {
+        "name": "a",
+        "kind": "datum_feature",
+        "label": "A",
+        "on": {
+          "faces": [
+            "base.cap_start"
+          ]
+        }
+      },
+      {
+        "name": "b",
+        "kind": "datum_feature",
+        "label": "B",
+        "on": {
+          "features": [
+            [
+              "pin.wall"
+            ]
+          ]
+        }
+      },
+      {
+        "name": "c",
+        "kind": "datum_feature",
+        "label": "C",
+        "on": {
+          "faces": [
+            "slot.side(g.c.left)",
+            "slot.side(g.c.right)"
+          ]
+        }
+      },
+      {
+        "name": "flat",
+        "kind": "gdt",
+        "on": {
+          "faces": [
+            "base.cap_start"
+          ]
+        },
+        "characteristic": "flatness",
+        "feature": "plane",
+        "count": 1,
+        "applies_to": "surface",
+        "tolerance_mm": 0.05,
+        "zone": "width",
+        "material": null,
+        "datums": [],
+        "frame": null,
+        "angle_deg": null,
+        "composite": [],
+        "projected_mm": null,
+        "unequal_mm": null,
+        "free_state": false,
+        "tangent_plane": false,
+        "statistical": false
+      },
+      {
+        "name": "flat_top",
+        "kind": "gdt",
+        "on": {
+          "faces": [
+            "base.cap_end#1",
+            "base.cap_end#2"
+          ]
+        },
+        "characteristic": "flatness",
+        "feature": "plane",
+        "count": 1,
+        "applies_to": "surface",
+        "tolerance_mm": 0.1,
+        "zone": "width",
+        "material": null,
+        "datums": [],
+        "frame": null,
+        "angle_deg": null,
+        "composite": [],
+        "projected_mm": null,
+        "unequal_mm": null,
+        "free_state": true,
+        "tangent_plane": false,
+        "statistical": false
+      },
+      {
+        "name": "straight",
+        "kind": "gdt",
+        "on": {
+          "faces": [
+            "base.side(s.r.left)"
+          ]
+        },
+        "characteristic": "straightness",
+        "feature": "plane",
+        "count": 1,
+        "applies_to": "surface",
+        "tolerance_mm": 0.02,
+        "zone": "width",
+        "material": null,
+        "datums": [],
+        "frame": null,
+        "angle_deg": null,
+        "composite": [],
+        "projected_mm": null,
+        "unequal_mm": null,
+        "free_state": false,
+        "tangent_plane": false,
+        "statistical": false
+      },
+      {
+        "name": "straight_pin",
+        "kind": "gdt",
+        "on": {
+          "features": [
+            [
+              "pin.wall"
+            ]
+          ]
+        },
+        "characteristic": "straightness",
+        "feature": "cylinder",
+        "count": 1,
+        "applies_to": "axis",
+        "tolerance_mm": 0.01,
+        "zone": "diameter",
+        "material": "mmc",
+        "datums": [],
+        "frame": null,
+        "angle_deg": null,
+        "composite": [],
+        "projected_mm": null,
+        "unequal_mm": null,
+        "free_state": false,
+        "tangent_plane": false,
+        "statistical": true
+      },
+      {
+        "name": "par",
+        "kind": "gdt",
+        "on": {
+          "faces": [
+            "base.cap_end#1",
+            "base.cap_end#2"
+          ]
+        },
+        "characteristic": "parallelism",
+        "feature": "plane",
+        "count": 1,
+        "applies_to": "surface",
+        "tolerance_mm": 0.1,
+        "zone": "width",
+        "material": null,
+        "datums": [
+          {
+            "label": "A",
+            "modifier": null
+          }
+        ],
+        "frame": {
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": null,
+          "y": null,
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "translations": 1,
+          "rotations": 2
+        },
+        "angle_deg": 0.0,
+        "composite": [],
+        "projected_mm": null,
+        "unequal_mm": null,
+        "free_state": false,
+        "tangent_plane": false,
+        "statistical": false
+      },
+      {
+        "name": "perp_pin",
+        "kind": "gdt",
+        "on": {
+          "features": [
+            [
+              "pin.wall"
+            ]
+          ]
+        },
+        "characteristic": "perpendicularity",
+        "feature": "cylinder",
+        "count": 1,
+        "applies_to": "axis",
+        "tolerance_mm": 0.02,
+        "zone": "diameter",
+        "material": "mmc",
+        "datums": [
+          {
+            "label": "A",
+            "modifier": null
+          }
+        ],
+        "frame": {
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": null,
+          "y": null,
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "translations": 1,
+          "rotations": 2
+        },
+        "angle_deg": 90.0,
+        "composite": [],
+        "projected_mm": null,
+        "unequal_mm": null,
+        "free_state": false,
+        "tangent_plane": false,
+        "statistical": false
+      },
+      {
+        "name": "perp_side",
+        "kind": "gdt",
+        "on": {
+          "faces": [
+            "base.side(s.r.left)"
+          ]
+        },
+        "characteristic": "perpendicularity",
+        "feature": "plane",
+        "count": 1,
+        "applies_to": "surface",
+        "tolerance_mm": 0.05,
+        "zone": "width",
+        "material": null,
+        "datums": [
+          {
+            "label": "A",
+            "modifier": null
+          }
+        ],
+        "frame": {
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": null,
+          "y": null,
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "translations": 1,
+          "rotations": 2
+        },
+        "angle_deg": 90.0,
+        "composite": [],
+        "projected_mm": null,
+        "unequal_mm": null,
+        "free_state": false,
+        "tangent_plane": true,
+        "statistical": false
+      },
+      {
+        "name": "ang",
+        "kind": "gdt",
+        "on": {
+          "faces": [
+            "ch.face(base.cap_start & base.side(s.r.right))"
+          ]
+        },
+        "characteristic": "angularity",
+        "feature": "plane",
+        "count": 1,
+        "applies_to": "surface",
+        "tolerance_mm": 0.1,
+        "zone": "width",
+        "material": null,
+        "datums": [
+          {
+            "label": "A",
+            "modifier": null
+          }
+        ],
+        "frame": {
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": null,
+          "y": null,
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "translations": 1,
+          "rotations": 2
+        },
+        "angle_deg": 45.0,
+        "composite": [],
+        "projected_mm": null,
+        "unequal_mm": null,
+        "free_state": false,
+        "tangent_plane": false,
+        "statistical": false
+      },
+      {
+        "name": "pos",
+        "kind": "gdt",
+        "on": {
+          "features": [
+            [
+              "bolts.p1.wall"
+            ],
+            [
+              "bolts.p2.wall"
+            ],
+            [
+              "bolts.p3.wall"
+            ],
+            [
+              "bolts.p4.wall"
+            ]
+          ]
+        },
+        "characteristic": "position",
+        "feature": "pattern",
+        "count": 4,
+        "applies_to": "axis",
+        "tolerance_mm": 0.2,
+        "zone": "diameter",
+        "material": "mmc",
+        "datums": [
+          {
+            "label": "A",
+            "modifier": null
+          },
+          {
+            "label": "B",
+            "modifier": "max"
+          },
+          {
+            "label": "C",
+            "modifier": null
+          }
+        ],
+        "frame": {
+          "origin_mm": [
+            20.0,
+            30.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "translations": 3,
+          "rotations": 3
+        },
+        "angle_deg": null,
+        "composite": [],
+        "projected_mm": null,
+        "unequal_mm": null,
+        "free_state": false,
+        "tangent_plane": false,
+        "statistical": false
+      },
+      {
+        "name": "pattern",
+        "kind": "gdt",
+        "on": {
+          "features": [
+            [
+              "bolts.p1.wall"
+            ],
+            [
+              "bolts.p2.wall"
+            ],
+            [
+              "bolts.p3.wall"
+            ],
+            [
+              "bolts.p4.wall"
+            ]
+          ]
+        },
+        "characteristic": "position",
+        "feature": "pattern",
+        "count": 4,
+        "applies_to": "axis",
+        "tolerance_mm": 0.4,
+        "zone": "diameter",
+        "material": null,
+        "datums": [
+          {
+            "label": "A",
+            "modifier": null
+          },
+          {
+            "label": "B",
+            "modifier": null
+          },
+          {
+            "label": "C",
+            "modifier": null
+          }
+        ],
+        "frame": {
+          "origin_mm": [
+            20.0,
+            30.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "translations": 3,
+          "rotations": 3
+        },
+        "angle_deg": null,
+        "composite": [
+          {
+            "tolerance_mm": 0.1,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              }
+            ]
+          }
+        ],
+        "projected_mm": null,
+        "unequal_mm": null,
+        "free_state": false,
+        "tangent_plane": false,
+        "statistical": false
+      },
+      {
+        "name": "proj",
+        "kind": "gdt",
+        "on": {
+          "features": [
+            [
+              "bolts.p1.wall"
+            ],
+            [
+              "bolts.p2.wall"
+            ],
+            [
+              "bolts.p3.wall"
+            ],
+            [
+              "bolts.p4.wall"
+            ]
+          ]
+        },
+        "characteristic": "position",
+        "feature": "pattern",
+        "count": 4,
+        "applies_to": "axis",
+        "tolerance_mm": 0.1,
+        "zone": "diameter",
+        "material": null,
+        "datums": [
+          {
+            "label": "A",
+            "modifier": null
+          },
+          {
+            "label": "B",
+            "modifier": null
+          },
+          {
+            "label": "C",
+            "modifier": null
+          }
+        ],
+        "frame": {
+          "origin_mm": [
+            20.0,
+            30.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "translations": 3,
+          "rotations": 3
+        },
+        "angle_deg": null,
+        "composite": [],
+        "projected_mm": 15.0,
+        "unequal_mm": null,
+        "free_state": false,
+        "tangent_plane": false,
+        "statistical": false
+      },
+      {
+        "name": "pos_slot",
+        "kind": "gdt",
+        "on": {
+          "faces": [
+            "slot.side(g.c.left)",
+            "slot.side(g.c.right)"
+          ]
+        },
+        "characteristic": "position",
+        "feature": "width",
+        "count": 1,
+        "applies_to": "center_plane",
+        "tolerance_mm": 0.1,
+        "zone": "width",
+        "material": "mmc",
+        "datums": [
+          {
+            "label": "A",
+            "modifier": null
+          },
+          {
+            "label": "B",
+            "modifier": null
+          }
+        ],
+        "frame": {
+          "origin_mm": [
+            20.0,
+            30.0,
+            0.0
+          ],
+          "x": null,
+          "y": null,
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "translations": 3,
+          "rotations": 2
+        },
+        "angle_deg": null,
+        "composite": [],
+        "projected_mm": null,
+        "unequal_mm": null,
+        "free_state": false,
+        "tangent_plane": false,
+        "statistical": false
+      },
+      {
+        "name": "prof",
+        "kind": "gdt",
+        "on": {
+          "faces": [
+            "base.side(s.r.right)",
+            "ch.face(base.cap_start & base.side(s.r.right))"
+          ]
+        },
+        "characteristic": "profile_surface",
+        "feature": "surface",
+        "count": 1,
+        "applies_to": "surface",
+        "tolerance_mm": 0.2,
+        "zone": "width",
+        "material": null,
+        "datums": [
+          {
+            "label": "A",
+            "modifier": null
+          },
+          {
+            "label": "B",
+            "modifier": null
+          },
+          {
+            "label": "C",
+            "modifier": null
+          }
+        ],
+        "frame": {
+          "origin_mm": [
+            20.0,
+            30.0,
+            0.0
+          ],
+          "x": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "translations": 3,
+          "rotations": 3
+        },
+        "angle_deg": null,
+        "composite": [],
+        "projected_mm": null,
+        "unequal_mm": 0.05,
+        "free_state": false,
+        "tangent_plane": false,
+        "statistical": false
+      },
+      {
+        "name": "prof_line",
+        "kind": "gdt",
+        "on": {
+          "faces": [
+            "base.side(s.r.top)"
+          ]
+        },
+        "characteristic": "profile_line",
+        "feature": "plane",
+        "count": 1,
+        "applies_to": "surface",
+        "tolerance_mm": 0.1,
+        "zone": "width",
+        "material": null,
+        "datums": [],
+        "frame": null,
+        "angle_deg": null,
+        "composite": [],
+        "projected_mm": null,
+        "unequal_mm": null,
+        "free_state": false,
+        "tangent_plane": false,
+        "statistical": false
+      }
+    ]
+  },
+  "baseline": [
+    "area_mm2",
+    "center_of_mass_mm"
+  ],
+  "sweeps": [
+    {
+      "set": {
+        "l": "80 mm",
+        "w": "12 mm"
+      },
+      "volume_mm3": 88297.25696262045,
+      "pmi": {
+        "standard": "asme_y14_5_2018",
+        "general": null,
+        "datums": {
+          "A": {
+            "type": "plane",
+            "point_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "clock": null
+          },
+          "B": {
+            "type": "axis",
+            "point_mm": [
+              20.0,
+              30.0,
+              0.0
+            ],
+            "direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "clock": null
+          },
+          "C": {
+            "type": "center_plane",
+            "point_mm": [
+              40.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "clock": null
+          }
+        },
+        "threads": [],
+        "items": [
+          {
+            "name": "a",
+            "kind": "datum_feature",
+            "label": "A",
+            "on": {
+              "faces": [
+                "base.cap_start"
+              ]
+            }
+          },
+          {
+            "name": "b",
+            "kind": "datum_feature",
+            "label": "B",
+            "on": {
+              "features": [
+                [
+                  "pin.wall"
+                ]
+              ]
+            }
+          },
+          {
+            "name": "c",
+            "kind": "datum_feature",
+            "label": "C",
+            "on": {
+              "faces": [
+                "slot.side(g.c.left)",
+                "slot.side(g.c.right)"
+              ]
+            }
+          },
+          {
+            "name": "flat",
+            "kind": "gdt",
+            "on": {
+              "faces": [
+                "base.cap_start"
+              ]
+            },
+            "characteristic": "flatness",
+            "feature": "plane",
+            "count": 1,
+            "applies_to": "surface",
+            "tolerance_mm": 0.05,
+            "zone": "width",
+            "material": null,
+            "datums": [],
+            "frame": null,
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "flat_top",
+            "kind": "gdt",
+            "on": {
+              "faces": [
+                "base.cap_end#1",
+                "base.cap_end#2"
+              ]
+            },
+            "characteristic": "flatness",
+            "feature": "plane",
+            "count": 1,
+            "applies_to": "surface",
+            "tolerance_mm": 0.1,
+            "zone": "width",
+            "material": null,
+            "datums": [],
+            "frame": null,
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": true,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "straight",
+            "kind": "gdt",
+            "on": {
+              "faces": [
+                "base.side(s.r.left)"
+              ]
+            },
+            "characteristic": "straightness",
+            "feature": "plane",
+            "count": 1,
+            "applies_to": "surface",
+            "tolerance_mm": 0.02,
+            "zone": "width",
+            "material": null,
+            "datums": [],
+            "frame": null,
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "straight_pin",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "pin.wall"
+                ]
+              ]
+            },
+            "characteristic": "straightness",
+            "feature": "cylinder",
+            "count": 1,
+            "applies_to": "axis",
+            "tolerance_mm": 0.01,
+            "zone": "diameter",
+            "material": "mmc",
+            "datums": [],
+            "frame": null,
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": true
+          },
+          {
+            "name": "par",
+            "kind": "gdt",
+            "on": {
+              "faces": [
+                "base.cap_end#1",
+                "base.cap_end#2"
+              ]
+            },
+            "characteristic": "parallelism",
+            "feature": "plane",
+            "count": 1,
+            "applies_to": "surface",
+            "tolerance_mm": 0.1,
+            "zone": "width",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": null,
+              "y": null,
+              "z": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "translations": 1,
+              "rotations": 2
+            },
+            "angle_deg": 0.0,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "perp_pin",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "pin.wall"
+                ]
+              ]
+            },
+            "characteristic": "perpendicularity",
+            "feature": "cylinder",
+            "count": 1,
+            "applies_to": "axis",
+            "tolerance_mm": 0.02,
+            "zone": "diameter",
+            "material": "mmc",
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": null,
+              "y": null,
+              "z": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "translations": 1,
+              "rotations": 2
+            },
+            "angle_deg": 90.0,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "perp_side",
+            "kind": "gdt",
+            "on": {
+              "faces": [
+                "base.side(s.r.left)"
+              ]
+            },
+            "characteristic": "perpendicularity",
+            "feature": "plane",
+            "count": 1,
+            "applies_to": "surface",
+            "tolerance_mm": 0.05,
+            "zone": "width",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": null,
+              "y": null,
+              "z": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "translations": 1,
+              "rotations": 2
+            },
+            "angle_deg": 90.0,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": true,
+            "statistical": false
+          },
+          {
+            "name": "ang",
+            "kind": "gdt",
+            "on": {
+              "faces": [
+                "ch.face(base.cap_start & base.side(s.r.right))"
+              ]
+            },
+            "characteristic": "angularity",
+            "feature": "plane",
+            "count": 1,
+            "applies_to": "surface",
+            "tolerance_mm": 0.1,
+            "zone": "width",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": null,
+              "y": null,
+              "z": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "translations": 1,
+              "rotations": 2
+            },
+            "angle_deg": 45.0,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "pos",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "bolts.p1.wall"
+                ],
+                [
+                  "bolts.p2.wall"
+                ],
+                [
+                  "bolts.p3.wall"
+                ],
+                [
+                  "bolts.p4.wall"
+                ]
+              ]
+            },
+            "characteristic": "position",
+            "feature": "pattern",
+            "count": 4,
+            "applies_to": "axis",
+            "tolerance_mm": 0.2,
+            "zone": "diameter",
+            "material": "mmc",
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              },
+              {
+                "label": "B",
+                "modifier": "max"
+              },
+              {
+                "label": "C",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                20.0,
+                30.0,
+                0.0
+              ],
+              "x": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "y": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "z": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "translations": 3,
+              "rotations": 3
+            },
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "pattern",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "bolts.p1.wall"
+                ],
+                [
+                  "bolts.p2.wall"
+                ],
+                [
+                  "bolts.p3.wall"
+                ],
+                [
+                  "bolts.p4.wall"
+                ]
+              ]
+            },
+            "characteristic": "position",
+            "feature": "pattern",
+            "count": 4,
+            "applies_to": "axis",
+            "tolerance_mm": 0.4,
+            "zone": "diameter",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              },
+              {
+                "label": "B",
+                "modifier": null
+              },
+              {
+                "label": "C",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                20.0,
+                30.0,
+                0.0
+              ],
+              "x": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "y": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "z": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "translations": 3,
+              "rotations": 3
+            },
+            "angle_deg": null,
+            "composite": [
+              {
+                "tolerance_mm": 0.1,
+                "datums": [
+                  {
+                    "label": "A",
+                    "modifier": null
+                  }
+                ]
+              }
+            ],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "proj",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "bolts.p1.wall"
+                ],
+                [
+                  "bolts.p2.wall"
+                ],
+                [
+                  "bolts.p3.wall"
+                ],
+                [
+                  "bolts.p4.wall"
+                ]
+              ]
+            },
+            "characteristic": "position",
+            "feature": "pattern",
+            "count": 4,
+            "applies_to": "axis",
+            "tolerance_mm": 0.1,
+            "zone": "diameter",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              },
+              {
+                "label": "B",
+                "modifier": null
+              },
+              {
+                "label": "C",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                20.0,
+                30.0,
+                0.0
+              ],
+              "x": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "y": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "z": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "translations": 3,
+              "rotations": 3
+            },
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": 15.0,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "pos_slot",
+            "kind": "gdt",
+            "on": {
+              "faces": [
+                "slot.side(g.c.left)",
+                "slot.side(g.c.right)"
+              ]
+            },
+            "characteristic": "position",
+            "feature": "width",
+            "count": 1,
+            "applies_to": "center_plane",
+            "tolerance_mm": 0.1,
+            "zone": "width",
+            "material": "mmc",
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              },
+              {
+                "label": "B",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                20.0,
+                30.0,
+                0.0
+              ],
+              "x": null,
+              "y": null,
+              "z": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "translations": 3,
+              "rotations": 2
+            },
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "prof",
+            "kind": "gdt",
+            "on": {
+              "faces": [
+                "base.side(s.r.right)",
+                "ch.face(base.cap_start & base.side(s.r.right))"
+              ]
+            },
+            "characteristic": "profile_surface",
+            "feature": "surface",
+            "count": 1,
+            "applies_to": "surface",
+            "tolerance_mm": 0.2,
+            "zone": "width",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              },
+              {
+                "label": "B",
+                "modifier": null
+              },
+              {
+                "label": "C",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                20.0,
+                30.0,
+                0.0
+              ],
+              "x": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "y": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "z": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "translations": 3,
+              "rotations": 3
+            },
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": 0.05,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "prof_line",
+            "kind": "gdt",
+            "on": {
+              "faces": [
+                "base.side(s.r.top)"
+              ]
+            },
+            "characteristic": "profile_line",
+            "feature": "plane",
+            "count": 1,
+            "applies_to": "surface",
+            "tolerance_mm": 0.1,
+            "zone": "width",
+            "material": null,
+            "datums": [],
+            "frame": null,
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          }
+        ]
+      }
+    },
+    {
+      "set": {
+        "l": "120 mm",
+        "w": "8 mm"
+      },
+      "volume_mm3": 137497.25696262045,
+      "pmi": {
+        "standard": "asme_y14_5_2018",
+        "general": null,
+        "datums": {
+          "A": {
+            "type": "plane",
+            "point_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "clock": null
+          },
+          "B": {
+            "type": "axis",
+            "point_mm": [
+              20.0,
+              30.0,
+              0.0
+            ],
+            "direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "clock": null
+          },
+          "C": {
+            "type": "center_plane",
+            "point_mm": [
+              60.0,
+              0.0,
+              0.0
+            ],
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "clock": null
+          }
+        },
+        "threads": [],
+        "items": [
+          {
+            "name": "a",
+            "kind": "datum_feature",
+            "label": "A",
+            "on": {
+              "faces": [
+                "base.cap_start"
+              ]
+            }
+          },
+          {
+            "name": "b",
+            "kind": "datum_feature",
+            "label": "B",
+            "on": {
+              "features": [
+                [
+                  "pin.wall"
+                ]
+              ]
+            }
+          },
+          {
+            "name": "c",
+            "kind": "datum_feature",
+            "label": "C",
+            "on": {
+              "faces": [
+                "slot.side(g.c.left)",
+                "slot.side(g.c.right)"
+              ]
+            }
+          },
+          {
+            "name": "flat",
+            "kind": "gdt",
+            "on": {
+              "faces": [
+                "base.cap_start"
+              ]
+            },
+            "characteristic": "flatness",
+            "feature": "plane",
+            "count": 1,
+            "applies_to": "surface",
+            "tolerance_mm": 0.05,
+            "zone": "width",
+            "material": null,
+            "datums": [],
+            "frame": null,
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "flat_top",
+            "kind": "gdt",
+            "on": {
+              "faces": [
+                "base.cap_end#1",
+                "base.cap_end#2"
+              ]
+            },
+            "characteristic": "flatness",
+            "feature": "plane",
+            "count": 1,
+            "applies_to": "surface",
+            "tolerance_mm": 0.1,
+            "zone": "width",
+            "material": null,
+            "datums": [],
+            "frame": null,
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": true,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "straight",
+            "kind": "gdt",
+            "on": {
+              "faces": [
+                "base.side(s.r.left)"
+              ]
+            },
+            "characteristic": "straightness",
+            "feature": "plane",
+            "count": 1,
+            "applies_to": "surface",
+            "tolerance_mm": 0.02,
+            "zone": "width",
+            "material": null,
+            "datums": [],
+            "frame": null,
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "straight_pin",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "pin.wall"
+                ]
+              ]
+            },
+            "characteristic": "straightness",
+            "feature": "cylinder",
+            "count": 1,
+            "applies_to": "axis",
+            "tolerance_mm": 0.01,
+            "zone": "diameter",
+            "material": "mmc",
+            "datums": [],
+            "frame": null,
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": true
+          },
+          {
+            "name": "par",
+            "kind": "gdt",
+            "on": {
+              "faces": [
+                "base.cap_end#1",
+                "base.cap_end#2"
+              ]
+            },
+            "characteristic": "parallelism",
+            "feature": "plane",
+            "count": 1,
+            "applies_to": "surface",
+            "tolerance_mm": 0.1,
+            "zone": "width",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": null,
+              "y": null,
+              "z": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "translations": 1,
+              "rotations": 2
+            },
+            "angle_deg": 0.0,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "perp_pin",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "pin.wall"
+                ]
+              ]
+            },
+            "characteristic": "perpendicularity",
+            "feature": "cylinder",
+            "count": 1,
+            "applies_to": "axis",
+            "tolerance_mm": 0.02,
+            "zone": "diameter",
+            "material": "mmc",
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": null,
+              "y": null,
+              "z": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "translations": 1,
+              "rotations": 2
+            },
+            "angle_deg": 90.0,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "perp_side",
+            "kind": "gdt",
+            "on": {
+              "faces": [
+                "base.side(s.r.left)"
+              ]
+            },
+            "characteristic": "perpendicularity",
+            "feature": "plane",
+            "count": 1,
+            "applies_to": "surface",
+            "tolerance_mm": 0.05,
+            "zone": "width",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": null,
+              "y": null,
+              "z": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "translations": 1,
+              "rotations": 2
+            },
+            "angle_deg": 90.0,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": true,
+            "statistical": false
+          },
+          {
+            "name": "ang",
+            "kind": "gdt",
+            "on": {
+              "faces": [
+                "ch.face(base.cap_start & base.side(s.r.right))"
+              ]
+            },
+            "characteristic": "angularity",
+            "feature": "plane",
+            "count": 1,
+            "applies_to": "surface",
+            "tolerance_mm": 0.1,
+            "zone": "width",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "x": null,
+              "y": null,
+              "z": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "translations": 1,
+              "rotations": 2
+            },
+            "angle_deg": 45.0,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "pos",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "bolts.p1.wall"
+                ],
+                [
+                  "bolts.p2.wall"
+                ],
+                [
+                  "bolts.p3.wall"
+                ],
+                [
+                  "bolts.p4.wall"
+                ]
+              ]
+            },
+            "characteristic": "position",
+            "feature": "pattern",
+            "count": 4,
+            "applies_to": "axis",
+            "tolerance_mm": 0.2,
+            "zone": "diameter",
+            "material": "mmc",
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              },
+              {
+                "label": "B",
+                "modifier": "max"
+              },
+              {
+                "label": "C",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                20.0,
+                30.0,
+                0.0
+              ],
+              "x": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "y": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "z": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "translations": 3,
+              "rotations": 3
+            },
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "pattern",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "bolts.p1.wall"
+                ],
+                [
+                  "bolts.p2.wall"
+                ],
+                [
+                  "bolts.p3.wall"
+                ],
+                [
+                  "bolts.p4.wall"
+                ]
+              ]
+            },
+            "characteristic": "position",
+            "feature": "pattern",
+            "count": 4,
+            "applies_to": "axis",
+            "tolerance_mm": 0.4,
+            "zone": "diameter",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              },
+              {
+                "label": "B",
+                "modifier": null
+              },
+              {
+                "label": "C",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                20.0,
+                30.0,
+                0.0
+              ],
+              "x": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "y": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "z": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "translations": 3,
+              "rotations": 3
+            },
+            "angle_deg": null,
+            "composite": [
+              {
+                "tolerance_mm": 0.1,
+                "datums": [
+                  {
+                    "label": "A",
+                    "modifier": null
+                  }
+                ]
+              }
+            ],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "proj",
+            "kind": "gdt",
+            "on": {
+              "features": [
+                [
+                  "bolts.p1.wall"
+                ],
+                [
+                  "bolts.p2.wall"
+                ],
+                [
+                  "bolts.p3.wall"
+                ],
+                [
+                  "bolts.p4.wall"
+                ]
+              ]
+            },
+            "characteristic": "position",
+            "feature": "pattern",
+            "count": 4,
+            "applies_to": "axis",
+            "tolerance_mm": 0.1,
+            "zone": "diameter",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              },
+              {
+                "label": "B",
+                "modifier": null
+              },
+              {
+                "label": "C",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                20.0,
+                30.0,
+                0.0
+              ],
+              "x": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "y": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "z": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "translations": 3,
+              "rotations": 3
+            },
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": 15.0,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "pos_slot",
+            "kind": "gdt",
+            "on": {
+              "faces": [
+                "slot.side(g.c.left)",
+                "slot.side(g.c.right)"
+              ]
+            },
+            "characteristic": "position",
+            "feature": "width",
+            "count": 1,
+            "applies_to": "center_plane",
+            "tolerance_mm": 0.1,
+            "zone": "width",
+            "material": "mmc",
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              },
+              {
+                "label": "B",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                20.0,
+                30.0,
+                0.0
+              ],
+              "x": null,
+              "y": null,
+              "z": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "translations": 3,
+              "rotations": 2
+            },
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "prof",
+            "kind": "gdt",
+            "on": {
+              "faces": [
+                "base.side(s.r.right)",
+                "ch.face(base.cap_start & base.side(s.r.right))"
+              ]
+            },
+            "characteristic": "profile_surface",
+            "feature": "surface",
+            "count": 1,
+            "applies_to": "surface",
+            "tolerance_mm": 0.2,
+            "zone": "width",
+            "material": null,
+            "datums": [
+              {
+                "label": "A",
+                "modifier": null
+              },
+              {
+                "label": "B",
+                "modifier": null
+              },
+              {
+                "label": "C",
+                "modifier": null
+              }
+            ],
+            "frame": {
+              "origin_mm": [
+                20.0,
+                30.0,
+                0.0
+              ],
+              "x": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "y": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "z": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "translations": 3,
+              "rotations": 3
+            },
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": 0.05,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          },
+          {
+            "name": "prof_line",
+            "kind": "gdt",
+            "on": {
+              "faces": [
+                "base.side(s.r.top)"
+              ]
+            },
+            "characteristic": "profile_line",
+            "feature": "plane",
+            "count": 1,
+            "applies_to": "surface",
+            "tolerance_mm": 0.1,
+            "zone": "width",
+            "material": null,
+            "datums": [],
+            "frame": null,
+            "angle_deg": null,
+            "composite": [],
+            "projected_mm": null,
+            "unequal_mm": null,
+            "free_state": false,
+            "tangent_plane": false,
+            "statistical": false
+          }
+        ]
+      }
+    }
+  ]
+}

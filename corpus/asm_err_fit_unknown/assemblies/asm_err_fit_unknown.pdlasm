@@ -1,0 +1,15 @@
+pardl 0.2
+
+assembly asm_err_fit_unknown "Invalid" {
+  instance housing = part("../parts/housing.pdlprt")
+  instance pin_a = part("../parts/pin.pdlprt") at=(30 mm, 30 mm, 0 mm)
+  instance pin_b = part("../parts/pin.pdlprt") at=(75 mm, 30 mm, 0 mm) { d = 30 mm; cls = "p6" }
+  instance pin_c = part("../parts/pin.pdlprt") at=(120 mm, 30 mm, 0 mm) { cls = "k6" }
+
+  ground housing
+  ground pin_a
+  ground pin_b
+  ground pin_c
+
+  fit x hole=housing.pmi.a_d shaft=pin_a.pmi.diameter
+}

@@ -1,0 +1,5 @@
+format = "0.1"
+name = "pmi_finish_rod"
+entry = "parts/pmi_finish_rod.pdlprt"
+units = "mm"
+license = "Apache-2.0"

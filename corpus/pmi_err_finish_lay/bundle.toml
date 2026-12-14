@@ -1,0 +1,5 @@
+format = "0.1"
+name = "pmi_err_finish_lay"
+entry = "parts/pmi_err_finish_lay.pdlprt"
+units = "mm"
+license = "Apache-2.0"

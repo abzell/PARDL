@@ -204,5 +204,468 @@
         1.0
       ]
     }
+  },
+  "pmi": {
+    "standard": "asme_y14_5_2018",
+    "general": null,
+    "datums": {
+      "A": {
+        "type": "plane",
+        "point_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "clock": null
+      },
+      "B": {
+        "type": "axis",
+        "point_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "clock": null
+      },
+      "C": {
+        "type": "plane",
+        "point_mm": [
+          50.0,
+          0.0,
+          0.0
+        ],
+        "direction": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "clock": null
+      }
+    },
+    "threads": [
+      {
+        "name": "port",
+        "on": {
+          "features": [
+            [
+              "port.wall"
+            ]
+          ]
+        },
+        "designation": "M18x1.5",
+        "kind": "internal",
+        "class": null,
+        "length_mm": 50.0
+      }
+    ],
+    "items": [
+      {
+        "name": "a",
+        "kind": "datum_feature",
+        "label": "A",
+        "on": {
+          "faces": [
+            "block.cap_start"
+          ]
+        }
+      },
+      {
+        "name": "b",
+        "kind": "datum_feature",
+        "label": "B",
+        "on": {
+          "features": [
+            [
+              "rod_bore.wall#1",
+              "rod_bore.wall#2"
+            ]
+          ]
+        }
+      },
+      {
+        "name": "c",
+        "kind": "datum_feature",
+        "label": "C",
+        "on": {
+          "faces": [
+            "block.side(plan.r.right)"
+          ]
+        }
+      },
+      {
+        "name": "drf_abc",
+        "kind": "datum_system",
+        "datums": [
+          "A",
+          "B",
+          "C"
+        ],
+        "origin_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "x": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "y": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "z": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "translations": 3,
+        "rotations": 3
+      },
+      {
+        "name": "bore_d",
+        "kind": "size",
+        "on": {
+          "features": [
+            [
+              "rod_bore.wall#1",
+              "rod_bore.wall#2"
+            ]
+          ]
+        },
+        "measure": "diameter",
+        "internal": true,
+        "count": 1,
+        "nominal_mm": 50.0,
+        "upper_mm": 0.039,
+        "lower_mm": 0.0,
+        "min_mm": 50.0,
+        "max_mm": 50.039,
+        "tolerance": "class",
+        "class": "H8",
+        "envelope": true
+      },
+      {
+        "name": "thick",
+        "kind": "size",
+        "on": {
+          "faces": [
+            "block.cap_start",
+            "block.cap_end"
+          ]
+        },
+        "measure": "width",
+        "internal": false,
+        "count": 1,
+        "nominal_mm": 40.0,
+        "upper_mm": 0.1,
+        "lower_mm": -0.1,
+        "min_mm": 39.9,
+        "max_mm": 40.1,
+        "tolerance": "pm",
+        "class": null,
+        "envelope": true
+      },
+      {
+        "name": "tie_d",
+        "kind": "size",
+        "on": {
+          "features": [
+            [
+              "tie.wall"
+            ],
+            [
+              "tie_x.wall"
+            ]
+          ]
+        },
+        "measure": "diameter",
+        "internal": true,
+        "count": 2,
+        "nominal_mm": 14.0,
+        "upper_mm": 0.2,
+        "lower_mm": -0.2,
+        "min_mm": 13.8,
+        "max_mm": 14.2,
+        "tolerance": "pm",
+        "class": null,
+        "envelope": true
+      },
+      {
+        "name": "bore_perp",
+        "kind": "gdt",
+        "on": {
+          "features": [
+            [
+              "rod_bore.wall#1",
+              "rod_bore.wall#2"
+            ]
+          ]
+        },
+        "characteristic": "perpendicularity",
+        "feature": "cylinder",
+        "count": 1,
+        "applies_to": "axis",
+        "tolerance_mm": 0.02,
+        "zone": "diameter",
+        "material": null,
+        "datums": [
+          {
+            "label": "A",
+            "modifier": null
+          }
+        ],
+        "frame": {
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": null,
+          "y": null,
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "translations": 1,
+          "rotations": 2
+        },
+        "angle_deg": 90.0,
+        "composite": [],
+        "projected_mm": null,
+        "unequal_mm": null,
+        "free_state": false,
+        "tangent_plane": false,
+        "statistical": false
+      },
+      {
+        "name": "tie_pos",
+        "kind": "gdt",
+        "on": {
+          "features": [
+            [
+              "tie.wall"
+            ],
+            [
+              "tie_x.wall"
+            ]
+          ]
+        },
+        "characteristic": "position",
+        "feature": "pattern",
+        "count": 2,
+        "applies_to": "axis",
+        "tolerance_mm": 0.25,
+        "zone": "diameter",
+        "material": "mmc",
+        "datums": [
+          {
+            "label": "A",
+            "modifier": null
+          },
+          {
+            "label": "B",
+            "modifier": "max"
+          }
+        ],
+        "frame": {
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": null,
+          "y": null,
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "translations": 3,
+          "rotations": 2
+        },
+        "angle_deg": null,
+        "composite": [],
+        "projected_mm": null,
+        "unequal_mm": null,
+        "free_state": false,
+        "tangent_plane": false,
+        "statistical": false
+      },
+      {
+        "name": "top_par",
+        "kind": "gdt",
+        "on": {
+          "faces": [
+            "block.cap_end"
+          ]
+        },
+        "characteristic": "parallelism",
+        "feature": "plane",
+        "count": 1,
+        "applies_to": "surface",
+        "tolerance_mm": 0.05,
+        "zone": "width",
+        "material": null,
+        "datums": [
+          {
+            "label": "A",
+            "modifier": null
+          }
+        ],
+        "frame": {
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": null,
+          "y": null,
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "translations": 1,
+          "rotations": 2
+        },
+        "angle_deg": 0.0,
+        "composite": [],
+        "projected_mm": null,
+        "unequal_mm": null,
+        "free_state": false,
+        "tangent_plane": false,
+        "statistical": false
+      },
+      {
+        "name": "seat_flat",
+        "kind": "gdt",
+        "on": {
+          "faces": [
+            "block.cap_start"
+          ]
+        },
+        "characteristic": "flatness",
+        "feature": "plane",
+        "count": 1,
+        "applies_to": "surface",
+        "tolerance_mm": 0.02,
+        "zone": "width",
+        "material": null,
+        "datums": [],
+        "frame": null,
+        "angle_deg": null,
+        "composite": [],
+        "projected_mm": null,
+        "unequal_mm": null,
+        "free_state": false,
+        "tangent_plane": false,
+        "statistical": false
+      },
+      {
+        "name": "side_perp",
+        "kind": "gdt",
+        "on": {
+          "faces": [
+            "block.side(plan.r.right)"
+          ]
+        },
+        "characteristic": "perpendicularity",
+        "feature": "plane",
+        "count": 1,
+        "applies_to": "surface",
+        "tolerance_mm": 0.05,
+        "zone": "width",
+        "material": null,
+        "datums": [
+          {
+            "label": "A",
+            "modifier": null
+          }
+        ],
+        "frame": {
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x": null,
+          "y": null,
+          "z": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "translations": 1,
+          "rotations": 2
+        },
+        "angle_deg": 90.0,
+        "composite": [],
+        "projected_mm": null,
+        "unequal_mm": null,
+        "free_state": false,
+        "tangent_plane": false,
+        "statistical": false
+      },
+      {
+        "name": "base",
+        "kind": "finish",
+        "ra_um": 6.35,
+        "rz_um": null,
+        "rmax_um": null,
+        "process": "any",
+        "lay": null,
+        "method": null,
+        "allowance_mm": null,
+        "on": {
+          "part": true
+        }
+      },
+      {
+        "name": "bore_f",
+        "kind": "finish",
+        "ra_um": 0.4064,
+        "rz_um": null,
+        "rmax_um": null,
+        "process": "removal",
+        "lay": "crossed",
+        "method": "honed",
+        "allowance_mm": null,
+        "on": {
+          "features": [
+            [
+              "rod_bore.wall#1",
+              "rod_bore.wall#2"
+            ]
+          ]
+        }
+      },
+      {
+        "name": "n1",
+        "kind": "note",
+        "text": "Groove edges free of burrs",
+        "flag": 1,
+        "on": {
+          "features": [
+            [
+              "rod_bore.wall#1",
+              "rod_bore.wall#2"
+            ]
+          ]
+        }
+      }
+    ]
   }
 }

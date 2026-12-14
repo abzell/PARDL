@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7017"
+  ],
+  "lines": [
+    20
+  ],
+  "fails": true,
+  "note": "Runout is regardless of size."
+}

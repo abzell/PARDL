@@ -1,0 +1,26 @@
+pardl 0.2
+
+part pmi_err_argument "A note with an argument it does not take" {
+  param l = 100 mm range(80 mm, 120 mm)
+  param msg = "Drilled with the frame"
+
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=l h=50 mm
+  }
+  extrude base from s.r distance=12 mm
+  hole bolts on=base.cap_end at=[(10 mm, 40 mm), (10 mm, 10 mm)] d=6600 um end=through_all
+  hole pin on=base.cap_end at=(l - 15 mm, 25 mm) d=8 mm end=through_all
+  linear_pattern row of=pin dir=-X count=2 spacing=10 mm
+  sketch g on base.cap_end {
+    rect c corner=(l / 2 - 5 mm, 0 mm) w=10 mm h=50 mm
+  }
+  extrude channel from g.c distance=-100000 uin op=subtract
+
+  tag top = base.cap_end#2
+  connector seat origin=base.cap_start z=-Z
+  connector holes from=bolts
+
+  pmi standard=iso_1101_2017 {
+    note a text="A" size=3 mm
+  }
+}

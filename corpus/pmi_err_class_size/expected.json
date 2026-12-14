@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7008"
+  ],
+  "lines": [
+    10
+  ],
+  "fails": true,
+  "note": "The table ends at 500 mm; the length is 600 mm."
+}

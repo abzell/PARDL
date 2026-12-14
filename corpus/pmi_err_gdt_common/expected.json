@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7016"
+  ],
+  "lines": [
+    24
+  ],
+  "fails": true,
+  "note": "A common datum joins two axes on one line or two planes in one plane."
+}

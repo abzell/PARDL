@@ -1,0 +1,5 @@
+format = "0.1"
+name = "pmi_err_angle_class"
+entry = "parts/pmi_err_angle_class.pdlprt"
+units = "mm"
+license = "Apache-2.0"

@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7009"
+  ],
+  "lines": [
+    26
+  ],
+  "fails": true,
+  "note": "The block has no general=, so the size needs a tolerance."
+}

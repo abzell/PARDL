@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7019"
+  ],
+  "lines": [
+    24
+  ],
+  "fails": true,
+  "note": "Composite frames are position and profile."
+}

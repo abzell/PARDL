@@ -13,6 +13,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from corpuslib import *  # noqa: F401,F403
+import gen_pmi_hydraulic as H  # noqa: E402
 
 SRC = os.path.join(os.path.dirname(__file__), "hydraulic")
 REFS = {}
@@ -24,9 +25,24 @@ def emit(name, *args, **kw):  # noqa: F811  keeps each part's build123d model fo
     _emit(name, *args, **kw)
 
 
-def source(name):
+def source(name, case):
+    """The part's text with its PMI block (gen_pmi_hydraulic.py) after the connectors, before any
+    configuration."""
     with open(os.path.join(SRC, name + ".pdlprt")) as f:
-        return f.read()
+        text = f.read()
+    at = text.find("\n  config ")
+    at = text.rindex("}") if at < 0 else at + 1
+    return text[:at].rstrip("\n") + "\n\n" + H.block(case) + ("\n" if at < len(text) - 2 else "") + text[at:]
+
+
+def sweep(ref, key, values, unit="mm"):
+    """Volume and box of the build123d model at each value of one parameter."""
+    out = []
+    for v in values:
+        got = run_reference(ref(v))
+        out.append({"set": {key: f"{v} {unit}"}, "volume_mm3": got["volume_mm3"],
+                    "bbox_min_mm": got["bbox_min_mm"], "bbox_max_mm": got["bbox_max_mm"]})
+    return out
 
 
 def vertical_edges_at(x, y):
@@ -38,21 +54,22 @@ def vertical_edges_at(x, y):
 
 
 # 1. rod clevis (also the example in spec/examples)
-text = source("rod_clevis")
+text = source("rod_clevis", "hyd_rod_clevis")
 
 
-def clevis_ref(pin_dia):
+def clevis_ref(pin_dia, jaw=16, tap_r=11):
     r = pin_dia / 2
     r = int(r) if r == int(r) else r
+    h = 13 + jaw
     return (
-        "body = Box(70, 58, 40, align=(Align.MIN, Align.CENTER, Align.CENTER))\n"
+        f"body = Box(70, {2 * h}, 40, align=(Align.MIN, Align.CENTER, Align.CENTER))\n"
         "shape = body - Pos(30, 0, 0) * Box(45, 26, 100, align=(Align.MIN, Align.CENTER, Align.CENTER))\n"
         f"shape = fillet({vertical_edges_at(30, 13)} + {vertical_edges_at(30, -13)}, 4)\n"
-        f"shape = fillet({vertical_edges_at(70, 29)} + {vertical_edges_at(70, -29)}, 4)\n"
+        f"shape = fillet({vertical_edges_at(70, h)} + {vertical_edges_at(70, -h)}, 4)\n"
         f"shape = shape - Pos(50, 0, 0) * (Rot(90, 0, 0) * Cylinder({r}, 100))\n"
-        "shape = shape - Pos(14, 0, 0) * (Rot(0, 90, 0) * Cylinder(11, 28))\n"
+        f"shape = shape - Pos(14, 0, 0) * (Rot(0, 90, 0) * Cylinder({tap_r}, 28))\n"
         f"rim = [e for e in shape.edges() if e.geom_type == GeomType.CIRCLE and abs(e.radius - {r}) < 1e-6 "
-        "and abs(abs(e.arc_center.Y) - 29) < 1e-6]\n"
+        f"and abs(abs(e.arc_center.Y) - {h}) < 1e-6]\n"
         "shape = chamfer(rim, 1.5)\n"
     )
 
@@ -99,26 +116,37 @@ emit(
     "shape = shape - Pos(38, 0, 0) * (Rot(0, 90, 0) * Cylinder(10.75 / 2, 24))\n"
     "rim = [e for e in shape.edges() if e.geom_type == GeomType.CIRCLE and abs(e.radius - 16) < 1e-6]\n"
     "shape = chamfer(rim, 1.5)\n",
-    source=source("rod_eye"),
+    source=source("rod_eye", "hyd_rod_eye"),
 )
 
 # 3. cylinder end cap with an SAE O-ring port
 drill = (0.875 - 1 / 14) * 25.4
+
+
+def cap_ref(pilot_d):
+    r = pilot_d / 2
+    r = int(r) if r == int(r) else r
+    return (
+        "shape = Pos(0, 0, 12.5) * Cylinder(60, 25)\n"
+        f"shape = shape + Pos(0, 0, -3) * Cylinder({r}, 6)\n"
+        f"shape = shape - Pos(0, 0, 17) * Cylinder({drill / 2!r}, 16)\n"
+        "shape = shape - Pos(0, 0, 24) * Cylinder(15, 2)\n"
+        "for i in range(4):\n"
+        "    shape = shape - Pos(50 * cos(i * pi / 2), 50 * sin(i * pi / 2), 12.5) * Cylinder(7, 60)\n"
+        "rim = [e for e in shape.edges() if e.geom_type == GeomType.CIRCLE and abs(e.radius - 60) < 1e-6 "
+        "and abs(e.arc_center.Z - 25) < 1e-6]\n"
+        "shape = chamfer(rim, 2)\n"
+    )
+
+
+# The spigot can grow to 84 mm with the topology kept: from 86 mm it meets the tie-rod holes.
 emit(
     "hyd_end_cap", "Cylinder end cap", None,
     "A 120 mm cap with an 80 mm spigot, a 7/8-14 UNF O-ring port (tap drill, counterbore as the seal face), four "
-    "tie-rod holes on a 100 mm circle and a chamfered rim.",
-    None, None, None,
-    "shape = Pos(0, 0, 12.5) * Cylinder(60, 25)\n"
-    "shape = shape + Pos(0, 0, -3) * Cylinder(40, 6)\n"
-    f"shape = shape - Pos(0, 0, 17) * Cylinder({drill / 2!r}, 16)\n"
-    "shape = shape - Pos(0, 0, 24) * Cylinder(15, 2)\n"
-    "for i in range(4):\n"
-    "    shape = shape - Pos(50 * cos(i * pi / 2), 50 * sin(i * pi / 2), 12.5) * Cylinder(7, 60)\n"
-    "rim = [e for e in shape.edges() if e.geom_type == GeomType.CIRCLE and abs(e.radius - 60) < 1e-6 "
-    "and abs(e.arc_center.Z - 25) < 1e-6]\n"
-    "shape = chamfer(rim, 2)\n",
-    source=source("end_cap"),
+    "tie-rod holes on a 100 mm circle and a chamfered rim. The sweep of the spigot keeps every name and moves "
+    "its tolerance class into the next range.",
+    None, None, None, cap_ref(80), sweeps=sweep(cap_ref, "pilot_d", (70, 84)),
+    source=source("end_cap", "hyd_end_cap"),
 )
 
 # 4. tie-rod cylinder head
@@ -136,39 +164,57 @@ emit(
     "ring = Pos(0, 0, 20) * (Cylinder(27.5, 6) - Cylinder(24.5, 6))\n"
     "shape = shape - ring\n"
     "shape = shape - Pos(25, 0, 20) * (Rot(0, 90, 0) * Cylinder(8.25, 50))\n",
-    source=source("tie_rod_head"),
+    source=source("tie_rod_head", "hyd_tie_rod_head"),
 )
 
 # 5. four-port manifold block
+def manifold_ref(length):
+    return (
+        f"shape = Box({length}, 60, 40, align=(Align.MIN, Align.MIN, Align.MIN))\n"
+        f"shape = shape - Pos({(length - 10) / 2:g}, 30, 20) * (Rot(0, 90, 0) * Cylinder(6, {length - 10}))\n"
+        f"shape = shape - Pos({length / 2:g}, 25, 20) * (Rot(90, 0, 0) * Cylinder(4, 50))\n"
+        "for i in range(4):\n"
+        f"    shape = shape - Pos(20 + i * {length - 40} / 3, 30, 27) * Cylinder(8.25, 26)\n"
+        f"for x in (8, {length - 8}):\n"
+        "    for y in (8, 52):\n"
+        "        shape = shape - Pos(x, y, 20) * Cylinder(4.5, 40)\n"
+    )
+
+
+# From 130 mm to 160 mm the ports, the cross drill and the gallery's end keep clear of each other; below
+# about 125 mm the cross drill meets the third port.
 emit(
     "hyd_manifold_4port", "Four-port manifold block", None,
     "A 120 x 60 x 40 block with a 12 mm gallery drilled from one end, an 8 mm cross drill, four M18x1.5 ports "
-    "(a linear pattern) that meet the gallery, and four mounting holes (a pattern of a pattern).",
-    None, None, None,
-    "shape = Box(120, 60, 40, align=(Align.MIN, Align.MIN, Align.MIN))\n"
-    "shape = shape - Pos(55, 30, 20) * (Rot(0, 90, 0) * Cylinder(6, 110))\n"
-    "shape = shape - Pos(60, 25, 20) * (Rot(90, 0, 0) * Cylinder(4, 50))\n"
-    "for i in range(4):\n"
-    "    shape = shape - Pos(20 + i * 80 / 3, 30, 27) * Cylinder(8.25, 26)\n"
-    "for x in (8, 112):\n"
-    "    for y in (8, 52):\n"
-    "        shape = shape - Pos(x, y, 20) * Cylinder(4.5, 40)\n",
-    source=source("manifold"),
+    "(a linear pattern) that meet the gallery, and four mounting holes (a pattern of a pattern). The sweep of the "
+    "length keeps every name and moves the general tolerance of the length into the next range.",
+    None, None, None, manifold_ref(120), sweeps=sweep(manifold_ref, "len", (130, 160)),
+    source=source("manifold", "hyd_manifold_4port"),
 )
 
 # 6. pin with a grease groove and cross hole
+def pin_ref(d=40, length=120):
+    r = d / 2
+    r = int(r) if r == int(r) else r
+    return (
+        f"shape = Pos(0, 0, {length / 2:g}) * Cylinder({r}, {length})\n"
+        f"shape = shape - Pos(0, 0, {length / 4:g}) * Cylinder(4, {length / 2:g})\n"
+        f"shape = shape - Pos(0, 0, {length / 2:g}) * (Cylinder({r + 1.5}, 8) - Cylinder({r - 1.5}, 8))\n"
+        f"shape = shape - Pos(0, {(r + 2) / 2:g}, {length / 2:g}) * (Rot(90, 0, 0) * Cylinder(3, {r + 2}))\n"
+        f"ends = [e for e in shape.edges() if e.geom_type == GeomType.CIRCLE and abs(e.radius - {r}) < 1e-6 "
+        f"and (abs(e.arc_center.Z) < 1e-6 or abs(e.arc_center.Z - {length}) < 1e-6)]\n"
+        "shape = chamfer(ends, 2)\n"
+    )
+
+
 emit(
     "hyd_grease_pin", "Pin with a grease groove", None,
-    "A 40 mm pin with an axial grease hole, an annular groove and a cross hole that joins them, and chamfered ends.",
-    None, None, None,
-    "shape = Pos(0, 0, 60) * Cylinder(20, 120)\n"
-    "shape = shape - Pos(0, 0, 30) * Cylinder(4, 60)\n"
-    "shape = shape - Pos(0, 0, 60) * (Cylinder(21.5, 8) - Cylinder(18.5, 8))\n"
-    "shape = shape - Pos(0, 11, 60) * (Rot(90, 0, 0) * Cylinder(3, 22))\n"
-    "ends = [e for e in shape.edges() if e.geom_type == GeomType.CIRCLE and abs(e.radius - 20) < 1e-6 "
-    "and (abs(e.arc_center.Z) < 1e-6 or abs(e.arc_center.Z - 120) < 1e-6)]\n"
-    "shape = chamfer(ends, 2)\n",
-    source=source("grease_pin"),
+    "A 40 mm pin with an axial grease hole, an annular groove and a cross hole that joins them, and chamfered ends. "
+    "The sweeps of the diameter and the length keep every name and move the tolerance class and the general "
+    "tolerance into other ranges.",
+    None, None, None, pin_ref(),
+    sweeps=sweep(lambda d: pin_ref(d=d), "pin_d", (30, 50)) + sweep(lambda n: pin_ref(length=n), "pin_len", (160,)),
+    source=source("grease_pin", "hyd_grease_pin"),
 )
 
 
@@ -350,3 +396,53 @@ interface(
      "origin": IDENTITY},
     {"bearing_surface": [cyl([0, 0, 1], [0, 0, 0], 20, [2, 56]), cyl([0, 0, 1], [0, 0, 0], 20, [64, 118])]},
 )
+
+
+# --- PMI (spec/pmi.md, gen_pmi_hydraulic.py) --------------------------------------------------------
+# Each part's PMI at its default parameters, at every parameter set of its sweep and under its
+# configurations; reference.py also prints the nominals measured on the model.
+
+DEFAULTS = {
+    "hyd_rod_clevis": {"pin_dia": 20, "jaw_thk": 16, "thread": "M24x2"},
+    "hyd_rod_eye": {},
+    "hyd_end_cap": {"pilot_d": 80},
+    "hyd_tie_rod_head": {},
+    "hyd_manifold_4port": {"len": 120},
+    "hyd_grease_pin": {"pin_d": 40, "pin_len": 120},
+}
+PARAMETRIC = {
+    "hyd_rod_clevis": lambda p: clevis_ref(p["pin_dia"], p["jaw_thk"], F_TAP(p["thread"])),
+    "hyd_end_cap": lambda p: cap_ref(p["pilot_d"]),
+    "hyd_manifold_4port": lambda p: manifold_ref(p["len"]),
+    "hyd_grease_pin": lambda p: pin_ref(p["pin_d"], p["pin_len"]),
+}
+CONFIGS = {"hyd_rod_clevis": {"heavy": {"pin_dia": 25, "jaw_thk": 20, "thread": "M30x2"}}}
+
+
+def F_TAP(designation):
+    r = H.F.tap_radius(designation)
+    return int(r) if r == int(r) else r
+
+
+def part_pmi(name, params):
+    ref = PARAMETRIC[name](params) if name in PARAMETRIC else REFS[name]
+    return H.pmi(name, ref, params)
+
+
+for name, params in DEFAULTS.items():
+    d = os.path.join(ROOT, name)
+    with open(os.path.join(d, "expected.json")) as f:
+        expected = json.load(f)
+    expected["pmi"] = part_pmi(name, params)
+    for s in expected.get("sweeps", []):
+        p = dict(params)
+        for k, v in s["set"].items():
+            p[k] = float(v.split()[0]) if "." in v else int(v.split()[0])
+        s["pmi"] = part_pmi(name, p)
+    for c, over in CONFIGS.get(name, {}).items():
+        expected["configs"][c]["pmi"] = part_pmi(name, dict(params, **over))
+    write(os.path.join(d, "expected.json"), json.dumps(expected, indent=2) + "\n")
+    with open(os.path.join(d, "reference.py")) as f:
+        reference = f.read()
+    write(os.path.join(d, "reference.py"), H.with_nominals(reference, H.nominals(name, params)))
+    print("pmi", name)

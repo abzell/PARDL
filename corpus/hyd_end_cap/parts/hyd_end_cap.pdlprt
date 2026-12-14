@@ -28,4 +28,26 @@ part end_cap "Cylinder end cap with an SAE O-ring port" {
   connector tie_rod from=ties
   connector pilot_face origin=pilot.cap_end z=pilot.cap_end
   publish spigot = pilot.side(pilot_sk.c)
+
+  pmi standard=iso_1101_2017 general=iso_2768_f {
+    datum_feature a on=pilot.cap_end
+    datum_feature b on=pilot.side(pilot_sk.c)
+    datum_feature c on=ties
+    datum_system drf_abc datums=[a, b, c]
+    size spigot on=pilot.side(pilot_sk.c) class="f7"
+    size od on=cap.side(cap_sk.c)
+    size thick on=[cap.cap_start, cap.cap_end]
+    size tie_d on=ties pm=0.2 mm
+    gdt od_run on=cap.side(cap_sk.c) circular_runout=0.05 mm datums=[b]
+    gdt face_run on=cap.cap_end total_runout=0.05 mm datums=[b]
+    gdt pilot_flat on=pilot.cap_end flatness=0.01 mm
+    gdt top_par on=cap.cap_end parallelism=0.03 mm datums=[a]
+    gdt tie_pos on=ties position=0.2 mm dia mmc datums=[a, b]
+    gdt port_pos on=port position=0.1 mm dia datums=[a, b]
+    finish base ra=6.3 um process=removal
+    finish seal on=pilot.side(pilot_sk.c) ra=0.8 um process=removal lay=circular method="turned"
+    finish port_f on=port ra=3.2 um
+    treatment paint process=painting text="RAL 5015, outside only"
+    note test text="Pressure test to 350 bar" flag=1
+  }
 }

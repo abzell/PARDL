@@ -1,0 +1,5 @@
+format = "0.1"
+name = "pmi_err_treatment_connector"
+entry = "parts/pmi_err_treatment_connector.pdlprt"
+units = "mm"
+license = "Apache-2.0"

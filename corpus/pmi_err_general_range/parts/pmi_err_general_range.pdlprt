@@ -1,0 +1,13 @@
+pardl 0.2
+
+part pmi_err_general_range "A size below the rows of the general class" {
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=40 mm h=20 mm
+  }
+  extrude base from s.r distance=5 mm
+  hole pin on=base.cap_end at=(10 mm, 10 mm) d=2 mm end=through_all
+
+  pmi standard=iso_1101_2017 general=iso_2768_v {
+    size x on=pin
+  }
+}

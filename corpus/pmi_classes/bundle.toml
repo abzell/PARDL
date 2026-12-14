@@ -1,0 +1,5 @@
+format = "0.1"
+name = "pmi_classes"
+entry = "parts/pmi_classes.pdlprt"
+units = "mm"
+license = "Apache-2.0"

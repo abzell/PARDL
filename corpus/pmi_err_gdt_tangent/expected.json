@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7017"
+  ],
+  "lines": [
+    24
+  ],
+  "fails": true,
+  "note": "The tangent plane belongs to orientation of a plane."
+}

@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E7015"
+  ],
+  "lines": [
+    24
+  ],
+  "fails": true,
+  "note": "Orientation applies to a plane, an axis or a centre plane."
+}

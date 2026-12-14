@@ -1,0 +1,18 @@
+pardl 0.2
+
+part pmi_err_treatment_process "An unknown process" {
+  param l = 80 mm range(70 mm, 100 mm)
+
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=l h=60 mm
+  }
+  extrude block from s.r distance=40 mm
+  hole bore on=block.cap_end at=(l / 2, 30 mm) d=20 mm end=through_all
+  hole ports on=block.cap_end at=[(12 mm, 12 mm), (l - 12 mm, 12 mm)] thread="M10" depth=20 mm thread_depth=15 mm
+  hole mounts on=block.cap_end at=[(12 mm, 48 mm), (l - 12 mm, 48 mm)] thread="M8" end=through_all
+  connector seat origin=block.cap_start z=-Z
+
+  pmi standard=asme_y14_5_2018 {
+    treatment t process=boriding
+  }
+}

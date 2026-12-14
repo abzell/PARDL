@@ -1,0 +1,26 @@
+pardl 0.2
+
+part pmi_finish_block "Finish, treatments and threads of a manifold block" {
+  param l = 80 mm range(70 mm, 100 mm)
+
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=l h=60 mm
+  }
+  extrude block from s.r distance=40 mm
+  hole bore on=block.cap_end at=(l / 2, 30 mm) d=20 mm end=through_all
+  hole ports on=block.cap_end at=[(12 mm, 12 mm), (l - 12 mm, 12 mm)] thread="M10" depth=20 mm thread_depth=15 mm
+  hole mounts on=block.cap_end at=[(12 mm, 48 mm), (l - 12 mm, 48 mm)] thread="M8" end=through_all
+
+  config bare { suppress ports }
+
+  pmi standard=asme_y14_5_2018 {
+    finish base ra=125 uin process=removal
+    finish bore_f on=bore ra=16 uin rz=125 uin process=removal lay=crossed method="honed" allowance=0.05 mm
+    finish seal on=block.cap_end ra=32 uin process=removal lay=multidirectional method="lapped"
+    finish raw on=[block.side(s.r.left), block.side(s.r.right)] ra=250 uin process=no_removal
+    finish port_f on=ports ra=63 uin
+    treatment zinc process=zinc_plating thickness=8 um text="Fe/Zn 8 per ISO 2081"
+    note chips text="Ports free of chips" on=ports flag=1
+    note test text="Pressure test at 350 bar" flag=2
+  }
+}

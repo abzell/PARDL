@@ -31,4 +31,22 @@ part tie_rod_head "Tie-rod cylinder head" {
   connector tie_rod from=tie_y
   connector port_face from=port
   connector seat origin=block.cap_start z=block.cap_start
+
+  pmi standard=asme_y14_5_2018 {
+    datum_feature a on=block.cap_start
+    datum_feature b on=rod_bore
+    datum_feature c on=block.side(plan.r.right)
+    datum_system drf_abc datums=[a, b, c]
+    size bore_d on=rod_bore class="H8"
+    size thick on=[block.cap_start, block.cap_end] pm=0.1 mm
+    size tie_d on=tie_x pm=0.2 mm
+    gdt bore_perp on=rod_bore perpendicularity=0.02 mm dia datums=[a]
+    gdt tie_pos on=tie_x position=0.25 mm dia mmc datums=[a, b max]
+    gdt top_par on=block.cap_end parallelism=0.05 mm datums=[a]
+    gdt seat_flat on=block.cap_start flatness=0.02 mm
+    gdt side_perp on=block.side(plan.r.right) perpendicularity=0.05 mm datums=[a]
+    finish base ra=250 uin
+    finish bore_f on=rod_bore ra=16 uin process=removal lay=crossed method="honed"
+    note n1 text="Groove edges free of burrs" on=rod_bore flag=1
+  }
 }

@@ -1,0 +1,29 @@
+{
+  "note": "A part with no feature: its notes attach to the whole part. The text is reported after the string's escapes are read, and a string parameter gives its value. ASME as the standard.",
+  "pmi": {
+    "standard": "asme_y14_5_2018",
+    "general": null,
+    "datums": {},
+    "threads": [],
+    "items": [
+      {
+        "name": "edges",
+        "kind": "note",
+        "text": "Break all edges \"0.2 mm\" max",
+        "flag": null,
+        "on": {
+          "part": true
+        }
+      },
+      {
+        "name": "heat",
+        "kind": "note",
+        "text": "Hardened 50 to 55 HRC",
+        "flag": null,
+        "on": {
+          "part": true
+        }
+      }
+    ]
+  }
+}

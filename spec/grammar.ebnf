@@ -39,6 +39,7 @@ part_item       = tolerance_decl
                 | helix_stmt                                    (* format 0.2 *)
                 | feature_stmt
                 | body_stmt                                     (* format 0.2 *)
+                | pmi_decl                                      (* format 0.2 *)
                 | tag_decl
                 | config_decl
                 | reserved_stmt ;
@@ -74,6 +75,7 @@ assembly_decl   = "assembly" , IDENT , [ STRING ] , "{" , { asm_item } , "}" ;
 asm_item        = meta_decl | param_decl | instance_decl | ground_decl | mate_decl | tag_decl
                 | config_decl | pattern_decl | mirror_inst_decl | bom_decl | explode_decl
                 | fastener_decl | route_decl | weld_decl | check_decl
+                | fit_decl                                                    (* format 0.2, spec/pmi.md § Fits *)
                 | sketch_decl | feature_stmt                                 (* assembly features *)
                 | reserved_stmt ;                                             (* other statements: draft *)
 instance_decl   = "instance" , IDENT , "=" , source_call , { arg } , [ suppress_clause ] ,
@@ -103,8 +105,21 @@ weld_decl       = "weld" , IDENT , { arg } , [ suppress_clause ] ;
 (* interference and clearance checks of spec/assembly.md § Checks: the kind (interference,
    clearance), its references and arguments are checked there *)
 check_decl      = "check" , IDENT , IDENT , [ "(" , reference , { "," , reference } , ")" ] , { arg } ;
+(* fits of spec/pmi.md § Fits: hole= and shaft= are checked there; fit is a soft keyword *)
+fit_decl        = "fit" , IDENT , { named_arg } ;
 (* in an assembly, sketch_decl and feature_stmt are the assembly features of spec/assembly.md
    § Assembly-level features: which features are allowed is checked there (E5003) *)
+
+
+(* ---------- product and manufacturing information (format 0.2, spec/pmi.md) ---------- *)
+
+(* At most one block per part (E7002). The item kinds are keywords only inside the block; each kind's
+   arguments are checked in spec/pmi.md. *)
+pmi_decl        = "pmi" , { named_arg } , "{" , { pmi_item } , "}" ;
+pmi_item        = pmi_kind , IDENT , { arg } ;
+pmi_kind        = "note" | "size" | "angle" | "datum_feature" | "datum_target" | "datum_system"
+                | "gdt" | "finish" | "treatment" ;
+datum_ref       = IDENT , [ "-" , IDENT ] , [ "max" | "least" ] ;   (* in datums= and composite= *)
 
 
 (* ---------- reference geometry and features ---------- *)
@@ -204,8 +219,9 @@ quantity        = NUMBER , unit ;
 unit            = unit_term , { ( "*" | "/" ) , unit_term } ;   (* no whitespace around "*" "/" "^" *)
 unit_term       = UNIT_NAME , [ "^" , [ "-" ] , INT ] ;   (* "-": format 0.2 *)
 UNIT_NAME       = "mm" | "cm" | "m" | "in" | "ft" | "deg" | "rad" | "kg" | "g" | "lb"
-                | "s" | "K" | "N" | "kN" | "Pa" | "kPa" | "MPa" | "GPa" | "psi" | "ksi" | "J" | "W" ;
-                  (* the second line: format 0.2, spec/materials.md *)
+                | "s" | "K" | "N" | "kN" | "Pa" | "kPa" | "MPa" | "GPa" | "psi" | "ksi" | "J" | "W"
+                | "um" | "uin" ;
+                  (* the second line: format 0.2, spec/materials.md; the third: format 0.2, spec/pmi.md *)
                   (* composites such as kg/m^3 and g/cm^3 come from unit_term "/" unit_term *)
 
 

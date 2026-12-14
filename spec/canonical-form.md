@@ -27,7 +27,8 @@ a formatter formats such a file like a valid one.
    zeros of the fraction are dropped (`040`, `25.50`, `25.0` become `40`, `25.5`, `25`), the
    exponent is lowercase `e` without `+` or leading zeros (`1E-06` becomes `1e-6`), and a zero
    exponent is removed.
-5. **Arguments.** After the name of a reference-geometry, feature or sketch-entity statement,
+5. **Arguments.** After the name of a reference-geometry, feature or sketch-entity statement or a PMI
+   item (and after the keyword `pmi`),
    arguments are ordered: the `from` clause; known `key=value` arguments in the order of the
    per-keyword table below; unknown `key=value` arguments alphabetically; flags alphabetically; the
    flag `construction`; the clause `suppress if ...`; the solver `@hint(...)`. The same table orders
@@ -35,7 +36,7 @@ a formatter formats such a file like a valid one.
    Equal keys keep their relative order. Parentheses and brackets written by the author are kept.
 6. **Config blocks.** A `config` block is written on one line, `config heavy { a = 1 mm; b = 2 mm }`,
    if it contains no comments and the line is at most 100 columns wide; otherwise one override per
-   line. An empty block is `{ }`. All other blocks (`part`, `sketch`) are multi-line.
+   line. An empty block is `{ }`. All other blocks (`part`, `sketch`, `pmi`) are multi-line.
 7. **Blank lines and comments.** Runs of blank lines collapse to one; blank lines at the start and end
    of a block are removed. Comments keep their text. A trailing comment is preceded by two spaces. A
    comment on its own line is indented like the statement that follows it. A comment inside brackets
@@ -74,6 +75,17 @@ Formatting is idempotent: `format(format(x)) == format(x)` for every input that 
 | loft | sections, guides, op, body, new_body |
 | hole | on, at, from, type, d, clearance, fit, thread, cbore_for, cbore_d, cbore_depth, csk_for, csk_d, csk_angle, depth, thread_depth, point_angle, end, flip, body, affects (in an assembly); `clearance`, `fit`, `cbore_for`, `csk_for`, `thread_depth` and `point_angle` are draft (spec/holes.md) |
 | connector | from, csys, origin, z, x, origin_at, rotate, offset, flip |
+| pmi | standard, general (spec/pmi.md) |
+| note (in `pmi`) | text, on, flag (spec/pmi.md) |
+| size (in `pmi`) | on, nominal, pm, dev, limits, class, envelope, independency (spec/pmi.md) |
+| angle (in `pmi`) | on, pm, dev, limits (spec/pmi.md) |
+| datum_feature (in `pmi`) | on (spec/pmi.md) |
+| datum_target (in `pmi`) | on, point, line, circle, rect, at, from, to, d, w, h (spec/pmi.md) |
+| datum_system (in `pmi`) | datums (spec/pmi.md) |
+| gdt (in `pmi`) | on, the characteristic, dia, mmc, lmc, datums, composite, projected, unequal, tangent_plane, free_state, statistical (spec/pmi.md) |
+| finish (in `pmi`) | on, ra, rz, rmax, process, lay, method, allowance (spec/pmi.md) |
+| treatment (in `pmi`) | on, process, hardness, scale, depth, thickness, text (spec/pmi.md) |
+| fit (in an assembly) | hole, shaft (spec/pmi.md § Fits) |
 | instance | config, rev, at, rotate, bom, item, weldment, then the flag `flexible`; then the override block; then `@hint(...)` |
 | pattern | of, follow, dir, axis, count, spacing, angle, skip |
 | mirror_instance | of, plane, part |
