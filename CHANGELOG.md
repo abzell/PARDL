@@ -6,7 +6,7 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
-- PMI block and attachment (draft, format 0.2; #56, ADR 0049 proposed). `spec/pmi.md`: one
+- PMI block and attachment (format 0.2; #56, ADR 0049). `spec/pmi.md`: one
   `pmi standard=asme_y14_5_2018|iso_1101_2017 { ... }` block per part, evaluated after the last feature
   and the connectors; items `<kind> <name> ...` with names of their own scope. `on=` attaches an item to
   the whole part, to faces (a split face named without an ordinal means all its pieces), to holes and
@@ -15,7 +15,7 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   `I7001`; `pmi` leaves the reserved words in format 0.2. Eighteen `pmi_*` cases from
   `tools/gen_pmi.py`.
 
-- Sizes, angles, tolerance classes and fits (draft, format 0.2; #57, ADR 0050 proposed). `spec/pmi.md`:
+- Sizes, angles, tolerance classes and fits (format 0.2; #57, ADR 0050). `spec/pmi.md`:
   `size` items on a hole, faces on one cylinder or two opposed parallel planes (diameter or width,
   internal or external, a count for several holes), with `pm=`, `dev=`, `limits=`, an ISO 286 `class=`
   or the block's `general=iso_2768_f|m|c|v`, an optional `nominal=` and the flags `envelope` (ISO) and
@@ -27,7 +27,7 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   result gains `general`. Thirty cases from `tools/gen_pmi_sizes.py`: `pmi_sizes`, `pmi_classes`,
   `asm_fit` and their invalid cases.
 
-- Datums (draft, format 0.2; #58, ADR 0051 proposed). `spec/pmi.md`: `datum_feature <label> on=...`
+- Datums (format 0.2; #58, ADR 0051). `spec/pmi.md`: `datum_feature <label> on=...`
   (labels of one or two letters without I, O and Q, reported in capitals) establishes a plane, an
   axis, a centre plane or a pattern of holes from what its target resolves to; `datum_target` items
   (`point`, `line`, `circle`, `rect`, positioned in the face's hole frame) establish the plane they lie
@@ -36,7 +36,7 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   precedence) and reports it with its fixed translations and rotations. The PMI result gains `datums`.
   Codes `E7011` to `E7014`. Twenty-two cases from `tools/gen_pmi_datums.py`.
 
-- Feature control frames (draft, format 0.2; #59, ADR 0052 proposed). `spec/pmi.md`:
+- Feature control frames (format 0.2; #59, ADR 0052). `spec/pmi.md`:
   `gdt <name> on=... <characteristic>=<tol>` for the form, orientation, location, runout and profile
   characteristics, with `dia`, `mmc` or `lmc`, `datums=[...]` (datum references with MMB or LMB and
   common datums `a - b`), `composite=[...]`, `projected=`, `unequal=`, `tangent_plane`, `free_state` and
@@ -46,9 +46,9 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   ISO only, the statistical symbol ASME only. Codes `E7015` to `E7020`. Thirty-nine cases from
   `tools/gen_pmi_gdt.py`.
 
-- Surface texture, treatments, flagged notes, threads and welds as PMI (draft, format 0.2; #60, ADR 0053
-  proposed). `spec/pmi.md`: `finish` items (Ra, Rz, Rmax, the process symbol, the lay, the method and
-  the machining allowance, after ISO 21920-1 and ASME Y14.36), one of them without `on=` as the part
+- Surface texture, treatments, flagged notes, threads and welds as PMI (format 0.2; #60, ADR 0053).
+  `spec/pmi.md`: `finish` items (Ra, Rz, Rmax, the process symbol, the lay, the method and the machining
+  allowance, after ISO 21920-1 and ASME Y14.36), one of them without `on=` as the part
   default and every face in at most one; `treatment` items (through, case and coating processes, a
   hardness range or minimum with its scale, a case depth or a coating thickness); `flag=` on notes;
   every thread feature and tapped hole listed in the block's `threads`; an assembly's weld table as its

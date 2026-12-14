@@ -35,7 +35,7 @@ Every diagnostic has:
 | E4xxx | Sketches and constraints |
 | E5xxx | Features and geometry |
 | E6xxx | Assemblies and connectors (spec/assembly.md: the codes listed here are normative, the others draft) |
-| E7xxx, I7xxx | Product and manufacturing information (draft, spec/pmi.md) |
+| E7xxx, I7xxx | Product and manufacturing information (spec/pmi.md) |
 
 ## Codes
 
@@ -139,29 +139,29 @@ Every diagnostic has:
 | E6301 | no solution near the start and no conflicting set, or an `angle` whose directions are parallel to `about=` at the solution |
 | I6203 | joint coordinates at a limit (information) |
 | E6302 | a driving value is outside its joint coordinate's limits, after it is taken into the coordinate's window |
-| E7001 | an invalid PMI argument: unknown, missing, given twice, a flag where a value is needed, or a value outside its rule (draft, spec/pmi.md) |
-| E7002 | a part with more than one `pmi` block (draft, spec/pmi.md) |
-| E7003 | a PMI target of a form the item does not accept, a list that mixes forms, or a feature that is not a hole or a pattern or mirror of one (draft, spec/pmi.md) |
-| E7004 | a PMI item name used twice in the block (draft, spec/pmi.md) |
-| E7005 | a PMI item's targets name the same face, feature of size or connector twice (draft, spec/pmi.md) |
-| E7006 | the targets of a size or an angle are not one feature it measures: faces not on one cylinder or on two parallel planes with opposite normals, holes of different diameters, or an angle's faces not on two planes that meet (draft, spec/pmi.md) |
-| E7007 | a size with `nominal=` whose model size lies outside its limits (draft, spec/pmi.md) |
-| E7008 | a tolerance class not in the ISO 286 table: not of the form, an unknown letter or grade, a nominal size outside the table, or a hole class on an external size or a shaft class on an internal one (draft, spec/pmi.md) |
-| E7009 | a size without a tolerance and no general tolerance for it: no `general=`, or a nominal size outside the class's rows (draft, spec/pmi.md) |
-| E7010 | a fit whose hole is not an internal size or whose shaft is not an external one, whose items measure differently or have different nominal sizes, or that names an item that is not a size (draft, spec/pmi.md) |
-| E7011 | a datum label or a datum target's name not of its form, or a label established both by a datum feature and by targets (draft, spec/pmi.md) |
-| E7012 | a datum feature that establishes no datum, a datum target on a face that is not planar or a target point outside its face, or targets of one label on different planes (draft, spec/pmi.md) |
-| E7013 | a datum reference to a label that the PMI block does not establish (draft, spec/pmi.md) |
-| E7014 | a datum reference frame with more than three datums, a label listed twice, or a datum that constrains nothing the datums before it leave free (draft, spec/pmi.md) |
-| E7015 | a geometric characteristic that does not apply to the toleranced feature (draft, spec/pmi.md) |
-| E7016 | datum references a characteristic does not allow or lacks, a runout whose primary datum is not an axis, a frame whose datum is the toleranced feature itself, or a common datum that is not one line or plane (draft, spec/pmi.md) |
-| E7017 | a feature control frame modifier where it is not allowed, or `max` / `least` on a datum that is not a feature of size (draft, spec/pmi.md) |
-| E7018 | a characteristic or modifier of the other standard: `concentricity` or `symmetry` under ASME, `statistical` under ISO (draft, spec/pmi.md) |
-| E7019 | a composite frame on a characteristic other than position and profile, or a lower segment that is not smaller or does not repeat the datums above it (draft, spec/pmi.md) |
-| E7020 | an orientation tolerance whose feature does not lie at the orientation it names to its primary datum (draft, spec/pmi.md) |
-| E7021 | a second `finish` without `on=`, or a face that two finishes name (draft, spec/pmi.md) |
-| E7022 | two notes of a `pmi` block with the same `flag=` number (draft, spec/pmi.md) |
-| I7001 | a PMI item or a fit is suppressed with the feature, connector or instance it refers to (information; draft, spec/pmi.md) |
+| E7001 | an invalid PMI argument: unknown, missing, given twice, a flag where a value is needed, or a value outside its rule (spec/pmi.md) |
+| E7002 | a part with more than one `pmi` block (spec/pmi.md) |
+| E7003 | a PMI target of a form the item does not accept, a list that mixes forms, or a feature that is not a hole or a pattern or mirror of one (spec/pmi.md) |
+| E7004 | a PMI item name used twice in the block (spec/pmi.md) |
+| E7005 | a PMI item's targets name the same face, feature of size or connector twice (spec/pmi.md) |
+| E7006 | the targets of a size or an angle are not one feature it measures: faces not on one cylinder or on two parallel planes with opposite normals, holes of different diameters, or an angle's faces not on two planes that meet (spec/pmi.md) |
+| E7007 | a size with `nominal=` whose model size lies outside its limits (spec/pmi.md) |
+| E7008 | a tolerance class not in the ISO 286 table: not of the form, an unknown letter or grade, a nominal size outside the table, or a hole class on an external size or a shaft class on an internal one (spec/pmi.md) |
+| E7009 | a size without a tolerance and no general tolerance for it: no `general=`, or a nominal size outside the class's rows (spec/pmi.md) |
+| E7010 | a fit whose hole is not an internal size or whose shaft is not an external one, whose items measure differently or have different nominal sizes, or that names an item that is not a size (spec/pmi.md) |
+| E7011 | a datum label or a datum target's name not of its form, or a label established both by a datum feature and by targets (spec/pmi.md) |
+| E7012 | a datum feature that establishes no datum, a datum target on a face that is not planar or a target point outside its face, or targets of one label on different planes (spec/pmi.md) |
+| E7013 | a datum reference to a label that the PMI block does not establish (spec/pmi.md) |
+| E7014 | a datum reference frame with more than three datums, a label listed twice, or a datum that constrains nothing the datums before it leave free (spec/pmi.md) |
+| E7015 | a geometric characteristic that does not apply to the toleranced feature (spec/pmi.md) |
+| E7016 | datum references a characteristic does not allow or lacks, a runout whose primary datum is not an axis, a frame whose datum is the toleranced feature itself, or a common datum that is not one line or plane (spec/pmi.md) |
+| E7017 | a feature control frame modifier where it is not allowed, or `max` / `least` on a datum that is not a feature of size (spec/pmi.md) |
+| E7018 | a characteristic or modifier of the other standard: `concentricity` or `symmetry` under ASME, `statistical` under ISO (spec/pmi.md) |
+| E7019 | a composite frame on a characteristic other than position and profile, or a lower segment that is not smaller or does not repeat the datums above it (spec/pmi.md) |
+| E7020 | an orientation tolerance whose feature does not lie at the orientation it names to its primary datum (spec/pmi.md) |
+| E7021 | a second `finish` without `on=`, or a face that two finishes name (spec/pmi.md) |
+| E7022 | two notes of a `pmi` block with the same `flag=` number (spec/pmi.md) |
+| I7001 | a PMI item or a fit is suppressed with the feature, connector or instance it refers to (information; spec/pmi.md) |
 
 ## Recovery (recommended)
 

@@ -18,8 +18,8 @@ zero is *dimensionless* (counts, ratios).
 | `m` | length | 1000 mm |
 | `in` | length | 25.4 mm |
 | `ft` | length | 304.8 mm |
-| `um` | length (format 0.2, draft, spec/pmi.md) | 0.001 mm |
-| `uin` | length (format 0.2, draft, spec/pmi.md) | 0.0000254 mm |
+| `um` | length (format 0.2, spec/pmi.md) | 0.001 mm |
+| `uin` | length (format 0.2, spec/pmi.md) | 0.0000254 mm |
 | `deg` | angle | pi/180 rad |
 | `rad` | angle | 1 rad |
 | `kg` | mass | 1 kg |

@@ -43,7 +43,8 @@ several bodies, extrude end conditions, vertex references, 3D curves and helices
 patterns, fillet extras, ribs and webs, projected geometry and spline constraints, are specified; hole extras and threads
 are drafts. Of assemblies (Phase 2), files and placement, mates, joints, couplings, surface mates,
 sub-assemblies, configurations, patterns and mirrors, skeletons, BOMs and mass properties are
-normative; the rest of `spec/assembly.md` is a draft. Later phases are drafts or planned.
+normative; the rest of `spec/assembly.md` is a draft. PMI (Phase 3: tolerances, datums, feature control
+frames, finish, treatments and notes) is normative. Later phases are drafts or planned.
 
 Licensed under Apache-2.0 ([`LICENSE`](LICENSE), [`NOTICE`](NOTICE)). Contributions: see
 [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`DEVELOPMENT.md`](DEVELOPMENT.md); governance and the use of

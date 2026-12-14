@@ -1,6 +1,6 @@
 # 0053. Surface texture, treatments, flagged notes, threads and welds as PMI
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-12
 
 ## Context

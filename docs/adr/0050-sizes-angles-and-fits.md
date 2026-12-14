@@ -1,6 +1,6 @@
 # 0050. Sizes, angles, tolerance classes and fits
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-12
 
 ## Context

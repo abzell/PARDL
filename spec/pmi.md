@@ -1,6 +1,6 @@
 # Product and manufacturing information (PMI)
 
-Status: **draft** (format 0.2, #56, #57, #58, #59, #60). Decisions: ADR 0049, ADR 0050, ADR 0051, ADR 0052,
+Status: **normative** (format 0.2, #56, #57, #58, #59, #60). Decisions: ADR 0049, ADR 0050, ADR 0051, ADR 0052,
 ADR 0053.
 
 PMI is what a part needs besides its shape to be made and inspected: tolerances, datums, geometric
@@ -65,8 +65,7 @@ Every item is one line inside the block: `<kind> <name> <arguments>`.
   name) and expressions cannot refer to them.
 - Every argument an item kind does not take, a missing required argument, an argument given twice and a
   flag where a value is needed are `E7001`.
-- A word that is not an item kind is `E1201`. An implementation that does not implement a kind of a
-  draft section reports the item as `E0001`, as for any statement of a draft chapter.
+- A word that is not an item kind is `E1201`.
 
 | Kind | Arguments | Section |
 | --- | --- | --- |
@@ -582,7 +581,9 @@ A part's threads are PMI without an item: the block's result lists every **threa
 tapped hole (also nested) of the part, in the order of the features, less those a configuration
 suppresses (they are left out without information). A pattern or mirror is listed with every feature
 of size it makes, the original's included, so a tapped hole and its pattern are two entries: the
-hole's callout and the pattern's (`4x M18x1.5`). Each is reported as:
+hole's callout and the pattern's (`4x M18x1.5`). Thread features (spec/threads.md) and the
+hole extras (spec/holes.md) are drafts: an implementation that does not implement them reports the
+feature or argument as `E0001` under those chapters, and this list holds what it does build. Each is reported as:
 
 | Key | Value |
 | --- | --- |
@@ -629,7 +630,7 @@ and AWS A2.4 on the common edges of its two instances, and its row of the weld t
 edges, with its type, size or throat, length and pitch, and the flags `all_around` and `field`. They
 take no item in a part's `pmi` block.
 
-## Grammar (draft)
+## Grammar
 
 ```
 pmi_decl  = "pmi" , { named_arg } , "{" , { pmi_item } , "}" ;   (* a part_item *)

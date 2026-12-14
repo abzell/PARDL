@@ -1,6 +1,6 @@
 # 0051. Datum features, datum targets and datum reference frames
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-12
 
 ## Context
