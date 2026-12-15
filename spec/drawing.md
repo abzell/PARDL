@@ -378,7 +378,7 @@ the template has no `border` or the sheet no template; a box that leaves it by m
 `E9010`. Two boxes of views of one sheet that overlap (in a rectangle wider and higher than
 1e-6 mm), and a box that overlaps a `rect` of the sheet's template or the area of its revision table
 (from its `at=`, `width=` wide and `row_height=` times the number of revisions plus one high), are
-`E9011`, which names both.
+`E9011`, once for each such pair, at the later view, naming both.
 
 ### What a view shows
 

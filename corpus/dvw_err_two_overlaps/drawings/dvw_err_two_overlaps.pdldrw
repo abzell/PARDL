@@ -1,0 +1,6 @@
+pardl 0.2
+
+drawing dvw_err_two_overlaps of=part("../parts/plate.pdlprt") {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+  view top on=s1 orient=top at=(300 mm, 60 mm)
+}

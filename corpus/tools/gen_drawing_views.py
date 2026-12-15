@@ -375,6 +375,11 @@ def axo_pieces(v, w, d, t):
 # --- cases -----------------------------------------------------------------------------------------
 
 def case(name, files, expected, note):
+    # the expected views are the drawing's views, by name and in order
+    if "views" in expected:
+        declared = [line.split()[1] for text in files.values() for line in text.splitlines()
+                    if line.strip().startswith("view ")]
+        assert declared == list(expected["views"]), (name, declared, list(expected["views"]))
     gd.case(name, files, expected, note=note)
 
 
@@ -744,9 +749,9 @@ def valid():
     # dvw_explode: the exploded view of the same assembly, and a view projected from it
     upper_x = plate_solid.moved((30, -40, 50))
     front = View("front", "s1", orientation("front"), 1, [lower, upper_x], center=(130, 200))
-    top = View("top", "s1", projected(orientation("front"), "right", False), 1, [lower, upper_x],
+    left = View("left", "s1", projected(orientation("front"), "right", False), 1, [lower, upper_x],
                parent=front, direction="right")
-    assert top.e == neg(X)
+    assert left.e == neg(X)
     plate_pieces(front, prefix=lo)
     plate_pieces(front, prefix=up)
     front.center_line((0, 0, 0), (0, 0, 20))
@@ -754,15 +759,15 @@ def valid():
     # from the left (-X): the lower plate's left face and the upper's, which do not overlap on the
     # sheet (y from -30 to 30 and from -70 to -10, z from 0 to 20 and from 50 to 70)
     for p, _ in ((lo, 0), (up, 50)):
-        top.piece(p + edge(CAP1, L), "visible", 60)
-        top.piece(p + edge(CAP0, L), "visible", 60)
-        top.piece(p + edge(B, L), "visible", 20)
-        top.piece(p + edge(L, T), "visible", 20)
-        top.piece(p + f"silhouette({BORE})#1", "hidden", 20)
-        top.piece(p + f"silhouette({BORE})#2", "hidden", 20)
-    top.center_line((0, 0, 0), (0, 0, 20))
-    top.center_line((30, -40, 50), (30, -40, 70))
-    check_layout([front, top], "iso_a3")
+        left.piece(p + edge(CAP1, L), "visible", 60)
+        left.piece(p + edge(CAP0, L), "visible", 60)
+        left.piece(p + edge(B, L), "visible", 20)
+        left.piece(p + edge(L, T), "visible", 20)
+        left.piece(p + f"silhouette({BORE})#1", "hidden", 20)
+        left.piece(p + f"silhouette({BORE})#2", "hidden", 20)
+    left.center_line((0, 0, 0), (0, 0, 20))
+    left.center_line((30, -40, 50), (30, -40, 70))
+    check_layout([front, left], "iso_a3")
     case("dvw_explode", {
         "parts/plate.pdlprt": gd.plate(),
         "assemblies/pair.pdlasm": asm,
@@ -771,8 +776,8 @@ def valid():
             "view front on=s1 orient=front at=(130 mm, 200 mm) explode=apart",
             "view left on=s1 projected_from=front direction=right"],
             of='assembly("../assemblies/pair.pdlasm")'),
-        "reference.py": reference("pair", [front, top], offsets=[(0, 0, 0), (30, -40, 50)])},
-        {"codes": [], "fails": False, "views": views_json([front, top])},
+        "reference.py": reference("pair", [front, left], offsets=[(0, 0, 0), (30, -40, 50)])},
+        {"codes": [], "fails": False, "views": views_json([front, left])},
         note="The exploded view `apart` lifts the upper plate by 40 mm, clear of the lower one. A "
              "view projected from it shows the same placement: in first-angle projection the view "
              "on the right of the front view looks from the left (-X).")
@@ -795,8 +800,17 @@ def errors():
     err("dvw_err_overlap", ["E9011"], "Two views whose boxes overlap.",
         ["view front on=s1 orient=front at=(150 mm, 200 mm)",
          "view back on=s1 orient=back at=(200 mm, 205 mm)"])
+    # the plate is 100 x 20 mm from the front and 100 x 60 mm from above: the first box overlaps the
+    # title block's rectangle only, the second that and the revision table
+    def hits(box):
+        return [k for k in keepouts("iso_a3")
+                if min(box[2], k[2]) - max(box[0], k[0]) > EPS and min(box[3], k[3]) - max(box[1], k[1]) > EPS]
+    assert len(hits((250, 30, 350, 50))) == 1 and len(hits((250, 30, 350, 90))) == 2
     err("dvw_err_title_block", ["E9011"], "A view over the title block's rectangle.",
-        ["view top on=s1 orient=top at=(300 mm, 60 mm)"])
+        ["view front on=s1 orient=front at=(300 mm, 40 mm)"])
+    err("dvw_err_two_overlaps", ["E9011", "E9011"],
+        "A view over the title block's rectangle and the revision table above it: `E9011` once "
+        "for each.", ["view top on=s1 orient=top at=(300 mm, 60 mm)"])
     err("dvw_err_other_sheet", ["E9012"], "A projected view on another sheet than its parent.",
         ["sheet s2 size=a3",
          "view front on=s1 orient=front at=(150 mm, 200 mm)",

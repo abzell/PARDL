@@ -59,5 +59,5 @@ views = {}
 vis, hid = totals(*shape.drawing_view((-0.0, -1000.0, -0.0), (0.0, 0.0, 1.0), (0, 0, 0)))
 views['front'] = {'visible_mm': 1 * vis, 'hidden_mm': 1 * hid}
 vis, hid = totals(*shape.drawing_view((-1000.0, -0.0, -0.0), (0.0, 0.0, 1.0), (0, 0, 0)))
-views['top'] = {'visible_mm': 1 * vis, 'hidden_mm': 1 * hid}
+views['left'] = {'visible_mm': 1 * vis, 'hidden_mm': 1 * hid}
 print(json.dumps({"views": views}))
