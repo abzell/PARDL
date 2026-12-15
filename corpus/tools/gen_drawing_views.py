@@ -403,6 +403,10 @@ def reference(kind, views, **kw):
         lines.append("shape = Box(60, 40, 20, align=(Align.CENTER, Align.CENTER, Align.MIN))")
         lines.append("shape = fillet(shape.edges().filter_by(Axis.Y).group_by(Axis.Z)[-1]"
                      ".sort_by(Axis.X)[-1], 5)")
+    elif kind == "touch":
+        lines.append("shape = Compound(children=[Box(60, 40, 20, align=(Align.CENTER, Align.CENTER, "
+                     "Align.MIN)), Pos(0.25, 0, 30) * Cylinder(20, 10, align=(Align.CENTER, "
+                     "Align.CENTER, Align.MIN))])")
     elif kind == "pair":
         parts = []
         for off in kw["offsets"]:
@@ -745,6 +749,41 @@ def valid():
              "upper plate hides 70 mm of the lower plate's top edge and 10 mm of its right edge; "
              "sources carry the instance's path. Each bore has its own centre line. The second "
              "view leaves the upper plate out.")
+
+    # dvw_touch: a rod above a block whose end circles touch the block's edges on the sheet
+    blk = box_solid(-30, 30, -20, 20, 0, 20)
+    rod_s = cyl_solid(20, 0, 10).moved((0.25, 0, 30))
+    stack = ('pardl 0.2\n\nassembly stack "A rod above a block" {\n'
+           '  instance block = part("../parts/block.pdlprt")\n'
+           '  instance rod = part("../parts/rod.pdlprt") at=(0.25 mm, 0 mm, 30 mm)\n\n'
+           "  ground block\n"
+           "}\n")
+    top = View("top", "s1", orientation("top"), 1, [blk, rod_s], center=(200, 150))
+    assert top.mid == (0, 0)
+    for role, length in ((B, 60), (R, 40), (T, 60), (L, 40)):
+        top.piece("block/" + edge(CAP1, role), "visible", length)
+    top.piece("rod/edge(rod.cap_end & rod.side(s.c))", "visible", 2 * math.pi * 20)
+    top.center_mark((0.25, 0, 30), 40)
+    # the rod's circle touches the block's front and back top edges at x = 0.25: they meet at one
+    # point each and do not lie on one another, so each edge stays one piece
+    for y in (-20, 20):
+        assert abs(math.hypot(0, y) - 20) < 1e-12
+    check_layout([top], "iso_a3")
+    case("dvw_touch", {
+        "parts/block.pdlprt": block_part(),
+        "parts/rod.pdlprt": rod_part(r=20, length=10),
+        "assemblies/stack.pdlasm": stack,
+        "drawings/dvw_touch.pdldrw": drawing("dvw_touch", [
+            f"sheet s1 size=a3 {ISO}",
+            "view top on=s1 orient=top at=(200 mm, 150 mm)"],
+            of='assembly("../assemblies/stack.pdlasm")'),
+        "reference.py": reference("touch", [top])},
+        {"codes": [], "fails": False, "views": views_json([top])},
+        note="A 60 x 40 x 20 mm block and, 10 mm above it, a rod of radius 20 mm standing on its end, "
+             "its axis 0.25 mm right of the block's centre. From above, the rod's top circle touches "
+             "the block's front and back top edges: curves that only touch do not lie on one "
+             "another, so each edge is one 60 mm piece and the circle is whole. The rod's lower "
+             "circle lies under its upper one and is not drawn; the rod has a centre mark.")
 
     # dvw_explode: the exploded view of the same assembly, and a view projected from it
     upper_x = plate_solid.moved((30, -40, 50))

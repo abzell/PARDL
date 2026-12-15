@@ -403,8 +403,12 @@ the ray runs along a face. Otherwise it is **visible**. A point where the ray on
 lies on the projection of that face, which is a curve nearer the viewer; the rule below removes it
 there, so the choice never shows.
 
-**Coincidence.** Where curves of a view lie on one another on the sheet (within ε at every point of a
-stretch longer than ε), the stretch is drawn once, by the first of them in this order:
+**Coincidence.** Curves of a view **lie on one another** along a stretch where their projections are
+the same curve there, as the near and far edges of a block seen from the front are; curves that
+only cross or touch at a point do not, however close they come near it. Projections are compared
+within 1e-5 mm, ten times the modeling tolerance: the distance by which the curves of two tools may
+differ under T2 (spec/kernel.md). Where curves lie on one another, the stretch is drawn once, by the
+first of them in this order:
 
 1. visible before hidden;
 2. nearer the viewer: the greater `q · e` at the middle of the stretch;
