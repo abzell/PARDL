@@ -117,9 +117,17 @@ fit_decl        = "fit" , IDENT , { named_arg } ;
 (* The arguments of each statement are checked in spec/drawing.md. *)
 drawing_decl    = "drawing" , IDENT , [ STRING ] , [ "of" , "=" , source_call ] , { named_arg } ,
                   "{" , { drawing_item } , "}" ;
-drawing_item    = sheet_decl | title_block_decl | revision_table_decl | view_decl | reserved_stmt ;
+drawing_item    = sheet_decl | title_block_decl | revision_table_decl | view_decl | section_decl
+                | detail_decl | auxiliary_decl | breakout_decl | reserved_stmt ;
 sheet_decl      = "sheet" , IDENT , { named_arg } ;
 view_decl       = "view" , IDENT , { named_arg } ;
+section_decl    = "section" , IDENT , { drawing_arg | "flip" } ;
+detail_decl     = "detail" , IDENT , { drawing_arg } ;
+auxiliary_decl  = "auxiliary" , IDENT , { drawing_arg } ;
+breakout_decl   = "breakout" , IDENT , { drawing_arg } ;
+drawing_arg     = IDENT , "=" , ( shape_call | value_list ) ;
+shape_call      = shape_kw , "(" , [ value , { "," , value } ] , ")" ;   (* "(" directly after the word *)
+shape_kw        = "line" | "steps" | "aligned" | "circle" | "polygon" ;
 title_block_decl = "title_block" , { named_arg } ;
 revision_table_decl = "revision_table" , "{" , { "rev" , STRING , { named_arg } , [ ";" ] } , "}" ;
 

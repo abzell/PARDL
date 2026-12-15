@@ -553,6 +553,10 @@ breakout <name> in=<view> boundary=circle(<point>, <radius>) | polygon([<point>,
   repeated or misplaced argument, a flag other than `flip` on a section, and a value of the wrong
   kind or outside its rule are `E9001`; an unknown value of `hidden=`, `tangent_edges=`, `centers=`
   or `break_direction=` is `E2501`.
+- The values `line(...)`, `steps(...)`, `aligned(...)`, `circle(...)` and `polygon(...)` are
+  **shape calls** (§ Grammar): the word, `(` directly after it, and values separated by commas.
+  They are values of `cut=` and `boundary=` only, not references, and the words are not reserved:
+  a shape call as another argument's value, or with a value of the wrong number or kind, is `E9001`.
 - A **point of a view** is written `(a, b)`: the model point `q` with `q · r = a` and `q · u = b`,
   in the view's right and up vectors (§ Orientations); in a drawing of a part, a frame or a
   connector of the part (a drawing of an assembly: a frame of an instance, spec/assembly.md
@@ -857,10 +861,13 @@ drawing_item    = sheet_decl | title_block_decl | revision_table_decl | view_dec
                 | detail_decl | auxiliary_decl | breakout_decl | reserved_stmt ;
 sheet_decl      = "sheet" , IDENT , { named_arg } ;
 view_decl       = "view" , IDENT , { named_arg } ;
-section_decl    = "section" , IDENT , { named_arg | "flip" } ;
-detail_decl     = "detail" , IDENT , { named_arg } ;
-auxiliary_decl  = "auxiliary" , IDENT , { named_arg } ;
-breakout_decl   = "breakout" , IDENT , { named_arg } ;
+section_decl    = "section" , IDENT , { drawing_arg | "flip" } ;
+detail_decl     = "detail" , IDENT , { drawing_arg } ;
+auxiliary_decl  = "auxiliary" , IDENT , { drawing_arg } ;
+breakout_decl   = "breakout" , IDENT , { drawing_arg } ;
+drawing_arg     = IDENT , "=" , ( shape_call | value_list ) ;
+shape_call      = shape_kw , "(" , [ value , { "," , value } ] , ")" ;   (* "(" directly after the word *)
+shape_kw        = "line" | "steps" | "aligned" | "circle" | "polygon" ;
 title_block_decl = "title_block" , { named_arg } ;
 revision_table_decl = "revision_table" , "{" , { "rev" , STRING , { named_arg } , [ ";" ] } , "}" ;
 

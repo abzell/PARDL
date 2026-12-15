@@ -1089,6 +1089,9 @@ def errors():
     err("dsc_err_polygon", ["E9001"], "A breakout polygon that crosses itself.",
         [front, "breakout window in=front boundary=polygon([(-20 mm, 2 mm), (20 mm, 18 mm), (20 mm, 2 mm), "
          "(-20 mm, 18 mm)]) depth=30 mm"])
+    err("dsc_err_shape_call", ["E9001"], "A shape call for the wrong argument: a section's cut is "
+        "not a circle.",
+        [front, sec.replace("cut=line((-60 mm, 10 mm), (60 mm, 10 mm))", "cut=circle((0 mm, 10 mm), 5 mm)")])
     err("dsc_err_breakout_in_section", ["E9001"], "A breakout belongs to a base, projected or "
         "auxiliary view, not a section.",
         [front, sec, "breakout window in=sec_a boundary=circle((0 mm, 0 mm), 5 mm) depth=5 mm"])

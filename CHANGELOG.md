@@ -123,6 +123,20 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   top-level keyword; diagnostics `E9001` to `W9009`; a drawing's source hash covers its model and
   templates. The conformance scopes gain "every case", with the drawings. Forty-seven `drw_*` cases
   from `tools/gen_drawings.py`.
+- Sections and derived views (draft, format 0.2; #79, ADR 0057 proposed). `spec/drawing.md`
+  § Derived views: `section <name> of=<view> cut=line(p0, p1)|<ref>|steps([...])|aligned([p0, c, p1])`
+  (full, plane, stepped, half and aligned sections, `flip`, `no_section=` for assemblies), `detail`
+  (a circle or rectangle of its parent at a larger scale), `auxiliary ... normal_to=<ref>`,
+  `breakout <name> in=<view> boundary=circle(...)|polygon([...]) depth=<length>|to(<ref>)`, and
+  `breaks=`, `break_direction=` and `break_gap=` on views. The shape calls `line(...)`, `steps(...)`,
+  `aligned(...)`, `circle(...)` and `polygon(...)` are values of `cut=` and `boundary=` (the grammar's
+  `shape_call`). Kept material by a viewing-direction rule, cut faces named `cut(<view>)` with
+  ordinals by centroid, hatching by angle and spacing with assembly instances alternating,
+  labels without I, O and Q, captions after ISO 128-44 or ASME Y14.3, cutting lines and arrows in the
+  parent. Codes `E9014`, `E9015` and `W9016`; view results gain cut faces, cutting lines, arrows,
+  labels, captions, break lines and breakouts. A conformance request names the views it compares.
+  Thirty-nine `dsc_*` cases from `tools/gen_drawing_sections.py`, the areas checked against
+  build123d by `compare_reference.py`.
 - Drawing views (draft, format 0.2; #78, ADR 0056 proposed). `spec/drawing.md` § Views: `view <name>
   on=<sheet> orient=front|back|top|bottom|left|right|iso|dimetric|trimetric|normal_to(<ref>) at=(x, y)
   [up=] [scale=]` and projected views `projected_from=<view> direction=up|down|left|right [gap=]`,
