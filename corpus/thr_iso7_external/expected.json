@@ -26,11 +26,13 @@
     "t": {
       "designation": "R1/4",
       "family": "iso7",
+      "form": "whitworth_55",
       "kind": "external",
       "major_diameter_mm": 13.157,
       "pitch_diameter_mm": 12.30098340306899,
       "minor_diameter_mm": 11.444966806137979,
       "pitch_mm": 1.3368421052631578,
+      "starts": 1,
       "length_mm": 10.0,
       "start_mm": [
         0.0,

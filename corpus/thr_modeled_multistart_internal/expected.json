@@ -1,0 +1,43 @@
+{
+  "note": "A bore of diameter 17 (between d1 = 16 and d2 = 18) with a three-start trapezoidal thread through the block, written Tr20x12(P4) by ISO 2904: P = 4, lead 12. S = (0, 0, 0), a = +Z; three grooves 120 deg apart, the space a tooth with its root 1.464 wide on rho = 10.",
+  "codes": [],
+  "volume_mm3": 26651.740695277353,
+  "area_mm2": 7708.010896928031,
+  "center_of_mass_mm": [
+    0.0,
+    0.0,
+    10.000000000000002
+  ],
+  "topology": {
+    "solids": 1
+  },
+  "threads": {
+    "t": {
+      "designation": "Tr20x12(P4)",
+      "family": null,
+      "form": "trapezoidal_30",
+      "kind": "internal",
+      "major_diameter_mm": 20.0,
+      "pitch_diameter_mm": 18.0,
+      "minor_diameter_mm": 16.0,
+      "pitch_mm": 4.0,
+      "starts": 3,
+      "length_mm": 20.0,
+      "start_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "taper": 0,
+      "gauge_mm": null,
+      "class": null,
+      "hand": "right",
+      "modeled": true
+    }
+  }
+}

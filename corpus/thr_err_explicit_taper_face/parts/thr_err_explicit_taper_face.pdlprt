@@ -1,0 +1,9 @@
+pardl 0.2
+
+part thr_err_explicit_taper_face "A tapered thread by profile on a cylinder" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=12 mm
+  }
+  extrude rod from s.c distance=60 mm
+  thread t on=rod.side(s.c) form=iso_60 d=24 mm pitch=3 mm taper=0.0625 length=20 mm from=rod.cap_end label="M24 taper"
+}

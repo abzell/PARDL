@@ -1,0 +1,54 @@
+{
+  "note": "The rod of diameter 24 with a 55 deg Whitworth thread by profile: d = 24.5, P = 2, h = 0.640327 P, d2 = 23.219, d1 = 21.939; 24 lies between d2 and d. Cosmetic.",
+  "codes": [],
+  "volume_mm3": 27143.36052701581,
+  "area_mm2": 5428.672105403162,
+  "center_of_mass_mm": [
+    0.0,
+    0.0,
+    30.0
+  ],
+  "bbox_min_mm": [
+    -12.0,
+    -12.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    12.0,
+    12.0,
+    60.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 3
+  },
+  "threads": {
+    "t": {
+      "designation": "W24.5x2",
+      "family": null,
+      "form": "whitworth_55",
+      "kind": "external",
+      "major_diameter_mm": 24.5,
+      "pitch_diameter_mm": 23.21934524868589,
+      "minor_diameter_mm": 21.93869049737178,
+      "pitch_mm": 2.0,
+      "starts": 1,
+      "length_mm": 20.0,
+      "start_mm": [
+        0.0,
+        0.0,
+        60.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "taper": 0,
+      "gauge_mm": null,
+      "class": null,
+      "hand": "right",
+      "modeled": false
+    }
+  }
+}

@@ -1,0 +1,9 @@
+pardl 0.2
+
+part thr_modeled_multistart "A modeled two-start stub ACME thread" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=12 mm
+  }
+  extrude rod from s.c distance=60 mm
+  thread t on=rod.side(s.c) form=stub_acme_29 d=24 mm pitch=3 mm starts=2 length=24 mm from=rod.cap_end label="24x3 Stub ACME 2-start" modeled
+}

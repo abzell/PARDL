@@ -66,7 +66,7 @@ Formatting is idempotent: `format(format(x)) == format(x)` for every input that 
 | csys | origin, x, y |
 | curve3d | the kind (`polyline`, `spline`), then points, bend, through, start_tangent, end_tangent (spec/curves.md) |
 | helix | axis, radius, start, pitch, turns, height, hand, taper (spec/curves.md) |
-| thread | on, spec, length, from, class, hand, then the flag `modeled` (draft, spec/threads.md) |
+| thread | on, spec, form, d, pitch, tpi, taper, gauge, starts, length, from, class, hand, label, then the flag `modeled` (draft, spec/threads.md) |
 | groove | on, center, d, from, at, width, depth, r, break, runout, then the flag `undercut` (spec/grooves.md) |
 | keyway | on, from, at, length, width, depth, end, cutter_d, angle (spec/grooves.md) |
 | extrude | distance, depth, to, to_body, offset, draft, op, body, new_body, affects (in an assembly) |

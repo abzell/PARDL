@@ -8,8 +8,10 @@ the same body. A modeled thread removes the screw motion of its profile's space 
 by Gauss-Legendre quadrature of each straight or circular piece, and asserted against a build123d model
 that sweeps the same profile along a helix. The thread data comes from spec/tables/threads.toml and the
 formulas of spec/threads.md § Designations, worked out here from the table; the start, the gauge plane
-and the direction along the axis from the body's dimensions. Invalid cases give the code and its line;
-the warning cases give W5009 and build.
+and the direction along the axis from the body's dimensions. A thread by profile (spec/threads.md
+§ Threads by profile) takes its diameters from the formulas of § Profiles; the modeled ones with
+straight flanks are checked in closed form as well (Pappus's theorem for the volume, the helicoid's
+area for the flanks). Invalid cases give the code and its line; the warning cases give W5009 and build.
 
 Usage: B123_PYTHON=/path/to/python-with-build123d python3 corpus/tools/gen_threads.py
 """
@@ -53,6 +55,41 @@ REF_TAIL = (
 S3 = math.sqrt(3.0)
 TAPER = 1 / 16
 
+# the profiles with flat crests and roots (spec/threads.md § Profiles): beta1 (the flank_start side),
+# beta2 (deg) and the basic height h / P
+FLAT = {
+    "npt_60": (30.0, 30.0, 0.8),
+    "trapezoidal_30": (15.0, 15.0, 0.5),
+    "acme_29": (14.5, 14.5, 0.5),
+    "stub_acme_29": (14.5, 14.5, 0.3),
+    "buttress_45_7": (45.0, 7.0, 0.6),
+}
+FAMILY_FORM = {"metric": "iso_60", "unified": "iso_60", "pipe": "whitworth_55", "iso7": "whitworth_55",
+               "npt": "npt_60"}
+
+
+def flat_width(form):
+    """The width of the crest and of the root of a flat profile, per unit pitch."""
+    b1, b2, h = FLAT[form]
+    return 0.5 - h / 2 * (math.tan(math.radians(b1)) + math.tan(math.radians(b2)))
+
+
+# the basic flats the standards print: ASME B1.20.1 F = 0.038 P, ISO 2904 0.366 P, ASME B1.5 Fcn =
+# 0.3707 P, ASME B1.8 0.4224 P, ASME B1.9 F = 0.16316 P
+for _f, _w in (("npt_60", 0.0381), ("trapezoidal_30", 0.3660), ("acme_29", 0.3707), ("stub_acme_29", 0.4224),
+               ("buttress_45_7", 0.1632)):
+    assert round(flat_width(_f), 4) == _w, (_f, flat_width(_f))
+assert round(flat_width("buttress_45_7"), 5) == 0.16316
+
+
+def explicit(form, d, p, label, taper=None, gauge=0.0, starts=1):
+    """A thread by profile (spec/threads.md § Threads by profile), as designation() gives one."""
+    t = {"family": None, "form": form, "side": None, "tapered": taper is not None, "d": float(d), "P": float(p),
+         "label": label, "starts": starts}
+    if taper is not None:
+        t["taper"], t["g"] = taper, float(gauge)
+    return t
+
 
 def designation(spec):
     """The thread of a designation by spec/threads.md § Designations, or None if the table lacks it:
@@ -66,13 +103,14 @@ def designation(spec):
         p = float(m.group(2)) if m.group(2) else row["coarse"]
         if p != row["coarse"] and p not in row["fine"]:
             return None
-        return {"family": "metric", "side": None, "tapered": False, "d": float(m.group(1)[1:]), "P": p}
+        return {"family": "metric", "form": "iso_60", "side": None, "tapered": False, "d": float(m.group(1)[1:]),
+                "P": p}
     m = re.fullmatch(r"(#\d+|\d+(?:-\d+/\d+)?|\d+/\d+)-(\d+) (UNC|UNF|UNEF)", spec)
     if m:
         row = TABLE["unified"].get(m.group(1))
         if row is None or row.get(m.group(3)) != int(m.group(2)):
             return None
-        return {"family": "unified", "side": None, "tapered": False, "d": 25.4 * row["d_in"],
+        return {"family": "unified", "form": "iso_60", "side": None, "tapered": False, "d": 25.4 * row["d_in"],
                 "P": 25.4 / int(m.group(2))}
     m = re.fullmatch(r"(\d+(?:-\d+/\d+)?|\d+/\d+)-(\d+(?:\.\d+)?) NPT", spec)
     if m:
@@ -83,7 +121,8 @@ def designation(spec):
         e0 = row["D_in"] - (0.05 * row["D_in"] + 1.1) / n
         e1 = e0 + row["L1_in"] / 16
         p = 25.4 / n
-        return {"family": "npt", "side": None, "tapered": True, "d2": 25.4 * e1, "d": 25.4 * e1 + 0.8 * p,
+        return {"family": "npt", "form": "npt_60", "side": None, "tapered": True, "d2": 25.4 * e1,
+                "d": 25.4 * e1 + 0.8 * p,
                 "d1": 25.4 * e1 - 0.8 * p, "P": p, "g": 25.4 * row["L1_in"]}
     m = re.fullmatch(r"(R|Rc|Rp)(\d+(?:-\d+/\d+)?|\d+/\d+)", spec)
     if m:
@@ -91,11 +130,13 @@ def designation(spec):
         if row is None:
             return None
         kind = m.group(1)
-        return {"family": "iso7", "side": "external" if kind == "R" else "internal", "tapered": kind != "Rp",
+        return {"family": "iso7", "form": "whitworth_55", "side": "external" if kind == "R" else "internal",
+                "tapered": kind != "Rp",
                 "d": row["d"], "P": 25.4 / row["tpi"], "g": row["gauge_length"] if kind == "R" else 0.0}
     row = TABLE["pipe"].get(spec)
     if row is not None:
-        return {"family": "pipe", "side": None, "tapered": False, "d": row["d"], "P": 25.4 / row["tpi"]}
+        return {"family": "pipe", "form": "whitworth_55", "side": None, "tapered": False, "d": row["d"],
+                "P": 25.4 / row["tpi"]}
     return None
 
 
@@ -109,34 +150,49 @@ WH_R = WH_H / 6 / (1 / math.sin(WH_ALPHA) - 1)
 assert round(WH_H, 6) == 0.960491 and round(WH_HB, 6) == 0.640327 and round(WH_R, 6) == 0.137329
 
 
+def profile_diameters(form, d, p):
+    """(d, d2, d1) by the profile's formulas (spec/threads.md § Profiles)."""
+    if form == "whitworth_55":
+        h = WH_HB * p
+        return d, d - h, d - 2 * h
+    if form == "iso_60":
+        return d, d - 3 * S3 / 8 * p, d - 5 * S3 / 8 * p
+    h = FLAT[form][2] * p
+    return d, d - h, d - 2 * h
+
+
 def diameters(t):
     """(d, d2, d1) of a thread: at the gauge plane for a tapered one."""
     if "d2" in t:
         return t["d"], t["d2"], t["d1"]
-    d, p = t["d"], t["P"]
-    if t["family"] in ("pipe", "iso7"):
-        h = WH_HB * p
-        return d, d - h, d - 2 * h
-    return d, d - 3 * S3 / 8 * p, d - 5 * S3 / 8 * p
+    return profile_diameters(t["form"], t["d"], t["P"])
+
+
+# NPT's d, d2 and d1 from the table (spec/threads.md § Designations) are those of its profile
+for _n in ("1/2-14 NPT", "1/4-18 NPT"):
+    _t = designation(_n)
+    assert max(abs(a - b) for a, b in zip(profile_diameters("npt_60", _t["d"], _t["P"]), diameters(_t))) < 1e-12
 
 
 def thread(spec, kind, length, start, axis, cls=None, hand="right", face_d=None, modeled=False):
-    """The `threads` entry of spec/threads.md § Result; face_d (the face's diameter at the gauge plane)
-    is asserted to lie in the thread's range."""
-    t = designation(spec)
+    """The `threads` entry of spec/threads.md § Result for a designation or a thread by profile (a dict
+    from explicit()); face_d (the face's diameter at the gauge plane) is asserted to lie in the thread's
+    range."""
+    t = designation(spec) if isinstance(spec, str) else spec
     d, d2, d1 = diameters(t)
     if face_d is not None:
         lo, hi = (d2, d) if kind == "external" else (d1, d2)
         assert lo - 1e-9 <= face_d <= hi + 1e-9, (spec, face_d, lo, hi)
     gauge = None
     if t["tapered"]:
-        g = t["g"] if kind == "external" else 0.0
+        g = t["g"] if (kind == "external" or t["family"] is None) else 0.0
         gauge = [float(s + g * a) for s, a in zip(start, axis)]
-    return {"designation": spec, "family": t["family"], "kind": kind, "major_diameter_mm": d,
-            "pitch_diameter_mm": d2, "minor_diameter_mm": d1, "pitch_mm": t["P"], "length_mm": float(length),
+    return {"designation": t.get("label") or spec, "family": t["family"], "form": t["form"], "kind": kind,
+            "major_diameter_mm": d, "pitch_diameter_mm": d2, "minor_diameter_mm": d1, "pitch_mm": t["P"],
+            "starts": t.get("starts", 1), "length_mm": float(length),
             "start_mm": [float(x) for x in start], "axis": [float(x) for x in axis],
-            "taper": TAPER if t["tapered"] else 0, "gauge_mm": gauge, "class": cls, "hand": hand,
-            "modeled": modeled}
+            "taper": t.get("taper", TAPER) if t["tapered"] else 0, "gauge_mm": gauge, "class": cls,
+            "hand": hand, "modeled": modeled}
 
 
 # the designations the corpus's tapped holes use, and a few that the table must refuse
@@ -160,15 +216,49 @@ assert designation("1-11.5 NPT")["P"] == 25.4 / 11.5 and designation("1-11 NPT")
 # --- the basic profile of a modeled thread (spec/threads.md § Modeled threads) ---------------------
 # A side of the space is a list of pieces in the half-plane (rho, zeta), each increasing in rho:
 # ("line", (r0, z0), (r1, z1)) or ("arc", (cr, cz), radius, b0, b1), the arc at the angles b from b0
-# to b1 (rho = cr + radius cos b, zeta = cz + radius sin b). The side is the one at zeta > 0; the
-# space is symmetric about zeta = 0, its root's middle.
+# to b1 (rho = cr + radius cos b, zeta = cz + radius sin b). The side at zeta > 0 (flank_start) and
+# the side at zeta < 0 (flank_end); the middle of the space's root is at zeta = 0.
 
 
+def mirror(pieces):
+    """The pieces reflected in zeta = 0."""
+    out = []
+    for q in pieces:
+        if q[0] == "line":
+            out.append(("line", (q[1][0], -q[1][1]), (q[2][0], -q[2][1])))
+        else:
+            out.append(("arc", (q[1][0], -q[1][1]), q[2], -q[3], -q[4]))
+    return out
 
-def side_pieces(family, d, p, internal):
-    """The pieces of the space's side over the whole band d1/2 <= rho <= d/2, with the half width of a
+
+def symmetric(form):
+    return form not in FLAT or FLAT[form][0] == FLAT[form][1]
+
+
+def sides(form, d, p, internal):
+    """The two sides of the space (zeta > 0, zeta < 0) over the whole band, and the half width of a
     flat root (and its rho) if the profile has one."""
-    if family in ("metric", "unified"):
+    if form in FLAT:
+        b1, b2, hh = FLAT[form]
+        t1, t2 = math.tan(math.radians(b1)), math.tan(math.radians(b2))
+        h = hh * p
+        r1, r2 = d / 2 - h, d / 2
+        w = flat_width(form) * p
+        if not internal:  # the space between two teeth: root w wide at d1/2, widening outward
+            return ([("line", (r1, w / 2), (r2, w / 2 + h * t1))],
+                    [("line", (r1, -w / 2), (r2, -w / 2 - h * t2))], (r1, w / 2))
+        # a tooth, mirrored so that flank_start keeps beta1: root w wide at d/2, widening inward
+        return ([("line", (r1, w / 2 + h * t1), (r2, w / 2))],
+                [("line", (r1, -w / 2 - h * t2), (r2, -w / 2))], (r2, w / 2))
+    plus, flat = side_pieces(form, d, p, internal)
+    return plus, mirror(plus), flat
+
+
+def side_pieces(form, d, p, internal):
+    """The pieces of the space's side at zeta > 0 of a symmetric profile with arcs or unequal flats
+    (iso_60, whitworth_55) over the whole band d1/2 <= rho <= d/2, with the half width of a flat root
+    (and its rho) if the profile has one."""
+    if form == "iso_60":
         r1, r2 = (d - 5 * S3 / 8 * p) / 2, d / 2
         if not internal:  # the space between two teeth: root P/4 wide at d1/2, 7P/8 wide at d/2
             return [("line", (r1, p / 8), (r2, p / 8 + (r2 - r1) / S3))], (r1, p / 8)
@@ -258,29 +348,62 @@ def quad(f, pieces, n=64):
     return total
 
 
-def modeled_measures(family, d, p, internal, face_d, length):
+def modeled_measures(form, d, p, internal, face_d, length, starts=1):
     """Volume V, area change dA (sides, root flat, and the face's lost strip; without the ends), the
-    cross-section area A_x and the off-axis first moment M0 of the space's cross-section at zeta = 0
-    (along x), for a thread of the given length on a face of diameter face_d that fills the band."""
-    pieces, flat = side_pieces(family, d, p, internal)
-    d1 = 2 * min(at(q, 0)[0][0] for q in pieces) if family in ("pipe", "iso7") else d - 5 * S3 / 8 * p
+    cross-section area A_x and the first moments (Mx, My) of a single start's cross-section at
+    zeta = 0 about the axis, for a thread of the given length on a face of diameter face_d that fills
+    the band."""
+    plus, minus, flat = sides(form, d, p, internal)
+    d1 = profile_diameters(form, d, p)[2]
     lo, hi = (face_d / 2, d / 2) if internal else (d1 / 2, face_d / 2)
-    body = clip(pieces, lo, hi)
-    k = p / (2 * PI)
+    bp, bm = clip(plus, lo, hi), clip(minus, lo, hi)
+    k = starts * p / (2 * PI)
     turns = length / p
-    # the width of the space is twice the side's zeta
-    vol = turns * quad(lambda pt, dv: 4 * PI * pt[0] * pt[1] * dv[0], body)
-    sides = 2 * turns * 2 * PI * quad(
-        lambda pt, dv: math.sqrt(pt[0] ** 2 * (dv[0] ** 2 + dv[1] ** 2) + k * k * dv[0] ** 2), body)
+    # the width of the space is the zeta of the + side less that of the - side
+    vol = turns * (quad(lambda pt, dv: 2 * PI * pt[0] * pt[1] * dv[0], bp)
+                   - quad(lambda pt, dv: 2 * PI * pt[0] * pt[1] * dv[0], bm))
+
+    def helicoid(pt, dv):
+        return math.sqrt(pt[0] ** 2 * (dv[0] ** 2 + dv[1] ** 2) + k * k * dv[0] ** 2)
+
+    side_area = turns * 2 * PI * (quad(helicoid, bp) + quad(helicoid, bm))
     flat_area = 0.0
     if flat is not None and lo - 1e-12 <= flat[0] <= hi + 1e-12:
         flat_area = 2 * PI * flat[0] * length * (2 * flat[1]) / p
     rface = face_d / 2
     # the width of the space where it meets the face
-    w_face = 2 * (at(body[0], 0)[0][1] if internal else at(body[-1], 1)[0][1])
+    if internal:
+        w_face = at(bp[0], 0)[0][1] - at(bm[0], 0)[0][1]
+    else:
+        w_face = at(bp[-1], 1)[0][1] - at(bm[-1], 1)[0][1]
     strip = 2 * PI * rface * length * w_face / p
-    m0 = quad(lambda pt, dv: 2 * pt[0] ** 2 * math.sin(2 * PI * pt[1] / p) * dv[0], body)
-    return vol, sides + flat_area - strip, vol / length, m0
+    mx = (quad(lambda pt, dv: pt[0] ** 2 * math.sin(2 * PI * pt[1] / p) * dv[0], bp)
+          - quad(lambda pt, dv: pt[0] ** 2 * math.sin(2 * PI * pt[1] / p) * dv[0], bm))
+    my = (quad(lambda pt, dv: pt[0] ** 2 * math.cos(2 * PI * pt[1] / p) * dv[0], bp)
+          - quad(lambda pt, dv: pt[0] ** 2 * math.cos(2 * PI * pt[1] / p) * dv[0], bm))
+    if form in FLAT:
+        # the same in closed form: the space is a trapezoid between two straight flanks
+        (ra, za), (rb, zb) = bp[0][1], bp[0][2]
+        (rc, zc), (rd, zd) = bm[0][1], bm[0][2]
+        sp, sm = (zb - za) / (rb - ra), (zd - zc) / (rd - rc)
+        # w(rho) = w0 + s rho
+        s_ = sp - sm
+        w0 = (za - sp * ra) - (zc - sm * rc)
+        v_cf = turns * 2 * PI * (w0 * (hi ** 2 - lo ** 2) / 2 + s_ * (hi ** 3 - lo ** 3) / 3)
+        assert abs(v_cf - vol) < 1e-11 * vol, (form, v_cf, vol)
+
+        def strip_area(m):
+            # integral of sqrt(A rho^2 + k^2) from lo to hi, A = 1 + m^2
+            aa = 1 + m * m
+
+            def f(r):
+                return r / 2 * math.sqrt(aa * r * r + k * k) + k * k / (2 * math.sqrt(aa)) * math.asinh(
+                    math.sqrt(aa) * r / k)
+            return f(hi) - f(lo)
+
+        s_cf = turns * 2 * PI * (strip_area(sp) + strip_area(sm))
+        assert abs(s_cf - side_area) < 1e-11 * side_area, (form, s_cf, side_area)
+    return vol, side_area + flat_area - strip, vol / length, (mx, my)
 
 
 def frame_x(a):
@@ -294,23 +417,32 @@ def cross(u, v):
     return (u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0])
 
 
-def removed_moment(vol, m0, p, length, start, a, hand):
+def removed_moment(vol, m, p, length, start, a, hand, starts=1):
     """The first moment of the removed region about the world origin: its volume at the middle of the
-    thread's length plus the off-axis moment of the rotating cross-section."""
+    thread's length plus the off-axis moment of the rotating cross-section. The cross-section at zeta = 0
+    has the moments (Mx, My h) along x and y, and turns by h 2 pi zeta / P; with several starts it has
+    their rotational symmetry, so its off-axis moment is zero."""
     x = frame_x(a)
     y = cross(a, x)
     h = 1 if hand == "right" else -1
+    mx, my = m
+    if starts > 1:
+        mx = my = 0.0
     ph = 2 * PI * length / p
-    cx, cy = math.sin(ph), h * (1 - math.cos(ph))
-    off = [m0 * p / (2 * PI) * (cx * x[i] + cy * y[i]) for i in range(3)]
+    ox = p / (2 * PI) * (mx * math.sin(ph) - my * (1 - math.cos(ph)))
+    oy = p / (2 * PI) * h * (mx * (1 - math.cos(ph)) + my * math.sin(ph))
+    off = [ox * x[i] + oy * y[i] for i in range(3)]
     return [vol * (start[i] + a[i] * length / 2) + off[i] for i in range(3)]
 
 
-def ref_profile(family, d, p, internal, lo, hi):
+def ref_profile(form, d, p, internal, lo, hi):
     """build123d code for the closed wire of the space between lo and hi, in the XZ plane (x = rho,
     z = zeta). Where the two sides meet on zeta = 0 (a Whitworth root), their two half arcs are one
     arc, so the sweep makes one face there."""
-    pieces = clip(side_pieces(family, d, p, internal)[0], lo, hi)
+    plus, minus, _ = sides(form, d, p, internal)
+    if not symmetric(form):
+        return ref_polygon(clip(plus, lo, hi), clip(minus, lo, hi))
+    pieces = clip(plus, lo, hi)
 
     def v(pt, sign):
         return f"Vector({pt[0]!r}, 0, {sign * pt[1]!r})"
@@ -353,24 +485,42 @@ def ref_profile(family, d, p, internal, lo, hi):
     return "Wire([\n        " + ",\n        ".join(edges) + ",\n    ])"
 
 
+def ref_polygon(bp, bm):
+    """The closed wire of a space with one straight flank on each side (bp at zeta > 0, bm at
+    zeta < 0): the flanks and the two closing lines at the band's ends."""
+    (a0, a1), (b0, b1) = (bp[0][1], bp[0][2]), (bm[0][1], bm[0][2])
+
+    def v(pt):
+        return f"Vector({pt[0]!r}, 0, {pt[1]!r})"
+
+    edges = [f"Edge.make_line({v(a0)}, {v(a1)})", f"Edge.make_line({v(a1)}, {v(b1)})",
+             f"Edge.make_line({v(b1)}, {v(b0)})", f"Edge.make_line({v(b0)}, {v(a0)})"]
+    return "Wire([\n        " + ",\n        ".join(edges) + ",\n    ])"
+
+
 THREAD_REF = (
     "from OCP.BRepOffsetAPI import BRepOffsetAPI_MakePipeShell\n"
     "from OCP.gp import gp_Dir\n\n\n"
-    "def thread_cut(profile, pitch, length, lefthand, origin, x_dir, z_dir):\n"
-    "    # the profile's screw motion: swept along a helix with a fixed binormal (the axis), so it keeps\n"
-    "    # its attitude to the axis; from one pitch before the start to one after the end, then cut to\n"
-    "    # the thread's length\n"
+    "def thread_cut(profile, pitch, length, lefthand, origin, x_dir, z_dir, starts=1):\n"
+    "    # the profile's screw motion: swept along a helix of the lead with a fixed binormal (the axis), so\n"
+    "    # it keeps its attitude to the axis; from one lead before the start to one after the end, then\n"
+    "    # cut to the thread's length. Each further start is the first moved by a pitch along the axis.\n"
+    "    lead = starts * pitch\n"
     "    r = min(v.X for v in profile.vertices())\n"
-    "    h = Helix(pitch=pitch, height=length + 2 * pitch, radius=r, center=(0, 0, -pitch), lefthand=lefthand)\n"
+    "    h = Helix(pitch=lead, height=length + 2 * lead, radius=r, center=(0, 0, -lead), lefthand=lefthand)\n"
     "    mk = BRepOffsetAPI_MakePipeShell(Wire([h]).wrapped)\n"
     "    mk.SetMode(gp_Dir(0, 0, 1))\n"
     "    mk.SetTolerance(1e-7, 1e-7, 1e-7)\n"
     "    mk.SetMaxDegree(14)\n"
     "    mk.SetMaxSegments(1000)\n"
-    "    mk.Add((Pos(0, 0, -pitch) * profile).wrapped)\n"
+    "    mk.Add((Pos(0, 0, -lead) * profile).wrapped)\n"
     "    mk.Build()\n"
     "    mk.MakeSolid()\n"
-    "    swept = Solid(mk.Shape()) & Cylinder(1000, length, align=(Align.CENTER, Align.CENTER, Align.MIN))\n"
+    "    one = Solid(mk.Shape())\n"
+    "    swept = one\n"
+    "    for j in range(1, starts):\n"
+    "        swept = swept + Pos(0, 0, j * pitch) * one\n"
+    "    swept = swept & Cylinder(1000, length, align=(Align.CENTER, Align.CENTER, Align.MIN))\n"
     "    return Plane(origin=origin, x_dir=x_dir, z_dir=z_dir).location * swept\n\n\n"
 )
 
@@ -642,26 +792,31 @@ valid(
 
 def modeled(name, title, body, note, spec, kind, face_d, length, start, a, hand, v0, a0, c0, lo, hi,
             end_inside, base_ref, ref_band, cls=None):
-    """A modeled thread's case: the body's measures v0, a0, c0 less the region the thread removes."""
-    t = designation(spec)
+    """A modeled thread's case: the body's measures v0, a0, c0 less the region the thread removes; spec
+    is a designation or a thread by profile (explicit()). Returns the expected volume, area and centre
+    of mass."""
+    t = designation(spec) if isinstance(spec, str) else spec
+    n = t.get("starts", 1)
     internal = kind == "internal"
-    vol, d_area, a_x, m0 = modeled_measures(t["family"], t["d"], t["P"], internal, face_d, length)
+    vol, d_area, a_x, m0 = modeled_measures(t["form"], t["d"], t["P"], internal, face_d, length, n)
     area = a0 + d_area - a_x + (a_x if end_inside else -a_x)
-    mom = removed_moment(vol, m0, t["P"], length, start, a, hand)
+    mom = removed_moment(vol, m0, t["P"], length, start, a, hand, n)
     com = [(v0 * c0[i] - mom[i]) / (v0 - vol) for i in range(3)]
     x = frame_x(a)
     ref = (THREAD_REF + base_ref
-           + "profile = " + ref_profile(t["family"], t["d"], t["P"], internal, *ref_band) + "\n"
+           + "profile = " + ref_profile(t["form"], t["d"], t["P"], internal, *ref_band) + "\n"
            + f"shape -= thread_cut(profile, {t['P']!r}, {float(length)!r}, {hand == 'left'}, "
-           + f"{tuple(float(q) for q in start)}, {x}, {tuple(float(q) for q in a)})\n")
+           + f"{tuple(float(q) for q in start)}, {x}, {tuple(float(q) for q in a)}"
+           + (f", starts={n}" if n > 1 else "") + ")\n")
     valid(name, title, body, note, v0 - vol, area, com, lo, hi, None,
           {"t": thread(spec, kind, length, start, a, cls, hand, face_d=face_d, modeled=True)},
           ref, tol=1e-7)
+    return v0 - vol, area, com
 
 
 M24 = designation("M24x2")
 v9, a9 = cylinder(12, 60)
-modeled(
+MODELED_M24 = modeled(
     "thr_modeled_metric", "A modeled M24x2 thread on a rod",
     ROD + '  thread t on=rod.side(s.c) spec="M24x2" length=25 mm from=rod.cap_end class="6g" modeled\n',
     "The rod of thr_external_metric with the thread modeled, 25 mm (12.5 turns) from the end cap: "
@@ -732,6 +887,195 @@ modeled(
     "shape = Box(40, 40, 20, align=(Align.CENTER, Align.CENTER, Align.MIN))\n"
     "shape -= Cylinder(7.6, 20, align=(Align.CENTER, Align.CENTER, Align.MIN))\n",
     ((diameters(RP)[2] / 2 + 7.6) / 2, RP["d"] / 2),
+)
+
+
+# --- threads by profile (spec/threads.md § Threads by profile) ------------------------------------
+
+# an iso_60 thread by profile equal to the designation M24x2: the same diameters and the same cut
+E24 = explicit("iso_60", 24, 2, "M24x2")
+assert diameters(E24) == diameters(M24)
+_e = modeled(
+    "thr_explicit_iso60", "M24x2 by profile, modeled",
+    ROD + '  thread t on=rod.side(s.c) form=iso_60 d=24 mm pitch=2 mm length=25 mm from=rod.cap_end class="6g" '
+    'label="M24x2" modeled\n',
+    "thr_modeled_metric with the thread given by its profile and dimensions instead of the designation: "
+    "form=iso_60, d = 24, P = 2. The profile gives the same d2 = 22.701 and d1 = 21.835 as the table's M24x2, "
+    "so the cut and its volume, area and centre of mass are those of thr_modeled_metric. The result lists "
+    "the label as the designation, no family, and the class unchecked.",
+    E24, "external", 24.0, 25, (0, 0, 60), (0, 0, -1), "right", v9, a9, (0, 0, 30),
+    (-12, -12, 0), (12, 12, 60), True,
+    "shape = Cylinder(12, 60, align=(Align.CENTER, Align.CENTER, Align.MIN))\n",
+    ((M24["d"] - 5 * S3 / 8 * M24["P"]) / 2, M24["d"] / 2 + 0.05 * M24["P"]), cls="6g",
+)
+assert _e == MODELED_M24, (_e, MODELED_M24)
+
+# special pitches, by pitch and by threads per inch, at the two ends of a pin
+assert designation("M12x0.5") is None
+FINE = explicit("iso_60", 12, 0.5, "M12x0.5")
+TPI48 = explicit("iso_60", 12, 25.4 / 48, "12 mm-48 special")
+vp, ap = cylinder(6, 40)
+valid(
+    "thr_explicit_pitch", "Special pitches by profile",
+    "  sketch s on plane.XY {\n    circle c center=(0 mm, 0 mm) r=6 mm\n  }\n"
+    "  extrude pin from s.c distance=40 mm\n"
+    '  thread fine on=pin.side(s.c) form=iso_60 d=12 mm pitch=0.5 mm length=10 mm from=pin.cap_end class="6g" '
+    'label="M12x0.5"\n'
+    "  thread coarse on=pin.side(s.c) form=iso_60 d=12 mm tpi=48 length=12 mm from=pin.cap_start hand=left "
+    'label="12 mm-48 special"\n',
+    "A pin of diameter 12 from z = 0 to 40. ISO 261 lists 1.5, 1.25 and 1 as the fine pitches of M12, so "
+    "M12x0.5 is written by profile: iso_60, d = 12, P = 0.5, d2 = 11.675, d1 = 11.459, from the end cap "
+    "(0, 0, 40) down. The second thread gives the pitch as 48 threads per inch, P = 25.4/48 = 0.529, "
+    "d2 = 11.656, left-hand, from the start cap (0, 0, 0) up. Both are cosmetic.",
+    vp, ap, (0, 0, 20), (-6, -6, 0), (6, 6, 40), 3,
+    {"fine": thread(FINE, "external", 10, (0, 0, 40), (0, 0, -1), "6g", face_d=12),
+     "coarse": thread(TPI48, "external", 12, (0, 0, 0), (0, 0, 1), hand="left", face_d=12)},
+    "shape = Cylinder(6, 40, align=(Align.CENTER, Align.CENTER, Align.MIN))\n",
+)
+
+WW = explicit("whitworth_55", 24.5, 2, "W24.5x2")
+valid(
+    "thr_explicit_whitworth", "A Whitworth thread by profile",
+    ROD + '  thread t on=rod.side(s.c) form=whitworth_55 d=24.5 mm pitch=2 mm length=20 mm from=rod.cap_end '
+    'label="W24.5x2"\n',
+    "The rod of diameter 24 with a 55 deg Whitworth thread by profile: d = 24.5, P = 2, h = 0.640327 P, "
+    "d2 = 23.219, d1 = 21.939; 24 lies between d2 and d. Cosmetic.",
+    v1, a1, (0, 0, 30), (-12, -12, 0), (12, 12, 60), 3,
+    {"t": thread(WW, "external", 20, (0, 0, 60), (0, 0, -1), face_d=24)},
+    "shape = Cylinder(12, 60, align=(Align.CENTER, Align.CENTER, Align.MIN))\n",
+)
+
+TR = explicit("trapezoidal_30", 20, 4, "Tr20x4")
+vt, at_ = cylinder(10, 60)
+modeled(
+    "thr_modeled_trapezoidal", "A modeled Tr20x4 lead screw",
+    "  sketch s on plane.XY {\n    circle c center=(0 mm, 0 mm) r=10 mm\n  }\n"
+    "  extrude rod from s.c distance=60 mm\n"
+    '  thread t on=rod.side(s.c) form=trapezoidal_30 d=20 mm pitch=4 mm length=24 mm from=rod.cap_end '
+    'class="7e" label="Tr20x4" modeled\n',
+    "A rod of diameter 20 with a trapezoidal thread (ISO 2904) modeled 24 mm (6 turns) from the end cap: "
+    "h = P/2 = 2, d2 = 18, d1 = 16. The space between two teeth is a trapezoid: root 0.366 P = 1.464 wide "
+    "on rho = 8, flanks at 15 deg, 2.536 wide on rho = 10. Its volume is (L/P) 2 pi times the trapezoid's "
+    "first moment about the axis (Pappus), and each flank a helicoid strip whose area has a closed form; "
+    "both agree with the quadrature. Class 7e is carried unchecked.",
+    TR, "external", 20.0, 24, (0, 0, 60), (0, 0, -1), "right", vt, at_, (0, 0, 30),
+    (-10, -10, 0), (10, 10, 60), True,
+    "shape = Cylinder(10, 60, align=(Align.CENTER, Align.CENTER, Align.MIN))\n",
+    (8.0, 10.0 + 0.05 * 4), cls="7e",
+)
+
+ACME = explicit("acme_29", 19.05, 25.4 / 6, "3/4-6 ACME-2G")
+v_ac = 40 * 40 * 24 - PI * 7.75 ** 2 * 24
+a_ac = 2 * (1600 + 960 + 960) - 2 * PI * 7.75 ** 2 + 2 * PI * 7.75 * 24
+modeled(
+    "thr_modeled_acme_internal", "A modeled left-hand ACME nut",
+    "  sketch b on plane.XY {\n    rect r corner=(-20 mm, -20 mm) w=40 mm h=40 mm\n  }\n"
+    "  extrude block from b.r distance=24 mm\n"
+    "  hole port on=block.cap_end at=(0 mm, 0 mm) d=15.5 mm end=through_all\n"
+    '  thread t on=port.wall form=acme_29 d=19.05 mm tpi=6 length=full class="2G" hand=left '
+    'label="3/4-6 ACME-2G" modeled\n',
+    "A block 40 x 40 x 24 with a through bore of diameter 15.5 and a left-hand ACME thread (ASME B1.5) "
+    "over its whole length: d = 0.75 in, 6 threads per inch, P = 4.233, h = P/2, d2 = 16.933, "
+    "d1 = 14.817; the bore lies between d1 and d2. The internal thread's space is a tooth, its root "
+    "0.3707 P wide on rho = d/2 = 9.525, flanks at 14.5 deg. length=full without from= starts at the "
+    "lower end, S = (0, 0, 0), a = +Z; the thread runs through both faces of the block.",
+    ACME, "internal", 15.5, 24, (0, 0, 0), (0, 0, 1), "left", v_ac, a_ac, (0, 0, 12),
+    (-20, -20, 0), (20, 20, 24), False,
+    "shape = Box(40, 40, 24, align=(Align.CENTER, Align.CENTER, Align.MIN))\n"
+    "shape -= Cylinder(7.75, 24, align=(Align.CENTER, Align.CENTER, Align.MIN))\n",
+    (7.75 - 0.05 * ACME["P"], 9.525), cls="2G",
+)
+
+BUT = explicit("buttress_45_7", 30, 3, "30x3 buttress")
+vb_, ab_ = cylinder(15, 50)
+modeled(
+    "thr_modeled_buttress", "A modeled buttress thread",
+    "  sketch s on plane.XY {\n    circle c center=(0 mm, 0 mm) r=15 mm\n  }\n"
+    "  extrude rod from s.c distance=50 mm\n"
+    '  thread t on=rod.side(s.c) form=buttress_45_7 d=30 mm pitch=3 mm length=18 mm from=rod.cap_end '
+    'label="30x3 buttress" modeled\n',
+    "A rod of diameter 30 with a buttress thread (ASME B1.9) modeled 18 mm (6 turns) from the end cap: "
+    "h = 0.6 P = 1.8, d2 = 28.2, d1 = 26.4, root and crest 0.16316 P wide. The flanks differ: flank_start "
+    "at 45 deg, flank_end (the load flank, facing away from S) at 7 deg, so the space is not symmetric "
+    "and its cross-section has a first moment along y as well as x.",
+    BUT, "external", 30.0, 18, (0, 0, 50), (0, 0, -1), "right", vb_, ab_, (0, 0, 25),
+    (-15, -15, 0), (15, 15, 50), True,
+    "shape = Cylinder(15, 50, align=(Align.CENTER, Align.CENTER, Align.MIN))\n",
+    (13.2, 15.0 + 0.05 * 3),
+)
+
+v_bn = 40 * 40 * 20 - PI * 13.5 ** 2 * 20
+a_bn = 2 * (1600 + 800 + 800) - 2 * PI * 13.5 ** 2 + 2 * PI * 13.5 * 20
+modeled(
+    "thr_modeled_buttress_internal", "A modeled buttress nut",
+    "  sketch b on plane.XY {\n    rect r corner=(-20 mm, -20 mm) w=40 mm h=40 mm\n  }\n"
+    "  extrude block from b.r distance=20 mm\n"
+    "  hole port on=block.cap_end at=(0 mm, 0 mm) d=27 mm end=through_all\n"
+    '  thread t on=port.wall form=buttress_45_7 d=30 mm pitch=3 mm length=15 mm from=block.cap_end '
+    'label="30x3 buttress" modeled\n',
+    "The nut of thr_modeled_buttress: a bore of diameter 27 (between d1 = 26.4 and d2 = 28.2) threaded 15 mm "
+    "down from the top. Its space is a tooth mirrored so that flank_start keeps 45 deg and flank_end, the "
+    "load flank, 7 deg: it mates with the screw of thr_modeled_buttress entering from the top.",
+    BUT, "internal", 27.0, 15, (0, 0, 20), (0, 0, -1), "right", v_bn, a_bn, (0, 0, 10),
+    (-20, -20, 0), (20, 20, 20), True,
+    "shape = Box(40, 40, 20, align=(Align.CENTER, Align.CENTER, Align.MIN))\n"
+    "shape -= Cylinder(13.5, 20, align=(Align.CENTER, Align.CENTER, Align.MIN))\n",
+    (13.5 - 0.05 * 3, 15.0),
+)
+
+STUB = explicit("stub_acme_29", 24, 3, "24x3 Stub ACME 2-start", starts=2)
+modeled(
+    "thr_modeled_multistart", "A modeled two-start stub ACME thread",
+    ROD + '  thread t on=rod.side(s.c) form=stub_acme_29 d=24 mm pitch=3 mm starts=2 length=24 mm '
+    'from=rod.cap_end label="24x3 Stub ACME 2-start" modeled\n',
+    "The rod of diameter 24 with a two-start stub ACME thread (ASME B1.8): P = 3, lead 2 P = 6, h = 0.3 P, "
+    "d2 = 23.1, d1 = 22.2. Two grooves, each turned 180 deg from the other, 4 turns each over 24 mm. The "
+    "removed volume is that of one start of pitch P over the same length; the flanks' helicoids have the "
+    "lead 6. Each cross-section has two-fold symmetry, so the centre of mass stays on the axis.",
+    STUB, "external", 24.0, 24, (0, 0, 60), (0, 0, -1), "right", v9, a9, (0, 0, 30),
+    (-12, -12, 0), (12, 12, 60), True,
+    "shape = Cylinder(12, 60, align=(Align.CENTER, Align.CENTER, Align.MIN))\n",
+    (11.1, 12.0 + 0.05 * 3),
+)
+
+TR3 = explicit("trapezoidal_30", 20, 4, "Tr20x12(P4)", starts=3)
+v_t3 = 40 * 40 * 20 - PI * 8.5 ** 2 * 20
+a_t3 = 2 * (1600 + 800 + 800) - 2 * PI * 8.5 ** 2 + 2 * PI * 8.5 * 20
+modeled(
+    "thr_modeled_multistart_internal", "A modeled three-start trapezoidal nut",
+    "  sketch b on plane.XY {\n    rect r corner=(-20 mm, -20 mm) w=40 mm h=40 mm\n  }\n"
+    "  extrude block from b.r distance=20 mm\n"
+    "  hole port on=block.cap_end at=(0 mm, 0 mm) d=17 mm end=through_all\n"
+    "  thread t on=port.wall form=trapezoidal_30 d=20 mm pitch=4 mm starts=3 length=full "
+    'label="Tr20x12(P4)" modeled\n',
+    "A bore of diameter 17 (between d1 = 16 and d2 = 18) with a three-start trapezoidal thread through the "
+    "block, written Tr20x12(P4) by ISO 2904: P = 4, lead 12. S = (0, 0, 0), a = +Z; three grooves 120 deg "
+    "apart, the space a tooth with its root 1.464 wide on rho = 10.",
+    TR3, "internal", 17.0, 20, (0, 0, 0), (0, 0, 1), "right", v_t3, a_t3, (0, 0, 10),
+    (-20, -20, 0), (20, 20, 20), False,
+    "shape = Box(40, 40, 20, align=(Align.CENTER, Align.CENTER, Align.MIN))\n"
+    "shape -= Cylinder(8.5, 20, align=(Align.CENTER, Align.CENTER, Align.MIN))\n",
+    (8.5 - 0.05 * 4, 10.0),
+)
+
+# a tapered thread by profile: NPT's form on a cone of taper 1:10, its gauge plane 8 mm from the start
+SPECIAL_TAPER = explicit("npt_60", 21.3, 25.4 / 14, "special 1/2-14 taper 1:10", taper=0.1, gauge=8)
+v_tp, s_tp, z_tp = frustum(10, 11, 20)
+_dt = diameters(SPECIAL_TAPER)
+assert _dt[1] < 20 + 0.1 * 8 < _dt[0]
+valid(
+    "thr_explicit_taper", "A tapered thread by profile",
+    cone_sketch(10, 11, 20) + "  revolve plug from s axis=axis.Z\n"
+    "  thread t on=plug.side(s.b) form=npt_60 d=21.3 mm tpi=14 taper=0.1 gauge=8 mm length=full "
+    'label="special 1/2-14 taper 1:10"\n',
+    "A cone from diameter 20 at z = 0 to 22 at z = 20: a taper of 0.1. The thread has NPT's form "
+    "(60 deg, flat crests and roots, h = 0.8 P) with 14 threads per inch, d = 21.3 at its gauge plane, "
+    "taper=0.1 and gauge=8 mm. An external tapered thread starts at the small end: S = (0, 0, 0), a = +Z, "
+    "the gauge plane at z = 8, where the cone is 20.8, between d2 = 19.849 and d. The cone's taper is the "
+    "thread's, so no warning.",
+    v_tp, s_tp + PI * (10 ** 2 + 11 ** 2), (0, 0, z_tp), (-11, -11, 0), (11, 11, 20), 3,
+    {"t": thread(SPECIAL_TAPER, "external", 20, (0, 0, 0), (0, 0, 1), face_d=20.8)},
+    "shape = Cone(10, 11, 20, align=(Align.CENTER, Align.CENTER, Align.MIN))\n",
 )
 
 # --- warnings and errors --------------------------------------------------------------------------
@@ -816,3 +1160,73 @@ diag("thr_err_modeled_diameter", "A modeled thread larger than its rod",
      "E5001", "thread t",
      "The rod's diameter, 20, is outside the range of an external M24 (22.051 to 24): a cosmetic thread "
      "would warn (thr_warn_diameter), a modeled one is an error.")
+
+# threads by profile
+PLUG = cone_sketch(10, 11, 20) + "  revolve plug from s axis=axis.Z\n"
+diag("thr_warn_explicit_taper", "A thread by profile on a cone of another taper",
+     PLUG + "  thread t on=plug.side(s.b) form=npt_60 d=21.3 mm tpi=14 taper=0.0625 gauge=8 mm length=full "
+     'label="special 1/2-14"\n',
+     "W5009", "thread t",
+     "The cone's taper is 0.1; the thread's is 1/16. Its diameter at the gauge plane, 20.8, is in range. "
+     "The part builds.", fails=False)
+diag("thr_err_spec_and_form", "A designation and a profile",
+     ROD + '  thread t on=rod.side(s.c) spec="M24" form=iso_60 d=24 mm pitch=3 mm length=20 mm '
+     'from=rod.cap_end label="M24"\n',
+     "E5001", "thread t", "A thread is given by spec= or by form=, not both.")
+diag("thr_err_no_spec", "Neither a designation nor a profile",
+     ROD + "  thread t on=rod.side(s.c) length=20 mm from=rod.cap_end\n",
+     "E5001", "thread t", "spec= or form= is required.")
+diag("thr_err_form", "An unknown profile",
+     ROD + '  thread t on=rod.side(s.c) form=square d=24 mm pitch=3 mm length=20 mm from=rod.cap_end '
+     'label="24x3 square"\n',
+     "E2501", "thread t", "square is not one of the profiles of spec/threads.md § Profiles.")
+diag("thr_err_no_d", "A profile without a diameter",
+     ROD + '  thread t on=rod.side(s.c) form=iso_60 pitch=3 mm length=20 mm from=rod.cap_end label="M24"\n',
+     "E5001", "thread t", "d= is required with form=.")
+diag("thr_err_d", "A major diameter of zero",
+     ROD + '  thread t on=rod.side(s.c) form=iso_60 d=0 mm pitch=3 mm length=20 mm from=rod.cap_end '
+     'label="M0"\n',
+     "E5001", "thread t", "d= must be greater than 0.")
+diag("thr_err_no_pitch", "A profile without a pitch",
+     ROD + '  thread t on=rod.side(s.c) form=iso_60 d=24 mm length=20 mm from=rod.cap_end label="M24"\n',
+     "E5001", "thread t", "pitch= or tpi= is required with form=.")
+diag("thr_err_pitch_tpi", "Both a pitch and threads per inch",
+     ROD + '  thread t on=rod.side(s.c) form=iso_60 d=24 mm pitch=3 mm tpi=8 length=20 mm from=rod.cap_end '
+     'label="M24"\n',
+     "E5001", "thread t", "pitch= and tpi= both give the pitch; one of them.")
+diag("thr_err_no_label", "A profile without a label",
+     ROD + "  thread t on=rod.side(s.c) form=iso_60 d=24 mm pitch=3 mm length=20 mm from=rod.cap_end\n",
+     "E5001", "thread t", "label= is required with form=: it is the designation that the result shows.")
+diag("thr_err_label_empty", "An empty label",
+     ROD + '  thread t on=rod.side(s.c) form=iso_60 d=24 mm pitch=3 mm length=20 mm from=rod.cap_end '
+     'label=""\n',
+     "E5001", "thread t", "label= must not be empty.")
+diag("thr_err_class_empty", "An empty class on a thread by profile",
+     ROD + '  thread t on=rod.side(s.c) form=iso_60 d=24 mm pitch=3 mm length=20 mm from=rod.cap_end '
+     'class="" label="M24"\n',
+     "E5001", "thread t", "A thread by profile takes any class but an empty one.")
+diag("thr_err_spec_starts", "Starts with a designation",
+     ROD + '  thread t on=rod.side(s.c) spec="M24" starts=2 length=20 mm from=rod.cap_end\n',
+     "E5001", "thread t", "starts= belongs to a thread by profile; a multi-start thread is written by form=.")
+diag("thr_err_starts", "Zero starts",
+     ROD + '  thread t on=rod.side(s.c) form=iso_60 d=24 mm pitch=3 mm starts=0 length=20 mm from=rod.cap_end '
+     'label="M24"\n',
+     "E5001", "thread t", "starts= is an integer of at least 1.")
+assert profile_diameters("trapezoidal_30", 24, 24)[2] == 0 and profile_diameters("trapezoidal_30", 24, 24)[1] < 24
+diag("thr_err_minor", "A pitch too coarse for its diameter",
+     ROD + '  thread t on=rod.side(s.c) form=trapezoidal_30 d=24 mm pitch=24 mm length=20 mm from=rod.cap_end '
+     'label="Tr24x24"\n',
+     "E5001", "thread t",
+     "h = P/2 = 12 gives d1 = d - 2h = 0: the profile does not fit its pitch and diameter. (The rod, 24, "
+     "lies between d2 = 12 and d, so the diameter range alone would hold.)")
+diag("thr_err_taper_value", "A taper of zero",
+     PLUG + "  thread t on=plug.side(s.b) form=npt_60 d=21.3 mm tpi=14 taper=0 length=full label=\"special\"\n",
+     "E5001", "thread t", "taper= is greater than 0 and less than 1; a parallel thread leaves it out.")
+diag("thr_err_gauge", "A gauge plane on a parallel thread",
+     ROD + '  thread t on=rod.side(s.c) form=iso_60 d=24 mm pitch=3 mm gauge=5 mm length=20 mm '
+     'from=rod.cap_end label="M24"\n',
+     "E5001", "thread t", "gauge= goes with taper=.")
+diag("thr_err_explicit_taper_face", "A tapered thread by profile on a cylinder",
+     ROD + '  thread t on=rod.side(s.c) form=iso_60 d=24 mm pitch=3 mm taper=0.0625 length=20 mm '
+     'from=rod.cap_end label="M24 taper"\n',
+     "E5002", "thread t", "A tapered thread goes on a conical face.")

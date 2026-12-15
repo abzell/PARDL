@@ -106,7 +106,7 @@ Every diagnostic has:
 | E5006 | the first solid feature must add material, or the feature needs an existing body |
 | E5007 | an extrusion's end is not reached over the whole profile (the message gives the share reached), no face is next, or two are |
 | E5008 | a 3D curve cannot be built: two consecutive points are the same, a corner turns back, a bend does not fit (the message names the corner and the largest radius that fits), or a helix's radius is or reaches zero (spec/curves.md) |
-| W5009 | a cosmetic thread's face does not fit the thread: a diameter outside the thread's range (external: pitch to major diameter; internal: minor to pitch diameter; for a tapered thread at the gauge plane), or a cone whose taper is not 1:16; the message names both (draft, spec/threads.md) |
+| W5009 | a cosmetic thread's face does not fit the thread: a diameter outside the thread's range (external: pitch to major diameter; internal: minor to pitch diameter; for a tapered thread at the gauge plane), or a cone whose taper is not the thread's (1:16 for a designation, `taper=` for a thread by profile); the message names both (draft, spec/threads.md) |
 | E6001 | reference to an unknown instance, connector, published entity, datum or PMI item (with nearest names) |
 | E6002 | referenced file not found, outside the bundle, or not a part / assembly as the call says |
 | W6003 | a file reachable from the entry differs from `bundle.lock` or is not listed in it (the message names the file) |

@@ -1,0 +1,43 @@
+{
+  "note": "A block 40 x 40 x 24 with a through bore of diameter 15.5 and a left-hand ACME thread (ASME B1.5) over its whole length: d = 0.75 in, 6 threads per inch, P = 4.233, h = P/2, d2 = 16.933, d1 = 14.817; the bore lies between d1 and d2. The internal thread's space is a tooth, its root 0.3707 P wide on rho = d/2 = 9.525, flanks at 14.5 deg. length=full without from= starts at the lower end, S = (0, 0, 0), a = +Z; the thread runs through both faces of the block.",
+  "codes": [],
+  "volume_mm3": 32772.26448841888,
+  "area_mm2": 8716.879486420443,
+  "center_of_mass_mm": [
+    0.004667172221087479,
+    0.007932008080921997,
+    12.0
+  ],
+  "topology": {
+    "solids": 1
+  },
+  "threads": {
+    "t": {
+      "designation": "3/4-6 ACME-2G",
+      "family": null,
+      "form": "acme_29",
+      "kind": "internal",
+      "major_diameter_mm": 19.05,
+      "pitch_diameter_mm": 16.933333333333334,
+      "minor_diameter_mm": 14.816666666666666,
+      "pitch_mm": 4.233333333333333,
+      "starts": 1,
+      "length_mm": 24.0,
+      "start_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "taper": 0,
+      "gauge_mm": null,
+      "class": "2G",
+      "hand": "left",
+      "modeled": true
+    }
+  }
+}

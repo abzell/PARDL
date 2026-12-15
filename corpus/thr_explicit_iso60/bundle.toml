@@ -1,0 +1,5 @@
+format = "0.1"
+name = "thr_explicit_iso60"
+entry = "parts/thr_explicit_iso60.pdlprt"
+units = "mm"
+license = "Apache-2.0"

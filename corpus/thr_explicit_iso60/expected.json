@@ -1,0 +1,43 @@
+{
+  "note": "thr_modeled_metric with the thread given by its profile and dimensions instead of the designation: form=iso_60, d = 24, P = 2. The profile gives the same d2 = 22.701 and d1 = 21.835 as the table's M24x2, so the cut and its volume, area and centre of mass are those of thr_modeled_metric. The result lists the label as the designation, no family, and the class unchecked.",
+  "codes": [],
+  "volume_mm3": 26037.750088503202,
+  "area_mm2": 6458.632577317028,
+  "center_of_mass_mm": [
+    1.4092493076480408e-18,
+    0.005739192962873373,
+    29.256918028316367
+  ],
+  "topology": {
+    "solids": 1
+  },
+  "threads": {
+    "t": {
+      "designation": "M24x2",
+      "family": null,
+      "form": "iso_60",
+      "kind": "external",
+      "major_diameter_mm": 24.0,
+      "pitch_diameter_mm": 22.700961894323342,
+      "minor_diameter_mm": 21.834936490538905,
+      "pitch_mm": 2.0,
+      "starts": 1,
+      "length_mm": 25.0,
+      "start_mm": [
+        0.0,
+        0.0,
+        60.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "taper": 0,
+      "gauge_mm": null,
+      "class": "6g",
+      "hand": "right",
+      "modeled": true
+    }
+  }
+}

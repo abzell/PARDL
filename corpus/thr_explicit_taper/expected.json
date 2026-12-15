@@ -1,0 +1,58 @@
+{
+  "note": "A cone from diameter 20 at z = 0 to 22 at z = 20: a taper of 0.1. The thread has NPT's form (60 deg, flat crests and roots, h = 0.8 P) with 14 threads per inch, d = 21.3 at its gauge plane, taper=0.1 and gauge=8 mm. An external tapered thread starts at the small end: S = (0, 0, 0), a = +Z, the gauge plane at z = 8, where the cone is 20.8, between d2 = 19.849 and d. The cone's taper is the thread's, so no warning.",
+  "codes": [],
+  "volume_mm3": 6932.447788921477,
+  "area_mm2": 2015.4091975456367,
+  "center_of_mass_mm": [
+    0.0,
+    0.0,
+    10.317220543806647
+  ],
+  "bbox_min_mm": [
+    -11.0,
+    -11.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    11.0,
+    11.0,
+    20.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 3
+  },
+  "threads": {
+    "t": {
+      "designation": "special 1/2-14 taper 1:10",
+      "family": null,
+      "form": "npt_60",
+      "kind": "external",
+      "major_diameter_mm": 21.3,
+      "pitch_diameter_mm": 19.84857142857143,
+      "minor_diameter_mm": 18.397142857142857,
+      "pitch_mm": 1.8142857142857143,
+      "starts": 1,
+      "length_mm": 20.0,
+      "start_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "taper": 0.1,
+      "gauge_mm": [
+        0.0,
+        0.0,
+        8.0
+      ],
+      "class": null,
+      "hand": "right",
+      "modeled": false
+    }
+  }
+}

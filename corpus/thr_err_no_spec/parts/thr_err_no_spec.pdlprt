@@ -1,0 +1,9 @@
+pardl 0.2
+
+part thr_err_no_spec "Neither a designation nor a profile" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=12 mm
+  }
+  extrude rod from s.c distance=60 mm
+  thread t on=rod.side(s.c) length=20 mm from=rod.cap_end
+}

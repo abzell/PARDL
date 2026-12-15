@@ -7,21 +7,26 @@ from OCP.BRepOffsetAPI import BRepOffsetAPI_MakePipeShell
 from OCP.gp import gp_Dir
 
 
-def thread_cut(profile, pitch, length, lefthand, origin, x_dir, z_dir):
-    # the profile's screw motion: swept along a helix with a fixed binormal (the axis), so it keeps
-    # its attitude to the axis; from one pitch before the start to one after the end, then cut to
-    # the thread's length
+def thread_cut(profile, pitch, length, lefthand, origin, x_dir, z_dir, starts=1):
+    # the profile's screw motion: swept along a helix of the lead with a fixed binormal (the axis), so
+    # it keeps its attitude to the axis; from one lead before the start to one after the end, then
+    # cut to the thread's length. Each further start is the first moved by a pitch along the axis.
+    lead = starts * pitch
     r = min(v.X for v in profile.vertices())
-    h = Helix(pitch=pitch, height=length + 2 * pitch, radius=r, center=(0, 0, -pitch), lefthand=lefthand)
+    h = Helix(pitch=lead, height=length + 2 * lead, radius=r, center=(0, 0, -lead), lefthand=lefthand)
     mk = BRepOffsetAPI_MakePipeShell(Wire([h]).wrapped)
     mk.SetMode(gp_Dir(0, 0, 1))
     mk.SetTolerance(1e-7, 1e-7, 1e-7)
     mk.SetMaxDegree(14)
     mk.SetMaxSegments(1000)
-    mk.Add((Pos(0, 0, -pitch) * profile).wrapped)
+    mk.Add((Pos(0, 0, -lead) * profile).wrapped)
     mk.Build()
     mk.MakeSolid()
-    swept = Solid(mk.Shape()) & Cylinder(1000, length, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    one = Solid(mk.Shape())
+    swept = one
+    for j in range(1, starts):
+        swept = swept + Pos(0, 0, j * pitch) * one
+    swept = swept & Cylinder(1000, length, align=(Align.CENTER, Align.CENTER, Align.MIN))
     return Plane(origin=origin, x_dir=x_dir, z_dir=z_dir).location * swept
 
 

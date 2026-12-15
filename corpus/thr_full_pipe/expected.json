@@ -26,11 +26,13 @@
     "g": {
       "designation": "G1/2",
       "family": "pipe",
+      "form": "whitworth_55",
       "kind": "external",
       "major_diameter_mm": 20.955,
       "pitch_diameter_mm": 19.79326318987934,
       "minor_diameter_mm": 18.631526379758682,
       "pitch_mm": 1.8142857142857143,
+      "starts": 1,
       "length_mm": 25.0,
       "start_mm": [
         -25.0,

@@ -1,0 +1,5 @@
+format = "0.1"
+name = "thr_warn_explicit_taper"
+entry = "parts/thr_warn_explicit_taper.pdlprt"
+units = "mm"
+license = "Apache-2.0"

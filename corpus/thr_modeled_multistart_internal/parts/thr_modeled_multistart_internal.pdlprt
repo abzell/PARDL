@@ -1,0 +1,10 @@
+pardl 0.2
+
+part thr_modeled_multistart_internal "A modeled three-start trapezoidal nut" {
+  sketch b on plane.XY {
+    rect r corner=(-20 mm, -20 mm) w=40 mm h=40 mm
+  }
+  extrude block from b.r distance=20 mm
+  hole port on=block.cap_end at=(0 mm, 0 mm) d=17 mm end=through_all
+  thread t on=port.wall form=trapezoidal_30 d=20 mm pitch=4 mm starts=3 length=full label="Tr20x12(P4)" modeled
+}
