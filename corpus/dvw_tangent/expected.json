@@ -48,6 +48,10 @@
         "length_mm": 0.0
       },
       "sources": {
+        "edge(blend.face(body.cap_end & body.side(s.r.right)) & body.side(s.r.bottom))": {
+          "visible_mm": 7.853981633974483,
+          "hidden_mm": 0.0
+        },
         "edge(body.cap_end & body.side(s.r.bottom))": {
           "visible_mm": 55.0,
           "hidden_mm": 0.0
@@ -62,10 +66,6 @@
         },
         "edge(body.side(s.r.bottom) & body.side(s.r.right))": {
           "visible_mm": 15.0,
-          "hidden_mm": 0.0
-        },
-        "edge(body.side(s.r.bottom) & round.face(body.cap_end & body.side(s.r.right)))": {
-          "visible_mm": 7.853981633974483,
           "hidden_mm": 0.0
         }
       },
@@ -121,6 +121,18 @@
         "length_mm": 40.0
       },
       "sources": {
+        "edge(blend.face(body.cap_end & body.side(s.r.right)) & body.cap_end)": {
+          "visible_mm": 40.0,
+          "hidden_mm": 0.0
+        },
+        "edge(blend.face(body.cap_end & body.side(s.r.right)) & body.side(s.r.bottom))": {
+          "visible_mm": 5.0,
+          "hidden_mm": 0.0
+        },
+        "edge(blend.face(body.cap_end & body.side(s.r.right)) & body.side(s.r.top))": {
+          "visible_mm": 5.0,
+          "hidden_mm": 0.0
+        },
         "edge(body.cap_end & body.side(s.r.bottom))": {
           "visible_mm": 55.0,
           "hidden_mm": 0.0
@@ -133,19 +145,7 @@
           "visible_mm": 55.0,
           "hidden_mm": 0.0
         },
-        "edge(body.cap_end & round.face(body.cap_end & body.side(s.r.right)))": {
-          "visible_mm": 40.0,
-          "hidden_mm": 0.0
-        },
-        "edge(body.side(s.r.bottom) & round.face(body.cap_end & body.side(s.r.right)))": {
-          "visible_mm": 5.0,
-          "hidden_mm": 0.0
-        },
-        "edge(body.side(s.r.top) & round.face(body.cap_end & body.side(s.r.right)))": {
-          "visible_mm": 5.0,
-          "hidden_mm": 0.0
-        },
-        "silhouette(round.face(body.cap_end & body.side(s.r.right)))": {
+        "silhouette(blend.face(body.cap_end & body.side(s.r.right)))": {
           "visible_mm": 40.0,
           "hidden_mm": 0.0
         }

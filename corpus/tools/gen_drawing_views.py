@@ -599,7 +599,7 @@ def valid():
              "A centre line and a centre mark.")
 
     # dvw_tangent: a block with one round, tangent edges and a silhouette
-    round_face = "round.face(body.cap_end & body.side(s.r.right))"
+    round_face = "blend.face(body.cap_end & body.side(s.r.right))"
     blk = box_solid(-30, 30, -20, 20, 0, 20)
     front = View("front", "s1", orientation("front"), 1, [blk], center=(120, 200))
     top = View("top", "s1", projected(orientation("front"), "down", False), 1, [blk],
@@ -619,7 +619,7 @@ def valid():
     top.piece(edge(CAP1, round_face), "tangent", 40)
     check_layout([front, top], "iso_a3")
     case("dvw_tangent", {
-        "parts/block.pdlprt": block_part(extra="  fillet round edges=[edge(body.cap_end & body.side(s.r.right))] r=5 mm\n"),
+        "parts/block.pdlprt": block_part(extra="  fillet blend edges=[edge(body.cap_end & body.side(s.r.right))] r=5 mm\n"),
         "drawings/dvw_tangent.pdldrw": drawing("dvw_tangent", [
             f"sheet s1 size=a3 {ISO}",
             "view front on=s1 orient=front at=(120 mm, 200 mm)",
