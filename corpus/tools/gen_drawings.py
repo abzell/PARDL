@@ -498,7 +498,7 @@ def errors():
     err("drw_err_statement", ["E1201"], "`frame` is not a drawing statement.",
         body=[f"sheet s1 size=a3 {ISO}", "frame left=20 mm"])
     two = drawing("drw_err_two", [f"sheet s1 size=a3 {ISO}"]) + \
-        "\ntemplate extra size=a4 {\n}\n"
+        "\ntemplate extra size=a4 {\n  border left=20 mm right=10 mm top=10 mm bottom=10 mm\n}\n"
     case("drw_err_two", {"parts/plate.pdlprt": plate(), "drawings/drw_err_two.pdldrw": two},
          {"codes": ["E2701"], "fails": True},
          note="A `.pdldrw` file holds one drawing or one template, not both.")

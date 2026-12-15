@@ -5,4 +5,5 @@ drawing drw_err_two of=part("../parts/plate.pdlprt") {
 }
 
 template extra size=a4 {
+  border left=20 mm right=10 mm top=10 mm bottom=10 mm
 }

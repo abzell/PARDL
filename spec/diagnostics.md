@@ -5,7 +5,8 @@ Status: **normative** (format 0.2). Source requirements: 4.7.
 A file is **valid** if it has no diagnostic of severity `error`. The codes below are the format's
 standard names for problems, so that every tool reports the same problem the same way and an agent or
 a person can look a code up here. Implementations must report the listed condition as an error (or
-warning) and should use the listed code; they may add tool-specific codes outside the ranges below.
+warning) and should use the listed code; they may add tool-specific codes outside the ranges below, in the
+range the table leaves to them.
 
 ## Shape
 
@@ -36,7 +37,8 @@ Every diagnostic has:
 | E5xxx | Features and geometry |
 | E6xxx | Assemblies and connectors (spec/assembly.md: the codes listed here are normative, the others draft) |
 | E7xxx, I7xxx | Product and manufacturing information (spec/pmi.md) |
-| E9xxx, W9xxx | Drawings (spec/drawing.md, draft) |
+| E9xxx, W9xxx | Drawings (spec/drawing.md, draft), up to 9899 |
+| E99xx, W99xx, I99xx | Never used by the format: left to implementations for codes of their own |
 
 ## Codes
 
