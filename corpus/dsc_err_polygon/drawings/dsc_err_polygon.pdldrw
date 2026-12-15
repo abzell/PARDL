@@ -1,0 +1,7 @@
+pardl 0.2
+
+drawing dsc_err_polygon of=part("../parts/plate.pdlprt") {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+  view front on=s1 orient=front at=(120 mm, 200 mm)
+  breakout window in=front boundary=polygon([(-20 mm, 2 mm), (20 mm, 18 mm), (20 mm, 2 mm), (-20 mm, 18 mm)]) depth=30 mm
+}

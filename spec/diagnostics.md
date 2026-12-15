@@ -177,6 +177,9 @@ Every diagnostic has:
 | E9011 | a view's box overlaps another view, a template rectangle or the revision table (draft) |
 | E9012 | a projected view on another sheet than its parent (draft) |
 | E9013 | a view's up direction is parallel to its eye (draft) |
+| E9014 | a cut or an auxiliary view that does not fit its parent (perpendicularity, steps, an aligned cut on one line, coincident points, breakout depth plane); the message names the angle (draft) |
+| E9015 | a label used by two views; the message names both (draft) |
+| W9016 | a section or a breakout that removes or cuts no material (draft) |
 | I7001 | a PMI item or a fit is suppressed with the feature, connector or instance it refers to (information; spec/pmi.md) |
 
 ## Recovery (recommended)

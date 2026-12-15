@@ -1,0 +1,7 @@
+{
+  "note": "Steps whose second segment is not perpendicular to the first.",
+  "codes": [
+    "E9014"
+  ],
+  "fails": true
+}

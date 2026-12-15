@@ -1,0 +1,7 @@
+pardl 0.2
+
+drawing dsc_full of=part("../parts/plate.pdlprt") {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+  view front on=s1 orient=front at=(120 mm, 220 mm)
+  section sec_a on=s1 of=front cut=line((-60 mm, 10 mm), (60 mm, 10 mm)) at=(300 mm, 200 mm)
+}

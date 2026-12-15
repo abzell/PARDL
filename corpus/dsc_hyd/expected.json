@@ -1,0 +1,263 @@
+{
+  "note": "The hydraulic rod clevis (spec/examples/rod_clevis.pdlprt) cut through its pin bore by a vertical line drawn upward in its front view: the viewer stands at -X and keeps the jaws beyond x = 50 mm. Each jaw's cut is 16 x 40 mm less the bore (20 mm) and the 1.5 mm chamfer at its outer rim: four faces of 158.875 mm^2, 635.5 mm^2 in all. Through the bore the far half of its wall shows three half circles edge on per jaw (the rim, the chamfer's inner edge, the jaw's inner face). Only the section's results are listed: the front view is its parent.",
+  "codes": [],
+  "fails": false,
+  "views": {
+    "sec_a": {
+      "sheet": "s1",
+      "scale": 1,
+      "scale_text": "1:1",
+      "eye": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "right": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "center_mm": [
+        250.0,
+        200.0
+      ],
+      "box_mm": [
+        221.0,
+        180.0,
+        279.0,
+        220.0
+      ],
+      "hidden_lines": "none",
+      "tangent_edges": "none",
+      "centers": "auto",
+      "visible": {
+        "pieces": 26,
+        "length_mm": 330.4852813742386
+      },
+      "hidden": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "tangent": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "sources": {
+        "edge(body.cap_end & cut(sec_a)#2)": {
+          "visible_mm": 16.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_end & cut(sec_a)#4)": {
+          "visible_mm": 16.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_start & cut(sec_a)#1)": {
+          "visible_mm": 16.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_start & cut(sec_a)#3)": {
+          "visible_mm": 16.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(side.outline.bottom) & bore_edges.face(body.side(side.outline.bottom) & pin_bore.wall#1))": {
+          "visible_mm": 23.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(side.outline.bottom) & cut(sec_a)#1)": {
+          "visible_mm": 8.5,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(side.outline.bottom) & cut(sec_a)#2)": {
+          "visible_mm": 8.5,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(side.outline.top) & bore_edges.face(body.side(side.outline.top) & pin_bore.wall#2))": {
+          "visible_mm": 23.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(side.outline.top) & cut(sec_a)#3)": {
+          "visible_mm": 8.5,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(side.outline.top) & cut(sec_a)#4)": {
+          "visible_mm": 8.5,
+          "hidden_mm": 0.0
+        },
+        "edge(bore_edges.face(body.side(side.outline.bottom) & pin_bore.wall#1) & cut(sec_a)#1)": {
+          "visible_mm": 2.121320343559643,
+          "hidden_mm": 0.0
+        },
+        "edge(bore_edges.face(body.side(side.outline.bottom) & pin_bore.wall#1) & cut(sec_a)#2)": {
+          "visible_mm": 2.121320343559643,
+          "hidden_mm": 0.0
+        },
+        "edge(bore_edges.face(body.side(side.outline.bottom) & pin_bore.wall#1) & pin_bore.wall#1)": {
+          "visible_mm": 20.0,
+          "hidden_mm": 0.0
+        },
+        "edge(bore_edges.face(body.side(side.outline.top) & pin_bore.wall#2) & cut(sec_a)#3)": {
+          "visible_mm": 2.121320343559643,
+          "hidden_mm": 0.0
+        },
+        "edge(bore_edges.face(body.side(side.outline.top) & pin_bore.wall#2) & cut(sec_a)#4)": {
+          "visible_mm": 2.121320343559643,
+          "hidden_mm": 0.0
+        },
+        "edge(bore_edges.face(body.side(side.outline.top) & pin_bore.wall#2) & pin_bore.wall#2)": {
+          "visible_mm": 20.0,
+          "hidden_mm": 0.0
+        },
+        "edge(cut(sec_a)#1 & pin_bore.wall#1)": {
+          "visible_mm": 14.5,
+          "hidden_mm": 0.0
+        },
+        "edge(cut(sec_a)#1 & slot.side(fork.gap.bottom))": {
+          "visible_mm": 10.0,
+          "hidden_mm": 0.0
+        },
+        "edge(cut(sec_a)#2 & pin_bore.wall#1)": {
+          "visible_mm": 14.5,
+          "hidden_mm": 0.0
+        },
+        "edge(cut(sec_a)#2 & slot.side(fork.gap.bottom))": {
+          "visible_mm": 10.0,
+          "hidden_mm": 0.0
+        },
+        "edge(cut(sec_a)#3 & pin_bore.wall#2)": {
+          "visible_mm": 14.5,
+          "hidden_mm": 0.0
+        },
+        "edge(cut(sec_a)#3 & slot.side(fork.gap.top))": {
+          "visible_mm": 10.0,
+          "hidden_mm": 0.0
+        },
+        "edge(cut(sec_a)#4 & pin_bore.wall#2)": {
+          "visible_mm": 14.5,
+          "hidden_mm": 0.0
+        },
+        "edge(cut(sec_a)#4 & slot.side(fork.gap.top))": {
+          "visible_mm": 10.0,
+          "hidden_mm": 0.0
+        },
+        "edge(pin_bore.wall#1 & slot.side(fork.gap.bottom))": {
+          "visible_mm": 20.0,
+          "hidden_mm": 0.0
+        },
+        "edge(pin_bore.wall#2 & slot.side(fork.gap.top))": {
+          "visible_mm": 20.0,
+          "hidden_mm": 0.0
+        }
+      },
+      "center_lines": [
+        {
+          "ends_mm": [
+            [
+              218.0,
+              200.0
+            ],
+            [
+              282.0,
+              200.0
+            ]
+          ]
+        }
+      ],
+      "center_marks": [],
+      "thread_lines": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "kind": "section",
+      "parent": "front",
+      "label": "A",
+      "caption": {
+        "text": "A-A",
+        "anchor_mm": [
+          250.0,
+          223.0
+        ]
+      },
+      "cut_faces": [
+        {
+          "source": "cut(sec_a)#1",
+          "area_mm2": 158.875,
+          "hatch_angle_deg": 45.0,
+          "hatch_spacing_mm": 3.0,
+          "hatch_lines": {
+            "pieces": 6,
+            "length_mm": 52.695219844685596
+          }
+        },
+        {
+          "source": "cut(sec_a)#2",
+          "area_mm2": 158.875,
+          "hatch_angle_deg": 45.0,
+          "hatch_spacing_mm": 3.0,
+          "hatch_lines": {
+            "pieces": 5,
+            "length_mm": 51.681240867131805
+          }
+        },
+        {
+          "source": "cut(sec_a)#3",
+          "area_mm2": 158.875,
+          "hatch_angle_deg": 45.0,
+          "hatch_spacing_mm": 3.0,
+          "hatch_lines": {
+            "pieces": 6,
+            "length_mm": 53.823376490862756
+          }
+        },
+        {
+          "source": "cut(sec_a)#4",
+          "area_mm2": 158.875,
+          "hatch_angle_deg": 45.0,
+          "hatch_spacing_mm": 3.0,
+          "hatch_lines": {
+            "pieces": 6,
+            "length_mm": 53.82337649086287
+          }
+        }
+      ],
+      "cutting_line": {
+        "points_mm": [
+          [
+            135.0,
+            175.0
+          ],
+          [
+            135.0,
+            225.0
+          ]
+        ],
+        "arrows": [
+          {
+            "tail_mm": [
+              125.0,
+              175.0
+            ],
+            "tip_mm": [
+              135.0,
+              175.0
+            ]
+          },
+          {
+            "tail_mm": [
+              125.0,
+              225.0
+            ],
+            "tip_mm": [
+              135.0,
+              225.0
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

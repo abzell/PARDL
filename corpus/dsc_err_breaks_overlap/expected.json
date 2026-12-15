@@ -1,0 +1,7 @@
+{
+  "note": "Two breaks that overlap.",
+  "codes": [
+    "E9001"
+  ],
+  "fails": true
+}

@@ -1,0 +1,7 @@
+{
+  "note": "Steps whose third segment runs back against the first.",
+  "codes": [
+    "E9014"
+  ],
+  "fails": true
+}

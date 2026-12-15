@@ -1,0 +1,7 @@
+{
+  "note": "A detail needs `radius=` or `size=`.",
+  "codes": [
+    "E9001"
+  ],
+  "fails": true
+}

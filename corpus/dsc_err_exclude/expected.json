@@ -1,0 +1,7 @@
+{
+  "note": "A section takes its parent's instances; it has no `exclude=`.",
+  "codes": [
+    "E9001"
+  ],
+  "fails": true
+}

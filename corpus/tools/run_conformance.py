@@ -40,7 +40,7 @@ DERIVED = {"codes", "info", "lines", "fails", "strict_codes", "lock_written", "a
 CONFIG_MAPS = {"bom", "mass_properties", "checks", "fasteners", "routes", "volumes_configs",
                "explode_configs"}
 # Keys whose value is a map from a name to a result, of which only the listed names are compared.
-NAMED = {"points", "entities", "parts", "topology", "curves", "threads"}
+NAMED = {"points", "entities", "parts", "topology", "curves", "threads", "views"}
 # Statements that make a part's case Level 3: features, connectors and published geometry, which a
 # tool evaluates when it regenerates the part (spec/conformance.md § Levels).
 GEOMETRY_STATEMENTS = re.compile(
@@ -227,8 +227,10 @@ def tolerance(path):
     if leaf in EXACT:
         return ("abs", 0.0)
     if top == "views":
-        if leaf in ("eye", "up", "right", "scale"):
+        if leaf in ("eye", "up", "right", "scale", "hatch_angle_deg"):
             return ("abs", 1e-9)
+        if leaf == "area_mm2":  # spec/drawing.md § Derived view results
+            return ("rel_abs", (1e-6, 1e-4))
         return ("abs", 1e-4)
     if top in ("explode", "explode_configs"):
         return ("abs", 1e-9)
@@ -259,6 +261,13 @@ def tolerance(path):
     return ("abs", 1e-9)
 
 
+def allowed(kind, tol, value):
+    """The largest difference from `value` that a tolerance allows."""
+    if kind == "rel_abs":  # relative or absolute, whichever is larger
+        return max(tol[0] * abs(value), tol[1])
+    return tol * max(abs(value), 1e-300) if kind == "rel" else tol
+
+
 def where(path):
     return "".join(f"[{p}]" if isinstance(p, int) else f".{p}" for p in path).lstrip(".")
 
@@ -280,7 +289,9 @@ def compare(path, exp, got, out):
             out.append(f"{where(path)}: expected {exp}, got {json.dumps(got)}")
             return
         kind, tol = tolerance(path)
-        bound = tol * max(abs(exp), 1e-300) if kind == "rel" else tol
+        bound = allowed(kind, tol, exp)
+        if kind == "rel_abs":
+            kind, tol = "abs", bound
         if abs(got - exp) > bound:
             out.append(f"{where(path)}: expected {exp}, got {got} (tolerance {kind} {tol:g})")
         return
@@ -570,7 +581,7 @@ def perturb(path, value, scale):
         kind, tol = tolerance(path)
         if tol == 0.0 or isinstance(value, bool):
             return value
-        step = scale * (tol * abs(value) if kind == "rel" else tol)
+        step = scale * (tol * abs(value) if kind == "rel" else allowed(kind, tol, value))
         return value + step if value >= 0 else value - step
     if isinstance(value, dict):
         if (path and path[-1] == "mass_properties") or (len(path) >= 2 and path[0] == "mass_properties"):
@@ -627,7 +638,7 @@ def oracle(corpus, scale, mutate=False):
 def has_numbers(case):
     def walk(path, v):
         if number(v):
-            return tolerance(path)[1] > 0
+            return tolerance(path)[1] != 0.0
         if isinstance(v, dict):
             return any(walk(path + [k], x) for k, x in v.items())
         if isinstance(v, list):

@@ -1,0 +1,7 @@
+{
+  "note": "`no_section=` names no instance of the assembly.",
+  "codes": [
+    "E6001"
+  ],
+  "fails": true
+}

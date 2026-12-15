@@ -1,14 +1,14 @@
 # Drawings
 
-Status: **draft** (format 0.2, #69: #77, #78). Decisions: ADR 0055, ADR 0056.
+Status: **draft** (format 0.2, #69: #77, #78, #79). Decisions: ADR 0055, ADR 0056, ADR 0057.
 
 A **drawing** shows a part or an assembly on sheets of paper, the way a workshop or a supplier reads
 it: views, dimensions, notes and tables around a title block. A drawing is a file of its own, beside
 its model; everything it shows is computed from the model and refers to the model's entities by
 their persistent names (spec/naming.md), so a drawing follows its model when the model changes.
 
-This chapter defines drawing files, sheets, templates, the title block, the revision table and
-views.
+This chapter defines drawing files, sheets, templates, the title block, the revision table, views
+and derived views: sections, details, auxiliary views, breakouts and broken views.
 
 ## Files
 
@@ -29,8 +29,8 @@ drawing rod_clevis_dwg "Rod clevis" of=part("../parts/rod_clevis.pdlprt") config
   `drawings/`; the bundle's `entry` may be a drawing.
 - `drawing` and `template` are keywords from format 0.2 (spec/versioning.md § Keywords added in a
   minor version). Under a `pardl 0.1` header `drawing` is a reserved word (`E0001`) and `template`
-  is `E0103`. Inside a drawing block, the drawing statements below are keywords, `view` among them;
-  elsewhere `view` and `section` stay reserved words (spec/reserved.md).
+  is `E0103`. Inside a drawing block, the drawing statements below are keywords, `view` and
+  `section` among them; elsewhere `view` and `section` stay reserved words (spec/reserved.md).
 - An implementation that does not implement drawings reports a `drawing` or `template` statement as
   `E0001` (spec/versioning.md).
 
@@ -66,6 +66,10 @@ drawing <name> ["<title>"] of=part("<path>") | of=assembly("<path>") [config=<na
 | `title_block` | `title_block <field>=<value> ...` | § Title block |
 | `revision_table` | `revision_table { rev "<label>" date="..." text="..." [by="..."] ... }` | § Revision table |
 | `view` | `view <name> on=<sheet> orient=... at=(x, y) ...` or `view <name> on=<sheet> projected_from=<view> direction=...` | § Views |
+| `section` | `section <name> on=<sheet> of=<view> cut=... at=(x, y) ...` | § Derived views |
+| `detail` | `detail <name> on=<sheet> of=<view> center=... radius=... at=(x, y) ...` | § Derived views |
+| `auxiliary` | `auxiliary <name> on=<sheet> of=<view> normal_to=... at=(x, y) ...` | § Derived views |
+| `breakout` | `breakout <name> in=<view> boundary=... depth=...` | § Derived views |
 
 - A drawing has at least one sheet (`E9002`). Sheets are numbered 1, 2, ... in the order of their
   statements; a drawing's sheet count is the number of its sheets.
@@ -266,9 +270,10 @@ sheet and looks at the model from that side.
 ```
 view <name> on=<sheet> orient=<orientation> at=(<x>, <y>) [up=<direction>] [scale=<number>]
      [hidden=dashed | none] [tangent_edges=none | thin] [centers=auto | none]
-     [exclude=[<instance>, ...]] [explode=<name>]
+     [exclude=[<instance>, ...]] [explode=<name>] [breaks=[(<a>, <b>), ...]]
+     [break_direction=horizontal | vertical] [break_gap=<length>]
 view <name> on=<sheet> projected_from=<view> direction=up | down | left | right [gap=<length>]
-     [hidden=...] [tangent_edges=...] [centers=...]
+     [hidden=...] [tangent_edges=...] [centers=...] [breaks=...] [break_direction=...] [break_gap=...]
 ```
 
 | Argument | Value | Default |
@@ -286,6 +291,7 @@ view <name> on=<sheet> projected_from=<view> direction=up | down | left | right 
 | `centers=` | `auto`: centre lines and centre marks (§ Centre lines and centre marks); `none`: none | `auto` |
 | `exclude=` | instances of an assembly that the view leaves out, by path (spec/assembly.md § References): a part instance, a sub-assembly instance with everything in it, a pattern copy or a pattern | none |
 | `explode=` | an exploded view of the assembly (spec/assembly.md § Exploded views): the view shows every instance at its exploded placement | none |
+| `breaks=`, `break_direction=`, `break_gap=` | stretches of the model the view leaves out (§ Broken views) | none, `horizontal`, `10 mm` |
 
 - A view is a drawing statement; its name is unique among the drawing's sheets and views (`E2101`)
   and is not a keyword of the drawing block (`E1104`). `view` is a keyword inside a drawing block
@@ -295,8 +301,8 @@ view <name> on=<sheet> projected_from=<view> direction=up | down | left | right 
   missing, unknown, repeated or misplaced argument, and a value of the wrong kind or outside its rule,
   are `E9001`. An unknown orientation, direction or value of `hidden=`, `tangent_edges=` or
   `centers=` is `E2501`.
-- `on=` names a sheet of the drawing and `projected_from=` a view declared before this one on the
-  same sheet: an unknown name is `E2102` (with the nearest names), a view declared later `E2103`, a
+- `on=` names a sheet of the drawing and `projected_from=` a view (a section or an auxiliary view
+  too, § Derived views) declared before this one on the same sheet: an unknown name is `E2102` (with the nearest names), a view declared later `E2103`, a
   view on another sheet `E9012`.
 - `exclude=` and `explode=` apply to drawings of assemblies (`E9001` in a drawing of a part). An
   unknown instance path or exploded view is `E6001` with the nearest names. A projected view takes
@@ -378,7 +384,8 @@ the template has no `border` or the sheet no template; a box that leaves it by m
 `E9010`. Two boxes of views of one sheet that overlap (in a rectangle wider and higher than
 1e-6 mm), and a box that overlaps a `rect` of the sheet's template or the area of its revision table
 (from its `at=`, `width=` wide and `row_height=` times the number of revisions plus one high), are
-`E9011`, once for each such pair, at the later view, naming both.
+`E9011`, once for each such pair, at the later view, naming both. A view with a caption takes part
+with its frame (§ Labels and captions) in place of its box.
 
 ### What a view shows
 
@@ -502,6 +509,260 @@ What a view gives, by name, under the drawing's configuration:
 Two tools agree on a view when the counts are equal and every length and coordinate is within 1e-4
 mm, or 1e-6 of it relative where that is larger.
 
+## Derived views
+
+```
+section sec_a on=s1 of=front cut=line((0 mm, -40 mm), (0 mm, 40 mm)) at=(320 mm, 150 mm)
+section sec_b on=s1 of=front cut=pin.origin.xz at=(120 mm, 60 mm) no_section=[pin]
+section sec_c on=s2 of=top cut=steps([(-60 mm, 10 mm), (-20 mm, 10 mm), (-20 mm, -10 mm), (60 mm, -10 mm)]) at=(150 mm, 100 mm)
+section sec_d on=s2 of=top cut=aligned([(0 mm, 60 mm), (0 mm, 0 mm), (52 mm, -30 mm)]) at=(300 mm, 100 mm)
+detail det_e on=s1 of=front center=(35 mm, 10 mm) radius=12 mm at=(330 mm, 60 mm) scale=4
+auxiliary aux_f on=s1 of=front normal_to=body.side(s.p.slope) at=(330 mm, 230 mm)
+breakout window in=front boundary=circle((0 mm, 10 mm), 15 mm) depth=30 mm
+view long on=s3 orient=front at=(210 mm, 150 mm) breaks=[(80 mm, 300 mm)]
+```
+
+A **derived view** is made from another view of the same sheet, its **parent**: a **section** shows
+the model cut by a plane, or by several, with the cut faces hatched; a **detail** shows a part of its
+parent at a larger scale; an **auxiliary view** looks at an inclined plane of the model straight on.
+A **breakout** removes material inside a boundary of a view to show what lies behind it, and a
+**broken view** (`breaks=`) leaves out stretches of a long model.
+
+```
+section <name> on=<sheet> of=<view> cut=<cut> at=(<x>, <y>) [scale=<number>] [label="<letters>"]
+        [hatch_angle=<angle>] [hatch_spacing=<length>] [no_section=[<instance>, ...]]
+        [hidden=...] [tangent_edges=...] [centers=...] [breaks=...] [break_direction=...] [break_gap=...]
+        [flip]
+detail <name> on=<sheet> of=<view> center=<point> radius=<length> | size=(<w>, <h>) at=(<x>, <y>)
+       [scale=<number>] [label="<letters>"]
+auxiliary <name> on=<sheet> of=<view> normal_to=<ref> at=(<x>, <y>) [scale=<number>]
+          [label="<letters>"] [hidden=...] [tangent_edges=...] [centers=...] [breaks=...]
+          [break_direction=...] [break_gap=...]
+breakout <name> in=<view> boundary=circle(<point>, <radius>) | polygon([<point>, ...])
+         depth=<length> | depth=to(<ref>) [hatch_angle=<angle>] [hatch_spacing=<length>]
+```
+
+- `section`, `detail`, `auxiliary` and `breakout` are drawing statements; `section` is a keyword
+  inside a drawing block only and stays a reserved word elsewhere (spec/reserved.md), and `detail`,
+  `auxiliary` and `breakout` are keywords inside a drawing block only. Their names share the
+  namespace of sheets and views (`E2101`, `E1104`). A section, a detail and an auxiliary view are
+  **views**: they may be the parent of a projected view or of another derived view, and what
+  § Views says of every view holds for them unless this section says otherwise.
+- `of=` and `in=` name a view declared before the statement (`E2102` with the nearest names,
+  `E2103` for a later one); a derived view's parent lies on its sheet (`E9012`). A missing, unknown,
+  repeated or misplaced argument, a flag other than `flip` on a section, and a value of the wrong
+  kind or outside its rule are `E9001`; an unknown value of `hidden=`, `tangent_edges=`, `centers=`
+  or `break_direction=` is `E2501`.
+- A **point of a view** is written `(a, b)`: the model point `q` with `q · r = a` and `q · u = b`,
+  in the view's right and up vectors (§ Orientations); in a drawing of a part, a frame or a
+  connector of the part (a drawing of an assembly: a frame of an instance, spec/assembly.md
+  § References) stands for its origin. A view's points are model coordinates, not sheet
+  coordinates, so they stay with the model when the view moves on the sheet.
+- A derived view shows the solids of its parent: the part's bodies, or the assembly's part
+  instances with the parent's `exclude=` and `explode=` (it takes neither itself, `E9001`). A
+  section and an auxiliary view show the whole model, as their parent's solids are before any cut,
+  never their parent's breakouts or breaks; a projected view of a derived view likewise. A detail
+  shows exactly what its parent shows (§ Details). A detail cannot be the parent of a section, an
+  auxiliary view, a breakout or a projected view (`E9001`).
+
+### Sections
+
+A section's **cut** is given in its parent view, where every cutting plane is seen edge on, as a
+line:
+
+| `cut=` | The cut |
+| --- | --- |
+| `line(<p0>, <p1>)` | the plane through the line from `p0` to `p1` and along the parent's eye: a full section |
+| `<ref>` | the plane of a reference: a planar face, a datum plane, a built-in plane (`plane.XY`, `plane.YZ`, `plane.XZ`), a frame or a connector (its `xy` plane) or a plane of one (`.xy`, `.yz`, `.xz`), as `normal_to(...)` takes them (§ Orientations); it must contain the parent's eye |
+| `steps([<p0>, <p1>, ..., <pn>])` | a stepped section: the planes through the segments of the polyline, three points or more, each segment perpendicular to the one before it (within 1e-9) and each segment parallel to the first running the same way as the first; with three points and the last segment leaving the model, a half section |
+| `aligned([<p0>, <c>, <p1>])` | an aligned section: two planes through the segments `p0`–`c` and `c`–`p1`, which meet at `c` at an angle that is not a straight one (its sine more than 1e-9 from zero) |
+
+- The **cut line** is the polyline `p0, p1, ...` (for a reference: the line where its plane meets
+  the parent's view plane, from left to right on the sheet, or from bottom to top for a vertical
+  one), its first and last segments extended without end. Two points closer than ε, a reference
+  whose normal is not perpendicular to the parent's eye (`|n · e| > 1e-9`), steps that are not
+  perpendicular or that run back and an aligned cut whose segments lie on one line are `E9014`, naming the angle.
+- **Viewing direction.** Seen in the parent, the viewer stands on the left of the cut line, going
+  from its first point toward its last, and looks to the right; the material on the left of the
+  cut line is removed and the material on its right is **kept**. With `d` the direction of the
+  first segment in the model (`d = d_r r + d_u u` for its direction `(d_r, d_u)` in the parent),
+  the section's eye is `e_s = e × d`, with `e` the parent's eye. Its right and up are the parent's
+  `r` and `u` turned a quarter turn about the cut line, the turn that brings `e` to `e_s`, as a
+  projected view folds out of its parent: a vector `v` becomes `(v · d) d + (v · e) e_s − (v · e_s) e`.
+  A horizontal cut drawn from left to right in a front view gives the top view of what lies behind
+  it, and one drawn from right to left in a top view the front view; an oblique cut gives a view
+  turned on the sheet by the cut line's angle. For a reference, `d` follows the cut line's
+  direction; the flag `flip` reverses it, and so the side that is kept.
+- **Kept material.** For `line` and a reference, the kept material is the solids' material on the
+  kept side of the plane: the points `q` with `q · e_s ≤ p · e_s` for a point `p` of the plane. For `steps`, it is the material
+  whose projection on the parent's view plane lies on the right of the cut line, an unbounded
+  polygon (steps that run the same way never cross themselves). For `aligned`, the material on the right of the cut line is split by the plane through
+  `c` along the parent's eye and the bisector of the two segments (the direction of
+  `unit(p0 − c) + unit(p1 − c)`): the part on the side of `p0` stays where it is, and the part on
+  the side of `p1` is turned about the line through `c` along the parent's eye until the second
+  segment lies on the first one's line beyond `c`, so that both planes lie in one. The two parts are
+  then shown as two solids, with the sources and prefix of the solid they come from; the centre
+  lines, centre marks and cosmetic threads of faces that lie wholly in the turned part are turned
+  with it. The faces the split makes on the bisecting plane are not drawn, and
+  no curve of them is, like step faces.
+- A section shows the kept material of every solid of its parent but the instances of
+  `no_section=` (spec/assembly.md § References, as `exclude=`; `E9001` in a drawing of a part,
+  `E6001` for an unknown path), which are shown whole and are not cut: shafts, pins, fasteners
+  and the like (ISO 128-44, ASME Y14.3). The section is then a view of these solids with its own
+  eye, right and up (§ What a view shows, § Placement): its extent is theirs, and its curves are
+  their edges and silhouettes.
+- **Cut faces.** A face of the kept material that lies on a cutting plane is a **cut face**. A cut
+  face on a plane of `steps` that is perpendicular to the first segment is a **step face**: it is
+  seen edge on, is not hatched, no curve of it is drawn and it is not one of the section's cut faces
+  in its results, so the section shows the planes of a stepped cut as one (ISO 128-44); for a half section, the line between the cut and uncut halves is
+  the centre line of the axis there. A section whose cutting planes meet no material is `W9016`.
+- **Defaults.** `scale=` is the parent's scale; `hidden=` defaults to `none` (sections do not show
+  hidden lines unless asked, ISO 128-44); `tangent_edges=` and `centers=` default as for a view.
+  Centre lines and marks of a section are those of the solids before the cut (§ Centre lines and
+  centre marks), for the faces of which some part is kept; cosmetic threads likewise.
+
+### Identity of cut faces
+
+A cut face's source is `cut(<view>)`, with `<view>` the section's or breakout's name, and the prefix
+of its solid (§ Identity: `rod/cut(sec_a)`). Several cut faces of one solid get ordinals `#1`, `#2`, ...
+ordered by their centroids in the model frame (x, then y, then z, rounded to 1e-6 mm), as split faces
+are (spec/naming.md); in an aligned section the cut faces of both parts of a solid are counted
+together, with their centroids where the section shows them. Every other face of the kept material keeps the source of the model face it is a
+part of, and an edge the source of § Identity with these faces: an edge between a face `F` and a cut
+face is `edge(<F> & cut(<view>))` (with the two in code point order, and ordinals by the middle of the
+edge as spec/naming.md § Edges orders them); an edge between two model faces is the model's edge it
+lies on, with that edge's ordinal. In an aligned section the turned part keeps its sources.
+
+### Hatching
+
+Cut faces are hatched with thin continuous lines (ISO 128-50, ASME Y14.2): parallel lines on the
+sheet at the **angle** `hatch_angle=` (counterclockwise from the sheet's `+x`, default `45 deg`) and
+`hatch_spacing=` apart (a positive length on paper, default `3 mm`). The lines of an angle `α` and a
+spacing `s` are the lines `−x sin α + y cos α = k s` for every integer `k`, in sheet coordinates; a
+**hatch line** is a maximal segment of one of them inside a cut face as drawn (where an instance of
+`no_section=` in front of it hides a part of it, outside that part), and segments shorter than
+0.01 mm are left out. Every material is hatched alike (the general hatching of ISO 128-50).
+
+In a drawing of an assembly, the part instances (not skeletons) are numbered from 0 in code point
+order of their paths, and instance `k` is hatched at the angle `α + 90° · (k mod 2)` and the spacing
+`s · (1 + ⌊k / 2⌋ / 2)`: neighbouring parts always differ, and a part is hatched the same way in every
+section of the drawing. The bodies of one part are hatched alike.
+
+### Labels and captions
+
+Sections, details and auxiliary views have a **label**: `label=`, one to three capital letters
+other than `I`, `O` and `Q` (`E9001` otherwise), or else the first letter of `A`, `B`, ..., `Z`,
+`AA`, `BB`, ..., `ZZ` (without `I`, `O`, `Q`, `II`, `OO`, `QQ`) that no earlier derived view of the
+drawing uses and that no `label=` of the drawing names, taking the derived views in statement order.
+A label used by two views is `E9015`, naming both (ISO 128-44, ASME Y14.3).
+
+A derived view has a **caption** above it, centred on its box: its anchor is the middle of the
+box's top edge raised by 3 mm, its height 5 mm.
+
+| | `standard=iso` | `standard=asme` |
+| --- | --- | --- |
+| section | `A-A` | `SECTION A-A` |
+| detail | `B (2:1)` | `DETAIL B SCALE 2:1` |
+| auxiliary view | `C` | `VIEW C` |
+
+A section or an auxiliary view whose scale is not its sheet's adds the scale: ` (1:2)` under `iso`,
+` SCALE 1:2` under `asme`. A detail always shows its own scale. The **frame** of a view with a
+caption is its box extended upward by 10 mm: what § Placement says of boxes (`E9010`, `E9011`)
+holds for the frame.
+
+**In the parent.** A section's **cutting line** is its cut line on the parent's sheet: the inner
+points as given, and each end where the line from the next inner point through it leaves the
+parent's box, moved 5 mm farther along it (a cut by a reference or `line(...)`: both ends where the
+whole line leaves the box, plus 5 mm). It is a thin chain line, thick at its ends and where it
+changes direction (ISO 128-44: type 04.2 there, 04.1 between). At each end an **arrow** points in
+the viewing direction of that end's plane: with `w` the unit vector on the sheet perpendicular to
+the end's segment and on its right (toward the kept material), its tip lies at the end and its tail
+at the end `− 10 mm w`, on the side of the viewer. An end of `steps` whose segment is perpendicular
+to the first one (the last segment of a half section) has no arrow. A section whose cut line does
+not meet the parent's box has no cutting line.
+
+### Details
+
+A detail shows the part of its parent within a **boundary**: the circle of `radius=` about
+`center=`, or the rectangle `size=(w, h)` centred on `center=` along the parent's right and up
+(`center=` is a point of the parent; one of `radius=` and `size=` is required, `E9001`). Its eye,
+right and up are its parent's; its scale is `scale=` (default twice its parent's). Its `hidden=`, `tangent_edges=`
+and `centers=` are its parent's. Its **box** is the boundary at its scale, centred on `at=`: a model point `q` lies at `at + s_d (q · r − c_r, q · u −
+c_u)` with `(c_r, c_u)` the centre.
+
+A detail shows its parent's curves with their visibility and sources (§ What a view shows, cut into
+pieces before any is left out), and its centre lines and marks, thread lines and cut faces, where
+they lie within the boundary (closed), at its scale; pieces shorter than 0.01 mm on its sheet are
+left out, and pieces of one curve and visibility less than 0.01 mm apart joined. Its cut faces are hatched with their parent's angles and spacings
+(on paper), anchored on its own sheet as § Hatching says. A parent with `breaks=` or a breakout cannot
+have a detail (`E9001`). In the parent, the boundary is drawn as a thin continuous circle or
+rectangle with the detail's label beside it.
+
+### Auxiliary views
+
+An auxiliary view looks at a plane of the model straight on: its eye is that of `normal_to(<ref>)`
+(§ Orientations), which must be perpendicular to its parent's eye (`|e_a · e| ≤ 1e-9`, else
+`E9014`): the plane is seen edge on in the parent. Its right and up are the parent's turned a
+quarter turn about the line `e × e_a`, the turn that brings `e` to `e_a`, as a section's are (a
+vector `v` becomes `(v · d) d + (v · e) e_a − (v · e_a) e` with `d` the unit vector of `e × e_a`);
+its scale defaults to its parent's. In the parent an **arrow** shows its direction: with
+`m` the middle of the projection of the reference on the parent's sheet (a face projects to a
+segment; a frame, a connector or a plane is taken at its origin) and `w` the unit vector of `e_a` on the parent's sheet,
+its tip lies at `m + 5 mm w` and its tail at `m + 15 mm w`.
+
+### Breakouts
+
+A breakout removes, from the solids of the view `in=` (a base, projected or auxiliary view,
+`E9001` otherwise), the material within its boundary and in front of its depth: the points whose
+projection on the view lies within `boundary=` (a circle of a point and a radius, or a polygon of
+three or more points of the view that does not cross itself, `E9001`) and whose `q · e` is greater
+than the depth plane's. `depth=<length>` puts the depth plane that far behind the front of the
+view's extent (`max q · e`); `depth=to(<ref>)` puts it through the origin of a frame or connector,
+or through the plane of a reference as `cut=` takes it, parallel to the view. The view then shows
+the solids with every breakout's material removed: its cut faces lie on the depth planes and are
+hatched (`cut(<breakout>)`); the faces the boundary's walls make are seen edge on, and no curve of
+them is drawn. The boundary is drawn as a thin continuous freehand line (ISO 128-20 type 01.1).
+A breakout that removes no material is `W9016`. A view may have several breakouts; their sources
+stay apart by their names. A view's extent (§ Placement) is that of its solids before any breakout.
+
+### Broken views
+
+`breaks=[(a, b), ...]` leaves out the stretches `a < q · r < b` of a base, projected, section or
+auxiliary view (`break_direction=horizontal`, the default) or `a < q · u < b`
+(`break_direction=vertical`); each stretch lies within the view's extent and they do not overlap
+(`E9001`). The parts that are left are placed side by side, `break_gap=` apart on paper (a
+positive length, default 10 mm), so the view's box is shorter by `s (b − a) − break_gap` for each
+break. With `[r0, r1]` the extent along `r`, the box's left is `cx − w / 2` for its width `w`, and a
+model point with `q · r = t`, outside every stretch, lies at
+
+    x = left + s (t − r0 − Σ (b − a)) + n · break_gap
+
+where the sum and the count `n` run over the breaks with `b ≤ t` (likewise along `u` for vertical
+breaks). Pieces, centre lines, thread lines and hatch lines are cut at the breaks, and each break is
+drawn as two **break lines** across the view's box at `x(a)` and `x(a) + break_gap` (thin
+continuous freehand or zigzag lines, ISO 128-20). A projected view of a broken view is placed beside
+its box and is not broken itself. Lengths in the model are not changed by a break: what is
+measured on a broken view is measured on the model.
+
+### Derived view results
+
+A section, a detail or an auxiliary view gives what § View results gives, and:
+
+- its kind, its parent and its label, and its caption (text and anchor);
+- **cut faces** (sections, details of sections, and views with breakouts), in code point order of
+  their sources: for each, its source, its area in the model (mm²), its hatch angle (degrees,
+  reduced to `[0, 180)`) and spacing (mm), and its hatch lines: their
+  number and total length on the sheet; in a detail, the area is the part within the boundary;
+- a section: its cutting line's points on the parent's sheet, in the order of its cut line, and its
+  arrows (tail and tip), first end first;
+  an auxiliary view: its arrow; a detail: its boundary on the parent's sheet (centre and radius, or
+  rectangle);
+- a view with breaks: the x (or y) of each break line, in order;
+- a view with breakouts: for each breakout, its boundary's length on the sheet.
+
+Two tools agree on these as on a view's results; an area to 1e-6 relative or 1e-4 mm², whichever is
+larger.
+
 ## Standard templates
 
 The standard library (spec/library.md) has these templates, in `library/std/templates/`:
@@ -527,7 +788,8 @@ What a drawing gives, under the drawing's configuration:
   template, by field name, in the order of the template.
 - **Revisions**: the rows of the revision table, in order, each with its label, date, text and
   `by` (or none).
-- **Views**, by name: § View results.
+- **Views**, by name: § View results, and for sections, details and auxiliary views § Derived view
+  results; breakouts are given with their view.
 
 ## Source hash
 
@@ -557,7 +819,11 @@ The arguments of the drawing statements are ordered (spec/canonical-form.md):
 | field | at, height, align, default |
 | projection_symbol | at, height |
 | revision_table (in a template) | at, width, row_height |
-| view | on, orient, projected_from, direction, at, up, scale, gap, hidden, tangent_edges, centers, exclude, explode |
+| view | on, orient, projected_from, direction, at, up, scale, gap, hidden, tangent_edges, centers, exclude, explode, breaks, break_direction, break_gap |
+| section | on, of, cut, at, scale, label, hatch_angle, hatch_spacing, no_section, hidden, tangent_edges, centers, breaks, break_direction, break_gap, then the flag `flip` |
+| detail | on, of, center, radius, size, at, scale, label |
+| auxiliary | on, of, normal_to, at, scale, label, hidden, tangent_edges, centers, breaks, break_direction, break_gap |
+| breakout | in, boundary, depth, hatch_angle, hatch_spacing |
 
 `drawing`, `template` and `revision_table` blocks are multi-line.
 
@@ -578,15 +844,23 @@ The arguments of the drawing statements are ordered (spec/canonical-form.md):
 | E9011 | a view's box overlaps another view's, a `rect` of the template or the revision table (the message names both) |
 | E9012 | a projected view on another sheet than its parent |
 | E9013 | a view's up direction is parallel to its eye |
+| E9014 | a cut or an auxiliary view that does not fit its parent: a cutting plane or an auxiliary view's eye not perpendicular to the parent's eye, steps that are not perpendicular, an aligned cut whose segments lie on one line, two points of a cut within ε, a breakout depth plane not parallel to its view (the message names the angle) |
+| E9015 | a label used by two views (the message names both) |
+| W9016 | a section or a breakout that removes or cuts no material |
 
 ## Grammar (format 0.2)
 
 ```ebnf
 drawing_decl    = "drawing" , IDENT , [ STRING ] , [ "of" , "=" , source_call ] , { named_arg } ,
                   "{" , { drawing_item } , "}" ;
-drawing_item    = sheet_decl | title_block_decl | revision_table_decl | view_decl | reserved_stmt ;
+drawing_item    = sheet_decl | title_block_decl | revision_table_decl | view_decl | section_decl
+                | detail_decl | auxiliary_decl | breakout_decl | reserved_stmt ;
 sheet_decl      = "sheet" , IDENT , { named_arg } ;
 view_decl       = "view" , IDENT , { named_arg } ;
+section_decl    = "section" , IDENT , { named_arg | "flip" } ;
+detail_decl     = "detail" , IDENT , { named_arg } ;
+auxiliary_decl  = "auxiliary" , IDENT , { named_arg } ;
+breakout_decl   = "breakout" , IDENT , { named_arg } ;
 title_block_decl = "title_block" , { named_arg } ;
 revision_table_decl = "revision_table" , "{" , { "rev" , STRING , { named_arg } , [ ";" ] } , "}" ;
 

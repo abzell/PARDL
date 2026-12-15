@@ -1,0 +1,7 @@
+{
+  "note": "The section's box (top at 185 mm) clears the front view's (bottom at 190 mm), but its caption's frame, 10 mm higher, does not.",
+  "codes": [
+    "E9011"
+  ],
+  "fails": true
+}

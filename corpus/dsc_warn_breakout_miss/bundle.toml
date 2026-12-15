@@ -1,0 +1,5 @@
+format = "0.1"
+name = "dsc_warn_breakout_miss"
+entry = "drawings/dsc_warn_breakout_miss.pdldrw"
+units = "mm"
+license = "Apache-2.0"

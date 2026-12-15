@@ -1,0 +1,7 @@
+{
+  "note": "A broken view cannot have a detail.",
+  "codes": [
+    "E9001"
+  ],
+  "fails": true
+}

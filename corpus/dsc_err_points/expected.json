@@ -1,0 +1,7 @@
+{
+  "note": "A cut line from a point to itself.",
+  "codes": [
+    "E9014"
+  ],
+  "fails": true
+}

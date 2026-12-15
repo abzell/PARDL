@@ -1,0 +1,7 @@
+{
+  "note": "An aligned cut whose two segments lie on one line.",
+  "codes": [
+    "E9014"
+  ],
+  "fails": true
+}

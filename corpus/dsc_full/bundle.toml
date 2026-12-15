@@ -1,0 +1,5 @@
+format = "0.1"
+name = "dsc_full"
+entry = "drawings/dsc_full.pdldrw"
+units = "mm"
+license = "Apache-2.0"

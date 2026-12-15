@@ -1,0 +1,351 @@
+{
+  "note": "A bar 400 mm long at 1:2 with its middle 200 mm left out: the box is 110 mm wide (200 - 100 + 10), the two parts 10 mm apart, the break lines at 50 and 60 mm from the left. The long edges are two pieces each. The view projected from it is placed beside its box and is not broken; the section of it (1:2, captioned `A-A (1:2)` on the 1:1 sheet) has its own breaks, and its hatching lies in both parts. The last view is turned so that the bar runs up the sheet and broken vertically.",
+  "codes": [],
+  "fails": false,
+  "views": {
+    "front": {
+      "sheet": "s1",
+      "scale": 0.5,
+      "scale_text": "1:2",
+      "eye": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "right": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "center_mm": [
+        140.0,
+        230.0
+      ],
+      "box_mm": [
+        85.0,
+        225.0,
+        195.0,
+        235.0
+      ],
+      "hidden_lines": "dashed",
+      "tangent_edges": "none",
+      "centers": "auto",
+      "visible": {
+        "pieces": 6,
+        "length_mm": 220.0
+      },
+      "hidden": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "tangent": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "sources": {
+        "edge(body.cap_end & body.side(s.r.bottom))": {
+          "visible_mm": 100.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_start & body.side(s.r.bottom))": {
+          "visible_mm": 100.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.r.bottom) & body.side(s.r.left))": {
+          "visible_mm": 10.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.r.bottom) & body.side(s.r.right))": {
+          "visible_mm": 10.0,
+          "hidden_mm": 0.0
+        }
+      },
+      "center_lines": [],
+      "center_marks": [],
+      "thread_lines": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "break_lines_mm": [
+        135.0,
+        145.0
+      ]
+    },
+    "side": {
+      "sheet": "s1",
+      "scale": 0.5,
+      "scale_text": "1:2",
+      "eye": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "right": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "center_mm": [
+        60.0,
+        230.0
+      ],
+      "box_mm": [
+        55.0,
+        225.0,
+        65.0,
+        235.0
+      ],
+      "hidden_lines": "dashed",
+      "tangent_edges": "none",
+      "centers": "auto",
+      "visible": {
+        "pieces": 4,
+        "length_mm": 40.0
+      },
+      "hidden": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "tangent": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "sources": {
+        "edge(body.cap_end & body.side(s.r.right))": {
+          "visible_mm": 10.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_start & body.side(s.r.right))": {
+          "visible_mm": 10.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.r.bottom) & body.side(s.r.right))": {
+          "visible_mm": 10.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.r.right) & body.side(s.r.top))": {
+          "visible_mm": 10.0,
+          "hidden_mm": 0.0
+        }
+      },
+      "center_lines": [],
+      "center_marks": [],
+      "thread_lines": {
+        "pieces": 0,
+        "length_mm": 0.0
+      }
+    },
+    "sec_a": {
+      "sheet": "s1",
+      "scale": 0.5,
+      "scale_text": "1:2",
+      "eye": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "right": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "center_mm": [
+        140.0,
+        170.0
+      ],
+      "box_mm": [
+        85.0,
+        165.0,
+        195.0,
+        175.0
+      ],
+      "hidden_lines": "none",
+      "tangent_edges": "none",
+      "centers": "auto",
+      "visible": {
+        "pieces": 6,
+        "length_mm": 220.0
+      },
+      "hidden": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "tangent": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "sources": {
+        "edge(body.side(s.r.bottom) & cut(sec_a))": {
+          "visible_mm": 100.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.r.left) & cut(sec_a))": {
+          "visible_mm": 10.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.r.right) & cut(sec_a))": {
+          "visible_mm": 10.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.r.top) & cut(sec_a))": {
+          "visible_mm": 100.0,
+          "hidden_mm": 0.0
+        }
+      },
+      "center_lines": [],
+      "center_marks": [],
+      "thread_lines": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "kind": "section",
+      "parent": "front",
+      "label": "A",
+      "caption": {
+        "text": "A-A (1:2)",
+        "anchor_mm": [
+          140.0,
+          178.0
+        ]
+      },
+      "cut_faces": [
+        {
+          "source": "cut(sec_a)",
+          "area_mm2": 8000.0,
+          "hatch_angle_deg": 45.0,
+          "hatch_spacing_mm": 3.0,
+          "hatch_lines": {
+            "pieces": 29,
+            "length_mm": 332.1017305526641
+          }
+        }
+      ],
+      "cutting_line": {
+        "points_mm": [
+          [
+            80.0,
+            230.0
+          ],
+          [
+            200.0,
+            230.0
+          ]
+        ],
+        "arrows": [
+          {
+            "tail_mm": [
+              80.0,
+              240.0
+            ],
+            "tip_mm": [
+              80.0,
+              230.0
+            ]
+          },
+          {
+            "tail_mm": [
+              200.0,
+              240.0
+            ],
+            "tip_mm": [
+              200.0,
+              230.0
+            ]
+          }
+        ]
+      },
+      "break_lines_mm": [
+        135.0,
+        145.0
+      ]
+    },
+    "tall": {
+      "sheet": "s1",
+      "scale": 0.5,
+      "scale_text": "1:2",
+      "eye": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "up": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "right": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "center_mm": [
+        330.0,
+        150.0
+      ],
+      "box_mm": [
+        325.0,
+        95.0,
+        335.0,
+        205.0
+      ],
+      "hidden_lines": "dashed",
+      "tangent_edges": "none",
+      "centers": "auto",
+      "visible": {
+        "pieces": 6,
+        "length_mm": 220.0
+      },
+      "hidden": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "tangent": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "sources": {
+        "edge(body.cap_end & body.side(s.r.bottom))": {
+          "visible_mm": 100.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_start & body.side(s.r.bottom))": {
+          "visible_mm": 100.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.r.bottom) & body.side(s.r.left))": {
+          "visible_mm": 10.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.r.bottom) & body.side(s.r.right))": {
+          "visible_mm": 10.0,
+          "hidden_mm": 0.0
+        }
+      },
+      "center_lines": [],
+      "center_marks": [],
+      "thread_lines": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "break_lines_mm": [
+        145.0,
+        155.0
+      ]
+    }
+  }
+}

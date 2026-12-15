@@ -1,0 +1,306 @@
+{
+  "note": "A wedge whose slope l3 rises from (30, 0) to (-30, 20). The auxiliary view looks at the slope straight on: its eye is the slope's normal (1, 3, 0)/sqrt(10), and its right and up are the top view's turned a quarter turn about the slope's edge, so the view lies turned on the sheet. The slope shows true size (63.25 x 10 mm), the end l2 foreshortened; the edge at (-30, -20) is hidden. In the top view an arrow 10 mm long points at the slope's middle. Under `standard=asme` the captions are `VIEW A` and `SECTION B-B`.",
+  "codes": [],
+  "fails": false,
+  "views": {
+    "top": {
+      "sheet": "s1",
+      "scale": 1,
+      "scale_text": "1:1",
+      "eye": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "right": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "center_mm": [
+        120.0,
+        180.0
+      ],
+      "box_mm": [
+        90.0,
+        160.0,
+        150.0,
+        200.0
+      ],
+      "hidden_lines": "dashed",
+      "tangent_edges": "none",
+      "centers": "auto",
+      "visible": {
+        "pieces": 4,
+        "length_mm": 183.2455532033676
+      },
+      "hidden": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "tangent": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "sources": {
+        "edge(body.cap_end & body.side(s.l1))": {
+          "visible_mm": 60.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_end & body.side(s.l2))": {
+          "visible_mm": 20.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_end & body.side(s.l3))": {
+          "visible_mm": 63.245553203367585,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_end & body.side(s.l4))": {
+          "visible_mm": 40.0,
+          "hidden_mm": 0.0
+        }
+      },
+      "center_lines": [],
+      "center_marks": [],
+      "thread_lines": {
+        "pieces": 0,
+        "length_mm": 0.0
+      }
+    },
+    "aux_a": {
+      "sheet": "s1",
+      "scale": 1,
+      "scale_text": "1:1",
+      "eye": [
+        0.31622776601683794,
+        0.9486832980505138,
+        0.0
+      ],
+      "up": [
+        -0.3000000000000001,
+        0.10000000000000003,
+        -0.9486832980505138
+      ],
+      "right": [
+        0.9000000000000001,
+        -0.3000000000000001,
+        -0.31622776601683794
+      ],
+      "center_mm": [
+        300.0,
+        180.0
+      ],
+      "box_mm": [
+        265.4188611699158,
+        164.25658350974743,
+        334.5811388300842,
+        195.74341649025257
+      ],
+      "hidden_lines": "dashed",
+      "tangent_edges": "none",
+      "centers": "auto",
+      "visible": {
+        "pieces": 7,
+        "length_mm": 169.1402170474087
+      },
+      "hidden": {
+        "pieces": 1,
+        "length_mm": 10.0
+      },
+      "tangent": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "sources": {
+        "edge(body.cap_end & body.side(s.l2))": {
+          "visible_mm": 6.324555320336761,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_end & body.side(s.l3))": {
+          "visible_mm": 63.245553203367585,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_start & body.side(s.l2))": {
+          "visible_mm": 6.324555320336761,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_start & body.side(s.l3))": {
+          "visible_mm": 63.245553203367585,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.l1) & body.side(s.l2))": {
+          "visible_mm": 10.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.l1) & body.side(s.l4))": {
+          "visible_mm": 0.0,
+          "hidden_mm": 10.0
+        },
+        "edge(body.side(s.l2) & body.side(s.l3))": {
+          "visible_mm": 10.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.l3) & body.side(s.l4))": {
+          "visible_mm": 10.0,
+          "hidden_mm": 0.0
+        }
+      },
+      "center_lines": [],
+      "center_marks": [],
+      "thread_lines": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "kind": "auxiliary",
+      "parent": "top",
+      "label": "A",
+      "caption": {
+        "text": "VIEW A",
+        "anchor_mm": [
+          300.0,
+          198.74341649025257
+        ]
+      },
+      "arrow": {
+        "tail_mm": [
+          124.74341649025257,
+          204.2302494707577
+        ],
+        "tip_mm": [
+          121.58113883008419,
+          194.74341649025257
+        ]
+      }
+    },
+    "sec_b": {
+      "sheet": "s1",
+      "scale": 1,
+      "scale_text": "1:1",
+      "eye": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "right": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "center_mm": [
+        120.0,
+        100.0
+      ],
+      "box_mm": [
+        90.0,
+        95.0,
+        150.0,
+        105.0
+      ],
+      "hidden_lines": "none",
+      "tangent_edges": "none",
+      "centers": "auto",
+      "visible": {
+        "pieces": 4,
+        "length_mm": 140.0
+      },
+      "hidden": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "tangent": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "sources": {
+        "edge(body.cap_end & cut(sec_b))": {
+          "visible_mm": 60.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_start & cut(sec_b))": {
+          "visible_mm": 60.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.l2) & cut(sec_b))": {
+          "visible_mm": 10.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.l4) & cut(sec_b))": {
+          "visible_mm": 10.0,
+          "hidden_mm": 0.0
+        }
+      },
+      "center_lines": [],
+      "center_marks": [],
+      "thread_lines": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "kind": "section",
+      "parent": "top",
+      "label": "B",
+      "caption": {
+        "text": "SECTION B-B",
+        "anchor_mm": [
+          120.0,
+          108.0
+        ]
+      },
+      "cut_faces": [
+        {
+          "source": "cut(sec_b)",
+          "area_mm2": 600.0,
+          "hatch_angle_deg": 45.0,
+          "hatch_spacing_mm": 3.0,
+          "hatch_lines": {
+            "pieces": 16,
+            "length_mm": 199.6955262170047
+          }
+        }
+      ],
+      "cutting_line": {
+        "points_mm": [
+          [
+            155.0,
+            175.0
+          ],
+          [
+            85.0,
+            175.0
+          ]
+        ],
+        "arrows": [
+          {
+            "tail_mm": [
+              155.0,
+              165.0
+            ],
+            "tip_mm": [
+              155.0,
+              175.0
+            ]
+          },
+          {
+            "tail_mm": [
+              85.0,
+              165.0
+            ],
+            "tip_mm": [
+              85.0,
+              175.0
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
