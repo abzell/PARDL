@@ -1,6 +1,7 @@
 # 0050. Sizes, angles, tolerance classes and fits
 
-- Status: accepted
+- Status: accepted for sizes and angles; proposed for tolerance classes, general tolerances and fits until
+  the table is checked (#141)
 - Date: 2026-12-12
 
 ## Context

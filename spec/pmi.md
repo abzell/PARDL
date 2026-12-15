@@ -1,7 +1,9 @@
 # Product and manufacturing information (PMI)
 
-Status: **normative** (format 0.2, #56, #57, #58, #59, #60). Decisions: ADR 0049, ADR 0050, ADR 0051, ADR 0052,
-ADR 0053.
+Status: **normative** (format 0.2, #56, #57, #58, #59, #60), except § Tolerance classes, § General
+tolerances and § Fits with the table `spec/tables/tolerances.toml`, which are a **draft** until the
+table's values are checked against the standard texts (#141). Decisions: ADR 0049, ADR 0050, ADR 0051,
+ADR 0052, ADR 0053.
 
 PMI is what a part needs besides its shape to be made and inspected: tolerances, datums, geometric
 tolerances, surface finish and notes. In PARDL it lives in the part file, in one `pmi` block, and every
@@ -65,7 +67,8 @@ Every item is one line inside the block: `<kind> <name> <arguments>`.
   name) and expressions cannot refer to them.
 - Every argument an item kind does not take, a missing required argument, an argument given twice and a
   flag where a value is needed are `E7001`.
-- A word that is not an item kind is `E1201`.
+- A word that is not an item kind is `E1201`. An implementation that does not implement the draft
+  sections reports `class=`, `general=` and `fit` as `E0001`, as for any statement of a draft chapter.
 
 | Kind | Arguments | Section |
 | --- | --- | --- |
@@ -213,6 +216,8 @@ the other standard, which only restates its default, is `E7001`.
 
 ## Tolerance classes
 
+Status: **draft** until `spec/tables/tolerances.toml` is checked against ISO 286-1 (#141).
+
 A class is a fundamental deviation (letters) and a standard tolerance grade (a number from 1 to 18),
 written without a space: `H7`, `g6`, `JS9`. Capitals are classes of holes and apply to internal
 sizes, small letters classes of shafts and apply to external ones. The values come from the table
@@ -246,6 +251,8 @@ Inch fits (ANSI B4.1 classes such as RC, LC, LT, LN and FN) have no class here: 
 written with `limits=` or `dev=` in inch units, which give its limits exactly.
 
 ## General tolerances
+
+Status: **draft** until `spec/tables/tolerances.toml` is checked against ISO 2768-1 (#141).
 
 A size without a tolerance takes the general tolerance of the block's `general=`: ± the value of the
 class in `spec/tables/tolerances.toml`, section `iso_2768_1.linear` (ISO 2768-1, linear sizes), for the
@@ -597,6 +604,8 @@ feature or argument as `E0001` under those chapters, and this list holds what it
 A drawing shows them as thread callouts; an item may refer to them like to any face or hole.
 
 ## Fits
+
+Status: **draft**: a fit's clearances come from the tolerance classes of its sizes (#141).
 
 A fit pairs a hole's size and a shaft's size in an assembly and reports the clearance between them. It
 is an assembly statement (spec/assembly.md § Statements):

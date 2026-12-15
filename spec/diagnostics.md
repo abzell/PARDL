@@ -146,9 +146,9 @@ Every diagnostic has:
 | E7005 | a PMI item's targets name the same face, feature of size or connector twice (spec/pmi.md) |
 | E7006 | the targets of a size or an angle are not one feature it measures: faces not on one cylinder or on two parallel planes with opposite normals, holes of different diameters, or an angle's faces not on two planes that meet (spec/pmi.md) |
 | E7007 | a size with `nominal=` whose model size lies outside its limits (spec/pmi.md) |
-| E7008 | a tolerance class not in the ISO 286 table: not of the form, an unknown letter or grade, a nominal size outside the table, or a hole class on an external size or a shaft class on an internal one (spec/pmi.md) |
-| E7009 | a size without a tolerance and no general tolerance for it: no `general=`, or a nominal size outside the class's rows (spec/pmi.md) |
-| E7010 | a fit whose hole is not an internal size or whose shaft is not an external one, whose items measure differently or have different nominal sizes, or that names an item that is not a size (spec/pmi.md) |
+| E7008 | a tolerance class not in the ISO 286 table: not of the form, an unknown letter or grade, a nominal size outside the table, or a hole class on an external size or a shaft class on an internal one (draft, spec/pmi.md) |
+| E7009 | a size without a tolerance and no general tolerance for it: no `general=`, or a nominal size outside the class's rows (draft, spec/pmi.md) |
+| E7010 | a fit whose hole is not an internal size or whose shaft is not an external one, whose items measure differently or have different nominal sizes, or that names an item that is not a size (draft, spec/pmi.md) |
 | E7011 | a datum label or a datum target's name not of its form, or a label established both by a datum feature and by targets (spec/pmi.md) |
 | E7012 | a datum feature that establishes no datum, a datum target on a face that is not planar or a target point outside its face, or targets of one label on different planes (spec/pmi.md) |
 | E7013 | a datum reference to a label that the PMI block does not establish (spec/pmi.md) |

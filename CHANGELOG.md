@@ -15,7 +15,8 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   `I7001`; `pmi` leaves the reserved words in format 0.2. Eighteen `pmi_*` cases from
   `tools/gen_pmi.py`.
 
-- Sizes, angles, tolerance classes and fits (format 0.2; #57, ADR 0050). `spec/pmi.md`:
+- Sizes, angles, tolerance classes and fits (format 0.2; #57, ADR 0050; tolerance classes, general
+  tolerances, fits and `tables/tolerances.toml` stay drafts until #141). `spec/pmi.md`:
   `size` items on a hole, faces on one cylinder or two opposed parallel planes (diameter or width,
   internal or external, a count for several holes), with `pm=`, `dev=`, `limits=`, an ISO 286 `class=`
   or the block's `general=iso_2768_f|m|c|v`, an optional `nominal=` and the flags `envelope` (ISO) and

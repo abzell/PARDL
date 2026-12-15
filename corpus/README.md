@@ -559,7 +559,9 @@ Every case is checked against build123d, which places the same pieces directly.
 
 ## PMI
 
-Status: **normative** (format 0.2, spec/pmi.md, #56 to #61). `pmi_*` cases cover the `pmi` block, what its
+Status: **normative** (format 0.2, spec/pmi.md, #56 to #61), except the cases of tolerance classes, general
+tolerances and fits (`pmi_classes`, `asm_fit`, `asm_err_fit_*` and the `class=`, `general=` cases of
+`pmi_sizes` and `pmi_err_*`), which are a **draft** until #141. `pmi_*` cases cover the `pmi` block, what its
 items attach to, sizes, angles, tolerance classes, datums, feature control frames, surface texture,
 treatments, flagged notes and threads; `asm_fit` and `asm_err_fit_*` cover fits; the six `hyd_*` parts
 carry the PMI of real parts (functional sizes, datums and frames, feature control frames, finishes,
