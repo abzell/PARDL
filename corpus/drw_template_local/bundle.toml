@@ -1,0 +1,5 @@
+format = "0.1"
+name = "drw_template_local"
+entry = "drawings/drw_template_local.pdldrw"
+units = "mm"
+license = "Apache-2.0"

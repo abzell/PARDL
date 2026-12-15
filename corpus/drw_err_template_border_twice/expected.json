@@ -1,0 +1,7 @@
+{
+  "note": "`border` may appear once.",
+  "codes": [
+    "E2303"
+  ],
+  "fails": true
+}

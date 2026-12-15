@@ -52,7 +52,8 @@ EXACT = {"dof", "solids", "faces", "edges", "vertices", "translations", "rotatio
 UNIT_VECTORS = {"x", "y", "z", "axis", "normal"}
 ANGLE_COORDINATES = {"angle", "angle1", "angle2", "rx", "ry", "rz"}
 
-SCOPES = ("parts", "assemblies")
+SCOPES = ("parts", "assemblies", "all")
+SCOPE_NAMES = {"parts": "parts", "assemblies": "parts and assemblies", "all": "every case"}
 
 
 # --- cases -----------------------------------------------------------------------------------------
@@ -95,14 +96,19 @@ class Case:
         self.migration = not os.path.isfile(path)
         self.expected = {} if self.migration else json.load(open(path, encoding="utf-8"))
         self.entry = entry_of(self.dir, name)
-        self.scope = "assemblies" if (os.path.isdir(os.path.join(self.dir, "assemblies"))
-                                      or self.entry.endswith(".pdlasm")) else "parts"
+        if os.path.isdir(os.path.join(self.dir, "drawings")) or self.entry.endswith(".pdldrw"):
+            self.scope = "drawings"
+        elif (os.path.isdir(os.path.join(self.dir, "assemblies"))
+              or self.entry.endswith(".pdlasm")):
+            self.scope = "assemblies"
+        else:
+            self.scope = "parts"
         codes = self.expected.get("codes", [])
         texts = [open(os.path.join(self.dir, p), encoding="utf-8", newline="").read()
                  for p in sources(self.dir)]
         if self.migration:
             self.level = 2
-        elif self.scope == "assemblies" or any(GEOMETRY_STATEMENTS.search(t) for t in texts):
+        elif self.scope != "parts" or any(GEOMETRY_STATEMENTS.search(t) for t in texts):
             self.level = 3
         else:
             self.level = 2
@@ -508,10 +514,12 @@ def run_case(tool, case, level, timeout):
 def summarize(results, level):
     rows = []
     claims = {}
-    for scope in ("parts", "all"):
+    within = {"parts": ("parts",), "assemblies": ("parts", "assemblies"),
+              "all": ("parts", "assemblies", "drawings")}
+    for scope in SCOPES:
         claim = 0
         for lv in range(1, level + 1):
-            relevant = [c for r in results if scope == "all" or r["scope"] == "parts"
+            relevant = [c for r in results if r["scope"] in within[scope]
                         for c in r["checks"] if c["level"] == lv]
             passed = sum(c["ok"] for c in relevant)
             rows.append((lv, scope, passed, len(relevant)))
@@ -543,12 +551,11 @@ def print_report(rows, claims):
     print("| --- | --- | ---: | ---: |")
     names = {1: "1 reader", 2: "2 evaluator", 3: "3 geometry", 4: "4 naming"}
     for lv, scope, passed, total in rows:
-        print(f"| {names[lv]} | {'parts' if scope == 'parts' else 'parts and assemblies'} "
+        print(f"| {names[lv]} | {SCOPE_NAMES[scope]} "
               f"| {passed} | {total} |")
     print()
     for scope, claim in claims.items():
-        what = "parts" if scope == "parts" else "parts and assemblies"
-        print(f"Level passed for {what}: {claim or 'none'}")
+        print(f"Level passed for {SCOPE_NAMES[scope]}: {claim or 'none'}")
 
 
 # --- the self-test oracle --------------------------------------------------------------------------
@@ -658,7 +665,7 @@ def main():
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
     ap.add_argument("--json", help="write the report to this file")
     ap.add_argument("--require-level", type=int, choices=range(1, 5))
-    ap.add_argument("--scope", choices=("parts", "all"), default="all",
+    ap.add_argument("--scope", choices=SCOPES, default="all",
                     help="the scope --require-level applies to")
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--oracle", help=argparse.SUPPRESS)

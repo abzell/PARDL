@@ -25,10 +25,11 @@ state, beside its level, that it reproduces T1 across platforms.
 
 ### Scopes
 
-A level is claimed for one of two scopes:
+A level is claimed for one of three scopes:
 
 - **parts**: the cases whose entry is a part;
-- **parts and assemblies**: every case.
+- **parts and assemblies**: the cases whose entry is a part or an assembly;
+- **every case**: the drawings too (spec/drawing.md, draft), whose entry is a drawing.
 
 ### Which cases count toward which level
 
@@ -39,8 +40,8 @@ Every case is checked at Level 1. Each case is also checked as a whole, with eve
   `extrude revolve sweep loft hole fillet chamfer shell draft rib linear_pattern circular_pattern
   mirror combine connector publish boolean split delete_body move curve3d helix thread`), and every
   migration case (`mig_*`).
-- **Level 3**: every other part, and every assembly (placing an instance needs the geometry of its
-  connectors).
+- **Level 3**: every other part, every assembly (placing an instance needs the geometry of its
+  connectors) and every drawing (its model is built).
 
 A case with `sweeps` is also checked at **Level 4**.
 
@@ -189,7 +190,7 @@ python3 corpus/tools/run_conformance.py --tool "<command>" corpus
 
 It prints each failing check and a table of passed checks per level and scope, and the highest level
 passed for each scope. `--level N` checks up to level N only; `--case PATTERN` selects cases;
-`--json FILE` writes the report; `--require-level N --scope parts|all` makes the exit status 1 unless
+`--json FILE` writes the report; `--require-level N --scope parts|assemblies|all` makes the exit status 1 unless
 level N is passed. `--self-test` checks the runner itself against a stand-in tool that answers from
 the expected values (answers within the tolerances must pass, answers outside them must fail).
 
@@ -199,7 +200,8 @@ An implementation that passes a level may say so as
 
 > PARDL Level *N* conformant (format *M.m*, *scope*)
 
-for example "PARDL Level 3 conformant (format 0.2, parts and assemblies)", when it publishes the
+for example "PARDL Level 3 conformant (format 0.2, parts and assemblies)" or "(format 0.2, every
+case)", when it publishes the
 runner's JSON report together with the format version and the corpus commit it was run against, and
 the implementation's version. A claim is made by the implementation's authors; no one certifies it.
 The name's other uses are governed by `GOVERNANCE.md` § Name.

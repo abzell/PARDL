@@ -1,0 +1,6 @@
+pardl 0.2
+
+drawing drw_err_sheet_twice of=part("../parts/plate.pdlprt") {
+  sheet s1 size=a3
+  sheet s1 size=a4
+}

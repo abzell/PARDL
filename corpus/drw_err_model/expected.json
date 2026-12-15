@@ -1,0 +1,7 @@
+{
+  "note": "The model has an error (an undefined parameter), reported against its file; the drawing does not build.",
+  "codes": [
+    "E2102"
+  ],
+  "fails": true
+}

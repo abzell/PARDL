@@ -1,0 +1,7 @@
+{
+  "note": "`zones` needs a `border`.",
+  "codes": [
+    "E9001"
+  ],
+  "fails": true
+}

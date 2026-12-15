@@ -1,0 +1,5 @@
+pardl 0.2
+
+drawing drw_err_projection of=part("../parts/plate.pdlprt") projection=second_angle {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+}

@@ -1,0 +1,5 @@
+pardl 0.2
+
+drawing drw_err_orientation of=part("../parts/plate.pdlprt") {
+  sheet s1 size=(420 mm, 297 mm) orientation=landscape
+}

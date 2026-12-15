@@ -13,7 +13,8 @@ rod_clevis/                 bundle directory
   imports/                  STEP files brought in with `import` (spec/io.md)
 ```
 
-Format 0.2 adds `assemblies/`, `skeletons/`, `library/` and `bundle.lock` (spec/assembly.md).
+Format 0.2 adds `assemblies/`, `skeletons/`, `library/` and `bundle.lock` (spec/assembly.md), and
+`drawings/` (spec/drawing.md, draft).
 
 ## `bundle.toml`
 
@@ -52,6 +53,9 @@ encoding) and the byte string. The pieces, in order:
 | `uses:<alias>` | format 0.2 (spec/assembly.md § Skeleton): for each `uses`, in the order of the statements, the source hash of the skeleton under the configuration the part reads in this configuration, as written below (`sha256:` and 64 hexadecimal digits), UTF-8 |
 | `import:<path>` | the bytes of each imported file, in the order of the `import` statements (`<path>` as written) |
 | `material:<path>` | format 0.2 (spec/materials.md): the bytes of the material library that `material ... library=` names (`<path>` as written); absent without `library=` |
+
+A drawing's source hash adds the pieces `model` and `template:<path>` (spec/drawing.md § Source
+hash, draft).
 
 The hash is written as `sha256:` and 64 lowercase hexadecimal digits.
 

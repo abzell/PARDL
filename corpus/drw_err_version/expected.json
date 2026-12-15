@@ -1,0 +1,7 @@
+{
+  "note": "Under a `pardl 0.1` header `drawing` is a reserved word.",
+  "codes": [
+    "E0001"
+  ],
+  "fails": true
+}

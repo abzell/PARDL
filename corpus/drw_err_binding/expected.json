@@ -1,0 +1,7 @@
+{
+  "note": "`model.weight` is not a binding (`model.mass` is).",
+  "codes": [
+    "E9004"
+  ],
+  "fails": true
+}

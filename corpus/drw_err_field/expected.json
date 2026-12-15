@@ -1,0 +1,7 @@
+{
+  "note": "The standard templates have no field `drawn`; the nearest is `drawn_by`.",
+  "codes": [
+    "E9005"
+  ],
+  "fails": true
+}

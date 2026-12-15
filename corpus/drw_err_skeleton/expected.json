@@ -1,0 +1,7 @@
+{
+  "note": "A drawing's model is `part(...)` or `assembly(...)`, not `skeleton(...)`.",
+  "codes": [
+    "E9001"
+  ],
+  "fails": true
+}

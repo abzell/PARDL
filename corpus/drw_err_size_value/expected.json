@@ -1,0 +1,7 @@
+{
+  "note": "A size of two lengths must have positive ones.",
+  "codes": [
+    "E9001"
+  ],
+  "fails": true
+}

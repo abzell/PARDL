@@ -1,0 +1,7 @@
+{
+  "note": "A field's default is an unknown binding.",
+  "codes": [
+    "E9004"
+  ],
+  "fails": true
+}

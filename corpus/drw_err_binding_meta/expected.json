@@ -1,0 +1,7 @@
+{
+  "note": "The metadata key `mass` is not a binding.",
+  "codes": [
+    "E9004"
+  ],
+  "fails": true
+}

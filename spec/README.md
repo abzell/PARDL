@@ -43,12 +43,13 @@ here first, recorded as ADRs in [`../docs/adr/`](../docs/adr/), and covered by c
 | [conformance.md](conformance.md) | Conformance levels, comparing, the runner protocol | normative |
 | [library.md](library.md) | Libraries and the standard library | normative (Phase 2) |
 | [assembly.md](assembly.md) | Assemblies, mates, BOM | draft (Phase 2); files, instances, references and placement normative |
+| [drawing.md](drawing.md) | Drawings: drawing files, sheets, templates, title blocks and revision tables | draft (Phase 4, format 0.2) |
 
 Examples live in [`examples/`](examples/); they are valid and in canonical form.
 
 ## Conformance
 
-A tool conforms at one of four levels (reader, evaluator, geometry, naming) for parts or for parts and
-assemblies, when it passes every check of that level and below over the conformance corpus, run by the
+A tool conforms at one of four levels (reader, evaluator, geometry, naming) for parts, for parts and
+assemblies, or for every case (drawings included), when it passes every check of that level and below over the conformance corpus, run by the
 open runner through the runner protocol; results are compared at determinism tier T2
 ([kernel.md](kernel.md)). See [conformance.md](conformance.md).

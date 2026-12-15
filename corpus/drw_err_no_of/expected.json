@@ -1,0 +1,7 @@
+{
+  "note": "A drawing without `of=`.",
+  "codes": [
+    "E9001"
+  ],
+  "fails": true
+}

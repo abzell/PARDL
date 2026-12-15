@@ -1,0 +1,48 @@
+pardl 0.2
+
+template iso_a3 "ISO A3, landscape" size=a3 orientation=landscape {
+  border left=20 mm right=10 mm top=10 mm bottom=10 mm
+  zones columns=8 rows=6
+  rect at=(230 mm, 10 mm) size=(180 mm, 48 mm) weight=thick
+  line from=(230 mm, 22 mm) to=(410 mm, 22 mm)
+  line from=(230 mm, 34 mm) to=(410 mm, 34 mm)
+  line from=(230 mm, 42 mm) to=(410 mm, 42 mm)
+  line from=(230 mm, 50 mm) to=(410 mm, 50 mm)
+  line from=(365 mm, 10 mm) to=(365 mm, 22 mm)
+  line from=(387.5 mm, 10 mm) to=(387.5 mm, 22 mm)
+  line from=(275 mm, 34 mm) to=(275 mm, 58 mm)
+  line from=(320 mm, 34 mm) to=(320 mm, 58 mm)
+  line from=(365 mm, 34 mm) to=(365 mm, 58 mm)
+  text "OWNER" at=(231 mm, 55.5 mm) height=1.8 mm
+  field owner at=(231 mm, 51.5 mm) height=3.5 mm
+  text "TITLE" at=(231 mm, 31.5 mm) height=1.8 mm
+  field title at=(231 mm, 23.5 mm) height=5 mm default=model.title
+  text "NUMBER" at=(231 mm, 19.5 mm) height=1.8 mm
+  field number at=(231 mm, 11.5 mm) height=5 mm default=model.meta.number
+  text "REV" at=(366 mm, 19.5 mm) height=1.8 mm
+  field revision at=(366 mm, 11.5 mm) height=5 mm default=model.meta.revision
+  text "DATE" at=(366 mm, 47.5 mm) height=1.8 mm
+  field date at=(366 mm, 43.5 mm) height=3.5 mm
+  text "SHEET" at=(388.5 mm, 19.5 mm) height=1.8 mm
+  field sheet at=(388.5 mm, 11.5 mm) height=5 mm default=sheet.label
+  text "SCALE" at=(321 mm, 39.5 mm) height=1.8 mm
+  field scale at=(321 mm, 35.5 mm) height=3.5 mm default=sheet.scale
+  text "SIZE" at=(366 mm, 39.5 mm) height=1.8 mm
+  field size at=(366 mm, 35.5 mm) height=3.5 mm default=sheet.size
+  text "MASS" at=(276 mm, 39.5 mm) height=1.8 mm
+  field mass at=(276 mm, 35.5 mm) height=3.5 mm default=model.mass
+  text "MATERIAL" at=(231 mm, 39.5 mm) height=1.8 mm
+  field material at=(231 mm, 35.5 mm) height=3.5 mm default=model.material
+  text "TOLERANCES" at=(321 mm, 55.5 mm) height=1.8 mm
+  field tolerances at=(321 mm, 51.5 mm) height=3.5 mm
+  text "DRAWN" at=(231 mm, 47.5 mm) height=1.8 mm
+  field drawn_by at=(231 mm, 43.5 mm) height=3.5 mm
+  text "CHECKED" at=(276 mm, 47.5 mm) height=1.8 mm
+  field checked_by at=(276 mm, 43.5 mm) height=3.5 mm
+  text "APPROVED" at=(321 mm, 47.5 mm) height=1.8 mm
+  field approved_by at=(321 mm, 43.5 mm) height=3.5 mm
+  text "DOCUMENT TYPE" at=(276 mm, 55.5 mm) height=1.8 mm
+  field document_type at=(276 mm, 51.5 mm) height=3.5 mm
+  projection_symbol at=(387.5 mm, 54 mm) height=5 mm
+  revision_table at=(230 mm, 58 mm) width=180 mm row_height=7 mm
+}

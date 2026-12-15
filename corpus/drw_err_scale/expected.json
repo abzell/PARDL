@@ -1,0 +1,7 @@
+{
+  "note": "A scale must be positive.",
+  "codes": [
+    "E9001"
+  ],
+  "fails": true
+}

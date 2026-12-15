@@ -1,0 +1,6 @@
+pardl 0.2
+
+template local size=a3 {
+  field title at=(30 mm, 20 mm) height=5 mm
+  field title at=(30 mm, 30 mm) height=5 mm
+}

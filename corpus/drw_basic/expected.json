@@ -1,0 +1,58 @@
+{
+  "note": "A drawing of a plate on the standard ISO A3 template at 1:2. The title block gives strings and the binding `drawing.revision` (the last row of the revision table, B, not the part's revision 3); the template's defaults fill the title, number, sheet, scale, size, mass (100 x 60 x 20 mm less a 20 mm bore, 7.85 g/cm^3: 0.893 kg) and material; fields given by neither stay empty.",
+  "codes": [],
+  "fails": false,
+  "sheets": {
+    "s1": {
+      "number": 1,
+      "size_mm": [
+        420.0,
+        297.0
+      ],
+      "scale": 0.5,
+      "scale_text": "1:2",
+      "template": "lib:std/templates/iso_a3.pdldrw",
+      "frame_mm": [
+        20.0,
+        10.0,
+        410.0,
+        287.0
+      ],
+      "zones": {
+        "columns": 8,
+        "rows": 6
+      },
+      "fields": {
+        "owner": "Acme",
+        "title": "Plate",
+        "number": "PL-100",
+        "revision": "B",
+        "date": "2026-11-25",
+        "sheet": "1/1",
+        "scale": "1:2",
+        "size": "A3",
+        "mass": "0.893 kg",
+        "material": "S355",
+        "tolerances": "ISO 2768-m",
+        "drawn_by": "R. Miller",
+        "checked_by": "",
+        "approved_by": "",
+        "document_type": "Detail drawing"
+      }
+    }
+  },
+  "revisions": [
+    {
+      "rev": "A",
+      "date": "2026-11-25",
+      "text": "Initial release",
+      "by": null
+    },
+    {
+      "rev": "B",
+      "date": "2027-02-03",
+      "text": "Bore 20 mm was 18 mm",
+      "by": "R. Miller"
+    }
+  ]
+}

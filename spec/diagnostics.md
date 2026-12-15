@@ -36,6 +36,7 @@ Every diagnostic has:
 | E5xxx | Features and geometry |
 | E6xxx | Assemblies and connectors (spec/assembly.md: the codes listed here are normative, the others draft) |
 | E7xxx, I7xxx | Product and manufacturing information (spec/pmi.md) |
+| E9xxx, W9xxx | Drawings (spec/drawing.md, draft) |
 
 ## Codes
 
@@ -83,7 +84,7 @@ Every diagnostic has:
 | W2405 | configurations exist but none is marked default |
 | E2501 | unknown value for an enumerated argument |
 | E2601 | `suppress if` condition is not boolean |
-| E2701 | a file must contain exactly one part (format 0.2: one part or one assembly) |
+| E2701 | a file must contain exactly one part (format 0.2: one part, one assembly, one drawing or one template) |
 | W2702 | the file's extension does not match what it holds (spec/name.md); the message names the right one |
 | E4001 | invalid sketch entity argument |
 | E4002 | unknown sketch constraint |
@@ -161,6 +162,15 @@ Every diagnostic has:
 | E7020 | an orientation tolerance whose feature does not lie at the orientation it names to its primary datum (spec/pmi.md) |
 | E7021 | a second `finish` without `on=`, or a face that two finishes name (spec/pmi.md) |
 | E7022 | two notes of a `pmi` block with the same `flag=` number (spec/pmi.md) |
+| E9001 | invalid argument of a drawing or template statement: unknown, missing, misplaced, repeated, of the wrong kind or outside its rule (draft, spec/drawing.md) |
+| E9002 | a drawing without a sheet (draft) |
+| E9003 | a sheet's template is for another size or orientation; the message names both (draft) |
+| E9004 | an unknown binding, or a metadata key that is not a binding; the message lists the nearest names (draft) |
+| E9005 | a title-block field that no sheet's template has; the message lists the nearest field names (draft) |
+| W9006 | a title-block binding resolves to nothing; the field is empty (draft) |
+| E9007 | a revision label used twice (draft) |
+| E9008 | template content outside its sheet (draft) |
+| W9009 | a drawing with revisions has no revision table on any sheet (draft) |
 | I7001 | a PMI item or a fit is suppressed with the feature, connector or instance it refers to (information; spec/pmi.md) |
 
 ## Recovery (recommended)

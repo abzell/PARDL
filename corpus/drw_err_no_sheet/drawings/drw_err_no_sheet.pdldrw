@@ -1,0 +1,5 @@
+pardl 0.2
+
+drawing drw_err_no_sheet of=part("../parts/plate.pdlprt") {
+  title_block owner="Acme"
+}

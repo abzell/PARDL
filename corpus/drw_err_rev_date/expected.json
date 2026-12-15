@@ -1,0 +1,7 @@
+{
+  "note": "A revision needs `date=`.",
+  "codes": [
+    "E9001"
+  ],
+  "fails": true
+}

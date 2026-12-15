@@ -1,0 +1,7 @@
+{
+  "note": "A template line needs `to=`.",
+  "codes": [
+    "E9001"
+  ],
+  "fails": true
+}

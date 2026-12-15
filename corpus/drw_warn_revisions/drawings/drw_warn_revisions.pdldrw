@@ -1,0 +1,8 @@
+pardl 0.2
+
+drawing drw_warn_revisions of=part("../parts/plate.pdlprt") {
+  sheet s1 size=a4
+  revision_table {
+    rev "A" date="2026-11-25" text="Initial release"
+  }
+}

@@ -1,0 +1,5 @@
+pardl 0.1
+
+drawing drw_err_version of=part("../parts/plate.pdlprt") {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+}

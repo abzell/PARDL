@@ -1,0 +1,30 @@
+{
+  "note": "A blank A4 sheet (portrait by default) has no template, so no revision table shows the drawing's revision: `W9009`.",
+  "codes": [
+    "W9009"
+  ],
+  "fails": false,
+  "sheets": {
+    "s1": {
+      "number": 1,
+      "size_mm": [
+        210.0,
+        297.0
+      ],
+      "scale": 1,
+      "scale_text": "1:1",
+      "template": null,
+      "frame_mm": null,
+      "zones": null,
+      "fields": {}
+    }
+  },
+  "revisions": [
+    {
+      "rev": "A",
+      "date": "2026-11-25",
+      "text": "Initial release",
+      "by": null
+    }
+  ]
+}

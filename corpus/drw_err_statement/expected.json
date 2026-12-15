@@ -1,0 +1,7 @@
+{
+  "note": "`frame` is not a drawing statement.",
+  "codes": [
+    "E1201"
+  ],
+  "fails": true
+}

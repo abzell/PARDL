@@ -1,0 +1,18 @@
+pardl 0.2
+
+template wide "Wide sheet" size=(500 mm, 250 mm) {
+  border left=10 mm right=10 mm top=10 mm bottom=10 mm
+  zones columns=10 rows=5
+  line from=(300 mm, 10 mm) to=(300 mm, 40 mm) weight=thick
+  text "Plate drawing" at=(400 mm, 30 mm) height=3.5 mm align=center
+  field a at=(310 mm, 30 mm) height=2.5 mm default=sheet.size
+  field b at=(310 mm, 25 mm) height=2.5 mm default=sheet.scale
+  field c at=(310 mm, 20 mm) height=2.5 mm align=right default=sheet.number
+  field d at=(310 mm, 15 mm) height=2.5 mm default=sheet.count
+  field e at=(490 mm, 15 mm) height=2.5 mm align=right default=drawing.name
+  field f at=(490 mm, 20 mm) height=2.5 mm align=right default=drawing.title
+  field g at=(490 mm, 25 mm) height=2.5 mm align=right default=model.name
+  field h at=(490 mm, 35 mm) height=2.5 mm align=right default=model.meta.kind
+  field i at=(450 mm, 35 mm) height=2.5 mm
+  projection_symbol at=(450 mm, 20 mm) height=8 mm
+}

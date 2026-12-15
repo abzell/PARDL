@@ -111,6 +111,18 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   `runout`, `side_a`, `end_near` and the rest) and errors. `groove` is a soft keyword, `keyway` a
   keyword. Twenty-six `grv_*` and `key_*` cases from `tools/gen_grooves.py`.
 
+- Drawing files, sheets, templates and title blocks (draft, format 0.2; #77, ADR 0055 proposed). New
+  `spec/drawing.md`: `drawing <name> "<title>" of=part("...")|assembly("...") config= standard=iso|asme
+  projection=first_angle|third_angle { ... }` in a `.pdldrw` file, with `sheet <name> size= orientation=
+  scale= template=` (ISO A0 to A4, ANSI A to E, or `(w, h)`; sheet coordinates in mm on paper),
+  `title_block` (fields by name: strings or bindings such as `model.meta.number`, `model.mass`,
+  `sheet.scale`) and `revision_table { rev "A" date= text= by= }`. A `template` (border, zones, lines,
+  rectangles, texts, fields with default bindings, the projection symbol, the revision table) is a
+  `.pdldrw` file of its own; the standard library gains `templates/iso_a3.pdldrw` and
+  `templates/ansi_b.pdldrw`. `drawing` leaves the reserved list in format 0.2 and `template` is a new
+  top-level keyword; diagnostics `E9001` to `W9009`; a drawing's source hash covers its model and
+  templates. The conformance scopes gain "every case", with the drawings. Forty-seven `drw_*` cases
+  from `tools/gen_drawings.py`.
 - Threads by profile and dimensions (draft, format 0.2; #145, ADR 0054 proposed). `spec/threads.md`:
   `thread ... form=<profile> d=<length> pitch=<length>|tpi=<number> label="..."` instead of `spec=`,
   with optional `taper=`, `gauge=` (the gauge plane's distance from the start) and `starts=` (lead n P),

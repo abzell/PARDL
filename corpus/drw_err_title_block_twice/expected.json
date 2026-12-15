@@ -1,0 +1,7 @@
+{
+  "note": "`title_block` may appear once.",
+  "codes": [
+    "E2303"
+  ],
+  "fails": true
+}

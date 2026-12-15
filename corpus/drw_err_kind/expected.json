@@ -1,0 +1,7 @@
+{
+  "note": "`part(...)` names an assembly.",
+  "codes": [
+    "E6002"
+  ],
+  "fails": true
+}

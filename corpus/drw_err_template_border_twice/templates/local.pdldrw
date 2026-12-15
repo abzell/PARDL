@@ -1,0 +1,6 @@
+pardl 0.2
+
+template local size=a3 {
+  border left=20 mm right=10 mm top=10 mm bottom=10 mm
+  border left=10 mm right=10 mm top=10 mm bottom=10 mm
+}

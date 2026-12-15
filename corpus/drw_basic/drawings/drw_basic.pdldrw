@@ -1,0 +1,10 @@
+pardl 0.2
+
+drawing drw_basic "Plate, detail drawing" of=part("../parts/plate.pdlprt") {
+  sheet s1 size=a3 scale=1 / 2 template="lib:std/templates/iso_a3.pdldrw"
+  title_block date="2026-11-25" document_type="Detail drawing" drawn_by="R. Miller" owner="Acme" revision=drawing.revision tolerances="ISO 2768-m"
+  revision_table {
+    rev "A" date="2026-11-25" text="Initial release"
+    rev "B" date="2027-02-03" text="Bore 20 mm was 18 mm" by="R. Miller"
+  }
+}
