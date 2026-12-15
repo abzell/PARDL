@@ -105,7 +105,7 @@ weld_decl       = "weld" , IDENT , { arg } , [ suppress_clause ] ;
 (* interference and clearance checks of spec/assembly.md § Checks: the kind (interference,
    clearance), its references and arguments are checked there *)
 check_decl      = "check" , IDENT , IDENT , [ "(" , reference , { "," , reference } , ")" ] , { arg } ;
-(* fits of spec/pmi.md § Fits: hole= and shaft= are checked there; fit is a soft keyword *)
+(* fits of spec/pmi.md § Fits (draft, #141): hole= and shaft= are checked there; fit is a soft keyword *)
 fit_decl        = "fit" , IDENT , { named_arg } ;
 (* in an assembly, sketch_decl and feature_stmt are the assembly features of spec/assembly.md
    § Assembly-level features: which features are allowed is checked there (E5003) *)

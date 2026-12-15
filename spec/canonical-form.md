@@ -75,9 +75,9 @@ Formatting is idempotent: `format(format(x)) == format(x)` for every input that 
 | loft | sections, guides, op, body, new_body |
 | hole | on, at, from, type, d, clearance, fit, thread, cbore_for, cbore_d, cbore_depth, csk_for, csk_d, csk_angle, depth, thread_depth, point_angle, end, flip, body, affects (in an assembly); `clearance`, `fit`, `cbore_for`, `csk_for`, `thread_depth` and `point_angle` are draft (spec/holes.md) |
 | connector | from, csys, origin, z, x, origin_at, rotate, offset, flip |
-| pmi | standard, general (spec/pmi.md) |
+| pmi | standard, general; `general` is draft (spec/pmi.md) |
 | note (in `pmi`) | text, on, flag (spec/pmi.md) |
-| size (in `pmi`) | on, nominal, pm, dev, limits, class, envelope, independency (spec/pmi.md) |
+| size (in `pmi`) | on, nominal, pm, dev, limits, class, envelope, independency; `class` is draft (spec/pmi.md) |
 | angle (in `pmi`) | on, pm, dev, limits (spec/pmi.md) |
 | datum_feature (in `pmi`) | on (spec/pmi.md) |
 | datum_target (in `pmi`) | on, point, line, circle, rect, at, from, to, d, w, h (spec/pmi.md) |
@@ -85,7 +85,7 @@ Formatting is idempotent: `format(format(x)) == format(x)` for every input that 
 | gdt (in `pmi`) | on, the characteristic, dia, mmc, lmc, datums, composite, projected, unequal, tangent_plane, free_state, statistical (spec/pmi.md) |
 | finish (in `pmi`) | on, ra, rz, rmax, process, lay, method, allowance (spec/pmi.md) |
 | treatment (in `pmi`) | on, process, hardness, scale, depth, thickness, text (spec/pmi.md) |
-| fit (in an assembly) | hole, shaft (spec/pmi.md § Fits) |
+| fit (in an assembly) | hole, shaft (draft, spec/pmi.md § Fits) |
 | instance | config, rev, at, rotate, bom, item, weldment, then the flag `flexible`; then the override block; then `@hint(...)` |
 | pattern | of, follow, dir, axis, count, spacing, angle, skip |
 | mirror_instance | of, plane, part |
