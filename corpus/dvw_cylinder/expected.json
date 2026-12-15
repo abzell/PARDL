@@ -1,0 +1,154 @@
+{
+  "note": "A rod of radius 15 mm and length 50 mm along Z. From the front its outline is the cylinder's two silhouette lines (#1 the left one, by their first point on the sheet) and its end circles, seen edge on as lines; the far half of each circle lies under the near half and is not drawn. From above the near end circle hides the far one. A centre line and a centre mark.",
+  "codes": [],
+  "fails": false,
+  "views": {
+    "front": {
+      "sheet": "s1",
+      "scale": 1,
+      "scale_text": "1:1",
+      "eye": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "right": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "center_mm": [
+        120.0,
+        200.0
+      ],
+      "box_mm": [
+        105.0,
+        175.0,
+        135.0,
+        225.0
+      ],
+      "hidden_lines": "dashed",
+      "tangent_edges": "none",
+      "centers": "auto",
+      "visible": {
+        "pieces": 4,
+        "length_mm": 160.0
+      },
+      "hidden": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "tangent": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "sources": {
+        "edge(rod.cap_end & rod.side(s.c))": {
+          "visible_mm": 30.0,
+          "hidden_mm": 0.0
+        },
+        "edge(rod.cap_start & rod.side(s.c))": {
+          "visible_mm": 30.0,
+          "hidden_mm": 0.0
+        },
+        "silhouette(rod.side(s.c))#1": {
+          "visible_mm": 50.0,
+          "hidden_mm": 0.0
+        },
+        "silhouette(rod.side(s.c))#2": {
+          "visible_mm": 50.0,
+          "hidden_mm": 0.0
+        }
+      },
+      "center_lines": [
+        {
+          "ends_mm": [
+            [
+              120.0,
+              172.0
+            ],
+            [
+              120.0,
+              228.0
+            ]
+          ]
+        }
+      ],
+      "center_marks": [],
+      "thread_lines": {
+        "pieces": 0,
+        "length_mm": 0.0
+      }
+    },
+    "top": {
+      "sheet": "s1",
+      "scale": 1,
+      "scale_text": "1:1",
+      "eye": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "right": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "center_mm": [
+        120.0,
+        140.0
+      ],
+      "box_mm": [
+        105.0,
+        125.0,
+        135.0,
+        155.0
+      ],
+      "hidden_lines": "dashed",
+      "tangent_edges": "none",
+      "centers": "auto",
+      "visible": {
+        "pieces": 1,
+        "length_mm": 94.24777960769379
+      },
+      "hidden": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "tangent": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "sources": {
+        "edge(rod.cap_end & rod.side(s.c))": {
+          "visible_mm": 94.24777960769379,
+          "hidden_mm": 0.0
+        }
+      },
+      "center_lines": [],
+      "center_marks": [
+        {
+          "center_mm": [
+            120.0,
+            140.0
+          ],
+          "size_mm": 36.0
+        }
+      ],
+      "thread_lines": {
+        "pieces": 0,
+        "length_mm": 0.0
+      }
+    }
+  }
+}

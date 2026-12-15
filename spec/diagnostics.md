@@ -173,6 +173,10 @@ Every diagnostic has:
 | E9007 | a revision label used twice (draft) |
 | E9008 | template content outside its sheet (draft) |
 | W9009 | a drawing with revisions has no revision table on any sheet (draft) |
+| E9010 | a view's box leaves its sheet's frame (draft) |
+| E9011 | a view's box overlaps another view, a template rectangle or the revision table (draft) |
+| E9012 | a projected view on another sheet than its parent (draft) |
+| E9013 | a view's up direction is parallel to its eye (draft) |
 | I7001 | a PMI item or a fit is suppressed with the feature, connector or instance it refers to (information; spec/pmi.md) |
 
 ## Recovery (recommended)

@@ -1,13 +1,14 @@
 # Drawings
 
-Status: **draft** (format 0.2, #69: #77). Decisions: ADR 0055.
+Status: **draft** (format 0.2, #69: #77, #78). Decisions: ADR 0055, ADR 0056.
 
 A **drawing** shows a part or an assembly on sheets of paper, the way a workshop or a supplier reads
 it: views, dimensions, notes and tables around a title block. A drawing is a file of its own, beside
 its model; everything it shows is computed from the model and refers to the model's entities by
 their persistent names (spec/naming.md), so a drawing follows its model when the model changes.
 
-This chapter defines drawing files, sheets, templates, the title block and the revision table.
+This chapter defines drawing files, sheets, templates, the title block, the revision table and
+views.
 
 ## Files
 
@@ -28,8 +29,8 @@ drawing rod_clevis_dwg "Rod clevis" of=part("../parts/rod_clevis.pdlprt") config
   `drawings/`; the bundle's `entry` may be a drawing.
 - `drawing` and `template` are keywords from format 0.2 (spec/versioning.md § Keywords added in a
   minor version). Under a `pardl 0.1` header `drawing` is a reserved word (`E0001`) and `template`
-  is `E0103`. Inside a drawing block, the drawing statements below are keywords; elsewhere `view`
-  and `section` stay reserved words (spec/reserved.md).
+  is `E0103`. Inside a drawing block, the drawing statements below are keywords, `view` among them;
+  elsewhere `view` and `section` stay reserved words (spec/reserved.md).
 - An implementation that does not implement drawings reports a `drawing` or `template` statement as
   `E0001` (spec/versioning.md).
 
@@ -64,11 +65,12 @@ drawing <name> ["<title>"] of=part("<path>") | of=assembly("<path>") [config=<na
 | `sheet` | `sheet <name> size=... [orientation=...] [scale=...] [template="<path>"]` | § Sheets |
 | `title_block` | `title_block <field>=<value> ...` | § Title block |
 | `revision_table` | `revision_table { rev "<label>" date="..." text="..." [by="..."] ... }` | § Revision table |
+| `view` | `view <name> on=<sheet> orient=... at=(x, y) ...` or `view <name> on=<sheet> projected_from=<view> direction=...` | § Views |
 
 - A drawing has at least one sheet (`E9002`). Sheets are numbered 1, 2, ... in the order of their
   statements; a drawing's sheet count is the number of its sheets.
-- `title_block` and `revision_table` may each appear once (`E2303`). Names of sheets are unique in
-  the drawing (`E2101`) and are not keywords of the drawing block (`E1104`).
+- `title_block` and `revision_table` may each appear once (`E2303`). Names of sheets and views are
+  unique in the drawing, together (`E2101`), and are not keywords of the drawing block (`E1104`).
 - Any other statement in a drawing block is `E1201`.
 
 ## Sheets
@@ -245,6 +247,257 @@ Each `rev "<label>"` is one revision, oldest first; `date=` and `text=` are requ
 the block is `E1201`. A drawing with revisions where no sheet's template has a `revision_table` is
 warning `W9009`: the revisions are kept but not shown.
 
+## Views
+
+```
+view front on=s1 orient=front at=(120 mm, 150 mm)
+view top   on=s1 projected_from=front direction=down
+view right on=s1 projected_from=front direction=left gap=25 mm
+view iso   on=s1 orient=iso at=(330 mm, 220 mm) scale=1 / 2 hidden=none
+view flange on=s2 orient=normal_to(flange.cap_end) up=+X at=(100 mm, 100 mm) tangent_edges=thin
+```
+
+A **view** shows the model on a sheet in an orthographic projection: the model's edges and the
+outlines of its curved faces, seen from one direction, visible ones as continuous lines and hidden
+ones as dashed lines, with centre lines, centre marks and cosmetic threads. A **base view** has
+its own orientation and position; a **projected view** is placed beside another view of the same
+sheet and looks at the model from that side.
+
+```
+view <name> on=<sheet> orient=<orientation> at=(<x>, <y>) [up=<direction>] [scale=<number>]
+     [hidden=dashed | none] [tangent_edges=none | thin] [centers=auto | none]
+     [exclude=[<instance>, ...]] [explode=<name>]
+view <name> on=<sheet> projected_from=<view> direction=up | down | left | right [gap=<length>]
+     [hidden=...] [tangent_edges=...] [centers=...]
+```
+
+| Argument | Value | Default |
+| --- | --- | --- |
+| `on=` | the sheet the view lies on | required |
+| `orient=` | an orientation (§ Orientations); base views only | required in a base view |
+| `up=` | with `orient=normal_to(...)` only: the model direction that points up on the sheet, `+X`, `(0, 1, 1)`, ... | § Orientations |
+| `at=` | `(x, y)`: the view's centre in sheet coordinates (§ Placement); base views only | required in a base view |
+| `scale=` | a positive dimensionless number, as a sheet's `scale=`; base views only | the sheet's scale |
+| `projected_from=` | an earlier view of the same sheet | required in a projected view |
+| `direction=` | the side of the parent view where the projected view lies | required in a projected view |
+| `gap=` | a non-negative length: the distance on paper between the parent's box and the projected view's box | `20 mm` |
+| `hidden=` | `dashed`: hidden lines are drawn, dashed; `none`: they are not | `dashed`, but `none` for `iso`, `dimetric` and `trimetric` |
+| `tangent_edges=` | `none`: tangent edges are not drawn; `thin`: they are drawn as thin continuous lines | `none` |
+| `centers=` | `auto`: centre lines and centre marks (§ Centre lines and centre marks); `none`: none | `auto` |
+| `exclude=` | instances of an assembly that the view leaves out, by path (spec/assembly.md § References): a part instance, a sub-assembly instance with everything in it, a pattern copy or a pattern | none |
+| `explode=` | an exploded view of the assembly (spec/assembly.md § Exploded views): the view shows every instance at its exploded placement | none |
+
+- A view is a drawing statement; its name is unique among the drawing's sheets and views (`E2101`)
+  and is not a keyword of the drawing block (`E1104`). `view` is a keyword inside a drawing block
+  only (spec/reserved.md).
+- A base view takes `orient=` and `at=` and no `projected_from=`, `direction=` or `gap=`; a projected
+  view takes `projected_from=` and `direction=` and no `orient=`, `up=`, `at=` or `scale=`. A
+  missing, unknown, repeated or misplaced argument, and a value of the wrong kind or outside its rule,
+  are `E9001`. An unknown orientation, direction or value of `hidden=`, `tangent_edges=` or
+  `centers=` is `E2501`.
+- `on=` names a sheet of the drawing and `projected_from=` a view declared before this one on the
+  same sheet: an unknown name is `E2102` (with the nearest names), a view declared later `E2103`, a
+  view on another sheet `E9012`.
+- `exclude=` and `explode=` apply to drawings of assemblies (`E9001` in a drawing of a part). An
+  unknown instance path or exploded view is `E6001` with the nearest names. A projected view takes
+  `exclude=` and `explode=` from its parent and does not take them itself (`E9001`).
+
+### Orientations
+
+A view has three unit vectors in the model frame (the assembly frame for an assembly): the **eye**
+`e`, pointing from the model toward the viewer, the **right** `r` and the **up** `u`, the directions
+of the sheet's x and y axes in the view, with `r × u = e`. A point `q` of the model lies at
+`(q · r, q · u)` in the view, before placement and scale.
+
+| Orientation | Eye `e` | Up `u` | Right `r` |
+| --- | --- | --- | --- |
+| `front` | `-Y` | `+Z` | `+X` |
+| `back` | `+Y` | `+Z` | `-X` |
+| `top` | `+Z` | `+Y` | `+X` |
+| `bottom` | `-Z` | `-Y` | `+X` |
+| `right` | `+X` | `+Z` | `+Y` |
+| `left` | `-X` | `+Z` | `-Y` |
+| `iso` | `(1, -1, 1) / √3` | below | `u × e` |
+| `dimetric` | `(1, -√7, 1) / 3` | below | `u × e` |
+| `trimetric` | `(1, -3, 2) / √14` | below | `u × e` |
+| `normal_to(<ref>)` | below | `up=`, else below | `u × e` |
+
+- The **front** view looks at the model's `XZ` plane from the side of `-Y`, with `+Z` up; the other
+  five follow from it (ISO 5456-2). `iso` is the isometric axonometry of ISO 5456-3 from the front,
+  right and top: the model's axes are foreshortened alike. `dimetric` is the dimetric axonometry
+  of ISO 5456-3, its `Y` axis foreshortened to half the others. `trimetric` is the direction in the
+  table. In these three, `u` is the unit vector of `+Z − (Z · e) e`: the model's `Z` axis points up
+  on the sheet.
+- `normal_to(<ref>)` looks at a plane straight on. In a drawing of a part, `<ref>` is a planar face
+  (spec/naming.md), a datum plane or a connector of the part; in a drawing of an assembly, a frame
+  or a plane of an instance (spec/assembly.md § References: `rod.thread_end`, `rod.origin.xy`). For a
+  face, `e` is its outward normal; for a datum plane, its normal; for a frame or a connector, its
+  `z` axis; for a plane `.xy`, `.yz` or `.xz` of a frame, its normal (`z`, `x`, `y`). A reference
+  that does not resolve is `E3001` (`E6001` in an assembly), and one to anything else, a face that is
+  not planar included, `E3005`.
+- `up=` gives the direction `d` that points up: `u` is the unit vector of `d − (d · e) e`. Without
+  `up=`, `d` is the frame's `y` axis for a frame or a connector, and `+Z` otherwise, or `+Y` if `+Z`
+  is within 1e-9 of parallel to `e`. A `d` within 1e-9 of parallel to `e` (`|d̂ · e| ≥ 1 − 1e-9`)
+  is `E9013`.
+
+### Projected views
+
+A projected view looks at the model from the side of its parent named by `direction=`, turned by a
+right angle, as ISO 5456-2 and ASME Y14.3 place the views of a multiview drawing. With `e`, `r`,
+`u` the parent's vectors and `d` the model direction of the side (`u` for `up`, `-u` for `down`, `r`
+for `right`, `-r` for `left`):
+
+- in **third-angle** projection the projected view's eye is `d` (the view lies on the side it shows
+  the model from: the top view above the front view); in **first-angle** projection it is `-d` (the
+  top view below the front view);
+- for `up` and `down` its right is the parent's `r` and its up is `e' × r`; for `left` and `right`
+  its up is the parent's `u` and its right is `u × e'`, with `e'` its eye.
+
+The drawing's `projection=` decides. A projected view takes its parent's scale and its parent's
+`exclude=` and `explode=`; it may be the parent of further projected views. With `front` the parent
+in first-angle projection, `direction=down` gives `top`, `up` gives `bottom`, `right` gives `left`
+and `left` gives `right`; in third-angle projection the other way round.
+
+### Placement
+
+The **extent** of a view is the range of `q · r` and of `q · u` over every point `q` of the solids it
+shows: the part's bodies, or the assembly's part instances (not excluded, not suppressed; skeletons
+are never shown), at their solved or exploded placements. With `[r0, r1]` and `[u0, u1]` the
+extent, the view's **scale** `s` and its **centre** `(cx, cy)`, the model point `q` lies on the
+sheet at
+
+    x = cx + s (q · r − (r0 + r1) / 2),   y = cy + s (q · u − (u0 + u1) / 2)
+
+and the view's **box** is the rectangle `cx ± s (r1 − r0) / 2`, `cy ± s (u1 − u0) / 2`: the
+extent of the model on paper. A base view's centre is `at=`. A projected view's box lies at `gap=`
+from its parent's box on the side `direction=`, centred on the parent's: for `down`, `cx` is the
+parent's and the top of its box lies `gap` below the bottom of the parent's box.
+
+On its sheet, a view's box lies within the frame of the sheet's template, or within the sheet if
+the template has no `border` or the sheet no template; a box that leaves it by more than 1e-6 mm is
+`E9010`. Two boxes of views of one sheet that overlap (in a rectangle wider and higher than
+1e-6 mm), and a box that overlaps a `rect` of the sheet's template or the area of its revision table
+(from its `at=`, `width=` wide and `row_height=` times the number of revisions plus one high), are
+`E9011`, which names both.
+
+### What a view shows
+
+A view's **curves** come from the solids it shows:
+
+- every **edge** (spec/naming.md § Edges: kernel edges that continue one another are one edge),
+  except seams and degenerate edges, projected as spec/projection.md § Projecting an edge does with
+  the normal `e`: an edge whose projection is a point gives nothing;
+- the **silhouette** of every face whose surface normal is perpendicular to `e` along a curve of the
+  face (spec/projection.md § Silhouettes gives it for cylinders, cones, spheres and tori with their
+  axis along `e`; for any other curved face it is the set of the face's points where the normal is
+  perpendicular to `e`, computed within the T2 tolerances of spec/kernel.md). A face whose projection
+  is a curve (a plane or a cylinder seen edge on) has no silhouette in a view: its boundary edges
+  draw it.
+
+An edge is **tangent** when its two faces are tangent along it: their normals agree within 1e-6
+rad at every point. Every other edge and every silhouette is **sharp**.
+
+**Visibility.** A point `p` of a curve is **hidden** when a point of a shown solid lies on the ray
+`p + t e` for some `t > ε` (ε = 1e-6 mm, spec/kernel.md): something is between it and the viewer, or
+the ray runs along a face. Otherwise it is **visible**. A point where the ray only runs along a face
+lies on the projection of that face, which is a curve nearer the viewer; the rule below removes it
+there, so the choice never shows.
+
+**Coincidence.** Where curves of a view lie on one another on the sheet (within ε at every point of a
+stretch longer than ε), the stretch is drawn once, by the first of them in this order:
+
+1. visible before hidden;
+2. nearer the viewer: the greater `q · e` at the middle of the stretch;
+3. a sharp edge, then a silhouette, then a tangent edge;
+4. the curve whose source (§ Identity) comes first in code point order.
+
+Then a **piece** is a maximal connected part of one curve on the sheet that has one visibility and is
+drawn. Pieces shorter than 0.01 mm on the sheet are left out, and two pieces of one curve and one
+visibility less than 0.01 mm apart are one piece. Lengths are measured on the sheet.
+
+**What is drawn.** Visible sharp pieces are thick continuous lines and visible tangent pieces, with
+`tangent_edges=thin`, thin continuous lines. Hidden sharp pieces, with `hidden=dashed`, are thin
+dashed lines (ISO 128-20 line types 01.2, 01.1 and 02.1; the visible and hidden lines of ASME Y14.2). Hidden tangent pieces are never drawn. The settings change only what is drawn, never the
+pieces.
+
+### Identity
+
+Every curve of a view has a **source**: the model entity it comes from, so that dimensions and
+notes can refer to it.
+
+- An edge's source is `edge(<a> & <b>)` with its two faces' IDs in code point order, and the edge's
+  ordinal `#k` where several edges join the same faces (spec/naming.md § Edges); an edge of a single
+  face is `edge(<a>)`. A face's ID is its primary ID (spec/naming.md: the earliest contributing
+  feature), with its ordinal if it is split.
+- A silhouette's source is `silhouette(<face>)`; a face with several silhouette curves gives them
+  ordinals `#1`, `#2`, ... in the order of spec/projection.md § The pieces, on the sheet.
+- In a part with several bodies, the source starts with the body's name and `/`; in an assembly,
+  with the instance's path and `/` (`rod/edge(body.cap_end & body.side(s.c1))`), then the body if its
+  part has several.
+
+A source stays the same when the model's parameters change within its sweeps
+(spec/naming.md § Robustness in the conformance corpus), as the names of its faces do.
+
+### Centre lines and centre marks
+
+With `centers=auto`, a view draws centre lines and marks, as thin chain lines (ISO 128-20 type
+04.1, ASME Y14.2 centerline), for the **full faces of revolution** it shows: the cylindrical and
+conical faces that go all the way round their axis. Coaxial ones (axes on one line within ε) count
+as one group.
+
+- A group whose axis is perpendicular to `e` (within 1e-9) gets a **centre line**: the projection
+  of its axis from the smallest to the largest `q · a` over its faces (`a` the axis), lengthened by
+  3 mm on the sheet at each end.
+- A group whose axis is parallel to `e` (within 1e-9) gets a **centre mark** at the projected axis:
+  two lines through it along the sheet's x and y axes, each as long as the group's largest diameter
+  plus 6 mm on the sheet. Groups whose axes project to the same point (within ε) give one mark.
+- A group whose axis is oblique gets nothing.
+
+Centre lines and marks are drawn whether their faces are visible or hidden, and do not take part in
+coincidence.
+
+### Cosmetic threads
+
+A **cosmetic thread** (spec/threads.md) is drawn in the views whose eye is perpendicular to its axis
+or parallel to it (within 1e-9), after ISO 6410-1 under `standard=iso` and ASME Y14.6 under
+`standard=asme`. Let `d` be its major and `d1` its minor diameter, the **crest** the thread's face
+(the cylinder or cone it lies on) and the **root** the crest moved radially by `(d − d1) / 2` toward
+the material: inward for an external thread, outward for an internal one.
+
+- **Side on** (eye perpendicular to the axis): the root's two generators, over the thread's length,
+  and the **thread limit**: a line across the axis at the thread's end, as long as the crest's
+  diameter there.
+- **End on** (eye along the axis): the root's circle in the plane of the thread's end nearer the
+  viewer. Under `iso` it is an arc of three quarters of a turn, open in the quarter between the
+  sheet's `+x` and `+y` directions (from 90° to 360° counterclockwise from `+x`); under `asme` the
+  full circle.
+
+A point of these lines is visible or hidden as the point of the crest nearest the viewer that
+projects onto it (side on), or as itself (end on). Under `iso` visible root lines and arcs are thin
+continuous lines; under `asme` they are thin dashed lines. The thread limit, where visible, is a
+thick continuous line. Hidden thread lines are thin dashed lines, drawn with `hidden=dashed`. Thread lines do not take
+part in coincidence. A modeled thread is geometry: its edges and faces are drawn like any others.
+
+### View results
+
+What a view gives, by name, under the drawing's configuration:
+
+- its sheet, its scale and scale text, its eye, up and right vectors, its centre and its box (left,
+  bottom, right, top in sheet coordinates), and its `hidden=`, `tangent_edges=` and `centers=`
+  settings;
+- `visible`, `hidden` and `tangent`: the number of visible sharp pieces, hidden sharp pieces and
+  visible tangent pieces and their total length on the sheet, whatever `hidden=` and
+  `tangent_edges=` draw;
+- for each source that has a piece, the total length on the sheet of its visible pieces (tangent
+  ones included) and of its hidden pieces;
+- its centre lines (their two ends) and centre marks (centre and size), sorted by their first point
+  as spec/projection.md § The pieces sorts;
+- its thread lines: their number (root lines, root arcs or circles and thread limits) and total
+  length on the sheet.
+
+Two tools agree on a view when the counts are equal and every length and coordinate is within 1e-4
+mm, or 1e-6 of it relative where that is larger.
+
 ## Standard templates
 
 The standard library (spec/library.md) has these templates, in `library/std/templates/`:
@@ -270,6 +523,7 @@ What a drawing gives, under the drawing's configuration:
   template, by field name, in the order of the template.
 - **Revisions**: the rows of the revision table, in order, each with its label, date, text and
   `by` (or none).
+- **Views**, by name: § View results.
 
 ## Source hash
 
@@ -299,6 +553,7 @@ The arguments of the drawing statements are ordered (spec/canonical-form.md):
 | field | at, height, align, default |
 | projection_symbol | at, height |
 | revision_table (in a template) | at, width, row_height |
+| view | on, orient, projected_from, direction, at, up, scale, gap, hidden, tangent_edges, centers, exclude, explode |
 
 `drawing`, `template` and `revision_table` blocks are multi-line.
 
@@ -315,14 +570,19 @@ The arguments of the drawing statements are ordered (spec/canonical-form.md):
 | E9007 | a revision label used twice |
 | E9008 | template content outside its sheet |
 | W9009 | a drawing with revisions has no revision table on any sheet |
+| E9010 | a view's box leaves its sheet's frame (or the sheet) |
+| E9011 | a view's box overlaps another view's, a `rect` of the template or the revision table (the message names both) |
+| E9012 | a projected view on another sheet than its parent |
+| E9013 | a view's up direction is parallel to its eye |
 
 ## Grammar (format 0.2)
 
 ```ebnf
 drawing_decl    = "drawing" , IDENT , [ STRING ] , [ "of" , "=" , source_call ] , { named_arg } ,
                   "{" , { drawing_item } , "}" ;
-drawing_item    = sheet_decl | title_block_decl | revision_table_decl | reserved_stmt ;
+drawing_item    = sheet_decl | title_block_decl | revision_table_decl | view_decl | reserved_stmt ;
 sheet_decl      = "sheet" , IDENT , { named_arg } ;
+view_decl       = "view" , IDENT , { named_arg } ;
 title_block_decl = "title_block" , { named_arg } ;
 revision_table_decl = "revision_table" , "{" , { "rev" , STRING , { named_arg } , [ ";" ] } , "}" ;
 

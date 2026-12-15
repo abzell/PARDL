@@ -123,6 +123,17 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   top-level keyword; diagnostics `E9001` to `W9009`; a drawing's source hash covers its model and
   templates. The conformance scopes gain "every case", with the drawings. Forty-seven `drw_*` cases
   from `tools/gen_drawings.py`.
+- Drawing views (draft, format 0.2; #78, ADR 0056 proposed). `spec/drawing.md` § Views: `view <name>
+  on=<sheet> orient=front|back|top|bottom|left|right|iso|dimetric|trimetric|normal_to(<ref>) at=(x, y)
+  [up=] [scale=]` and projected views `projected_from=<view> direction=up|down|left|right [gap=]`,
+  placed by first- or third-angle projection; `hidden=`, `tangent_edges=`, `centers=`, and for
+  assemblies `exclude=` and `explode=`. A view shows every edge and the silhouettes of curved faces,
+  visible or hidden by a ray rule, drawn once where they lie on one another; tangent edges, centre
+  lines and marks, and cosmetic threads after ISO 6410-1 or ASME Y14.6. Every curve names its source
+  (`edge(a & b)`, `silhouette(face)`, with the instance path in assemblies). Views keep within the
+  frame and clear of each other and of the title block (`E9010` to `E9013`). Results `views`; the
+  runner compares them at 1e-4 mm, and `compare_reference.py` cross-checks each view's totals with
+  build123d. Twenty-nine `dvw_*` cases from `tools/gen_drawing_views.py`.
 - Threads by profile and dimensions (draft, format 0.2; #145, ADR 0054 proposed). `spec/threads.md`:
   `thread ... form=<profile> d=<length> pitch=<length>|tpi=<number> label="..."` instead of `spec=`,
   with optional `taper=`, `gauge=` (the gauge plane's distance from the start) and `starts=` (lead n P),

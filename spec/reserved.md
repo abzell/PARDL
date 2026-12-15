@@ -20,7 +20,8 @@ sheet_metal flange bend flat_pattern weldment direct_edit`
   keywords, still never declared names (`E1104`); `assembly`, `instance` and `mate` are normative,
   the others drafts. `pmi` leaves the list too (normative, spec/pmi.md); `datum_feature` and `gdt` stay
   on it as part statements (inside a `pmi` block `datum_feature` and `gdt` are item kinds, spec/pmi.md). Under a `pardl 0.1` header they stay reserved. `drawing` leaves the list in format 0.2 too (draft,
-  spec/drawing.md), as a top-level keyword; `view` and `section` stay on it outside a drawing block.
+  spec/drawing.md), as a top-level keyword; `view` is a statement inside a drawing block (draft,
+  spec/drawing.md § Views) and, like `section`, stays on the list everywhere else.
 - Keywords added in later minor versions that are not reserved words (`meta`, `connector`, ...)
   are gated by the header instead: see [versioning.md](versioning.md) § Keywords added in a minor
   version.

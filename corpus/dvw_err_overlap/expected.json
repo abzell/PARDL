@@ -1,0 +1,7 @@
+{
+  "note": "Two views whose boxes overlap.",
+  "codes": [
+    "E9011"
+  ],
+  "fails": true
+}

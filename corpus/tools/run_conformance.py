@@ -48,7 +48,7 @@ GEOMETRY_STATEMENTS = re.compile(
     r"circular_pattern|mirror|combine|connector|publish|boolean|split|delete_body|move|curve3d|helix|thread)\b", re.M)
 # Numbers that are counts or ordinals, compared exactly.
 EXACT = {"dof", "solids", "faces", "edges", "vertices", "translations", "rotations", "item",
-         "quantity", "steps", "entity_count", "step"}
+         "quantity", "steps", "entity_count", "step", "pieces"}
 UNIT_VECTORS = {"x", "y", "z", "axis", "normal"}
 ANGLE_COORDINATES = {"angle", "angle1", "angle2", "rx", "ry", "rz"}
 
@@ -226,6 +226,10 @@ def tolerance(path):
     leaf = keys[-1]
     if leaf in EXACT:
         return ("abs", 0.0)
+    if top == "views":
+        if leaf in ("eye", "up", "right", "scale"):
+            return ("abs", 1e-9)
+        return ("abs", 1e-4)
     if top in ("explode", "explode_configs"):
         return ("abs", 1e-9)
     if top == "points":

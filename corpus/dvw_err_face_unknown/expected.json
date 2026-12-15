@@ -1,0 +1,7 @@
+{
+  "note": "`normal_to(...)` names no face of the plate.",
+  "codes": [
+    "E3001"
+  ],
+  "fails": true
+}

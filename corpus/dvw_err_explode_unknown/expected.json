@@ -1,0 +1,7 @@
+{
+  "note": "`explode=` names no exploded view of the assembly.",
+  "codes": [
+    "E6001"
+  ],
+  "fails": true
+}

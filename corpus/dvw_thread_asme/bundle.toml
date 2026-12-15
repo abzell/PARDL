@@ -1,0 +1,5 @@
+format = "0.1"
+name = "dvw_thread_asme"
+entry = "drawings/dvw_thread_asme.pdldrw"
+units = "mm"
+license = "Apache-2.0"

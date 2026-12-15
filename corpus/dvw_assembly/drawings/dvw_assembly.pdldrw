@@ -1,0 +1,7 @@
+pardl 0.2
+
+drawing dvw_assembly of=assembly("../assemblies/pair.pdlasm") {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+  view front on=s1 orient=front at=(150 mm, 210 mm)
+  view alone on=s1 orient=front at=(150 mm, 120 mm) exclude=[upper]
+}

@@ -1,0 +1,6 @@
+pardl 0.2
+
+drawing dvw_err_no_at of=part("../parts/plate.pdlprt") {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+  view front on=s1 orient=front
+}

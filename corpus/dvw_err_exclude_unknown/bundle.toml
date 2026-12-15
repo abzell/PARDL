@@ -1,0 +1,5 @@
+format = "0.1"
+name = "dvw_err_exclude_unknown"
+entry = "drawings/dvw_err_exclude_unknown.pdldrw"
+units = "mm"
+license = "Apache-2.0"

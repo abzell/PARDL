@@ -1,0 +1,7 @@
+{
+  "note": "The view's box (100 x 20 mm about x = 50 mm) leaves the frame, which starts at x = 20 mm.",
+  "codes": [
+    "E9010"
+  ],
+  "fails": true
+}

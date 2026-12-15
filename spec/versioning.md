@@ -69,6 +69,7 @@ keywords are **gated by the header**:
 | `pmi` | part | 0.2 | [pmi.md](pmi.md) | normative; under a `pardl 0.1` header a reserved word (spec/reserved.md) |
 | `drawing` | top level | 0.2 | [drawing.md](drawing.md) | draft; under a `pardl 0.1` header a reserved word (spec/reserved.md) |
 | `template` | top level | 0.2 | [drawing.md](drawing.md) | draft |
+| `view` | drawing block | 0.2 | [drawing.md](drawing.md) § Views | draft; a reserved word everywhere else (spec/reserved.md) |
 | `fit` (soft) | assembly | 0.2 | [pmi.md](pmi.md) § Fits | draft (#141) |
 
 A change to the format that adds a part-level keyword adds a row to this table. Keywords that only

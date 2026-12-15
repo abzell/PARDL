@@ -1,0 +1,7 @@
+{
+  "note": "A projected view takes no `at=`: its place follows from its parent.",
+  "codes": [
+    "E9001"
+  ],
+  "fails": true
+}

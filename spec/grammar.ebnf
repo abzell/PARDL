@@ -117,8 +117,9 @@ fit_decl        = "fit" , IDENT , { named_arg } ;
 (* The arguments of each statement are checked in spec/drawing.md. *)
 drawing_decl    = "drawing" , IDENT , [ STRING ] , [ "of" , "=" , source_call ] , { named_arg } ,
                   "{" , { drawing_item } , "}" ;
-drawing_item    = sheet_decl | title_block_decl | revision_table_decl | reserved_stmt ;
+drawing_item    = sheet_decl | title_block_decl | revision_table_decl | view_decl | reserved_stmt ;
 sheet_decl      = "sheet" , IDENT , { named_arg } ;
+view_decl       = "view" , IDENT , { named_arg } ;
 title_block_decl = "title_block" , { named_arg } ;
 revision_table_decl = "revision_table" , "{" , { "rev" , STRING , { named_arg } , [ ";" ] } , "}" ;
 

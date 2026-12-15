@@ -1,0 +1,7 @@
+{
+  "note": "`up=` along the view's eye: no direction is up.",
+  "codes": [
+    "E9013"
+  ],
+  "fails": true
+}

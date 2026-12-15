@@ -1,0 +1,161 @@
+{
+  "note": "A 60 x 40 x 20 mm block with a 5 mm round on its top right edge. From the front the round is a quarter arc (a sharp edge with the front face); its tangent edges run toward the viewer and are points. From above, the round's tangent edge with the top face is a tangent piece; its tangent edge with the right face lies under the round's silhouette, which wins (a silhouette before a tangent edge), and the round's end arcs are 5 mm lines.",
+  "codes": [],
+  "fails": false,
+  "views": {
+    "front": {
+      "sheet": "s1",
+      "scale": 1,
+      "scale_text": "1:1",
+      "eye": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "right": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "center_mm": [
+        120.0,
+        200.0
+      ],
+      "box_mm": [
+        90.0,
+        190.0,
+        150.0,
+        210.0
+      ],
+      "hidden_lines": "dashed",
+      "tangent_edges": "none",
+      "centers": "auto",
+      "visible": {
+        "pieces": 5,
+        "length_mm": 157.85398163397448
+      },
+      "hidden": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "tangent": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "sources": {
+        "edge(body.cap_end & body.side(s.r.bottom))": {
+          "visible_mm": 55.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_start & body.side(s.r.bottom))": {
+          "visible_mm": 60.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.r.bottom) & body.side(s.r.left))": {
+          "visible_mm": 20.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.r.bottom) & body.side(s.r.right))": {
+          "visible_mm": 15.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.r.bottom) & round.face(body.cap_end & body.side(s.r.right)))": {
+          "visible_mm": 7.853981633974483,
+          "hidden_mm": 0.0
+        }
+      },
+      "center_lines": [],
+      "center_marks": [],
+      "thread_lines": {
+        "pieces": 0,
+        "length_mm": 0.0
+      }
+    },
+    "top": {
+      "sheet": "s1",
+      "scale": 1,
+      "scale_text": "1:1",
+      "eye": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "right": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "center_mm": [
+        120.0,
+        150.0
+      ],
+      "box_mm": [
+        90.0,
+        130.0,
+        150.0,
+        170.0
+      ],
+      "hidden_lines": "dashed",
+      "tangent_edges": "thin",
+      "centers": "auto",
+      "visible": {
+        "pieces": 6,
+        "length_mm": 200.0
+      },
+      "hidden": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "tangent": {
+        "pieces": 1,
+        "length_mm": 40.0
+      },
+      "sources": {
+        "edge(body.cap_end & body.side(s.r.bottom))": {
+          "visible_mm": 55.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_end & body.side(s.r.left))": {
+          "visible_mm": 40.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_end & body.side(s.r.top))": {
+          "visible_mm": 55.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_end & round.face(body.cap_end & body.side(s.r.right)))": {
+          "visible_mm": 40.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.r.bottom) & round.face(body.cap_end & body.side(s.r.right)))": {
+          "visible_mm": 5.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.r.top) & round.face(body.cap_end & body.side(s.r.right)))": {
+          "visible_mm": 5.0,
+          "hidden_mm": 0.0
+        },
+        "silhouette(round.face(body.cap_end & body.side(s.r.right)))": {
+          "visible_mm": 40.0,
+          "hidden_mm": 0.0
+        }
+      },
+      "center_lines": [],
+      "center_marks": [],
+      "thread_lines": {
+        "pieces": 0,
+        "length_mm": 0.0
+      }
+    }
+  }
+}

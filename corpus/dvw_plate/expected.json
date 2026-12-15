@@ -1,0 +1,268 @@
+{
+  "note": "Three views of the plate (100 x 60 x 20 mm, a 20 mm bore along Z) in first-angle projection: below the front view the view from above, left of it the view from the right, each 20 mm from it. The front face's four edges hide those behind them; the bore shows as two hidden silhouette lines from the front and the side and as a circle from above, with a centre line or a centre mark.",
+  "codes": [],
+  "fails": false,
+  "views": {
+    "front": {
+      "sheet": "s1",
+      "scale": 1,
+      "scale_text": "1:1",
+      "eye": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "right": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "center_mm": [
+        200.0,
+        200.0
+      ],
+      "box_mm": [
+        150.0,
+        190.0,
+        250.0,
+        210.0
+      ],
+      "hidden_lines": "dashed",
+      "tangent_edges": "none",
+      "centers": "auto",
+      "visible": {
+        "pieces": 4,
+        "length_mm": 240.0
+      },
+      "hidden": {
+        "pieces": 2,
+        "length_mm": 40.0
+      },
+      "tangent": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "sources": {
+        "edge(body.cap_end & body.side(s.r.bottom))": {
+          "visible_mm": 100.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_start & body.side(s.r.bottom))": {
+          "visible_mm": 100.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.r.bottom) & body.side(s.r.left))": {
+          "visible_mm": 20.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.r.bottom) & body.side(s.r.right))": {
+          "visible_mm": 20.0,
+          "hidden_mm": 0.0
+        },
+        "silhouette(bore.wall)#1": {
+          "visible_mm": 0.0,
+          "hidden_mm": 20.0
+        },
+        "silhouette(bore.wall)#2": {
+          "visible_mm": 0.0,
+          "hidden_mm": 20.0
+        }
+      },
+      "center_lines": [
+        {
+          "ends_mm": [
+            [
+              200.0,
+              187.0
+            ],
+            [
+              200.0,
+              213.0
+            ]
+          ]
+        }
+      ],
+      "center_marks": [],
+      "thread_lines": {
+        "pieces": 0,
+        "length_mm": 0.0
+      }
+    },
+    "top": {
+      "sheet": "s1",
+      "scale": 1,
+      "scale_text": "1:1",
+      "eye": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "right": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "center_mm": [
+        200.0,
+        140.0
+      ],
+      "box_mm": [
+        150.0,
+        110.0,
+        250.0,
+        170.0
+      ],
+      "hidden_lines": "dashed",
+      "tangent_edges": "none",
+      "centers": "auto",
+      "visible": {
+        "pieces": 5,
+        "length_mm": 382.8318530717959
+      },
+      "hidden": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "tangent": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "sources": {
+        "edge(body.cap_end & body.side(s.r.bottom))": {
+          "visible_mm": 100.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_end & body.side(s.r.left))": {
+          "visible_mm": 60.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_end & body.side(s.r.right))": {
+          "visible_mm": 60.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_end & body.side(s.r.top))": {
+          "visible_mm": 100.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_end & bore.wall)": {
+          "visible_mm": 62.83185307179586,
+          "hidden_mm": 0.0
+        }
+      },
+      "center_lines": [],
+      "center_marks": [
+        {
+          "center_mm": [
+            200.0,
+            140.0
+          ],
+          "size_mm": 26.0
+        }
+      ],
+      "thread_lines": {
+        "pieces": 0,
+        "length_mm": 0.0
+      }
+    },
+    "side": {
+      "sheet": "s1",
+      "scale": 1,
+      "scale_text": "1:1",
+      "eye": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "right": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "center_mm": [
+        100.0,
+        200.0
+      ],
+      "box_mm": [
+        70.0,
+        190.0,
+        130.0,
+        210.0
+      ],
+      "hidden_lines": "dashed",
+      "tangent_edges": "none",
+      "centers": "auto",
+      "visible": {
+        "pieces": 4,
+        "length_mm": 160.0
+      },
+      "hidden": {
+        "pieces": 2,
+        "length_mm": 40.0
+      },
+      "tangent": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "sources": {
+        "edge(body.cap_end & body.side(s.r.right))": {
+          "visible_mm": 60.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_start & body.side(s.r.right))": {
+          "visible_mm": 60.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.r.bottom) & body.side(s.r.right))": {
+          "visible_mm": 20.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.r.right) & body.side(s.r.top))": {
+          "visible_mm": 20.0,
+          "hidden_mm": 0.0
+        },
+        "silhouette(bore.wall)#1": {
+          "visible_mm": 0.0,
+          "hidden_mm": 20.0
+        },
+        "silhouette(bore.wall)#2": {
+          "visible_mm": 0.0,
+          "hidden_mm": 20.0
+        }
+      },
+      "center_lines": [
+        {
+          "ends_mm": [
+            [
+              100.0,
+              187.0
+            ],
+            [
+              100.0,
+              213.0
+            ]
+          ]
+        }
+      ],
+      "center_marks": [],
+      "thread_lines": {
+        "pieces": 0,
+        "length_mm": 0.0
+      }
+    }
+  }
+}
