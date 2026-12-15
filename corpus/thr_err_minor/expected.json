@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5001"
+  ],
+  "lines": [
+    8
+  ],
+  "fails": true,
+  "note": "h = P/2 = 12 gives d1 = d - 2h = 0: the profile does not fit its pitch and diameter. (The rod, 24, lies between d2 = 12 and d, so the diameter range alone would hold.)"
+}

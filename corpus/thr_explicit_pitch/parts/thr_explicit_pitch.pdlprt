@@ -1,0 +1,10 @@
+pardl 0.2
+
+part thr_explicit_pitch "Special pitches by profile" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=6 mm
+  }
+  extrude pin from s.c distance=40 mm
+  thread fine on=pin.side(s.c) form=iso_60 d=12 mm pitch=0.5 mm length=10 mm from=pin.cap_end class="6g" label="M12x0.5"
+  thread coarse on=pin.side(s.c) form=iso_60 d=12 mm tpi=48 length=12 mm from=pin.cap_start hand=left label="12 mm-48 special"
+}

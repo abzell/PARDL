@@ -26,6 +26,7 @@ GitHub issues in this repository, one epic per phase. Items that need the mainta
 | #16 | Extrude up to any face, offset, up to next |
 | #17 | Hole point angle, clearance fits, hole tables |
 | #18 | External cosmetic threads |
+| #145 | Threads by profile and dimensions |
 | #19, #20 | Grooves; keyways |
 | #21 | Point and curve patterns |
 | #22 | Variable-fillet direction, face fillet, full round |

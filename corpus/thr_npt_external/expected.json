@@ -26,11 +26,13 @@
     "inlet": {
       "designation": "1/2-14 NPT",
       "family": "npt",
+      "form": "npt_60",
       "kind": "external",
       "major_diameter_mm": 21.223514285714284,
       "pitch_diameter_mm": 19.772085714285712,
       "minor_diameter_mm": 18.32065714285714,
       "pitch_mm": 1.8142857142857143,
+      "starts": 1,
       "length_mm": 20.0,
       "start_mm": [
         0.0,

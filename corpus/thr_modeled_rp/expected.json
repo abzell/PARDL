@@ -4,7 +4,7 @@
   "volume_mm3": 28208.92397024055,
   "area_mm2": 7327.37646980666,
   "center_of_mass_mm": [
-    -7.299048922442289e-05,
+    -7.29904892244229e-05,
     0.0011787615724904038,
     9.971301954568823
   ],
@@ -15,11 +15,13 @@
     "t": {
       "designation": "Rp3/8",
       "family": "iso7",
+      "form": "whitworth_55",
       "kind": "internal",
       "major_diameter_mm": 16.662,
       "pitch_diameter_mm": 15.80598340306899,
       "minor_diameter_mm": 14.949966806137978,
       "pitch_mm": 1.3368421052631578,
+      "starts": 1,
       "length_mm": 10.0,
       "start_mm": [
         0.0,

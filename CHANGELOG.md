@@ -111,6 +111,16 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   `runout`, `side_a`, `end_near` and the rest) and errors. `groove` is a soft keyword, `keyway` a
   keyword. Twenty-six `grv_*` and `key_*` cases from `tools/gen_grooves.py`.
 
+- Threads by profile and dimensions (draft, format 0.2; #145, ADR 0054 proposed). `spec/threads.md`:
+  `thread ... form=<profile> d=<length> pitch=<length>|tpi=<number> label="..."` instead of `spec=`,
+  with optional `taper=`, `gauge=` (the gauge plane's distance from the start) and `starts=` (lead n P),
+  for threads the table does not hold. § Profiles defines every profile by formula from d and P:
+  `iso_60`, `whitworth_55`, and the flat-crested `npt_60`, `trapezoidal_30` (ISO 2904), `acme_29`
+  (ASME B1.5), `stub_acme_29` (ASME B1.8) and `buttress_45_7` (ASME B1.9, its 7 deg load flank
+  `flank_end` on either side). Modeled threads of every profile and of several starts; the class of a
+  thread by profile is free text; the label is the designation in the result and in PMI. The result
+  of every thread gains `form` and `starts`; `family` is `null` for a thread by profile. `W5009` also
+  covers a cone whose taper is not `taper=`. Twenty-seven new `thr_*` cases.
 - Threads (draft, format 0.2; #18, ADR 0042 proposed). `spec/threads.md`: `thread <name> on=<face>
   spec= length=<length>|full from= class= hand=` and the flag `modeled`, external or internal by the
   face's orientation; the thread's diameters, pitch, extent, start, taper and gauge plane listed with

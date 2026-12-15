@@ -26,11 +26,13 @@
     "rod_end": {
       "designation": "M24x2",
       "family": "metric",
+      "form": "iso_60",
       "kind": "external",
       "major_diameter_mm": 24.0,
       "pitch_diameter_mm": 22.700961894323342,
       "minor_diameter_mm": 21.834936490538905,
       "pitch_mm": 2.0,
+      "starts": 1,
       "length_mm": 30.0,
       "start_mm": [
         60.0,

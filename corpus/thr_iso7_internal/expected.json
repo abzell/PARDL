@@ -26,11 +26,13 @@
     "rc": {
       "designation": "Rc1/2",
       "family": "iso7",
+      "form": "whitworth_55",
       "kind": "internal",
       "major_diameter_mm": 20.955,
       "pitch_diameter_mm": 19.79326318987934,
       "minor_diameter_mm": 18.631526379758682,
       "pitch_mm": 1.8142857142857143,
+      "starts": 1,
       "length_mm": 12.0,
       "start_mm": [
         0.0,
@@ -55,11 +57,13 @@
     "rp": {
       "designation": "Rp3/8",
       "family": "iso7",
+      "form": "whitworth_55",
       "kind": "internal",
       "major_diameter_mm": 16.662,
       "pitch_diameter_mm": 15.80598340306899,
       "minor_diameter_mm": 14.949966806137978,
       "pitch_mm": 1.3368421052631578,
+      "starts": 1,
       "length_mm": 20.0,
       "start_mm": [
         22.0,

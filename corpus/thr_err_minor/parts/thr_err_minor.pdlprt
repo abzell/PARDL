@@ -1,0 +1,9 @@
+pardl 0.2
+
+part thr_err_minor "A pitch too coarse for its diameter" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=12 mm
+  }
+  extrude rod from s.c distance=60 mm
+  thread t on=rod.side(s.c) form=trapezoidal_30 d=24 mm pitch=24 mm length=20 mm from=rod.cap_end label="Tr24x24"
+}

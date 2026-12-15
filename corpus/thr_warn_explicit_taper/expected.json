@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "W5009"
+  ],
+  "lines": [
+    11
+  ],
+  "fails": false,
+  "note": "The cone's taper is 0.1; the thread's is 1/16. Its diameter at the gauge plane, 20.8, is in range. The part builds."
+}

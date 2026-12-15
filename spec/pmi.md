@@ -596,7 +596,7 @@ feature or argument as `E0001` under those chapters, and this list holds what it
 | --- | --- |
 | `name` | the feature's name |
 | `on` | a thread feature: `{ "faces": [ face ] }`; a tapped hole, its pattern or mirror: `{ "features": [ ... ] }`, its features of size as § Targets lists them |
-| `designation` | the thread's `spec=` or the hole's `thread=` |
+| `designation` | the thread's `spec=` or, for a thread by profile, its `label=`; the hole's `thread=` |
 | `kind` | `external` or `internal` (a tapped hole: `internal`) |
 | `class` | a thread feature's `class=`, or `null`; a tapped hole has none |
 | `length_mm` | a thread feature's length (spec/threads.md § Result); a tapped hole's `thread_depth=`, else its `depth=`, else, through, the length of its wall along its axis |

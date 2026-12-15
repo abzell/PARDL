@@ -26,11 +26,13 @@
     "port": {
       "designation": "1/4-18 NPT",
       "family": "npt",
+      "form": "npt_60",
       "kind": "internal",
       "major_diameter_mm": 13.616199166666668,
       "pitch_diameter_mm": 12.487310277777778,
       "minor_diameter_mm": 11.358421388888889,
       "pitch_mm": 1.411111111111111,
+      "starts": 1,
       "length_mm": 12.0,
       "start_mm": [
         0.0,

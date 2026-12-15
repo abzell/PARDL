@@ -26,11 +26,13 @@
     "port_t": {
       "designation": "3/4-16 UNF",
       "family": "unified",
+      "form": "iso_60",
       "kind": "internal",
       "major_diameter_mm": 19.049999999999997,
       "pitch_diameter_mm": 18.01888850361915,
       "minor_diameter_mm": 17.331480839365252,
       "pitch_mm": 1.5875,
+      "starts": 1,
       "length_mm": 14.0,
       "start_mm": [
         0.0,

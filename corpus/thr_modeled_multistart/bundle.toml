@@ -1,0 +1,5 @@
+format = "0.1"
+name = "thr_modeled_multistart"
+entry = "parts/thr_modeled_multistart.pdlprt"
+units = "mm"
+license = "Apache-2.0"

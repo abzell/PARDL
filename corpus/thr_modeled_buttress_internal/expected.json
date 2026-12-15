@@ -1,0 +1,43 @@
+{
+  "note": "The nut of thr_modeled_buttress: a bore of diameter 27 (between d1 = 26.4 and d2 = 28.2) threaded 15 mm down from the top. Its space is a tooth mirrored so that flank_start keeps 45 deg and flank_end, the load flank, 7 deg: it mates with the screw of thr_modeled_buttress entering from the top.",
+  "codes": [],
+  "volume_mm3": 19664.637327125347,
+  "area_mm2": 7886.997441776166,
+  "center_of_mass_mm": [
+    4.2957942891736154e-17,
+    3.663455770275628e-17,
+    9.887582791913468
+  ],
+  "topology": {
+    "solids": 1
+  },
+  "threads": {
+    "t": {
+      "designation": "30x3 buttress",
+      "family": null,
+      "form": "buttress_45_7",
+      "kind": "internal",
+      "major_diameter_mm": 30.0,
+      "pitch_diameter_mm": 28.2,
+      "minor_diameter_mm": 26.4,
+      "pitch_mm": 3.0,
+      "starts": 1,
+      "length_mm": 15.0,
+      "start_mm": [
+        0.0,
+        0.0,
+        20.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "taper": 0,
+      "gauge_mm": null,
+      "class": null,
+      "hand": "right",
+      "modeled": true
+    }
+  }
+}

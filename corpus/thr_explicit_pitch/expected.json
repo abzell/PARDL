@@ -1,0 +1,81 @@
+{
+  "note": "A pin of diameter 12 from z = 0 to 40. ISO 261 lists 1.5, 1.25 and 1 as the fine pitches of M12, so M12x0.5 is written by profile: iso_60, d = 12, P = 0.5, d2 = 11.675, d1 = 11.459, from the end cap (0, 0, 40) down. The second thread gives the pitch as 48 threads per inch, P = 25.4/48 = 0.529, d2 = 11.656, left-hand, from the start cap (0, 0, 0) up. Both are cosmetic.",
+  "codes": [],
+  "volume_mm3": 4523.893421169302,
+  "area_mm2": 1734.1591447815656,
+  "center_of_mass_mm": [
+    0.0,
+    0.0,
+    20.0
+  ],
+  "bbox_min_mm": [
+    -6.0,
+    -6.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    6.0,
+    6.0,
+    40.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 3
+  },
+  "threads": {
+    "fine": {
+      "designation": "M12x0.5",
+      "family": null,
+      "form": "iso_60",
+      "kind": "external",
+      "major_diameter_mm": 12.0,
+      "pitch_diameter_mm": 11.675240473580835,
+      "minor_diameter_mm": 11.458734122634725,
+      "pitch_mm": 0.5,
+      "starts": 1,
+      "length_mm": 10.0,
+      "start_mm": [
+        0.0,
+        0.0,
+        40.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "taper": 0,
+      "gauge_mm": null,
+      "class": "6g",
+      "hand": "right",
+      "modeled": false
+    },
+    "coarse": {
+      "designation": "12 mm-48 special",
+      "family": null,
+      "form": "iso_60",
+      "kind": "external",
+      "major_diameter_mm": 12.0,
+      "pitch_diameter_mm": 11.656296167873052,
+      "minor_diameter_mm": 11.427160279788419,
+      "pitch_mm": 0.5291666666666667,
+      "starts": 1,
+      "length_mm": 12.0,
+      "start_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "taper": 0,
+      "gauge_mm": null,
+      "class": null,
+      "hand": "left",
+      "modeled": false
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "note": "The rod of diameter 24 with a two-start stub ACME thread (ASME B1.8): P = 3, lead 2 P = 6, h = 0.3 P, d2 = 23.1, d1 = 22.2. Two grooves, each turned 180 deg from the other, 4 turns each over 24 mm. The removed volume is that of one start of pitch P over the same length; the flanks' helicoids have the lead 6. Each cross-section has two-fold symmetry, so the centre of mass stays on the axis.",
+  "codes": [],
+  "volume_mm3": 26358.0165479738,
+  "area_mm2": 6173.408292266318,
+  "center_of_mass_mm": [
+    0.0,
+    0.0,
+    29.4636853043541
+  ],
+  "topology": {
+    "solids": 1
+  },
+  "threads": {
+    "t": {
+      "designation": "24x3 Stub ACME 2-start",
+      "family": null,
+      "form": "stub_acme_29",
+      "kind": "external",
+      "major_diameter_mm": 24.0,
+      "pitch_diameter_mm": 23.1,
+      "minor_diameter_mm": 22.2,
+      "pitch_mm": 3.0,
+      "starts": 2,
+      "length_mm": 24.0,
+      "start_mm": [
+        0.0,
+        0.0,
+        60.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "taper": 0,
+      "gauge_mm": null,
+      "class": null,
+      "hand": "right",
+      "modeled": true
+    }
+  }
+}
