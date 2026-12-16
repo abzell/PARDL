@@ -1,6 +1,6 @@
 pardl 0.2
 
-part flange "Flange" {
+part cover "Cover" {
   material "S355" density=7.85 g/cm^3
 
   sketch s on plane.XY {

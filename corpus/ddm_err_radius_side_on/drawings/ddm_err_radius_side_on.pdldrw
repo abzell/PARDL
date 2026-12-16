@@ -4,5 +4,5 @@ drawing ddm_err_radius_side_on of=part("../parts/bracket.pdlprt") {
   sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
   view front on=s1 orient=front at=(120 mm, 200 mm)
   view top on=s1 projected_from=front direction=down gap=40 mm
-  dim r1 in=front radius of=round.face(body.side(s.r.left) & body.side(s.r.top))
+  dim r1 in=front radius of=blend.face(body.side(s.r.left) & body.side(s.r.top))
 }

@@ -12,6 +12,6 @@ drawing ddm_bracket of=part("../parts/bracket.pdlprt") {
   dim bore_y in=top linear between=[bore, body.side(s.r.top)] direction=vertical
   dim bore_d in=top diameter of=bore pm=0.05 mm
   dim bolt_d in=top diameter of=bolts
-  dim corner in=top radius of=round.face(body.side(s.r.left) & body.side(s.r.top))
+  dim corner in=top radius of=blend.face(body.side(s.r.left) & body.side(s.r.top))
   dim xs in=top ordinate origin=body.side(s.r.left) items=[bolts.p1.wall, bore, bolts.p2.wall]
 }

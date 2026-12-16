@@ -547,7 +547,7 @@ def check_clear(anns, tname="iso_a3"):
 CAP0, CAP1 = "body.cap_start", "body.cap_end"
 B, R, T, L = gv.B, gv.R, gv.T, gv.L
 CH = "ch.face(body.cap_end & body.side(s.r.right))"
-RND = "round.face(body.side(s.r.left) & body.side(s.r.top))"
+RND = "blend.face(body.side(s.r.left) & body.side(s.r.top))"
 BORE = "bore.wall"
 P1, P2 = "bolts.p1.wall", "bolts.p2.wall"
 edge = gv.edge
@@ -569,7 +569,7 @@ def bracket(configs="", pmi=""):
             "  hole bore on=body.cap_end at=(0 mm, 10 mm) d=20 mm end=through_all\n"
             "  hole bolts on=body.cap_end at=[(-35 mm, -15 mm), (35 mm, -15 mm)] d=8 mm end=through_all\n"
             "  chamfer ch edges=[edge(body.cap_end & body.side(s.r.right))] d=5 mm\n"
-            "  fillet round edges=[edge(body.side(s.r.left) & body.side(s.r.top))] r=8 mm\n"
+            "  fillet blend edges=[edge(body.side(s.r.left) & body.side(s.r.top))] r=8 mm\n"
             f"{pmi}{configs}"
             "}\n")
 
@@ -868,8 +868,8 @@ def pmi_valid():
               "nothing.")
 
 
-def flange():
-    return ('pardl 0.2\n\npart flange "Flange" {\n'
+def cover():
+    return ('pardl 0.2\n\npart cover "Cover" {\n'
             '  material "S355" density=7.85 g/cm^3\n\n'
             "  sketch s on plane.XY {\n"
             "    rect r center=(0 mm, 0 mm) w=120 mm h=80 mm\n"
@@ -911,8 +911,8 @@ def holes_valid():
     anns["l_taps"] = ann("leader", top, sources=[[edge(CAP1, T1), edge(CAP1, T2)]],
                          lines_mm=[[fl(tip), fl(at)]], arrows_mm=[fl(tip)], text=lab,
                          texts=lines_of(lab, at, "right"))
-    anns["n1"] = ann("note", None, sheet="s1", text="Part flange\nMaterial: S355",
-                     texts=lines_of("Part flange\nMaterial: S355", (30.0, 60.0), "left"))
+    anns["n1"] = ann("note", None, sheet="s1", text="Part cover\nMaterial: S355",
+                     texts=lines_of("Part cover\nMaterial: S355", (30.0, 60.0), "left"))
     body = [f"sheet s1 size=a3 {ISO}",
             "view top on=s1 orient=top at=(150 mm, 150 mm)",
             "hole_callout h_taps in=top of=taps",
@@ -920,9 +920,9 @@ def holes_valid():
             "hole_callout h_cs in=top of=cs",
             'leader l_taps in=top to=taps at=(80 mm, 100 mm) text="{count}{thread} - {depth} deep"',
             r'note n1 on=s1 at=(30 mm, 60 mm) text="Part {model.name}\nMaterial: {model.material}"']
-    case("ddm_holes", {"parts/flange.pdlprt": flange(),
+    case("ddm_holes", {"parts/cover.pdlprt": cover(),
                        "drawings/ddm_holes.pdldrw": drawing("ddm_holes", body,
-                                                            of='part("../parts/flange.pdlprt")')},
+                                                            of='part("../parts/cover.pdlprt")')},
          {"codes": [], "fails": False, "annotations": anns},
          note="Hole callouts on a flange seen from above: two blind tapped holes (the tap drill "
               "8 - 1.25 = 6.75 mm, the drilled depth and the thread depth), a counterbored and a "
@@ -1063,7 +1063,7 @@ def errors():
     err("ddm_err_basic_reference", ["E9001"], "`basic` and `reference` exclude each other.",
         [f"dim d1 in=front linear between=[{L}, {R}] basic reference"])
     err("ddm_err_offset_at", ["E9001"], "`offset=` with `at=`.",
-        [f"dim d1 in=front linear between=[{L}, {R}] offset=12 mm at=(120 mm, 175 mm)"])
+        [f"dim d1 in=front linear between=[{L}, {R}] at=(120 mm, 175 mm) offset=12 mm"])
     err("ddm_err_class", ["E7008"], "A tolerance class that ISO 286 does not have.",
         ['dim d1 in=top diameter of=bore class="Q7"'])
     err("ddm_err_dual", ["E9001"], "`dual=` naming the drawing's own unit.",

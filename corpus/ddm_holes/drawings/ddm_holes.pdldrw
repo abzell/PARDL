@@ -1,6 +1,6 @@
 pardl 0.2
 
-drawing ddm_holes of=part("../parts/flange.pdlprt") {
+drawing ddm_holes of=part("../parts/cover.pdlprt") {
   sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
   view top on=s1 orient=top at=(150 mm, 150 mm)
   hole_callout h_taps in=top of=taps

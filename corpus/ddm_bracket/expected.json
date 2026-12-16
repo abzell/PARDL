@@ -583,7 +583,7 @@
       "sheet": "s1",
       "sources": [
         [
-          "edge(body.cap_end & round.face(body.side(s.r.left) & body.side(s.r.top)))"
+          "edge(blend.face(body.side(s.r.left) & body.side(s.r.top)) & body.cap_end)"
         ]
       ],
       "value": 8.0,

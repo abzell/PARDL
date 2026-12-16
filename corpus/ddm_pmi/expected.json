@@ -359,14 +359,14 @@
           "sheet": "s1",
           "sources": [
             [
+              "edge(blend.face(body.side(s.r.left) & body.side(s.r.top)) & body.cap_end)",
               "edge(body.cap_end & body.side(s.r.bottom))",
               "edge(body.cap_end & body.side(s.r.left))",
               "edge(body.cap_end & body.side(s.r.top))",
               "edge(body.cap_end & bolts.p1.wall)",
               "edge(body.cap_end & bolts.p2.wall)",
               "edge(body.cap_end & bore.wall)",
-              "edge(body.cap_end & ch.face(body.cap_end & body.side(s.r.right)))",
-              "edge(body.cap_end & round.face(body.side(s.r.left) & body.side(s.r.top)))"
+              "edge(body.cap_end & ch.face(body.cap_end & body.side(s.r.right)))"
             ]
           ],
           "value": null,

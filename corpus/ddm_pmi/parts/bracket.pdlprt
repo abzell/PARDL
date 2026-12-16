@@ -15,7 +15,7 @@ part bracket "Bracket" {
   hole bore on=body.cap_end at=(0 mm, 10 mm) d=20 mm end=through_all
   hole bolts on=body.cap_end at=[(-35 mm, -15 mm), (35 mm, -15 mm)] d=8 mm end=through_all
   chamfer ch edges=[edge(body.cap_end & body.side(s.r.right))] d=5 mm
-  fillet round edges=[edge(body.side(s.r.left) & body.side(s.r.top))] r=8 mm
+  fillet blend edges=[edge(body.side(s.r.left) & body.side(s.r.top))] r=8 mm
 
   pmi standard=iso_1101_2017 general=iso_2768_m {
     size bore_d on=bore class="H7"

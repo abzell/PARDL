@@ -274,7 +274,7 @@ view front on=s1 orient=front at=(120 mm, 150 mm)
 view top   on=s1 projected_from=front direction=down
 view right on=s1 projected_from=front direction=left gap=25 mm
 view iso   on=s1 orient=iso at=(330 mm, 220 mm) scale=1 / 2 hidden=none
-view flange on=s2 orient=normal_to(flange.cap_end) up=+X at=(100 mm, 100 mm) tangent_edges=thin
+view boss on=s2 orient=normal_to(boss.cap_end) up=+X at=(100 mm, 100 mm) tangent_edges=thin
 ```
 
 A **view** shows the model on a sheet in an orthographic projection: the model's edges and the
@@ -793,7 +793,7 @@ drawing plate_dwg of=part("../parts/plate.pdlprt") decimals=1 {
   dim width  in=front linear between=[body.side(s.r.left), body.side(s.r.right)]
   dim bore_d in=top diameter of=bore pm=0.05 mm
   dim pos    in=top linear between=[body.side(s.r.left), bore] direction=horizontal
-  dim corner in=top radius of=round
+  dim corner in=top radius of=blend
   dim slope  in=front angle between=[body.cap_start, ch.face(body.cap_end & body.side(s.r.right))]
   dim xs     in=top ordinate origin=body.side(s.r.left) items=[bore, bolts.p1.wall, bolts.p2.wall]
   dim c1     in=front chamfer of=ch.face(body.cap_end & body.side(s.r.right))
@@ -959,7 +959,7 @@ direction** `m`, a unit vector of the view plane:
 dim bore_d in=top   diameter of=bore class="H7"
 dim pins   in=top   diameter of=pin_holes
 dim shaft  in=front diameter of=body.side(b.c)
-dim r4     in=top   radius of=round
+dim r4     in=top   radius of=blend
 ```
 
 `diameter of=<reference>` gives the diameter of a cylindrical face, of a hole (all its features of
