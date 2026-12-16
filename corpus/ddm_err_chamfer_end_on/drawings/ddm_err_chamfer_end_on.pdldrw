@@ -1,0 +1,8 @@
+pardl 0.2
+
+drawing ddm_err_chamfer_end_on of=part("../parts/sleeve.pdlprt") {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+  view front on=s1 orient=front at=(120 mm, 200 mm)
+  view top on=s1 projected_from=front direction=down gap=40 mm
+  dim c1 in=top chamfer of=ch_out.face(body.cap_end & body.side(s.c))
+}

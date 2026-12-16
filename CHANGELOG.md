@@ -114,7 +114,8 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 - The drawings of the hydraulic parts, the Phase 4 gate (format 0.2; #84). `hdw_*` cases from
   `tools/gen_drawing_hyd.py`: a drawing of each `hyd_*` part (title block, views, a section through
   its main bore, a detail where one helps, functional dimensions with the tolerances of its PMI, hole
-  callouts, notes; ISO A3 first angle and ASME B third angle) and of the basic cylinder (a parts list
+  callouts, chamfers of round edges, notes; ISO A3 first angle and ASME B third angle) and of the
+  basic cylinder (a parts list
   and balloons); each swept over ten or more parameter sets with no diagnostic and every dimension in
   closed form. A drawing case's `expected.json` gains `dimensions` (`{name: value}`, 1e-6 mm or
   1e-6 deg) and `sweeps` with `set` and `config` (spec/conformance.md, corpus/README.md). The drawing
@@ -141,8 +142,9 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   `note` with bindings, `leader` with the fields of its target, `hole_callout` and `weld_symbol`.
   Nominal lettering (3.5 mm, boxes of 0.6 h per character), orphans (`E9017`), measuring errors
   (`E9018`), text overrides (`W9019`) and collisions (`W9020`). Annotation results; the longest
-  visible piece of a reference breaks ties by its middle. Thirty-four `ddm_*` cases from
-  `tools/gen_drawing_dims.py`.
+  visible piece of a reference breaks ties by its middle. A chamfer dimension takes the chamfer of a
+  round edge, a conical face seen side on, on its outline, its leader out of the material (#148).
+  Thirty-seven `ddm_*` cases from `tools/gen_drawing_dims.py`.
 - Tables and balloons (format 0.2; #81, ADR 0058). `spec/drawing.md` § Tables and
   balloons: `bom_table` (a parts list, indented or flat, or with `weldment=` a cut list; columns with
   ISO and ASME headers; `rows=` and `continues=` to run a list over several tables; `grow=up|down`),

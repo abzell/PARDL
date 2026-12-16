@@ -191,9 +191,21 @@ def end_cap(p):
         "cb_d": D.linear(B, cb_l, cb_r, value=30, prefix="⌀", offset=10),
         "ties_c": callout(D, T, (50, 0), 7, "4× ⌀14"),
         "port_c": callout(D, T, (0, 0), td / 2, f"⌀{num(D.f, td)} ↧16\n7/8-14 UNF ↧16\n⌴ ⌀30 ↧2"),
-        "n1": note((30, 60), "Material: EN-GJS-400\nChamfer the rim 2 × 45°\nBreak all sharp edges"),
+        "n1": note((30, 60), "Material: EN-GJS-400\nBreak all sharp edges"),
     }
-    dims = {"od": od, "thick": t, "pilot": pd, "step": 6, "cb_depth": 2, "cb_d": 30}
+    # the rim's chamfer, cut through its axis: from radius R at z = t - 2 to R - 2 at z = t, on the
+    # right of the section (the outlines' middles are level), its leader away from the axis
+    # The section's cut is split by the through tie holes at x = +-50 into three faces (the blind
+    # port and the pilot join the middle one), ordered by their centroids' x: the rim meets #3
+    rim = "rim.face(cap.cap_end & cap.side(cap_sk.c))"
+    assert 50 + 7 < R - 2 and pd / 2 < 50 - 7
+    tip, w = dd.cone_outline(S, (0, 0, 0), Z, [(t - 2, R), (t, R - 2)], inward=False)
+    assert dd.close2(tip, (R - 1, t - 1)) and dd.close2(w, (SQ, SQ)), (tip, w)
+    anns["rim_c"] = D.leader(S, "chamfer", tip, w, "2 × 45°",
+                             sources=[sorted([gv.edge("cap.cap_end", rim), gv.edge("cap.side(cap_sk.c)", rim),
+                                              gv.edge(rim, "cut(sec_a)#3")])],
+                             value=[2.0, 45.0], text="2 × 45°")
+    dims = {"od": od, "thick": t, "pilot": pd, "step": 6, "cb_depth": 2, "cb_d": 30, "rim_c": [2.0, 45.0]}
     return {"top": (T, False), "sec_a": (S, True), "det_b": (B, True)}, anns, dims
 
 
@@ -228,9 +240,19 @@ def grease_pin(p):
         "groove_d": D.linear(S, gd_l, gd_r, value=2 * gr, prefix="⌀", offset=off_s["groove_d"]),
         "axial_c": callout(D, E, (0, 0), 4, f"⌀8 ↧{num(D.f, n / 2)}"),
         "cross_c": callout(D, F, (0, n / 2), 3, f"⌀6 ↧{num(D.f, r + 2)}"),
-        "n1": note((240, 80), "Material: AISI 1045\nChamfer both ends 2 × 45°\nBreak all sharp edges"),
+        "n1": note((240, 80), "Material: AISI 1045\nBreak all sharp edges"),
     }
-    dims = {"length": n, "dia": d, "cross_at": n / 2, "groove_w": 8, "groove_d": d - 3}
+    # the chamfer of the upper end, seen side on in the back view: from radius r at z = n - 2 to
+    # r - 2 at z = n; the outlines' middles are level, so the one of greater q . r (x = -r), its
+    # leader away from the axis
+    ends = "ends.face(pin.cap_end & pin.side(pin_sk.c)#2)"
+    tip, w = dd.cone_outline(F, (0, 0, 0), Z, [(n - 2, r), (n, r - 2)], inward=False)
+    assert dd.close2(tip, (r - 1, n - 1)) and dd.close2(w, (SQ, SQ)), (tip, w)
+    anns["ends_c"] = D.leader(F, "chamfer", tip, w, "2 × 45°",
+                              sources=[sorted([gv.edge("pin.cap_end", ends), gv.edge("pin.side(pin_sk.c)#2", ends),
+                                               f"silhouette({ends})#1", f"silhouette({ends})#2"])],
+                              value=[2.0, 45.0], text="2 × 45°")
+    dims = {"length": n, "dia": d, "cross_at": n / 2, "groove_w": 8, "groove_d": d - 3, "ends_c": [2.0, 45.0]}
     return {"front": (F, False), "end": (E, False), "sec_a": (S, True)}, anns, dims
 
 
@@ -424,9 +446,10 @@ dim pilot in=sec_a diameter of=pilot.side(pilot_sk.c)
 dim step in=sec_a linear between=[pilot.cap_end, cap.cap_start]
 dim cb_depth in=det_b linear between=[cap.cap_end, port.cbore_floor]
 dim cb_d in=det_b diameter of=port.cbore_wall
+dim rim_c in=sec_a chamfer of=rim.face(cap.cap_end & cap.side(cap_sk.c))
 hole_callout ties_c in=top of=ties
 hole_callout port_c in=top of=port
-note n1 on=s1 at=(30 mm, 60 mm) text="Material: {{model.material}}\\nChamfer the rim 2 × 45°\\nBreak all sharp edges"
+note n1 on=s1 at=(30 mm, 60 mm) text="Material: {{model.material}}\\nBreak all sharp edges"
 """
 
 GREASE_PIN = """\
@@ -438,11 +461,12 @@ section sec_a on=s1 of=front cut=line((0 mm, -20 mm), (0 mm, 220 mm)) at=(190 mm
 dim length in=front linear between=[pin.cap_start, pin.cap_end]
 dim dia in=front diameter of=pin.side(pin_sk.c)
 dim cross_at in=front linear between=[pin.cap_start, cross]
+dim ends_c in=front chamfer of=ends.face(pin.cap_end & pin.side(pin_sk.c)#2)
 dim groove_w in=sec_a linear between=[groove.side(groove_sk.r.bottom), groove.side(groove_sk.r.top)]
 dim groove_d in=sec_a diameter of=groove.side(groove_sk.r.left)
 hole_callout axial_c in=end of=axial
 hole_callout cross_c in=front of=cross
-note n1 on=s1 at=(240 mm, 80 mm) text="Material: {{model.material}}\\nChamfer both ends 2 × 45°\\nBreak all sharp edges"
+note n1 on=s1 at=(240 mm, 80 mm) text="Material: {{model.material}}\\nBreak all sharp edges"
 """
 
 MANIFOLD = """\
@@ -526,8 +550,9 @@ def run(fn, params, tname):
     for name, v in dims.items():
         if name in anns:
             got = anns[name]["value"]
-            assert abs(got - v) < 1e-9, (name, got, v)
-    return {k: float(v) for k, v in dims.items()}
+            pairs = zip(got, v) if isinstance(v, list) else [(got, v)]
+            assert all(abs(g - x) < 1e-9 for g, x in pairs), (name, got, v)
+    return {k: [float(x) for x in v] if isinstance(v, list) else float(v) for k, v in dims.items()}
 
 
 def part_case(case, title, fn, header, tname, body, defaults, units, sweeps, configs=None, note=""):

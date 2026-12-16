@@ -22,7 +22,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 from corpuslib import ROOT  # noqa: E402
 import gen_drawings as gd  # noqa: E402
 import gen_drawing_views as gv  # noqa: E402
-from gen_drawing_views import X, Y, Z, View, box_solid, dot, orientation, projected  # noqa: E402
+import gen_drawing_sections as gs  # noqa: E402
+from gen_drawing_views import X, Y, Z, View, box_solid, cross, dot, orientation, projected, unit  # noqa: E402
 
 ISO = gd.ISO
 ANSI = gd.ANSI
@@ -55,6 +56,10 @@ def dot2(a, b):
 
 def norm2(a):
     return math.hypot(a[0], a[1])
+
+
+def close2(a, b, tol=1e-12):
+    return abs(a[0] - b[0]) <= tol and abs(a[1] - b[1]) <= tol
 
 
 def unit2(a):
@@ -799,6 +804,7 @@ def valid():
     pmi_valid()
     holes_valid()
     weld_valid()
+    round_valid()
 
 
 def pmi_valid():
@@ -931,6 +937,93 @@ def holes_valid():
               "note of two lines with bindings.")
 
 
+def sleeve():
+    """A sleeve: 40 mm across, 60 mm long, a through bore of 20 mm; its top end's outer edge
+    chamfered 3 mm and the bore's entry there 2 mm, both at 45 deg."""
+    return ('pardl 0.2\n\npart sleeve "Sleeve" {\n'
+            "  sketch s on plane.XY {\n"
+            "    circle c center=(0 mm, 0 mm) d=40 mm\n"
+            "  }\n"
+            "  extrude body from s.c distance=60 mm\n"
+            "  hole bore on=body.cap_end at=(0 mm, 0 mm) d=20 mm end=through_all\n"
+            "  chamfer ch_out edges=[edge(body.cap_end & body.side(s.c))] d=3 mm\n"
+            "  chamfer ch_in edges=[edge(body.cap_end & bore.wall)] d=2 mm\n"
+            "}\n")
+
+
+OUT = "ch_out.face(body.cap_end & body.side(s.c))"
+IN = "ch_in.face(body.cap_end & bore.wall)"
+
+
+def cone_outline(view, c, a, ends, inward):
+    """The outline of a conical chamfer face seen side on (spec/drawing.md § Chamfers) and `w`:
+    `ends` are (t, radius) at the face's least and greatest q . a along the axis `a` through `c`;
+    `inward` when the material lies away from the axis (a bore's chamfer: `w` turns towards it).
+    The whole outline is visible in the cases here, so its extent is the line."""
+    v = view.v
+    assert abs(dot(a, v.e)) <= 1e-12, "seen side on"
+    s3 = unit(cross(v.e, a))
+
+    def line(sg):
+        return [view.plane(gv.add(gv.add(c, gv.mul(a, t)), gv.mul(s3, sg * rad))) for t, rad in ends]
+
+    def middle(ln):
+        return mul2(add2(ln[0], ln[1]), 0.5)
+    lines = [line(1.0), line(-1.0)]
+    m0, m1 = middle(lines[0]), middle(lines[1])
+    k = (0 if m0[1] > m1[1] else 1) if abs(m0[1] - m1[1]) > 1e-9 else (0 if m0[0] >= m1[0] else 1)
+    ln, sg = lines[k], (1.0, -1.0)[k]
+    g = unit2(sub2(ln[1], ln[0]))
+    n = (-g[1], g[0])
+    away = view.plane(gv.mul(s3, sg))
+    if dot2(n, away) < 0:
+        n = mul2(n, -1.0)
+    if inward:
+        n = mul2(n, -1.0)
+    return middle(ln), n
+
+
+def round_valid():
+    """ddm_chamfer_round: chamfers of round edges, seen side on."""
+    ff = orientation("front")
+    solids = [gv.cyl_solid(20, 0, 60)]
+    front = V(View("front", "s1", ff, 1, solids, center=(100, 180)))
+    sf = gs.section_frame(ff, (0, 1))
+    # the section cuts through the axis: the kept half's extent across and along the axis is the
+    # whole sleeve's
+    sec = V(View("sec_a", "s1", sf, 1, solids, center=(220, 180)))
+    D = Dims(Fmt())
+    # the shaft's end: from radius 20 at z = 57 to 17 at z = 60; away from the axis
+    tip, w = cone_outline(front, (0, 0, 0), Z, [(57, 20), (60, 17)], inward=False)
+    assert close2(tip, (18.5, 58.5)) and close2(w, (SQ, SQ)), (tip, w)
+    c1 = D.leader(front, "chamfer", tip, w, "3 × 45°",
+                  sources=[sorted([gv.edge(CAP1, OUT), gv.edge("body.side(s.c)", OUT),
+                                   f"silhouette({OUT})#1", f"silhouette({OUT})#2"])],
+                  value=[3.0, 45.0], text="3 × 45°")
+    # the bore's entry: from radius 10 at z = 58 to 12 at z = 60, cut through by the section;
+    # its outline is on the cut, drawn by the cut's edges, and `w` turns towards the axis
+    tip, w = cone_outline(sec, (0, 0, 0), Z, [(58, 10), (60, 12)], inward=True)
+    assert abs(abs(tip[0]) - 11) < 1e-12 and abs(tip[1] - 59) < 1e-12 and w[1] > 0 and w[0] * tip[0] < 0
+    c2 = D.leader(sec, "chamfer", tip, w, "2 × 45°",
+                  sources=[sorted([gv.edge(CAP1, IN), gv.edge("bore.wall", IN),
+                                   gv.edge(IN, "cut(sec_a)#1"), gv.edge(IN, "cut(sec_a)#2")])],
+                  value=[2.0, 45.0], text="2 × 45°")
+    body = [f"sheet s1 size=a3 {ISO}",
+            "view front on=s1 orient=front at=(100 mm, 180 mm)",
+            "section sec_a on=s1 of=front cut=line((0 mm, -10 mm), (0 mm, 70 mm)) at=(220 mm, 180 mm)",
+            f"dim c1 in=front chamfer of={OUT}",
+            f"dim c2 in=sec_a chamfer of={IN}"]
+    case("ddm_chamfer_round", {"parts/sleeve.pdlprt": sleeve(),
+                               "drawings/ddm_chamfer_round.pdldrw":
+                                   drawing("ddm_chamfer_round", body, of='part("../parts/sleeve.pdlprt")')},
+         {"codes": [], "fails": False, "annotations": {"c1": c1, "c2": c2}},
+         note="Chamfers of round edges on a sleeve (40 mm across, 60 mm long, a 20 mm bore): the "
+              "conical chamfer of its end seen side on in the front view, dimensioned on its "
+              "outline (the upper one, then the one on the right: here the right) with the leader "
+              "away from the axis; and the chamfer of the bore's entry in a section through the "
+              "axis, on the cut's edges, with the leader towards the axis, out of the material.")
+
+
 def weld_assembly():
     def block(name, title, w, d, t):
         return (f'pardl 0.2\n\npart {name} "{title}" {{\n'
@@ -1039,6 +1132,14 @@ def errors():
     err("ddm_err_hidden", ["E9017"], "The bore is hidden in the front view: it has no visible "
         "piece there, so a dimension to it is an orphan.",
         ["dim d1 in=front diameter of=bore"])
+    sleeve_files = {"parts/sleeve.pdlprt": sleeve()}
+    err("ddm_err_chamfer_end_on", ["E9018"], "The conical chamfer of the sleeve's end seen end on, "
+        "from above: it is no line of the view.", [f"dim c1 in=top chamfer of={OUT}"],
+        files=sleeve_files, of='part("../parts/sleeve.pdlprt")')
+    err("ddm_err_chamfer_hidden", ["E9017"], "The chamfer of the bore's entry in the front view, "
+        "which does not cut the sleeve: none of its visible pieces lies on its outline, so the "
+        "dimension is an orphan.", [f"dim c1 in=front chamfer of={IN}"],
+        files=sleeve_files, of='part("../parts/sleeve.pdlprt")')
     err("ddm_err_not_edge_on", ["E9018"], "The top face is seen face on from above, not edge on: "
         "it is no line of the view.", [f"dim d1 in=top linear between=[{CAP1}, {L}]"])
     err("ddm_err_parallel", ["E9018"], "An angle between two parallel faces.",

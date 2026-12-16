@@ -9,9 +9,10 @@ drawing hdw_grease_pin "Grease pin" of=part("../parts/hyd_grease_pin.pdlprt") {
   dim length in=front linear between=[pin.cap_start, pin.cap_end]
   dim dia in=front diameter of=pin.side(pin_sk.c)
   dim cross_at in=front linear between=[pin.cap_start, cross]
+  dim ends_c in=front chamfer of=ends.face(pin.cap_end & pin.side(pin_sk.c)#2)
   dim groove_w in=sec_a linear between=[groove.side(groove_sk.r.bottom), groove.side(groove_sk.r.top)]
   dim groove_d in=sec_a diameter of=groove.side(groove_sk.r.left)
   hole_callout axial_c in=end of=axial
   hole_callout cross_c in=front of=cross
-  note n1 on=s1 at=(240 mm, 80 mm) text="Material: {model.material}\nChamfer both ends 2 × 45°\nBreak all sharp edges"
+  note n1 on=s1 at=(240 mm, 80 mm) text="Material: {model.material}\nBreak all sharp edges"
 }

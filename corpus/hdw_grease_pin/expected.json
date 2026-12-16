@@ -7,7 +7,11 @@
     "dia": 40.0,
     "cross_at": 60.0,
     "groove_w": 8.0,
-    "groove_d": 37.0
+    "groove_d": 37.0,
+    "ends_c": [
+      2.0,
+      45.0
+    ]
   },
   "sweeps": [
     {
@@ -21,7 +25,11 @@
         "dia": 30.0,
         "cross_at": 50.0,
         "groove_w": 8.0,
-        "groove_d": 27.0
+        "groove_d": 27.0,
+        "ends_c": [
+          2.0,
+          45.0
+        ]
       }
     },
     {
@@ -35,7 +43,11 @@
         "dia": 30.0,
         "cross_at": 100.0,
         "groove_w": 8.0,
-        "groove_d": 27.0
+        "groove_d": 27.0,
+        "ends_c": [
+          2.0,
+          45.0
+        ]
       }
     },
     {
@@ -46,7 +58,11 @@
         "dia": 40.0,
         "cross_at": 60.0,
         "groove_w": 8.0,
-        "groove_d": 37.0
+        "groove_d": 37.0,
+        "ends_c": [
+          2.0,
+          45.0
+        ]
       }
     },
     {
@@ -59,7 +75,11 @@
         "dia": 40.0,
         "cross_at": 80.0,
         "groove_w": 8.0,
-        "groove_d": 37.0
+        "groove_d": 37.0,
+        "ends_c": [
+          2.0,
+          45.0
+        ]
       }
     },
     {
@@ -73,7 +93,11 @@
         "dia": 45.0,
         "cross_at": 70.0,
         "groove_w": 8.0,
-        "groove_d": 42.0
+        "groove_d": 42.0,
+        "ends_c": [
+          2.0,
+          45.0
+        ]
       }
     },
     {
@@ -87,7 +111,11 @@
         "dia": 50.0,
         "cross_at": 55.0,
         "groove_w": 8.0,
-        "groove_d": 47.0
+        "groove_d": 47.0,
+        "ends_c": [
+          2.0,
+          45.0
+        ]
       }
     },
     {
@@ -101,7 +129,11 @@
         "dia": 50.0,
         "cross_at": 90.0,
         "groove_w": 8.0,
-        "groove_d": 47.0
+        "groove_d": 47.0,
+        "ends_c": [
+          2.0,
+          45.0
+        ]
       }
     },
     {
@@ -115,7 +147,11 @@
         "dia": 55.0,
         "cross_at": 75.0,
         "groove_w": 8.0,
-        "groove_d": 52.0
+        "groove_d": 52.0,
+        "ends_c": [
+          2.0,
+          45.0
+        ]
       }
     },
     {
@@ -129,7 +165,11 @@
         "dia": 60.0,
         "cross_at": 50.0,
         "groove_w": 8.0,
-        "groove_d": 57.0
+        "groove_d": 57.0,
+        "ends_c": [
+          2.0,
+          45.0
+        ]
       }
     },
     {
@@ -143,7 +183,11 @@
         "dia": 60.0,
         "cross_at": 100.0,
         "groove_w": 8.0,
-        "groove_d": 57.0
+        "groove_d": 57.0,
+        "ends_c": [
+          2.0,
+          45.0
+        ]
       }
     }
   ]

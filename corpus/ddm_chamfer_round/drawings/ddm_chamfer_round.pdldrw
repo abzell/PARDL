@@ -1,0 +1,9 @@
+pardl 0.2
+
+drawing ddm_chamfer_round of=part("../parts/sleeve.pdlprt") {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+  view front on=s1 orient=front at=(100 mm, 180 mm)
+  section sec_a on=s1 of=front cut=line((0 mm, -10 mm), (0 mm, 70 mm)) at=(220 mm, 180 mm)
+  dim c1 in=front chamfer of=ch_out.face(body.cap_end & body.side(s.c))
+  dim c2 in=sec_a chamfer of=ch_in.face(body.cap_end & bore.wall)
+}

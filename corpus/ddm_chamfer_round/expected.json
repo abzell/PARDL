@@ -1,0 +1,125 @@
+{
+  "note": "Chamfers of round edges on a sleeve (40 mm across, 60 mm long, a 20 mm bore): the conical chamfer of its end seen side on in the front view, dimensioned on its outline (the upper one, then the one on the right: here the right) with the leader away from the axis; and the chamfer of the bore's entry in a section through the axis, on the cut's edges, with the leader towards the axis, out of the material.",
+  "codes": [],
+  "fails": false,
+  "annotations": {
+    "c1": {
+      "kind": "chamfer",
+      "view": "front",
+      "sheet": "s1",
+      "sources": [
+        [
+          "edge(body.cap_end & ch_out.face(body.cap_end & body.side(s.c)))",
+          "edge(body.side(s.c) & ch_out.face(body.cap_end & body.side(s.c)))",
+          "silhouette(ch_out.face(body.cap_end & body.side(s.c)))#1",
+          "silhouette(ch_out.face(body.cap_end & body.side(s.c)))#2"
+        ]
+      ],
+      "value": [
+        3.0,
+        45.0
+      ],
+      "text": "3 \u00d7 45\u00b0",
+      "upper": null,
+      "lower": null,
+      "text_line": null,
+      "basic": false,
+      "reference": false,
+      "lines_mm": [
+        [
+          [
+            118.5,
+            208.5
+          ],
+          [
+            125.57106781186548,
+            215.57106781186548
+          ]
+        ]
+      ],
+      "arcs": [],
+      "arrows_mm": [
+        [
+          118.5,
+          208.5
+        ]
+      ],
+      "texts": [
+        {
+          "text": "3 \u00d7 45\u00b0",
+          "anchor_mm": [
+            125.57106781186548,
+            215.57106781186548
+          ],
+          "rotation_deg": 0.0,
+          "align": "left",
+          "box_mm": [
+            125.57106781186548,
+            215.57106781186548,
+            140.27106781186546,
+            219.07106781186548
+          ]
+        }
+      ]
+    },
+    "c2": {
+      "kind": "chamfer",
+      "view": "sec_a",
+      "sheet": "s1",
+      "sources": [
+        [
+          "edge(body.cap_end & ch_in.face(body.cap_end & bore.wall))",
+          "edge(bore.wall & ch_in.face(body.cap_end & bore.wall))",
+          "edge(ch_in.face(body.cap_end & bore.wall) & cut(sec_a)#1)",
+          "edge(ch_in.face(body.cap_end & bore.wall) & cut(sec_a)#2)"
+        ]
+      ],
+      "value": [
+        2.0,
+        45.0
+      ],
+      "text": "2 \u00d7 45\u00b0",
+      "upper": null,
+      "lower": null,
+      "text_line": null,
+      "basic": false,
+      "reference": false,
+      "lines_mm": [
+        [
+          [
+            231.0,
+            209.0
+          ],
+          [
+            223.92893218813452,
+            216.07106781186548
+          ]
+        ]
+      ],
+      "arcs": [],
+      "arrows_mm": [
+        [
+          231.0,
+          209.0
+        ]
+      ],
+      "texts": [
+        {
+          "text": "2 \u00d7 45\u00b0",
+          "anchor_mm": [
+            223.92893218813452,
+            216.07106781186548
+          ],
+          "rotation_deg": 0.0,
+          "align": "right",
+          "box_mm": [
+            209.22893218813454,
+            216.07106781186548,
+            223.92893218813452,
+            219.57106781186548
+          ]
+        }
+      ]
+    }
+  }
+}

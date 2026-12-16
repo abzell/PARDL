@@ -12,7 +12,8 @@ drawing hdw_end_cap "End cap" of=part("../parts/hyd_end_cap.pdlprt") {
   dim step in=sec_a linear between=[pilot.cap_end, cap.cap_start]
   dim cb_depth in=det_b linear between=[cap.cap_end, port.cbore_floor]
   dim cb_d in=det_b diameter of=port.cbore_wall
+  dim rim_c in=sec_a chamfer of=rim.face(cap.cap_end & cap.side(cap_sk.c))
   hole_callout ties_c in=top of=ties
   hole_callout port_c in=top of=port
-  note n1 on=s1 at=(30 mm, 60 mm) text="Material: {model.material}\nChamfer the rim 2 × 45°\nBreak all sharp edges"
+  note n1 on=s1 at=(30 mm, 60 mm) text="Material: {model.material}\nBreak all sharp edges"
 }

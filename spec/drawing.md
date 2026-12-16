@@ -1019,16 +1019,29 @@ rotation the angle of `±n` in `(−90°, 90°]` (the text reads along the exten
 
 ```
 dim c1 in=front chamfer of=ch.face(body.cap_end & body.side(s.r.right))
+dim c2 in=front chamfer of=tip.face(rod.cap_end & rod.side(s.c))
 ```
 
 `chamfer of=<reference>` names a face that a `chamfer` feature makes (its primary ID is the
-chamfer's), seen edge on (`E9018` otherwise, and for another face). Its values are the chamfer's
-distances: `d` and the angle (45° without `d2=` or `angle=`), or `d` and `d2`. Its text is
-`<d> × <angle>°` with an angle, or `<d> × <d2>` with `d2=` (`2 × 45°`, `2 X 45°` under `asme`). Its
-**leader** runs from the middle of the face's line, its tip, along `w`, the face's outward normal on
-the view plane, for 10 mm (or to `at=`), with an arrow at the tip; the text's anchor is the leader's
-end, rotation 0, alignment `left` or `right` as for a radius. A chamfer takes no tolerance
-(`E9001`).
+chamfer's). Its **line** is where the view sees the face as a line:
+
+- a planar face seen edge on: its element (§ Elements);
+- a conical face, the chamfer of a round edge, seen side on (its axis perpendicular to `e` within
+  1e-9): its **outline**. The plane through the axis perpendicular to `e` meets the cone in two
+  lines, each from the face's least to its greatest `q · a` (`a` the axis); the outline is the one
+  whose middle has the greater `q · u`, or the greater `q · r` where they are equal within 1e-9.
+  Its extent is the part of it that the face's visible pieces cover (within ε); the outline is
+  shown when they cover some of it, and is an orphan (`E9017`) otherwise, as the inner chamfer of
+  a bore is in a view that does not cut it.
+
+Another face, a planar face not seen edge on and a conical face seen otherwise are `E9018`. Its
+values are the chamfer's distances: `d` and the angle (45° without `d2=` or `angle=`), or `d` and
+`d2`. Its text is `<d> × <angle>°` with an angle, or `<d> × <d2>` with `d2=` (`2 × 45°`, `2 X 45°`
+under `asme`). Its **leader** runs from the middle of the line's extent, its tip, along `w`, the
+face's outward normal there on the view plane (away from the material: from the axis for the
+chamfer of a shaft's end, towards it for the chamfer of a bore's entry), for 10 mm (or to `at=`),
+with an arrow at the tip; the text's anchor is the leader's end, rotation 0, alignment `left` or
+`right` as for a radius. A chamfer takes no tolerance (`E9001`).
 
 ### Tolerances and the text of a dimension
 
