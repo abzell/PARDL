@@ -764,10 +764,10 @@ def valid():
     # ddm_angle: the angles of a wedge's corners, from above
     wedge = ('pardl 0.2\n\npart wedge "Wedge" {\n'
              "  sketch s on plane.XY {\n"
-             "    line l1 from=(-30 mm, -20 mm) to=(30 mm, -20 mm)\n"
-             "    line l2 from=(30 mm, -20 mm) to=(30 mm, 0 mm)\n"
-             "    line l3 from=(30 mm, 0 mm) to=(-30 mm, 20 mm)\n"
-             "    line l4 from=(-30 mm, 20 mm) to=(-30 mm, -20 mm)\n"
+             "    line l1 start=(-30 mm, -20 mm) end=(30 mm, -20 mm)\n"
+             "    line l2 start=(30 mm, -20 mm) end=(30 mm, 0 mm)\n"
+             "    line l3 start=(30 mm, 0 mm) end=(-30 mm, 20 mm)\n"
+             "    line l4 start=(-30 mm, 20 mm) end=(-30 mm, -20 mm)\n"
              "  }\n"
              "  extrude body from s distance=10 mm\n"
              "}\n")
