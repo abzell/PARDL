@@ -1,0 +1,11 @@
+pardl 0.2
+
+assembly column "Column" {
+  meta number="CO-1"
+
+  instance post = part("../parts/post.pdlprt") at=(0 mm, 0 mm, 10 mm)
+  instance cap = part("../parts/cap.pdlprt") at=(0 mm, 0 mm, 50 mm)
+
+  ground post
+  ground cap
+}

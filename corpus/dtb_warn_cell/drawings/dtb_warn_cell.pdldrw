@@ -1,0 +1,8 @@
+pardl 0.2
+
+drawing dtb_warn_cell of=assembly("../assemblies/stand.pdlasm") {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+  view front on=s1 orient=front at=(150 mm, 200 mm)
+  view top on=s1 projected_from=front direction=down gap=40 mm
+  bom_table parts on=s1 at=(230 mm, 65 mm)
+}

@@ -1,0 +1,65 @@
+{
+  "note": "A stack balloon for the first stack of a through-bolted fastener seen from above: the bolt's balloon on a leader to its head's circle, then the washers' and the nut's balloons stacked 10 mm above it without leaders. Items by first appearance: the plates 1, the bolt 2, the washers 3, the nut 4.",
+  "codes": [],
+  "fails": false,
+  "balloons": {
+    "bolts": {
+      "view": "top",
+      "kind": "stack",
+      "balloons": [
+        {
+          "item": 2,
+          "instance": "m8.i1.bolt",
+          "tip_mm": [
+            129.59619407771257,
+            154.59619407771257
+          ],
+          "center_mm": [
+            100.24444929562928,
+            161.20801522773544
+          ],
+          "leader_mm": [
+            [
+              129.59619407771257,
+              154.59619407771257
+            ],
+            [
+              105.12222464781465,
+              160.1092397212679
+            ]
+          ]
+        },
+        {
+          "item": 3,
+          "instance": "m8.i1.washer1",
+          "tip_mm": null,
+          "center_mm": [
+            100.24444929562928,
+            171.20801522773544
+          ],
+          "leader_mm": null
+        },
+        {
+          "item": 3,
+          "instance": "m8.i1.washer2",
+          "tip_mm": null,
+          "center_mm": [
+            100.24444929562928,
+            181.20801522773544
+          ],
+          "leader_mm": null
+        },
+        {
+          "item": 4,
+          "instance": "m8.i1.nut",
+          "tip_mm": null,
+          "center_mm": [
+            100.24444929562928,
+            191.20801522773544
+          ],
+          "leader_mm": null
+        }
+      ]
+    }
+  }
+}

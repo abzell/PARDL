@@ -1,0 +1,7 @@
+{
+  "note": "A dimension with two tolerances.",
+  "codes": [
+    "E9001"
+  ],
+  "fails": true
+}

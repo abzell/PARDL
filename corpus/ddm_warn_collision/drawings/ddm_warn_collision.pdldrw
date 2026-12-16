@@ -1,0 +1,9 @@
+pardl 0.2
+
+drawing ddm_warn_collision of=part("../parts/bracket.pdlprt") {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+  view front on=s1 orient=front at=(120 mm, 200 mm)
+  note n1 on=s1 at=(30 mm, 100 mm) text="Deburr"
+  note n2 on=s1 at=(32 mm, 101 mm) text="Paint"
+  note n3 on=s1 at=(300 mm, 30 mm) text="Over the title block"
+}

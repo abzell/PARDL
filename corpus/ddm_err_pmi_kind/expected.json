@@ -1,0 +1,7 @@
+{
+  "note": "A datum system has no symbol of its own in a view.",
+  "codes": [
+    "E9018"
+  ],
+  "fails": true
+}

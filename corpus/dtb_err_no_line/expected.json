@@ -1,0 +1,7 @@
+{
+  "note": "A balloon for an excluded instance, which has no line.",
+  "codes": [
+    "E9024"
+  ],
+  "fails": true
+}

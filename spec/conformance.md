@@ -79,8 +79,8 @@ set in every one.
   parser recovers from** (`E1001` to `E1005`, `E1101` to `E1103`, `E1201`, `E1203` to `E1205`)
   only the first diagnostic is compared, with its line: which errors follow depends on how a parser
   recovers, which this specification does not fix.
-- **Objects** have exactly the expected keys, except `points`, `entities`, `parts`, `topology`, `curves`, `threads` and
-  `views`, of which only the listed names are compared. **Lists** have the expected length and order, except a published
+- **Objects** have exactly the expected keys, except `points`, `entities`, `parts`, `topology`, `curves`, `threads`,
+  `views`, `annotations`, `tables` and `balloons`, of which only the listed names are compared. **Lists** have the expected length and order, except a published
   line's `ends_mm`, an unordered pair.
 - **Strings, booleans and `null`** are equal. **Counts** are equal: `dof`, `solids`, `faces`,
   `edges`, `vertices`, `translations`, `rotations`, `item`, `quantity`, `steps`, `entity_count` and a
@@ -91,6 +91,7 @@ set in every one.
 | --- | --- |
 | `explode`, `explode_configs` | 1e-9 mm |
 | `views` (spec/drawing.md) | `eye`, `up`, `right`, `scale` and `hatch_angle_deg` 1e-9; `area_mm2` 1e-6 relative or 1e-4 mm², whichever is larger; other numbers 1e-4 mm |
+| `annotations`, `tables`, `balloons` (spec/drawing.md) | values 1e-6 mm or 1e-6 deg; other numbers 1e-4 mm or 1e-4 deg |
 | `points` (sketches) | 1e-6 mm |
 | `welds` | 1e-6 relative |
 | `bom` | `mass_kg` 1e-9 relative; other numbers 1e-6 |
@@ -163,7 +164,7 @@ shown to the user and not read.
 | `configs` | `{ config: [keys] }` | `{ config: { key: value } }` |
 | `bom`, `mass_properties`, `checks`, `fasteners`, `routes`, `volumes_configs`, `explode_configs` | `[configs]` | `{ config: value }` |
 | `source_hashes` | `{ file: [configs] }` | `{ file: { config: hash } }` |
-| `points`, `entities`, `parts`, `topology`, `curves`, `threads`, `views` | `[names]` | `{ name: value }` |
+| `points`, `entities`, `parts`, `topology`, `curves`, `threads`, `views`, `annotations`, `tables`, `balloons` | `[names]` | `{ name: value }` |
 | any other key of `expected.json` | `true` | its value, in the form `corpus/README.md` defines |
 
 A parameter value in `set` is written as in source (`"6 mm"`). A configuration name is as in the

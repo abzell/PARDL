@@ -1,0 +1,7 @@
+pardl 0.2
+
+drawing dtb_stack of=assembly("../assemblies/joint.pdlasm") {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+  view top on=s1 orient=top at=(150 mm, 150 mm)
+  stack_balloon bolts in=top of=m8
+}

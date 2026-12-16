@@ -180,6 +180,14 @@ Every diagnostic has:
 | E9014 | a cut or an auxiliary view that does not fit its parent (perpendicularity, steps, an aligned cut on one line, coincident points, breakout depth plane); the message names the angle (draft) |
 | E9015 | a label used by two views; the message names both (draft) |
 | W9016 | a section or a breakout that removes or cuts no material (draft) |
+| E9017 | an orphan: a reference of an annotation or balloon that does not resolve, or is not shown in its view; the message lists the nearest names (draft) |
+| E9018 | a reference an annotation cannot measure or point at: wrong element, not parallel or perpendicular, zero value, several features, a missing field, a PMI item not shown in views (draft) |
+| W9019 | a dimension whose `text=` hides its value (draft) |
+| W9020 | annotations or balloons that overlap, or one outside the frame or over a template rectangle or the revision table (draft) |
+| W9021 | a table cell whose text is wider than its column (draft) |
+| W9022 | entries of a table that no table shows (draft) |
+| W9023 | a line of the parts list that no `items=auto` balloon shows (draft) |
+| E9024 | a balloon for an instance that has no line in the BOM (draft) |
 | I7001 | a PMI item or a fit is suppressed with the feature, connector or instance it refers to (information; spec/pmi.md) |
 
 ## Recovery (recommended)

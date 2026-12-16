@@ -1,0 +1,11 @@
+pardl 0.2
+
+part wedge "Wedge" {
+  sketch s on plane.XY {
+    line l1 from=(-30 mm, -20 mm) to=(30 mm, -20 mm)
+    line l2 from=(30 mm, -20 mm) to=(30 mm, 0 mm)
+    line l3 from=(30 mm, 0 mm) to=(-30 mm, 20 mm)
+    line l4 from=(-30 mm, 20 mm) to=(-30 mm, -20 mm)
+  }
+  extrude body from s distance=10 mm
+}

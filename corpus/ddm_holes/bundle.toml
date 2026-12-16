@@ -1,0 +1,5 @@
+format = "0.1"
+name = "ddm_holes"
+entry = "drawings/ddm_holes.pdldrw"
+units = "mm"
+license = "Apache-2.0"

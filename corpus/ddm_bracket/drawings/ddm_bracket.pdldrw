@@ -1,0 +1,17 @@
+pardl 0.2
+
+drawing ddm_bracket of=part("../parts/bracket.pdlprt") {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+  view front on=s1 orient=front at=(120 mm, 200 mm)
+  view top on=s1 projected_from=front direction=down gap=40 mm
+  dim height in=front linear between=[body.cap_start, body.cap_end]
+  dim width in=front linear between=[body.side(s.r.left), body.side(s.r.right)]
+  dim c1 in=front chamfer of=ch.face(body.cap_end & body.side(s.r.right))
+  dim pos in=top linear between=[body.side(s.r.left), bore] direction=horizontal
+  dim depth in=top linear between=[body.side(s.r.bottom), body.side(s.r.top)] direction=vertical
+  dim bore_y in=top linear between=[bore, body.side(s.r.top)] direction=vertical
+  dim bore_d in=top diameter of=bore pm=0.05 mm
+  dim bolt_d in=top diameter of=bolts
+  dim corner in=top radius of=round.face(body.side(s.r.left) & body.side(s.r.top))
+  dim xs in=top ordinate origin=body.side(s.r.left) items=[bolts.p1.wall, bore, bolts.p2.wall]
+}

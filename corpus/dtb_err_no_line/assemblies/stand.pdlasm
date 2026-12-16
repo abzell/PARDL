@@ -1,0 +1,15 @@
+pardl 0.2
+
+assembly stand "Stand" {
+  instance base = part("../parts/base.pdlprt")
+  instance column = assembly("column.pdlasm")
+  instance pad1 = part("../parts/pad.pdlprt") at=(-40 mm, 0 mm, -5 mm)
+  instance pad2 = part("../parts/pad.pdlprt") at=(40 mm, 0 mm, -5 mm)
+  instance shim = part("../parts/pad.pdlprt") at=(60 mm, -20 mm, 0 mm) bom=exclude
+  ground shim
+
+  ground base
+  ground column
+  ground pad1
+  ground pad2
+}

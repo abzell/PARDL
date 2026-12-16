@@ -1,0 +1,771 @@
+{
+  "note": "Every kind of dimension on a bracket (100 x 60 x 20, a bore, two bolt holes, a chamfer and a round) in its front and top views under ISO: linear dimensions between faces seen edge on and to a hole's axis, a diameter with a tolerance and a count, a radius, an ordinate dimension and a chamfer. Each is placed by the rule: on the side of the view nearer its elements, 10 mm out, its text above the dimension line (rotated for a vertical one) with a comma as the decimal sign.",
+  "codes": [],
+  "fails": false,
+  "annotations": {
+    "height": {
+      "kind": "linear",
+      "view": "front",
+      "sheet": "s1",
+      "sources": [
+        [
+          "edge(body.cap_start & body.side(s.r.bottom))"
+        ],
+        [
+          "edge(body.cap_end & body.side(s.r.bottom))"
+        ]
+      ],
+      "value": 20.0,
+      "text": "20",
+      "upper": null,
+      "lower": null,
+      "text_line": "20",
+      "basic": false,
+      "reference": false,
+      "lines_mm": [
+        [
+          [
+            60.0,
+            190.0
+          ],
+          [
+            60.0,
+            210.0
+          ]
+        ],
+        [
+          [
+            70.0,
+            190.0
+          ],
+          [
+            58.0,
+            190.0
+          ]
+        ],
+        [
+          [
+            70.0,
+            210.0
+          ],
+          [
+            58.0,
+            210.0
+          ]
+        ]
+      ],
+      "arcs": [],
+      "arrows_mm": [
+        [
+          60.0,
+          190.0
+        ],
+        [
+          60.0,
+          210.0
+        ]
+      ],
+      "texts": [
+        {
+          "text": "20",
+          "anchor_mm": [
+            58.5,
+            200.0
+          ],
+          "rotation_deg": 90.0,
+          "align": "center",
+          "box_mm": [
+            55.0,
+            197.9,
+            58.5,
+            202.1
+          ]
+        }
+      ]
+    },
+    "width": {
+      "kind": "linear",
+      "view": "front",
+      "sheet": "s1",
+      "sources": [
+        [
+          "edge(body.side(s.r.bottom) & body.side(s.r.left))"
+        ],
+        [
+          "edge(body.side(s.r.bottom) & body.side(s.r.right))"
+        ]
+      ],
+      "value": 100.0,
+      "text": "100",
+      "upper": null,
+      "lower": null,
+      "text_line": "100",
+      "basic": false,
+      "reference": false,
+      "lines_mm": [
+        [
+          [
+            70.0,
+            180.0
+          ],
+          [
+            170.0,
+            180.0
+          ]
+        ],
+        [
+          [
+            70.0,
+            190.0
+          ],
+          [
+            70.0,
+            178.0
+          ]
+        ],
+        [
+          [
+            170.0,
+            190.0
+          ],
+          [
+            170.0,
+            178.0
+          ]
+        ]
+      ],
+      "arcs": [],
+      "arrows_mm": [
+        [
+          70.0,
+          180.0
+        ],
+        [
+          170.0,
+          180.0
+        ]
+      ],
+      "texts": [
+        {
+          "text": "100",
+          "anchor_mm": [
+            120.0,
+            181.5
+          ],
+          "rotation_deg": 0.0,
+          "align": "center",
+          "box_mm": [
+            116.85,
+            181.5,
+            123.15,
+            185.0
+          ]
+        }
+      ]
+    },
+    "c1": {
+      "kind": "chamfer",
+      "view": "front",
+      "sheet": "s1",
+      "sources": [
+        [
+          "edge(body.side(s.r.bottom) & ch.face(body.cap_end & body.side(s.r.right)))"
+        ]
+      ],
+      "value": [
+        5.0,
+        45.0
+      ],
+      "text": "5 \u00d7 45\u00b0",
+      "upper": null,
+      "lower": null,
+      "text_line": null,
+      "basic": false,
+      "reference": false,
+      "lines_mm": [
+        [
+          [
+            167.5,
+            207.5
+          ],
+          [
+            174.57106781186548,
+            214.57106781186548
+          ]
+        ]
+      ],
+      "arcs": [],
+      "arrows_mm": [
+        [
+          167.5,
+          207.5
+        ]
+      ],
+      "texts": [
+        {
+          "text": "5 \u00d7 45\u00b0",
+          "anchor_mm": [
+            174.57106781186548,
+            214.57106781186548
+          ],
+          "rotation_deg": 0.0,
+          "align": "left",
+          "box_mm": [
+            174.57106781186548,
+            214.57106781186548,
+            189.27106781186546,
+            218.07106781186548
+          ]
+        }
+      ]
+    },
+    "pos": {
+      "kind": "linear",
+      "view": "top",
+      "sheet": "s1",
+      "sources": [
+        [
+          "edge(body.cap_end & body.side(s.r.left))"
+        ],
+        [
+          "edge(body.cap_end & bore.wall)"
+        ]
+      ],
+      "value": 50.0,
+      "text": "50",
+      "upper": null,
+      "lower": null,
+      "text_line": "50",
+      "basic": false,
+      "reference": false,
+      "lines_mm": [
+        [
+          [
+            70.0,
+            160.0
+          ],
+          [
+            120.0,
+            160.0
+          ]
+        ],
+        [
+          [
+            70.0,
+            142.0
+          ],
+          [
+            70.0,
+            162.0
+          ]
+        ],
+        [
+          [
+            120.0,
+            130.0
+          ],
+          [
+            120.0,
+            162.0
+          ]
+        ]
+      ],
+      "arcs": [],
+      "arrows_mm": [
+        [
+          70.0,
+          160.0
+        ],
+        [
+          120.0,
+          160.0
+        ]
+      ],
+      "texts": [
+        {
+          "text": "50",
+          "anchor_mm": [
+            95.0,
+            161.5
+          ],
+          "rotation_deg": 0.0,
+          "align": "center",
+          "box_mm": [
+            92.9,
+            161.5,
+            97.1,
+            165.0
+          ]
+        }
+      ]
+    },
+    "depth": {
+      "kind": "linear",
+      "view": "top",
+      "sheet": "s1",
+      "sources": [
+        [
+          "edge(body.cap_end & body.side(s.r.bottom))",
+          "edge(body.side(s.r.bottom) & ch.face(body.cap_end & body.side(s.r.right)))"
+        ],
+        [
+          "edge(body.cap_end & body.side(s.r.top))",
+          "edge(body.side(s.r.top) & ch.face(body.cap_end & body.side(s.r.right)))"
+        ]
+      ],
+      "value": 60.0,
+      "text": "60",
+      "upper": null,
+      "lower": null,
+      "text_line": "60",
+      "basic": false,
+      "reference": false,
+      "lines_mm": [
+        [
+          [
+            187.0,
+            90.0
+          ],
+          [
+            187.0,
+            150.0
+          ]
+        ],
+        [
+          [
+            170.0,
+            90.0
+          ],
+          [
+            189.0,
+            90.0
+          ]
+        ],
+        [
+          [
+            170.0,
+            150.0
+          ],
+          [
+            189.0,
+            150.0
+          ]
+        ]
+      ],
+      "arcs": [],
+      "arrows_mm": [
+        [
+          187.0,
+          90.0
+        ],
+        [
+          187.0,
+          150.0
+        ]
+      ],
+      "texts": [
+        {
+          "text": "60",
+          "anchor_mm": [
+            185.5,
+            120.0
+          ],
+          "rotation_deg": 90.0,
+          "align": "center",
+          "box_mm": [
+            182.0,
+            117.9,
+            185.5,
+            122.1
+          ]
+        }
+      ]
+    },
+    "bore_y": {
+      "kind": "linear",
+      "view": "top",
+      "sheet": "s1",
+      "sources": [
+        [
+          "edge(body.cap_end & bore.wall)"
+        ],
+        [
+          "edge(body.cap_end & body.side(s.r.top))",
+          "edge(body.side(s.r.top) & ch.face(body.cap_end & body.side(s.r.right)))"
+        ]
+      ],
+      "value": 20.0,
+      "text": "20",
+      "upper": null,
+      "lower": null,
+      "text_line": "20",
+      "basic": false,
+      "reference": false,
+      "lines_mm": [
+        [
+          [
+            180.0,
+            130.0
+          ],
+          [
+            180.0,
+            150.0
+          ]
+        ],
+        [
+          [
+            120.0,
+            130.0
+          ],
+          [
+            182.0,
+            130.0
+          ]
+        ],
+        [
+          [
+            170.0,
+            150.0
+          ],
+          [
+            182.0,
+            150.0
+          ]
+        ]
+      ],
+      "arcs": [],
+      "arrows_mm": [
+        [
+          180.0,
+          130.0
+        ],
+        [
+          180.0,
+          150.0
+        ]
+      ],
+      "texts": [
+        {
+          "text": "20",
+          "anchor_mm": [
+            178.5,
+            140.0
+          ],
+          "rotation_deg": 90.0,
+          "align": "center",
+          "box_mm": [
+            175.0,
+            137.9,
+            178.5,
+            142.1
+          ]
+        }
+      ]
+    },
+    "bore_d": {
+      "kind": "diameter",
+      "view": "top",
+      "sheet": "s1",
+      "sources": [
+        [
+          "edge(body.cap_end & bore.wall)"
+        ]
+      ],
+      "value": 20.0,
+      "text": "\u230020 \u00b10,05",
+      "upper": null,
+      "lower": null,
+      "text_line": "\u230020 \u00b10,05",
+      "basic": false,
+      "reference": false,
+      "lines_mm": [
+        [
+          [
+            112.92893218813452,
+            122.92893218813452
+          ],
+          [
+            134.14213562373095,
+            144.14213562373095
+          ]
+        ]
+      ],
+      "arcs": [],
+      "arrows_mm": [
+        [
+          112.92893218813452,
+          122.92893218813452
+        ],
+        [
+          127.07106781186548,
+          137.07106781186548
+        ]
+      ],
+      "texts": [
+        {
+          "text": "\u230020 \u00b10,05",
+          "anchor_mm": [
+            134.14213562373095,
+            144.14213562373095
+          ],
+          "rotation_deg": 0.0,
+          "align": "left",
+          "box_mm": [
+            134.14213562373095,
+            144.14213562373095,
+            153.04213562373096,
+            147.64213562373095
+          ]
+        }
+      ]
+    },
+    "bolt_d": {
+      "kind": "diameter",
+      "view": "top",
+      "sheet": "s1",
+      "sources": [
+        [
+          "edge(body.cap_end & bolts.p1.wall)",
+          "edge(body.cap_end & bolts.p2.wall)"
+        ]
+      ],
+      "value": 8.0,
+      "text": "2\u00d7 \u23008",
+      "upper": null,
+      "lower": null,
+      "text_line": "2\u00d7 \u23008",
+      "basic": false,
+      "reference": false,
+      "lines_mm": [
+        [
+          [
+            82.17157287525382,
+            102.17157287525382
+          ],
+          [
+            94.89949493661166,
+            114.89949493661166
+          ]
+        ]
+      ],
+      "arcs": [],
+      "arrows_mm": [
+        [
+          82.17157287525382,
+          102.17157287525382
+        ],
+        [
+          87.82842712474618,
+          107.82842712474618
+        ]
+      ],
+      "texts": [
+        {
+          "text": "2\u00d7 \u23008",
+          "anchor_mm": [
+            94.89949493661166,
+            114.89949493661166
+          ],
+          "rotation_deg": 0.0,
+          "align": "left",
+          "box_mm": [
+            94.89949493661166,
+            114.89949493661166,
+            105.39949493661166,
+            118.39949493661166
+          ]
+        }
+      ]
+    },
+    "corner": {
+      "kind": "radius",
+      "view": "top",
+      "sheet": "s1",
+      "sources": [
+        [
+          "edge(body.cap_end & round.face(body.side(s.r.left) & body.side(s.r.top)))"
+        ]
+      ],
+      "value": 8.0,
+      "text": "R8",
+      "upper": null,
+      "lower": null,
+      "text_line": "R8",
+      "basic": false,
+      "reference": false,
+      "lines_mm": [
+        [
+          [
+            78.0,
+            142.0
+          ],
+          [
+            65.27207793864214,
+            154.72792206135784
+          ]
+        ]
+      ],
+      "arcs": [],
+      "arrows_mm": [
+        [
+          72.34314575050762,
+          147.65685424949237
+        ]
+      ],
+      "texts": [
+        {
+          "text": "R8",
+          "anchor_mm": [
+            65.27207793864214,
+            154.72792206135784
+          ],
+          "rotation_deg": 0.0,
+          "align": "right",
+          "box_mm": [
+            61.07207793864214,
+            154.72792206135784,
+            65.27207793864214,
+            158.22792206135784
+          ]
+        }
+      ]
+    },
+    "xs": {
+      "kind": "ordinate",
+      "view": "top",
+      "sheet": "s1",
+      "sources": [
+        [
+          "edge(body.cap_end & body.side(s.r.left))"
+        ],
+        [
+          "edge(body.cap_end & bolts.p1.wall)"
+        ],
+        [
+          "edge(body.cap_end & bore.wall)"
+        ],
+        [
+          "edge(body.cap_end & bolts.p2.wall)"
+        ]
+      ],
+      "value": [
+        0.0,
+        15.0,
+        50.0,
+        85.0
+      ],
+      "text": null,
+      "upper": null,
+      "lower": null,
+      "text_line": null,
+      "basic": false,
+      "reference": false,
+      "lines_mm": [
+        [
+          [
+            70.0,
+            90.0
+          ],
+          [
+            70.0,
+            80.0
+          ]
+        ],
+        [
+          [
+            85.0,
+            105.0
+          ],
+          [
+            85.0,
+            80.0
+          ]
+        ],
+        [
+          [
+            120.0,
+            130.0
+          ],
+          [
+            120.0,
+            80.0
+          ]
+        ],
+        [
+          [
+            155.0,
+            105.0
+          ],
+          [
+            155.0,
+            80.0
+          ]
+        ]
+      ],
+      "arcs": [],
+      "arrows_mm": [],
+      "texts": [
+        {
+          "text": "0",
+          "anchor_mm": [
+            70.0,
+            78.0
+          ],
+          "rotation_deg": 90.0,
+          "align": "right",
+          "box_mm": [
+            66.5,
+            75.9,
+            70.0,
+            78.0
+          ]
+        },
+        {
+          "text": "15",
+          "anchor_mm": [
+            85.0,
+            78.0
+          ],
+          "rotation_deg": 90.0,
+          "align": "right",
+          "box_mm": [
+            81.5,
+            73.8,
+            85.0,
+            78.0
+          ]
+        },
+        {
+          "text": "50",
+          "anchor_mm": [
+            120.0,
+            78.0
+          ],
+          "rotation_deg": 90.0,
+          "align": "right",
+          "box_mm": [
+            116.5,
+            73.8,
+            120.0,
+            78.0
+          ]
+        },
+        {
+          "text": "85",
+          "anchor_mm": [
+            155.0,
+            78.0
+          ],
+          "rotation_deg": 90.0,
+          "align": "right",
+          "box_mm": [
+            151.5,
+            73.8,
+            155.0,
+            78.0
+          ]
+        }
+      ]
+    }
+  }
+}

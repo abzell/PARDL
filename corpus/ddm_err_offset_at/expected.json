@@ -1,0 +1,7 @@
+{
+  "note": "`offset=` with `at=`.",
+  "codes": [
+    "E9001"
+  ],
+  "fails": true
+}

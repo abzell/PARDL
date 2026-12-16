@@ -1,0 +1,11 @@
+pardl 0.2
+
+drawing ddm_holes of=part("../parts/flange.pdlprt") {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+  view top on=s1 orient=top at=(150 mm, 150 mm)
+  hole_callout h_taps in=top of=taps
+  hole_callout h_cb in=top of=cb
+  hole_callout h_cs in=top of=cs
+  leader l_taps in=top to=taps at=(80 mm, 100 mm) text="{count}{thread} - {depth} deep"
+  note n1 on=s1 at=(30 mm, 60 mm) text="Part {model.name}\nMaterial: {model.material}"
+}

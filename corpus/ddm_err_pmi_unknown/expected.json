@@ -1,0 +1,7 @@
+{
+  "note": "`show_pmi` names no PMI item of the bracket.",
+  "codes": [
+    "E9017"
+  ],
+  "fails": true
+}

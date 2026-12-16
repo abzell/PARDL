@@ -1,0 +1,7 @@
+{
+  "note": "The drawing's configuration suppresses the bore: a dimension to it is an orphan.",
+  "codes": [
+    "E9017"
+  ],
+  "fails": true
+}

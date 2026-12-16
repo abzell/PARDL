@@ -1,14 +1,16 @@
 # Drawings
 
-Status: **draft** (format 0.2, #69: #77, #78, #79). Decisions: ADR 0055, ADR 0056, ADR 0057.
+Status: **draft** (format 0.2, #69: #77, #78, #79, #80, #81). Decisions: ADR 0055, ADR 0056, ADR 0057,
+ADR 0058.
 
 A **drawing** shows a part or an assembly on sheets of paper, the way a workshop or a supplier reads
 it: views, dimensions, notes and tables around a title block. A drawing is a file of its own, beside
 its model; everything it shows is computed from the model and refers to the model's entities by
 their persistent names (spec/naming.md), so a drawing follows its model when the model changes.
 
-This chapter defines drawing files, sheets, templates, the title block, the revision table, views
-and derived views: sections, details, auxiliary views, breakouts and broken views.
+This chapter defines drawing files, sheets, templates, the title block, the revision table, views,
+derived views (sections, details, auxiliary views, breakouts and broken views), dimensions and
+annotations, and tables and balloons.
 
 ## Files
 
@@ -38,7 +40,8 @@ drawing rod_clevis_dwg "Rod clevis" of=part("../parts/rod_clevis.pdlprt") config
 
 ```
 drawing <name> ["<title>"] of=part("<path>") | of=assembly("<path>") [config=<name>]
-        [standard=iso | asme] [projection=first_angle | third_angle] {
+        [standard=iso | asme] [projection=first_angle | third_angle] [units=mm | inch]
+        [dual=none | mm | inch] [decimals=<n>] [decimal=point | comma] {
   <drawing statements>
 }
 ```
@@ -49,11 +52,13 @@ drawing <name> ["<title>"] of=part("<path>") | of=assembly("<path>") [config=<na
 | `config=` | a configuration of the model | the model's default configuration |
 | `standard=` | `iso` or `asme`: the drawing standard, which sets the defaults below and how later sections draw and write things | `iso` |
 | `projection=` | `first_angle` or `third_angle`: the projection method of ISO 5456-2 (ISO 128-30) and ASME Y14.3 | `first_angle` with `iso`, `third_angle` with `asme` |
+| `units=`, `dual=`, `decimals=`, `decimal=` | how lengths and angles are written (§ Lettering and numbers) | `mm`, `none`, `2` (`3` in inches), `comma` with `iso` and `point` with `asme` |
 
 - `of=` is required and written right after the name and title; a missing `of=`, a `skeleton(...)`
   source, and any other argument are `E9001`. A path that leaves the bundle, a file that does not
   exist and a file whose content is not what the call says are `E6002`; a configuration the model
-  does not declare is `E6006`. An unknown `standard` or `projection` is `E2501`.
+  does not declare is `E6006`. An unknown `standard`, `projection`, `units`, `dual` or `decimal` is
+  `E2501`.
 - The model is built in its configuration as an assembly builds an instance's file: its diagnostics
   are reported against its file, and a drawing whose model has errors does not build.
 - The **title** of a drawing is the string after its name; without one the drawing has none.
@@ -70,11 +75,22 @@ drawing <name> ["<title>"] of=part("<path>") | of=assembly("<path>") [config=<na
 | `detail` | `detail <name> on=<sheet> of=<view> center=... radius=... at=(x, y) ...` | § Derived views |
 | `auxiliary` | `auxiliary <name> on=<sheet> of=<view> normal_to=... at=(x, y) ...` | § Derived views |
 | `breakout` | `breakout <name> in=<view> boundary=... depth=...` | § Derived views |
+| `dim` | `dim <name> in=<view> linear \| diameter \| radius \| angle \| ordinate \| chamfer ...` | § Dimensions and annotations |
+| `show_pmi` | `show_pmi <name> in=<view> items=[...]` | § Dimensions and annotations |
+| `note` | `note <name> on=<sheet> at=(x, y) text="..."` | § Dimensions and annotations |
+| `leader` | `leader <name> in=<view> to=<ref> text="..."` | § Dimensions and annotations |
+| `hole_callout` | `hole_callout <name> in=<view> of=<hole>` | § Dimensions and annotations |
+| `weld_symbol` | `weld_symbol <name> in=<view> of=<weld>` | § Dimensions and annotations |
+| `bom_table` | `bom_table <name> on=<sheet> at=(x, y) ...` | § Tables and balloons |
+| `weld_table` | `weld_table <name> on=<sheet> at=(x, y) ...` | § Tables and balloons |
+| `balloon` | `balloon <name> in=<view> item_of=<instance> \| items=auto` | § Tables and balloons |
+| `stack_balloon` | `stack_balloon <name> in=<view> of=<fastener>` | § Tables and balloons |
 
 - A drawing has at least one sheet (`E9002`). Sheets are numbered 1, 2, ... in the order of their
   statements; a drawing's sheet count is the number of its sheets.
 - `title_block` and `revision_table` may each appear once (`E2303`). Names of sheets and views are
-  unique in the drawing, together (`E2101`), and are not keywords of the drawing block (`E1104`).
+  unique in the drawing, together with those of the other named statements (`E2101`), and are not
+  keywords of the drawing block (`E1104`).
 - Any other statement in a drawing block is `E1201`.
 
 ## Sheets
@@ -767,6 +783,527 @@ A section, a detail or an auxiliary view gives what § View results gives, and:
 Two tools agree on these as on a view's results; an area to 1e-6 relative or 1e-4 mm², whichever is
 larger.
 
+## Dimensions and annotations
+
+```
+drawing plate_dwg of=part("../parts/plate.pdlprt") decimals=1 {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+  view front on=s1 orient=front at=(120 mm, 150 mm)
+  view top on=s1 projected_from=front direction=down
+  dim width  in=front linear between=[body.side(s.r.left), body.side(s.r.right)]
+  dim bore_d in=top diameter of=bore pm=0.05 mm
+  dim pos    in=top linear between=[body.side(s.r.left), bore] direction=horizontal
+  dim corner in=top radius of=round
+  dim slope  in=front angle between=[body.cap_start, ch.face(body.cap_end & body.side(s.r.right))]
+  dim xs     in=top ordinate origin=body.side(s.r.left) items=[bore, bolts.p1.wall, bolts.p2.wall]
+  dim c1     in=front chamfer of=ch.face(body.cap_end & body.side(s.r.right))
+  show_pmi gdt1 in=front items=[a, flat, pos1]
+  note n1 on=s1 at=(30 mm, 40 mm) text="Break all sharp edges. Material: {model.material}"
+  leader l1 in=top to=bolts text="{count}{thread} - 12 deep"
+  hole_callout h1 in=top of=bolts
+}
+```
+
+A drawing's **annotations** are its dimensions, its notes, leaders and callouts, the PMI it shows
+and, in an assembly drawing, its weld symbols. Every annotation is computed from the model: a
+dimension's value is measured, never written (a **driven** dimension), and every annotation in a
+view refers to the model's entities by their persistent names, so it follows the model when the
+model changes.
+
+| Statement | Form |
+| --- | --- |
+| `dim` | `dim <name> in=<view> <kind> <arguments of the kind> [offset=<length>] [at=(x, y)] [decimals=<n>] [<tolerance>] [text="<text>"] [basic] [reference]` |
+| `show_pmi` | `show_pmi <name> in=<view> items=[<item>, ...]` |
+| `note` | `note <name> on=<sheet> at=(x, y) text="<text>" [height=<length>] [align=left \| center \| right]` |
+| `leader` | `leader <name> in=<view> to=<reference> text="<text>" [at=(x, y)]` |
+| `hole_callout` | `hole_callout <name> in=<view> of=<hole> [at=(x, y)]` |
+| `weld_symbol` | `weld_symbol <name> in=<view> of=<weld> [at=(x, y)]` |
+
+- These are drawing statements, keywords inside a drawing block only. Their names share the
+  namespace of sheets and views (`E2101`, `E1104`). `in=` names a view of the drawing, declared
+  before or after the statement (`E2102` with the nearest names); `on=` a sheet.
+- A missing, unknown, repeated or misplaced argument, a flag a statement does not take, and a value
+  of the wrong kind or outside its rule are `E9001`; an unknown word as a value (a kind, a
+  direction, an alignment) is `E2501`.
+- `hole_callout`, `dim ... chamfer` and `show_pmi` items without an instance path belong to drawings
+  of parts, `weld_symbol` to drawings of assemblies (`E9001` otherwise).
+
+### Lettering and numbers
+
+Annotations are lettered with characters of **height** `h` = 3.5 mm (ISO 3098-1, ISO 129-1, ASME
+Y14.2), unless a note says otherwise. A text's **box** is a rectangle `0.6 h n` wide and `h` high,
+with `n` its number of characters (Unicode scalar values): a nominal size, not a font's, that every
+tool computes alike. A text has an **anchor** on the sheet, a **rotation** (degrees,
+counterclockwise from the sheet's `+x`) and an **alignment**: its baseline (the box's lower edge
+before rotation) runs through the anchor, which lies at the baseline's left end (`left`), middle
+(`center`) or right end (`right`). Its box on the sheet is the axis-aligned bounding box of the
+rotated rectangle.
+
+The drawing statement takes, besides § The drawing statement's arguments:
+
+| Argument | Value | Default |
+| --- | --- | --- |
+| `units=` | `mm` or `inch`: the unit in which lengths are written | `mm` |
+| `dual=` | `none`, `mm` or `inch`: a secondary unit, written in brackets after each length | `none` |
+| `decimals=` | the number of decimal places of lengths and angles, an integer from 0 to 6 | `2` with `units=mm`, `3` with `units=inch` |
+| `decimal=` | `point` or `comma`: the decimal sign | `comma` with `standard=iso`, `point` with `asme` |
+
+`dual=` naming the drawing's own unit is `E9001`. A secondary length has the default decimals of its
+unit.
+
+A number `v` is **written** in a unit as follows: a length is `v` in millimetres, or `v / 25.4` in
+inches; an angle is in degrees. It is rounded to `decimals` places, halves away from zero, and
+written in decimal with the decimal sign `decimal=`; `-0` is written `0`.
+
+- Lengths in inches under `standard=asme` keep exactly `decimals` places and have no zero before the
+  decimal sign: `.500`, `1.250`, `-.250` (ASME Y14.5 § 1.6.2).
+- Every other number drops the zeros at the end of its decimal places, and the decimal sign if no
+  place is left, and keeps a zero before the decimal sign: `12`, `12,5`, `0,5` (ISO 129-1, ASME
+  Y14.5 § 1.6.1).
+
+Angles are followed by `°`. Symbols are the Unicode characters `⌀` (U+2300, diameter), `R`
+(radius), `↧` (U+21A7, depth), `⌴` (U+2334, counterbore), `⌵` (U+2335, countersink) and `×`
+(U+00D7) under `iso` or `X` under `asme` for a count or a chamfer: `4× ⌀6,6`, `4X ⌀6.6`.
+
+### Elements
+
+A dimension or a leader measures to, or points at, the **element** of a reference in its view: a
+point or a line of the view's plane (in its coordinates `(q · r, q · u)`, model millimetres), with
+an **extent**, the part of it the view draws. A reference is resolved in the model under the
+drawing's configuration, as the model's own references are (spec/naming.md):
+
+| Reference | Element |
+| --- | --- |
+| a planar face, seen edge on (`|n · e| ≤ 1e-9`) | the line where its plane meets the view plane; extent: its visible pieces |
+| a cylindrical or conical face, or a hole with one feature of size (its `wall`) | its **axis**: seen side on (axis perpendicular to `e` within 1e-9), the projected axis, extent from the smallest to the largest `q · a` over the face (`a` the axis), as its centre line; seen end on (parallel within 1e-9), the projected axis point |
+| a straight edge | its projection: a line, extent its visible pieces; a point if it is parallel to `e` |
+| a circular edge | seen end on (its plane perpendicular to `e`), its centre, a point; seen side on, the line it projects to, extent its visible pieces |
+| a vertex (spec/vertices.md) | its projection, a point |
+| a connector or frame (an instance's frame in an assembly) | its origin's projection, a point |
+
+- A face reference may resolve to several faces when they lie on one plane, or on one cylinder or
+  cone (axes on one line and radii equal within ε): split pieces of one face. Faces on several
+  surfaces, a planar face not seen edge on, an axis that is oblique, an edge that is neither
+  straight nor circular, an edge seen neither end nor side on, and a hole with several features of
+  size where one is needed are `E9018`.
+- In a drawing of an assembly, a reference is an instance's connector, frame or published face or
+  edge (spec/assembly.md § References), and its element lies where the instance does.
+- The **visible pieces** of a reference are the visible pieces of the view (§ What a view shows,
+  tangent ones included) whose source belongs to it: for a face, the edges of the face (an edge
+  whose source names the face) and its silhouettes; for an edge, that edge; for a hole, its wall.
+  A reference is **shown** when it has a visible piece, a vertex when it is not hidden (§ What a
+  view shows: Visibility), and a connector or frame always.
+- **Orphans.** A reference of an annotation that does not resolve in the model, or that is not
+  shown in its view, is an **orphan**: `E9017`, with the nearest names among the model's (for a
+  reference that does not resolve) or among the sources of the view's visible pieces (for one not
+  shown). An orphan stops its annotation, not the drawing's other results.
+- The **middle** of an element is a point's own point or the middle of a line's extent. The
+  **middle of a piece** is its point halfway along it on the sheet; of a closed piece, the point of a
+  whole circle in the direction `(√½, √½)` from its centre, and of any other closed piece its point
+  with the least `x`, then the least `y`.
+- The **longest visible piece** of a reference (or of an instance) is the one of greatest length on
+  the sheet; among pieces whose lengths differ by less than 1e-6 mm, the one whose middle comes first
+  by `x`, then `y`, on the sheet, each rounded to 1e-6 mm.
+
+On the sheet, the element and its extent lie where the view's map puts them (§ Placement, § Broken
+views). Lengths are measured in the view's plane, in the model: a dimension across a break measures
+the whole length, and a detail's dimensions measure the model, not the paper.
+
+### Linear dimensions
+
+```
+dim w   in=front linear between=[body.side(s.r.left), body.side(s.r.right)]
+dim pos in=top   linear between=[body.side(s.r.left), bore] direction=horizontal offset=18 mm
+dim d   in=iso   linear between=[corner_a, corner_b] direction=aligned
+```
+
+`linear between=[<a>, <b>]` measures the distance between two elements along a **measuring
+direction** `m`, a unit vector of the view plane:
+
+| `direction=` | `m` |
+| --- | --- |
+| `horizontal` | `(1, 0)`, the sheet's `x` |
+| `vertical` | `(0, 1)`, the sheet's `y` |
+| `aligned` (default) | for two lines, their common normal; for a line and a point, the line's normal; for two points, the direction from `a` to `b`; turned so that its `x` is positive, or its `x` zero and its `y` positive |
+
+- A line element must lie perpendicular to `m` (within 1e-9 rad): two lines that are not parallel
+  under `aligned`, and a line not perpendicular to `horizontal` or `vertical`, are `E9018`.
+- The **value** is `|(b − a) · m|` for points `a` and `b` of the two elements: a length in the
+  model. A value below ε is `E9018`.
+- **Placement.** Let `n = (−m_y, m_x)`. The dimension lies on the side `+n` of the view (above it, for
+  a horizontal dimension) when the mean of the two elements' middles, mapped to the sheet, is not
+  below the view's box centre along `n` (`(p − c) · n ≥ 0`), else on the side `−n`. Its
+  **dimension line** is the line `p · n = H ± o` on the sheet, `H` the largest (side `+n`) or
+  smallest (side `−n`) value of `p · n` over the corners of the view's box, `o` its **offset**.
+  `offset=` gives `o`; otherwise the linear and diameter dimensions of the view placed this way that
+  have the same `m` and side are taken in order of their values (equal values in statement order),
+  and the `k`-th from 0 has `o = 10 mm + 7 mm · k`. `at=(x, y)`, a sheet point, instead puts the
+  dimension line through it (`offset=` with `at=` is `E9001`).
+- Each element is attached at the point of its extent, on the sheet, nearest the dimension line (the
+  greatest or least `p · n`), its **attachment**; its **extension line** runs along `n` from the
+  attachment, less a gap `g`, to the dimension line and a further `x` beyond it: `g = 0`, `x = 2 mm`
+  under `iso` (ISO 129-1), `g = 1.5 mm`, `x = 3 mm` under `asme` (ASME Y14.2). An extension line
+  whose attachment lies on the dimension line is left out.
+- The dimension line runs between the feet of the two attachments on it, with an arrow at each end
+  pointing outward to the extension line.
+- **Text.** Under `iso` the text stands above the dimension line, parallel to it, reading from the
+  bottom or the right: anchor the middle of the dimension line moved 1.5 mm along `+n'`, rotation the
+  angle of `m'` in `(−90°, 90°]`, alignment `center`, where `m'` is `±m` with that angle and `n'` the
+  unit normal of `m'` turned counterclockwise. Under `asme` the text is horizontal in a break in the
+  middle of the dimension line: anchor its middle moved down by `h / 2`, rotation 0, alignment
+  `center`. With `at=` the anchor moves along the dimension line to `at=`'s foot on it.
+
+### Diameters and radii
+
+```
+dim bore_d in=top   diameter of=bore class="H7"
+dim pins   in=top   diameter of=pin_holes
+dim shaft  in=front diameter of=body.side(b.c)
+dim r4     in=top   radius of=round
+```
+
+`diameter of=<reference>` gives the diameter of a cylindrical face, of a hole (all its features of
+size, which must have one diameter, `E9018` otherwise) or of a circular edge; its text starts with
+the count of the features when there are several (`4× ⌀6,6`) and with `⌀`. `radius of=<reference>`
+gives the radius of a cylindrical face or a circular edge, with `R`. A sphere, a torus, an ellipse
+and another face are `E9018`. The value is in the model.
+
+- **Seen side on** (the first feature's axis perpendicular to `e`): a diameter is a linear dimension
+  between the two lines of the face's silhouette (§ What a view shows), which lie at the radius on
+  either side of its axis, with `m` the normal of the axis as `aligned` turns it, extents the
+  axis's; it is placed and stacked with the linear dimensions of its view. A radius is `E9018`.
+- **Seen end on** (axis parallel to `e`): the feature projects to a circle of centre `C` and radius
+  `ρ` on the sheet. With `M` the middle of the longest visible piece of the feature that lies on the
+  circle (§ Elements) and `w = unit(M − C)` (`(√½, √½)` for a whole circle, by § Elements): a
+  diameter's dimension line runs from `C − ρ w` to `C + (ρ + 10 mm) w`, with
+  arrows at `C ± ρ w` pointing outward; a radius's from `C` to `C + (ρ + 10 mm) w`, with an arrow at
+  `C + ρ w`. The text's anchor is the line's outer end, rotation 0, alignment `left` when `w`'s `x`
+  is not negative, else `right`. `at=` moves the outer end there and turns `w` toward it.
+- **Oblique**: `E9018`.
+
+### Angles
+
+```
+dim bevel in=front angle between=[body.cap_end, ch.face(body.cap_end & body.side(s.r.right))]
+```
+
+`angle between=[<a>, <b>]` gives the angle between two line elements that are not parallel (within
+1e-9 rad; `E9018` otherwise, and for a point). With `X` their intersection and `d_a`, `d_b` the unit
+vectors from `X` toward the elements' middles (a middle within ε of `X` is `E9018`), the value is the
+angle between `d_a` and `d_b`, between 0° and 180°: the angle of the corner the two elements draw.
+
+On the sheet the dimension line is the arc of centre `X`, from the direction `d_a` to `d_b` the
+shorter way, of radius the larger of the two middles' distances from `X` plus `offset=` (default
+10 mm), or through `at=`, with an arrow at each end. The text's anchor is the arc's middle moved
+1.5 mm outward, rotation 0, alignment `center`.
+
+### Ordinate dimensions
+
+```
+dim xs in=top ordinate origin=body.side(s.r.left) items=[bore, bolts.p1.wall, bolts.p2.wall]
+```
+
+`ordinate origin=<reference> items=[<reference>, ...] [direction=horizontal | vertical]` (default
+`horizontal`) gives the coordinate of each item from the origin along `m`, as `horizontal` and
+`vertical` define it: `(i − o) · m`, signed, for points `o` and `i` of the elements, the origin's
+coordinate being 0. Line elements must be perpendicular to `m` (`E9018`). An ordinate dimension
+takes no tolerance (`E9001`).
+
+The origin's and each item's extension line runs from its attachment, less the gap `g`, to the
+**baseline** `p · n = H ± o`, its side chosen as a linear dimension chooses it from the mean of all
+the elements' middles, with `o` = `offset=` (default 10 mm) or the baseline through `at=`, without
+stacking. Its text's anchor is the extension line's end on the baseline moved a further `x`, its
+rotation the angle of `±n` in `(−90°, 90°]` (the text reads along the extension line), alignment
+`left` when the extension line runs toward that direction, else `right`.
+
+### Chamfers
+
+```
+dim c1 in=front chamfer of=ch.face(body.cap_end & body.side(s.r.right))
+```
+
+`chamfer of=<reference>` names a face that a `chamfer` feature makes (its primary ID is the
+chamfer's), seen edge on (`E9018` otherwise, and for another face). Its values are the chamfer's
+distances: `d` and the angle (45° without `d2=` or `angle=`), or `d` and `d2`. Its text is
+`<d> × <angle>°` with an angle, or `<d> × <d2>` with `d2=` (`2 × 45°`, `2 X 45°` under `asme`). Its
+**leader** runs from the middle of the face's line, its tip, along `w`, the face's outward normal on
+the view plane, for 10 mm (or to `at=`), with an arrow at the tip; the text's anchor is the leader's
+end, rotation 0, alignment `left` or `right` as for a radius. A chamfer takes no tolerance
+(`E9001`).
+
+### Tolerances and the text of a dimension
+
+A linear, diameter or radius dimension takes at most one tolerance, as a `size` item does (spec/pmi.md
+§ Sizes): `pm=<length>`, `dev=(<upper>, <lower>)`, `limits=(<min>, <max>)` or `class="<class>"`; an
+angle `pm=`, `dev=` or `limits=` of angles. Two tolerances, and a value outside the rules of § Sizes,
+are `E9001`; a class those rules refuse is `E7008`. Without one, a dimension shows the tolerance of
+the model's PMI item that sizes the same feature: a `size` whose feature of size is the dimension's
+(the diameter of the same hole or cylinder, or the width between the same two planar faces of a
+linear dimension), or an `angle` on the same two planes; a size whose tolerance is `general` shows
+none.
+
+The text of a dimension is, in order:
+
+1. the count (`4× `) and the symbol (`⌀`, `R`), where they apply;
+2. the value written in the drawing's unit, or with `limits=` the two limits;
+3. the tolerance: ` ±<t>` for `pm=`; the upper and lower deviation for `dev=`, each with its sign
+   (`+0,1`, `-0,2`); a single class ` H7`;
+4. with `dual=`, the value in the secondary unit in brackets, ` [0,472]`.
+
+Deviations and limits are written as two stacked numbers, the upper above. Under metric units both
+have the same number of decimal places, the more of the two, except that a zero deviation is
+written `0` without a sign (ISO 129-1, ASME Y14.5 § 2.3.1); in inches under `asme` a zero deviation
+has the other's decimal places and the sign opposite to it (`+.005`, `-.000`). A dimension's
+`decimals=` replaces the drawing's for it.
+
+- `basic` frames the text in a rectangle (a theoretically exact dimension, ISO 1101; a basic
+  dimension, ASME Y14.5); it takes no tolerance (`E9001`). `reference` writes it in parentheses (an
+  auxiliary dimension, ISO 129-1; a reference dimension, ASME Y14.5); it takes no tolerance
+  (`E9001`), and the two flags exclude each other (`E9001`).
+- `text="<text>"` replaces the text: `{value}` in it stands for the text above, so
+  `text="{value} TYP"` keeps the value driven. A text without `{value}` hides the measured value and
+  is `W9019`: the dimension still measures, and its results keep the value.
+
+A dimension's **text line** is its text on one line: the count, symbol and value, then `+0,1/-0,2`
+for deviations, or for limits `<max>/<min>` in place of the value, then the class or `±` part, the
+secondary value, and the parentheses of `reference`. The box is the text line's.
+
+### PMI in views
+
+```
+show_pmi p1 in=front items=[a, flat, pos1, bore_d, top_ra]
+```
+
+`show_pmi` shows items of the model's PMI (spec/pmi.md) in a view: in a drawing of a part by their
+names, in a drawing of an assembly as `<instance path>.pmi.<item>`. An item that does not exist is
+an orphan (`E9017`, with the nearest item names), and its targets must be shown in the view as an
+element's are (`E9017`). Each item becomes:
+
+| Item | Shown as |
+| --- | --- |
+| `size` | a diameter or a linear dimension of its feature of size, with its tolerance, as `dim` places it |
+| `angle` | an angle dimension between its two planes, with its tolerance |
+| `gdt` | a feature control frame on a leader to its feature |
+| `datum_feature` | a datum feature symbol on a leader to its feature |
+| `datum_target` | a datum target symbol on a leader to the target |
+| `finish` | a surface texture symbol on a leader to its faces (the part default: near the title block, as one symbol with no leader) |
+| `note` with `on=` | its text, or with `flag=` its number in a flag, on a leader to its target |
+
+Any other item, and a note without `on=`, is `E9018`. A **leader** to a target points at the middle
+of the longest visible piece of the target's first face or feature (§ Elements), its tip, and runs
+from it along `w` for 10 mm: for a planar face, `w` is its outward normal on the view plane where
+that has length; else `w = (√½, √½)`. The
+symbol's anchor is the leader's end, alignment `left` or `right` as for a radius. The part default
+finish has its anchor 10 mm above the top left corner of the title block's first `rect` on the
+item's sheet (or of the sheet's frame without one).
+
+A **feature control frame** is reported as its compartments, in order: the characteristic's symbol
+(ISO 1101, ASME Y14.5: `⏤` straightness, `⏥` flatness, `○` circularity, `⌭` cylindricity, `∥`
+parallelism, `⟂` perpendicularity, `∠` angularity, `⌖` position, `◎` concentricity, `⌯` symmetry,
+`⌒` profile of a line, `⌓` profile of a surface, `↗` circular runout, `⌰` total runout); the tolerance, `⌀` first with `dia`, then the value written as a length and
+the modifiers' letters in circles (`Ⓜ`, `Ⓛ`, `Ⓟ`, `Ⓕ`, `Ⓣ`, `Ⓢ` for statistical) in spec/pmi.md's
+order; then each datum reference, its label and its modifier's letter (`Ⓜ`, `Ⓛ`). A composite frame
+adds its lower segments, each as a list of the same form. A datum symbol is reported as its label,
+a datum target as its label and number (`A1`), a surface texture symbol as its process, lay and the
+lines `Ra 3,2`, `Rz 12,5`, `Rmax 16` of its values (in µm, written as lengths are without a unit),
+its method and allowance.
+
+A symbol's **text** is: a feature control frame's compartments joined by `|` (`⏥|0,05`), each
+lower segment of a composite frame a text of its own; a datum symbol's label; a datum target's
+label and number; a surface texture symbol's lines; a note's text, or with `flag=` its number; a
+weld symbol's size text and length text, joined by a space where both are given. A
+text of several lines has its first line at the anchor and each next one `1.6 h` below it, as a
+note's lines are; so do a hole callout's lines and a leader's.
+
+### Notes, leaders and callouts
+
+```
+note n1 on=s1 at=(30 mm, 40 mm) text="Break all sharp edges. Material: {model.material}"
+leader l1 in=top to=port text="{thread} - {depth} deep"
+hole_callout h1 in=top of=bolts
+weld_symbol w1 in=front of=w_gusset
+```
+
+- A **note** is text on a sheet at `at=` (sheet coordinates), with `height=` (a positive length,
+  default 3.5 mm) and `align=` (default `left`), rotation 0. Its text may hold **fields** in braces:
+  `{model.material}`, any binding of § Bindings; `{{` and `}}` are a brace. An unknown binding is
+  `E9004` (with the nearest names); one that resolves to nothing leaves the field empty and is
+  `W9006`. Lines are separated by `\n`; each line is a text of its own, the next one `1.6 h` below.
+- A **leader** points at a reference's element from its tip, as § PMI in views places a leader (`at=`
+  moves its end), and writes its text there. Its fields are the bindings and the fields of its
+  target: `{count}` (`4× `, or nothing for one feature), `{diameter}` (`⌀` and the value),
+  `{radius}`, `{thread}` (the designation of the thread on the target: spec/pmi.md § Threads),
+  `{depth}` (a blind hole's `depth`, a tapped hole's thread depth) and `{name}` (the reference as
+  written). A field that the target does not have is `E9018`.
+- A **hole callout** writes a hole's description (a hole, or a pattern or mirror of one, all its
+  features of size), on a leader to its first feature seen end on (`E9018` for a hole seen
+  otherwise): tip at `C + ρ w` on its circle and end at `C + (ρ + 10 mm) w`, `w` as a diameter's,
+  `at=` as for a diameter. Its lines, in order:
+  1. the count and `⌀` with the drilled diameter, then ` ↧<depth>` for a blind hole, or `THRU`
+     after a space under `asme` for a through hole; for a tapped hole, the tap drill's;
+  2. a tapped hole: its thread designation, then ` ↧<thread depth>` when blind;
+  3. a counterbore: `⌴ ⌀<cbore_d> ↧<cbore_depth>`; a countersink: `⌵ ⌀<csk_d> × <csk_angle>°`.
+- A **weld symbol** (spec/assembly.md § Welds) points at the middle of a common edge of the weld
+  (spec/assembly.md § The common edges): of the common edges, ordered by their middles (the point
+  halfway along; a closed edge's point with the least coordinates), x, then y, then z, rounded to
+  1e-6 mm, the first whose middle is not hidden in the view (`E9017` when every one is), with a
+  leader as above. It is reported as its type, its side, its size text (`iso`: `a<throat>` with
+  `throat=`, else `z<size>` for a fillet weld, `s<size>` for a butt weld, `d<size>` for a plug or
+  spot weld; `asme`: the size, with `⌀` for a plug or spot weld), its length text (`iso`:
+  `<length> (<pitch>)`; `asme`: `<length>-<pitch>`; the length alone without a pitch, nothing for
+  `all`) and its flags `all_around` and `field`.
+
+### Collisions
+
+Annotations keep clear of each other: two annotations of one sheet whose text boxes overlap (in a
+rectangle wider and higher than 1e-6 mm), and an annotation whose box leaves the sheet's frame or
+overlaps a `rect` of its template or the revision table, are warning `W9020`, once for each pair, at
+the later statement, naming both. A dimension's box is its text line's; a symbol's, its text's.
+
+### Annotation results
+
+What a drawing gives for each annotation, by name:
+
+- `kind` (`linear`, `diameter`, `radius`, `angle`, `ordinate`, `chamfer`, `note`, `leader`,
+  `hole_callout`, `weld_symbol`, `show_pmi`, or the PMI item's kind for each item of `show_pmi`),
+  its view or sheet, and the sources of the visible pieces its references resolved to (a weld
+  symbol's: the source of the common edge it points at);
+- a dimension's `value` (millimetres, or degrees for an angle; for an ordinate the values in order,
+  for a chamfer its two values), its text (with limits, the count and symbol before them), upper
+  and lower texts (or none), text line, and whether it is `basic` or `reference`;
+- its lines on the sheet: the dimension line, then the extension lines in the order of its
+  references, and leaders from tip to end (each by its two ends; an arc by its centre, radius and
+  its start and end angles, counterclockwise from start to end, each in [0°, 360°)), its arrows'
+  tips in the order of its references, and each text's anchor, rotation, alignment and box;
+- for `show_pmi`, the same for each item, under the item's name, with the compartments or symbol
+  values above;
+- for notes, leaders and callouts, their lines of text.
+
+Two tools agree on these as on a view's results; texts are equal.
+
+## Tables and balloons
+
+```
+drawing cyl_dwg of=assembly("../assemblies/cylinder.pdlasm") {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+  view front on=s1 orient=front at=(150 mm, 180 mm)
+  view iso on=s1 orient=iso at=(330 mm, 220 mm) scale=1 / 2
+  bom_table parts on=s1 at=(230 mm, 50 mm) columns=[item, number, description, material, quantity]
+  balloon all in=iso items=auto
+  balloon eye in=front item_of=rod_eye at=(60 mm, 240 mm)
+  stack_balloon bolts in=front of=cover_bolts
+}
+```
+
+A drawing of an assembly shows its BOM (spec/assembly.md § BOM) as a **parts list**, its weldments'
+cut lists and its weld table as **tables**, and points at its parts with **balloons** that carry
+their item numbers (ISO 6433, ISO 7573, ASME Y14.34).
+
+| Statement | Form |
+| --- | --- |
+| `bom_table` | `bom_table <name> on=<sheet> at=(x, y) [columns=[...]] [structure=indented \| flat] [weldment=<path>] [rows=<n>] [continues=<table>] [grow=up \| down]` |
+| `weld_table` | `weld_table <name> on=<sheet> at=(x, y) [rows=<n>] [continues=<table>] [grow=up \| down]` |
+| `balloon` | `balloon <name> in=<view> item_of=<instance> [at=(x, y)]` or `balloon <name> in=<view> items=auto` |
+| `stack_balloon` | `stack_balloon <name> in=<view> of=<fastener> [at=(x, y)]` |
+
+- These are drawing statements, keywords inside a drawing block only, for drawings of assemblies
+  (`E9001` in a drawing of a part); their names share the namespace of sheets and views (`E2101`,
+  `E1104`). Arguments follow the rules of § Dimensions and annotations (`E9001`, `E2501`).
+- The BOM is the drawing's assembly's in the drawing's configuration, with its `bom` statement's
+  `numbering=`; a table's `columns=` and `structure=` default to that statement's (spec/assembly.md
+  § BOM, Options). An unknown column is `E2501`.
+
+### Tables
+
+A table is a grid of **rows** on a sheet: a **header** row and one row per entry. Every row is
+7 mm high; a column is as wide as its kind says below. `at=` is the table's lower left corner with
+`grow=up` (the default: the header at the bottom and the rows above it, the first entry next to the
+header, as a parts list stands on the title block, ISO 7573, ASME Y14.34), or its upper left corner
+with `grow=down` (the header at the top). A cell's text is the cell's value, lettered as
+§ Lettering and numbers says, with its anchor 1.5 mm from the cell's left edge and 2 mm above its
+bottom edge, rotation 0, alignment `left`.
+
+| Column | Width | Header (`iso`) | Header (`asme`) | Value |
+| --- | --- | --- | --- | --- |
+| `item` | 20 mm | `Item` | `FIND NO.` | the item number; in an indented table a child's numbers joined by `.` after its parent's: `3.1` |
+| `quantity` | 12 mm | `Qty` | `QTY` | the quantity |
+| `number` | 35 mm | `Number` | `PART NO.` | `number` |
+| `revision` | 12 mm | `Rev` | `REV` | `revision` |
+| `description` | 55 mm | `Description` | `DESCRIPTION` | `description` |
+| `kind` | 25 mm | `Kind` | `KIND` | `made` or `purchased` |
+| `material` | 30 mm | `Material` | `MATERIAL` | `material` |
+| `mass` | 25 mm | `Mass (kg)` | `MASS (kg)` | `mass_kg` written with three decimal places as § Lettering and numbers writes numbers, keeping its zeros |
+| `length` | 20 mm | `Length` | `LENGTH` | `length_mm` written as a length in the drawing's unit |
+| `vendor` | 30 mm | `Vendor` | `VENDOR` | `vendor` |
+| `vendor_number` | 35 mm | `Vendor number` | `VENDOR NO.` | `vendor_number` |
+| `file` | 60 mm | `File` | `FILE` | `file` |
+| `config` | 25 mm | `Config` | `CONFIG` | `config` |
+
+A field that is `null` leaves its cell empty. A cell's text whose box is wider than its column less
+3 mm is warning `W9021`, naming the cell; the text is kept whole. Every header fits its column.
+
+- A **parts list** (`bom_table`) has one row per line of the BOM in the table's structure: in an
+  indented table each line followed by its children, depth first; in a flat table the flat lines.
+  `weldment=<path>` (an instance path of a weldment's first member, or the weldment's name in the
+  top assembly) makes it a **cut list**: the children of that weldment's line, in either structure,
+  numbered as a list of their own (`1`, `2`, ...); a path that is not a weldment is `E6001` with the
+  nearest names.
+- A **weld table** (`weld_table`) has one row per row of the assembly's weld table
+  (spec/assembly.md § The weld table), with the columns `name` (60 mm, `Weld`, `WELD`), `type`
+  (20 mm, `Type`, `TYPE`), `size` (20 mm, `Size`, `SIZE`: the weld symbol's size text, § Notes,
+  leaders and callouts), `length` (25 mm, `Length`, `LENGTH`: its length text, or the welded length
+  written as a length when it is `all`) and `between` (60 mm, `Between`, `BETWEEN`: the two paths,
+  joined by `, `).
+- **Continuation.** `rows=<n>` (a positive integer) shows at most `n` entries; `continues=<table>`
+  names a table of the same statement kind and the same content (`columns=`, `structure=`,
+  `weldment=`) that has `rows=`, and shows the entries after the ones that table and the tables it
+  continues show, so a long list runs on over several tables and sheets. A table that does not
+  name a table of the same kind and content, a cycle of `continues=`, and two tables that continue
+  one table are `E9001`. The entries a last table with `rows=` cannot show are warning `W9022`.
+- A table's **box** (its rows' extent) takes part in § Placement as a view's box does: `E9010` when it
+  leaves the frame, `E9011` when it overlaps a view's box or frame, another table, a `rect` of the
+  template or the revision table.
+
+### Balloons
+
+A **balloon** is a circle of 10 mm diameter (ISO 6433, ASME Y14.34) with an item number in it, on a
+leader to a visible point of a part, with a dot at the leader's tip.
+
+- `item_of=<instance>` names an instance by its path (spec/assembly.md § References), a pattern copy
+  or a fastener stack's instance included. Its **line** is the line of the drawing's parts list
+  (flat or indented as the first `bom_table` of the drawing has it, else as the `bom` statement
+  says) that the instance is a member of, or, in an indented list, the line of the top level that
+  holds it: the balloon carries that line's item number. An instance with no line (excluded,
+  phantom, a skeleton) is `E9024`; an unknown path is `E6001`.
+- The instance is **shown** in the view when one of the view's visible pieces has its prefix
+  (§ Identity); an instance that is not shown is an orphan (`E9017`). The **tip** is the middle of
+  the instance's longest visible piece (§ Elements).
+- **Placement.** The balloon's centre lies on the ray from the view's box centre through the tip,
+  10 mm beyond the point where the ray leaves the view's box (on the ray `(√½, √½)` when the tip is
+  the box centre); `at=` gives the centre instead. Its leader runs from the tip to the circle.
+- `items=auto` places a balloon for every line of the parts list's top level (a flat list: every
+  line) that no `item_of=` balloon and no stack balloon of the drawing carries, on the first view, in
+  the order of the `items=auto` statements, that shows one of the line's members, at the first member
+  (in member order) that view shows; for a sub-assembly's line, its part instances count as its
+  members. Its balloons are reported in item order. A line that no view of the `items=auto`
+  statements shows is warning `W9023`.
+- A `stack_balloon` balloons a fastener stack's first stack (`.i1`): its bolt, washers and nut, in
+  the order bolt, `washer1`, `washer2`, nut, each with its line's item number. The first balloon is
+  placed as a balloon of the bolt; each next one lies 10 mm above the one before it, touching it,
+  with no leader of its own. An unknown stack is `E6001`.
+- Balloons take part in § Collisions with their boxes, the circles' bounding squares, as
+  annotations do with their texts'.
+
+### Table and balloon results
+
+What a drawing gives for each table and balloon statement, by name:
+
+- a table: its sheet, its box, its columns, and its rows in order (the header first), each the list
+  of its cells' texts;
+- a balloon statement: its view and its balloons in order (one for `item_of=`; item order for
+  `items=auto`; bolt, washers and nut for a stack balloon), each with its item, instance, tip, centre
+  and leader (a stack's balloons after the first have no tip and no leader).
+
 ## Standard templates
 
 The standard library (spec/library.md) has these templates, in `library/std/templates/`:
@@ -794,6 +1331,8 @@ What a drawing gives, under the drawing's configuration:
   `by` (or none).
 - **Views**, by name: § View results, and for sections, details and auxiliary views § Derived view
   results; breakouts are given with their view.
+- **Annotations**, by name: § Annotation results.
+- **Tables** and **balloons**, by name: § Table and balloon results.
 
 ## Source hash
 
@@ -810,7 +1349,7 @@ The arguments of the drawing statements are ordered (spec/canonical-form.md):
 
 | Keyword | Argument order |
 | --- | --- |
-| drawing | of, config, standard, projection |
+| drawing | of, config, standard, projection, units, dual, decimals, decimal |
 | sheet | size, orientation, scale, template |
 | title_block | the fields, alphabetically |
 | rev (in `revision_table`) | date, text, by |
@@ -828,6 +1367,15 @@ The arguments of the drawing statements are ordered (spec/canonical-form.md):
 | detail | on, of, center, radius, size, at, scale, label |
 | auxiliary | on, of, normal_to, at, scale, label, hidden, tangent_edges, centers, breaks, break_direction, break_gap |
 | breakout | in, boundary, depth, hatch_angle, hatch_spacing |
+| dim | in, the kind word, between, of, origin, items, direction, at, offset, decimals, pm, dev, limits, class, text, then the flags `basic` and `reference` |
+| show_pmi | in, items |
+| note | on, at, text, height, align |
+| leader | in, to, at, text |
+| hole_callout, weld_symbol | in, of, at |
+| bom_table | on, at, columns, structure, weldment, rows, continues, grow |
+| weld_table | on, at, rows, continues, grow |
+| balloon | in, item_of, items, at |
+| stack_balloon | in, of, at |
 
 `drawing`, `template` and `revision_table` blocks are multi-line.
 
@@ -851,6 +1399,14 @@ The arguments of the drawing statements are ordered (spec/canonical-form.md):
 | E9014 | a cut or an auxiliary view that does not fit its parent: a cutting plane or an auxiliary view's eye not perpendicular to the parent's eye, steps that are not perpendicular, an aligned cut whose segments lie on one line, two points of a cut within ε, a breakout depth plane not parallel to its view (the message names the angle) |
 | E9015 | a label used by two views (the message names both) |
 | W9016 | a section or a breakout that removes or cuts no material |
+| E9017 | an orphan: a reference of an annotation or balloon that does not resolve in the model, or that is not shown in its view (the message lists the nearest names) |
+| E9018 | a reference that an annotation cannot measure or point at: the wrong kind of element, elements that are not parallel or perpendicular as needed, a zero value, several features where one is needed, a field its target lacks, or a PMI item that is not shown in views |
+| W9019 | a dimension whose `text=` hides its value |
+| W9020 | annotations whose boxes overlap, or an annotation outside the frame or over a template rectangle or the revision table (the message names both) |
+| W9021 | a table cell whose text is wider than its column |
+| W9022 | entries of a table that no table shows |
+| W9023 | a line of the parts list that no `items=auto` balloon shows |
+| E9024 | a balloon for an instance that has no line in the BOM |
 
 ## Grammar (format 0.2)
 
@@ -858,13 +1414,17 @@ The arguments of the drawing statements are ordered (spec/canonical-form.md):
 drawing_decl    = "drawing" , IDENT , [ STRING ] , [ "of" , "=" , source_call ] , { named_arg } ,
                   "{" , { drawing_item } , "}" ;
 drawing_item    = sheet_decl | title_block_decl | revision_table_decl | view_decl | section_decl
-                | detail_decl | auxiliary_decl | breakout_decl | reserved_stmt ;
+                | detail_decl | auxiliary_decl | breakout_decl | dim_decl | annotation_decl
+                | reserved_stmt ;
 sheet_decl      = "sheet" , IDENT , { named_arg } ;
 view_decl       = "view" , IDENT , { named_arg } ;
 section_decl    = "section" , IDENT , { drawing_arg | "flip" } ;
 detail_decl     = "detail" , IDENT , { drawing_arg } ;
 auxiliary_decl  = "auxiliary" , IDENT , { drawing_arg } ;
 breakout_decl   = "breakout" , IDENT , { drawing_arg } ;
+dim_decl        = "dim" , IDENT , { named_arg | IDENT } ;   (* the kind word and the flags *)
+annotation_decl = ( "show_pmi" | "note" | "leader" | "hole_callout" | "weld_symbol" | "bom_table"
+                  | "weld_table" | "balloon" | "stack_balloon" ) , IDENT , { named_arg } ;
 drawing_arg     = IDENT , "=" , ( shape_call | value_list ) ;
 shape_call      = shape_kw , "(" , [ value , { "," , value } ] , ")" ;   (* "(" directly after the word *)
 shape_kw        = "line" | "steps" | "aligned" | "circle" | "polygon" ;

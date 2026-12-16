@@ -40,7 +40,8 @@ DERIVED = {"codes", "info", "lines", "fails", "strict_codes", "lock_written", "a
 CONFIG_MAPS = {"bom", "mass_properties", "checks", "fasteners", "routes", "volumes_configs",
                "explode_configs"}
 # Keys whose value is a map from a name to a result, of which only the listed names are compared.
-NAMED = {"points", "entities", "parts", "topology", "curves", "threads", "views"}
+NAMED = {"points", "entities", "parts", "topology", "curves", "threads", "views", "annotations",
+         "tables", "balloons"}
 # Statements that make a part's case Level 3: features, connectors and published geometry, which a
 # tool evaluates when it regenerates the part (spec/conformance.md § Levels).
 GEOMETRY_STATEMENTS = re.compile(
@@ -232,6 +233,8 @@ def tolerance(path):
         if leaf == "area_mm2":  # spec/drawing.md § Derived view results
             return ("rel_abs", (1e-6, 1e-4))
         return ("abs", 1e-4)
+    if top in ("annotations", "tables", "balloons"):  # spec/drawing.md § Annotation results
+        return ("abs", 1e-6) if leaf == "value" else ("abs", 1e-4)
     if top in ("explode", "explode_configs"):
         return ("abs", 1e-9)
     if top == "points":

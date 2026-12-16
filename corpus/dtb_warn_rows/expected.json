@@ -1,0 +1,7 @@
+{
+  "note": "A flat list of four lines in a table of `rows=2` that no table continues.",
+  "codes": [
+    "W9022"
+  ],
+  "fails": false
+}

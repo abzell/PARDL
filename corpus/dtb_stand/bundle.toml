@@ -1,0 +1,5 @@
+format = "0.1"
+name = "dtb_stand"
+entry = "drawings/dtb_stand.pdldrw"
+units = "mm"
+license = "Apache-2.0"

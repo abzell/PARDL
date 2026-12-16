@@ -1,0 +1,7 @@
+pardl 0.2
+
+drawing ddm_err_callout_asm of=assembly("../assemblies/frame.pdlasm") {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+  view iso on=s1 orient=iso at=(150 mm, 150 mm)
+  hole_callout h1 in=iso of=bore
+}

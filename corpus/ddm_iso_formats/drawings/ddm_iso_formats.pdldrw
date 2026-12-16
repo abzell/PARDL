@@ -1,0 +1,11 @@
+pardl 0.2
+
+drawing ddm_iso_formats of=part("../parts/bracket.pdlprt") dual=inch decimals=1 {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+  view front on=s1 orient=front at=(120 mm, 200 mm)
+  view top on=s1 projected_from=front direction=down gap=40 mm
+  dim height in=front linear between=[body.cap_start, body.cap_end] text="{value} TYP"
+  dim width in=front linear between=[body.side(s.r.left), body.side(s.r.right)] decimals=2 dev=(0.1 mm, -0.25 mm)
+  dim depth in=top linear between=[body.side(s.r.bottom), body.side(s.r.top)] direction=vertical reference
+  dim bore_d in=top diameter of=bore class="H7"
+}

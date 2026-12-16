@@ -123,6 +123,24 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   top-level keyword; diagnostics `E9001` to `W9009`; a drawing's source hash covers its model and
   templates. The conformance scopes gain "every case", with the drawings. Forty-seven `drw_*` cases
   from `tools/gen_drawings.py`.
+- Dimensions and annotations (draft, format 0.2; #80, ADR 0058 proposed). `spec/drawing.md`
+  § Dimensions and annotations: driven dimensions `dim <name> in=<view> linear|diameter|radius|angle|
+  ordinate|chamfer ...` measured between the elements of faces, axes, edges, vertices and connectors
+  in a view, placed and stacked by rule, with `pm=`, `dev=`, `limits=`, `class=` (or the size item of
+  the model's PMI), `basic`, `reference` and `text=` with `{value}`; the drawing's `units=`, `dual=`,
+  `decimals=` and `decimal=` and the number writing of ISO 129-1 and ASME Y14.5; `show_pmi` (sizes,
+  angles, feature control frames, datum symbols, surface texture symbols and flag notes on leaders),
+  `note` with bindings, `leader` with the fields of its target, `hole_callout` and `weld_symbol`.
+  Nominal lettering (3.5 mm, boxes of 0.6 h per character), orphans (`E9017`), measuring errors
+  (`E9018`), text overrides (`W9019`) and collisions (`W9020`). Annotation results; the longest
+  visible piece of a reference breaks ties by its middle. Thirty-four `ddm_*` cases from
+  `tools/gen_drawing_dims.py`.
+- Tables and balloons (draft, format 0.2; #81, ADR 0058 proposed). `spec/drawing.md` § Tables and
+  balloons: `bom_table` (a parts list, indented or flat, or with `weldment=` a cut list; columns with
+  ISO and ASME headers; `rows=` and `continues=` to run a list over several tables; `grow=up|down`),
+  `weld_table`, `balloon ... item_of=|items=auto` and `stack_balloon`. Codes `W9021` to `W9023` and
+  `E9024`; tables take part in the placement checks `E9010` and `E9011`. Table and balloon results.
+  Twenty-three `dtb_*` cases from `tools/gen_drawing_tables.py`.
 - Sections and derived views (draft, format 0.2; #79, ADR 0057 proposed). `spec/drawing.md`
   § Derived views: `section <name> of=<view> cut=line(p0, p1)|<ref>|steps([...])|aligned([p0, c, p1])`
   (full, plane, stepped, half and aligned sections, `flip`, `no_section=` for assemblies), `detail`

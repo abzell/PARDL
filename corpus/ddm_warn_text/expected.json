@@ -1,0 +1,89 @@
+{
+  "note": "A dimension text without `{value}` hides the measured value: `W9019`. The dimension still measures 100 mm.",
+  "codes": [
+    "W9019"
+  ],
+  "fails": false,
+  "annotations": {
+    "width": {
+      "kind": "linear",
+      "view": "front",
+      "sheet": "s1",
+      "sources": [
+        [
+          "edge(body.side(s.r.bottom) & body.side(s.r.left))"
+        ],
+        [
+          "edge(body.side(s.r.bottom) & body.side(s.r.right))"
+        ]
+      ],
+      "value": 100.0,
+      "text": "approx. 4 in",
+      "upper": null,
+      "lower": null,
+      "text_line": "approx. 4 in",
+      "basic": false,
+      "reference": false,
+      "lines_mm": [
+        [
+          [
+            70.0,
+            180.0
+          ],
+          [
+            170.0,
+            180.0
+          ]
+        ],
+        [
+          [
+            70.0,
+            190.0
+          ],
+          [
+            70.0,
+            178.0
+          ]
+        ],
+        [
+          [
+            170.0,
+            190.0
+          ],
+          [
+            170.0,
+            178.0
+          ]
+        ]
+      ],
+      "arcs": [],
+      "arrows_mm": [
+        [
+          70.0,
+          180.0
+        ],
+        [
+          170.0,
+          180.0
+        ]
+      ],
+      "texts": [
+        {
+          "text": "approx. 4 in",
+          "anchor_mm": [
+            120.0,
+            181.5
+          ],
+          "rotation_deg": 0.0,
+          "align": "center",
+          "box_mm": [
+            107.4,
+            181.5,
+            132.6,
+            185.0
+          ]
+        }
+      ]
+    }
+  }
+}

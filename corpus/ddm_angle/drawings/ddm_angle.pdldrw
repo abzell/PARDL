@@ -1,0 +1,8 @@
+pardl 0.2
+
+drawing ddm_angle of=part("../parts/wedge.pdlprt") {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+  view top on=s1 orient=top at=(150 mm, 150 mm)
+  dim corner in=top angle between=[body.side(s.l2), body.side(s.l3)]
+  dim acute in=top angle between=[body.side(s.l4), body.side(s.l3)] pm=0.5 deg
+}

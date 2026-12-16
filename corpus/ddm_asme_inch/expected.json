@@ -1,0 +1,364 @@
+{
+  "note": "The bracket under ASME in inches, in third-angle projection: three places, no zero before the point, a zero deviation with the other's places and the opposite sign (`+.004`, `-.000`), limits written max over min, `\u00b1` with a count (`2X`), a basic dimension (framed) and a reference dimension (in parentheses). Texts are horizontal, in the middle of the dimension line; extension lines start 1.5 mm from the part and run 3 mm past the dimension line.",
+  "codes": [],
+  "fails": false,
+  "annotations": {
+    "width": {
+      "kind": "linear",
+      "view": "front",
+      "sheet": "s1",
+      "sources": [
+        [
+          "edge(body.side(s.r.bottom) & body.side(s.r.left))"
+        ],
+        [
+          "edge(body.side(s.r.bottom) & body.side(s.r.right))"
+        ]
+      ],
+      "value": 100.0,
+      "text": "3.937",
+      "upper": "+.004",
+      "lower": "-.000",
+      "text_line": "3.937 +.004/-.000",
+      "basic": false,
+      "reference": false,
+      "lines_mm": [
+        [
+          [
+            70.0,
+            100.0
+          ],
+          [
+            170.0,
+            100.0
+          ]
+        ],
+        [
+          [
+            70.0,
+            108.5
+          ],
+          [
+            70.0,
+            97.0
+          ]
+        ],
+        [
+          [
+            170.0,
+            108.5
+          ],
+          [
+            170.0,
+            97.0
+          ]
+        ]
+      ],
+      "arcs": [],
+      "arrows_mm": [
+        [
+          70.0,
+          100.0
+        ],
+        [
+          170.0,
+          100.0
+        ]
+      ],
+      "texts": [
+        {
+          "text": "3.937 +.004/-.000",
+          "anchor_mm": [
+            120.0,
+            98.25
+          ],
+          "rotation_deg": 0.0,
+          "align": "center",
+          "box_mm": [
+            102.15,
+            98.25,
+            137.85,
+            101.75
+          ]
+        }
+      ]
+    },
+    "pos": {
+      "kind": "linear",
+      "view": "top",
+      "sheet": "s1",
+      "sources": [
+        [
+          "edge(body.cap_end & body.side(s.r.left))"
+        ],
+        [
+          "edge(body.cap_end & bore.wall)"
+        ]
+      ],
+      "value": 50.0,
+      "text": "1.969",
+      "upper": null,
+      "lower": null,
+      "text_line": "1.969",
+      "basic": true,
+      "reference": false,
+      "lines_mm": [
+        [
+          [
+            70.0,
+            240.0
+          ],
+          [
+            120.0,
+            240.0
+          ]
+        ],
+        [
+          [
+            70.0,
+            223.5
+          ],
+          [
+            70.0,
+            243.0
+          ]
+        ],
+        [
+          [
+            120.0,
+            211.5
+          ],
+          [
+            120.0,
+            243.0
+          ]
+        ]
+      ],
+      "arcs": [],
+      "arrows_mm": [
+        [
+          70.0,
+          240.0
+        ],
+        [
+          120.0,
+          240.0
+        ]
+      ],
+      "texts": [
+        {
+          "text": "1.969",
+          "anchor_mm": [
+            95.0,
+            238.25
+          ],
+          "rotation_deg": 0.0,
+          "align": "center",
+          "box_mm": [
+            89.75,
+            238.25,
+            100.25,
+            241.75
+          ]
+        }
+      ]
+    },
+    "depth": {
+      "kind": "linear",
+      "view": "top",
+      "sheet": "s1",
+      "sources": [
+        [
+          "edge(body.cap_end & body.side(s.r.bottom))",
+          "edge(body.side(s.r.bottom) & ch.face(body.cap_end & body.side(s.r.right)))"
+        ],
+        [
+          "edge(body.cap_end & body.side(s.r.top))",
+          "edge(body.side(s.r.top) & ch.face(body.cap_end & body.side(s.r.right)))"
+        ]
+      ],
+      "value": 60.0,
+      "text": "(2.362)",
+      "upper": null,
+      "lower": null,
+      "text_line": "(2.362)",
+      "basic": false,
+      "reference": true,
+      "lines_mm": [
+        [
+          [
+            180.0,
+            170.0
+          ],
+          [
+            180.0,
+            230.0
+          ]
+        ],
+        [
+          [
+            171.5,
+            170.0
+          ],
+          [
+            183.0,
+            170.0
+          ]
+        ],
+        [
+          [
+            171.5,
+            230.0
+          ],
+          [
+            183.0,
+            230.0
+          ]
+        ]
+      ],
+      "arcs": [],
+      "arrows_mm": [
+        [
+          180.0,
+          170.0
+        ],
+        [
+          180.0,
+          230.0
+        ]
+      ],
+      "texts": [
+        {
+          "text": "(2.362)",
+          "anchor_mm": [
+            180.0,
+            198.25
+          ],
+          "rotation_deg": 0.0,
+          "align": "center",
+          "box_mm": [
+            172.65,
+            198.25,
+            187.35,
+            201.75
+          ]
+        }
+      ]
+    },
+    "bore_d": {
+      "kind": "diameter",
+      "view": "top",
+      "sheet": "s1",
+      "sources": [
+        [
+          "edge(body.cap_end & bore.wall)"
+        ]
+      ],
+      "value": 20.0,
+      "text": "\u2300",
+      "upper": ".789",
+      "lower": ".785",
+      "text_line": "\u2300.789/.785",
+      "basic": false,
+      "reference": false,
+      "lines_mm": [
+        [
+          [
+            112.92893218813452,
+            202.92893218813452
+          ],
+          [
+            134.14213562373095,
+            224.14213562373095
+          ]
+        ]
+      ],
+      "arcs": [],
+      "arrows_mm": [
+        [
+          112.92893218813452,
+          202.92893218813452
+        ],
+        [
+          127.07106781186548,
+          217.07106781186548
+        ]
+      ],
+      "texts": [
+        {
+          "text": "\u2300.789/.785",
+          "anchor_mm": [
+            134.14213562373095,
+            224.14213562373095
+          ],
+          "rotation_deg": 0.0,
+          "align": "left",
+          "box_mm": [
+            134.14213562373095,
+            224.14213562373095,
+            155.14213562373095,
+            227.64213562373095
+          ]
+        }
+      ]
+    },
+    "bolt_d": {
+      "kind": "diameter",
+      "view": "top",
+      "sheet": "s1",
+      "sources": [
+        [
+          "edge(body.cap_end & bolts.p1.wall)",
+          "edge(body.cap_end & bolts.p2.wall)"
+        ]
+      ],
+      "value": 8.0,
+      "text": "2X \u2300.315 \u00b1.004",
+      "upper": null,
+      "lower": null,
+      "text_line": "2X \u2300.315 \u00b1.004",
+      "basic": false,
+      "reference": false,
+      "lines_mm": [
+        [
+          [
+            82.17157287525382,
+            182.17157287525382
+          ],
+          [
+            94.89949493661166,
+            194.89949493661166
+          ]
+        ]
+      ],
+      "arcs": [],
+      "arrows_mm": [
+        [
+          82.17157287525382,
+          182.17157287525382
+        ],
+        [
+          87.82842712474618,
+          187.82842712474618
+        ]
+      ],
+      "texts": [
+        {
+          "text": "2X \u2300.315 \u00b1.004",
+          "anchor_mm": [
+            94.89949493661166,
+            194.89949493661166
+          ],
+          "rotation_deg": 0.0,
+          "align": "left",
+          "box_mm": [
+            94.89949493661166,
+            194.89949493661166,
+            124.29949493661167,
+            198.39949493661166
+          ]
+        }
+      ]
+    }
+  }
+}

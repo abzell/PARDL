@@ -1,0 +1,24 @@
+pardl 0.2
+
+part bracket "Bracket" {
+  material "S355" density=7.85 g/cm^3
+  meta number="BR-7" revision="A"
+
+  param w = 100 mm
+  param d = 60 mm
+  param t = 20 mm
+
+  sketch s on plane.XY {
+    rect r center=(0 mm, 0 mm) w=w h=d
+  }
+  extrude body from s.r distance=t
+  hole bore on=body.cap_end at=(0 mm, 10 mm) d=20 mm end=through_all
+  hole bolts on=body.cap_end at=[(-35 mm, -15 mm), (35 mm, -15 mm)] d=8 mm end=through_all
+  chamfer ch edges=[edge(body.cap_end & body.side(s.r.right))] d=5 mm
+  fillet round edges=[edge(body.side(s.r.left) & body.side(s.r.top))] r=8 mm
+
+  pmi standard=iso_1101_2017 {
+    datum_feature a on=body.cap_start
+    datum_system drf_a datums=[a]
+  }
+}

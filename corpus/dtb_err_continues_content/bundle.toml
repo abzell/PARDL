@@ -1,0 +1,5 @@
+format = "0.1"
+name = "dtb_err_continues_content"
+entry = "drawings/dtb_err_continues_content.pdldrw"
+units = "mm"
+license = "Apache-2.0"

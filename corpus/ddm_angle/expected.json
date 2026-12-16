@@ -1,0 +1,125 @@
+{
+  "note": "Two angles of a wedge seen from above: the obtuse corner (180\u00b0 - atan 3) and the acute one (atan 3) with `\u00b10,5\u00b0`, each an arc about the corner, 10 mm beyond the farther middle, the shorter way between the two sides.",
+  "codes": [],
+  "fails": false,
+  "annotations": {
+    "corner": {
+      "kind": "angle",
+      "view": "top",
+      "sheet": "s1",
+      "sources": [
+        [
+          "edge(body.cap_end & body.side(s.l2))"
+        ],
+        [
+          "edge(body.cap_end & body.side(s.l3))"
+        ]
+      ],
+      "value": 108.43494882292202,
+      "text": "108,43\u00b0",
+      "upper": null,
+      "lower": null,
+      "text_line": "108,43\u00b0",
+      "basic": false,
+      "reference": false,
+      "lines_mm": [],
+      "arcs": [
+        {
+          "center_mm": [
+            180.0,
+            150.0
+          ],
+          "radius_mm": 41.622776601683796,
+          "from_deg": 161.56505117707798,
+          "to_deg": 270.0
+        }
+      ],
+      "arrows_mm": [
+        [
+          180.0,
+          108.3772233983162
+        ],
+        [
+          140.51316701949486,
+          163.1622776601684
+        ]
+      ],
+      "texts": [
+        {
+          "text": "108,43\u00b0",
+          "anchor_mm": [
+            145.0169844788125,
+            124.78566901773753
+          ],
+          "rotation_deg": 0.0,
+          "align": "center",
+          "box_mm": [
+            137.6669844788125,
+            124.78566901773753,
+            152.3669844788125,
+            128.28566901773752
+          ]
+        }
+      ]
+    },
+    "acute": {
+      "kind": "angle",
+      "view": "top",
+      "sheet": "s1",
+      "sources": [
+        [
+          "edge(body.cap_end & body.side(s.l4))"
+        ],
+        [
+          "edge(body.cap_end & body.side(s.l3))"
+        ]
+      ],
+      "value": 71.56505117707799,
+      "text": "71,57\u00b0 \u00b10,5\u00b0",
+      "upper": null,
+      "lower": null,
+      "text_line": "71,57\u00b0 \u00b10,5\u00b0",
+      "basic": false,
+      "reference": false,
+      "lines_mm": [],
+      "arcs": [
+        {
+          "center_mm": [
+            120.0,
+            170.0
+          ],
+          "radius_mm": 41.622776601683796,
+          "from_deg": 270.0,
+          "to_deg": 341.565051177078
+        }
+      ],
+      "arrows_mm": [
+        [
+          119.99999999999999,
+          128.3772233983162
+        ],
+        [
+          159.48683298050514,
+          156.8377223398316
+        ]
+      ],
+      "texts": [
+        {
+          "text": "71,57\u00b0 \u00b10,5\u00b0",
+          "anchor_mm": [
+            145.21433098226248,
+            135.01698447881247
+          ],
+          "rotation_deg": 0.0,
+          "align": "center",
+          "box_mm": [
+            132.6143309822625,
+            135.01698447881247,
+            157.81433098226248,
+            138.51698447881247
+          ]
+        }
+      ]
+    }
+  }
+}

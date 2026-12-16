@@ -1,0 +1,9 @@
+pardl 0.2
+
+drawing dtb_flat_asme of=assembly("../assemblies/stand.pdlasm") standard=asme {
+  sheet s1 size=ansi_b template="lib:std/templates/ansi_b.pdldrw"
+  view front on=s1 orient=front at=(120 mm, 150 mm)
+  bom_table p1 on=s1 at=(241.3 mm, 67.7 mm) columns=[item, quantity, number, description] structure=flat rows=2
+  bom_table p2 on=s1 at=(241.3 mm, 88.7 mm) columns=[item, quantity, number, description] structure=flat continues=p1
+  balloon all in=front items=auto
+}

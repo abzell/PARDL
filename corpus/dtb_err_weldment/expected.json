@@ -1,0 +1,7 @@
+{
+  "note": "`weldment=` names no weldment of the assembly.",
+  "codes": [
+    "E6001"
+  ],
+  "fails": true
+}

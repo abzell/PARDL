@@ -1,0 +1,205 @@
+{
+  "note": "A stand (a base, a column sub-assembly of a post and a purchased cap, two pads) with an indented parts list on the title block (the header at the bottom, items 2.1 and 2.2 under the column) and a flat one growing down from the frame's top left corner (kind, material, mass with three places, vendor). The cap's balloon carries the column's item 2 (an indented list balloons a top-level line); a pad's balloon is placed by `at=`; `items=auto` balloons only the base, the one line left.",
+  "codes": [],
+  "fails": false,
+  "tables": {
+    "parts": {
+      "sheet": "s1",
+      "box_mm": [
+        230.0,
+        65.0,
+        352.0,
+        107.0
+      ],
+      "columns": [
+        "item",
+        "number",
+        "description",
+        "quantity"
+      ],
+      "rows": [
+        [
+          "Item",
+          "Number",
+          "Description",
+          "Qty"
+        ],
+        [
+          "1",
+          "BS-1",
+          "Base",
+          "1"
+        ],
+        [
+          "2",
+          "CO-1",
+          "Column",
+          "1"
+        ],
+        [
+          "2.1",
+          "PO-1",
+          "Post",
+          "1"
+        ],
+        [
+          "2.2",
+          "CP-1",
+          "Cap",
+          "1"
+        ],
+        [
+          "3",
+          "PD-1",
+          "Pad",
+          "2"
+        ]
+      ]
+    },
+    "flat": {
+      "sheet": "s1",
+      "box_mm": [
+        20.0,
+        252.0,
+        185.0,
+        287.0
+      ],
+      "columns": [
+        "item",
+        "number",
+        "kind",
+        "material",
+        "mass",
+        "vendor"
+      ],
+      "rows": [
+        [
+          "Item",
+          "Number",
+          "Kind",
+          "Material",
+          "Mass (kg)",
+          "Vendor"
+        ],
+        [
+          "1",
+          "BS-1",
+          "made",
+          "S235",
+          "0,471",
+          ""
+        ],
+        [
+          "2",
+          "PO-1",
+          "made",
+          "S235",
+          "0,126",
+          ""
+        ],
+        [
+          "3",
+          "CP-1",
+          "purchased",
+          "S235",
+          "0,035",
+          "Acme"
+        ],
+        [
+          "4",
+          "PD-1",
+          "made",
+          "S235",
+          "0,004",
+          ""
+        ]
+      ]
+    }
+  },
+  "balloons": {
+    "b_cap": {
+      "view": "front",
+      "kind": "item_of",
+      "balloons": [
+        {
+          "item": 2,
+          "instance": "column.cap",
+          "tip_mm": [
+            150.0,
+            225.0
+          ],
+          "center_mm": [
+            150.0,
+            240.0
+          ],
+          "leader_mm": [
+            [
+              150.0,
+              225.0
+            ],
+            [
+              150.0,
+              235.0
+            ]
+          ]
+        }
+      ]
+    },
+    "b_pad": {
+      "view": "front",
+      "kind": "item_of",
+      "balloons": [
+        {
+          "item": 3,
+          "instance": "pad2",
+          "tip_mm": [
+            190.0,
+            170.0
+          ],
+          "center_mm": [
+            220.0,
+            150.0
+          ],
+          "leader_mm": [
+            [
+              190.0,
+              170.0
+            ],
+            [
+              215.8397485283108,
+              152.77350098112615
+            ]
+          ]
+        }
+      ]
+    },
+    "auto": {
+      "view": "front",
+      "kind": "auto",
+      "balloons": [
+        {
+          "item": 1,
+          "instance": "base",
+          "tip_mm": [
+            150.0,
+            175.0
+          ],
+          "center_mm": [
+            150.0,
+            160.0
+          ],
+          "leader_mm": [
+            [
+              150.0,
+              175.0
+            ],
+            [
+              150.0,
+              165.0
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

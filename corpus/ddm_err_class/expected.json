@@ -1,0 +1,7 @@
+{
+  "note": "A tolerance class that ISO 286 does not have.",
+  "codes": [
+    "E7008"
+  ],
+  "fails": true
+}

@@ -1,0 +1,7 @@
+{
+  "note": "The top face is seen face on from above, not edge on: it is no line of the view.",
+  "codes": [
+    "E9018"
+  ],
+  "fails": true
+}

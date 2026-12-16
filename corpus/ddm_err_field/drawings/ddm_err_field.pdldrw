@@ -1,0 +1,8 @@
+pardl 0.2
+
+drawing ddm_err_field of=part("../parts/bracket.pdlprt") {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+  view front on=s1 orient=front at=(120 mm, 200 mm)
+  view top on=s1 projected_from=front direction=down gap=40 mm
+  leader l1 in=top to=bore text="{thread}"
+}
