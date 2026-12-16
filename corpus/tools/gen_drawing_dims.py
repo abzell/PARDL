@@ -1046,8 +1046,10 @@ def errors():
     err("ddm_err_perpendicular", ["E9018"], "A horizontal dimension between faces that are "
         "horizontal lines in the view.",
         [f"dim d1 in=front linear between=[{CAP0}, {CAP1}] direction=horizontal"])
-    err("ddm_err_radius_side_on", ["E9018"], "A radius of the round seen side on: radii are "
-        "dimensioned end on.", [f"dim r1 in=front radius of={RND}"])
+    err("ddm_err_radius_side_on", ["E9018"], "A radius of the round seen side on, from the left "
+        "(where its tangent edge with the left side is visible): radii are dimensioned end on.",
+        ["view left on=s1 projected_from=front direction=right gap=40 mm",
+         f"dim r1 in=left radius of={RND}"])
     err("ddm_err_chamfer_face", ["E9018"], "`chamfer of=` names a face that no chamfer makes.",
         [f"dim c1 in=front chamfer of={R}"])
     err("ddm_err_no_kind", ["E9001"], "A dimension without its kind.",
