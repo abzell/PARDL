@@ -327,7 +327,7 @@ class Dims:
         for e in els:
             mean = add2(mean, view.at(e.middle()))
         mean = mul2(mean, 1 / len(els))
-        return 1 if dot2(sub2(mean, view.box_center()), n) >= -1e-12 else -1
+        return 1 if dot2(sub2(mean, view.box_center()), n) >= -EPS else -1
 
     def placement(self, view, els, m, offset, at):
         n = perp(m)

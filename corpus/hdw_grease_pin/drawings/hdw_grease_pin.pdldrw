@@ -1,0 +1,17 @@
+pardl 0.2
+
+drawing hdw_grease_pin "Grease pin" of=part("../parts/hyd_grease_pin.pdlprt") {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+  title_block date="2026-12-16" drawn_by="PARDL corpus"
+  view front on=s1 orient=back at=(90 mm, 150 mm)
+  view end on=s1 orient=bottom at=(300 mm, 200 mm)
+  section sec_a on=s1 of=front cut=line((0 mm, -20 mm), (0 mm, 220 mm)) at=(190 mm, 150 mm)
+  dim length in=front linear between=[pin.cap_start, pin.cap_end]
+  dim dia in=front diameter of=pin.side(pin_sk.c)
+  dim cross_at in=front linear between=[pin.cap_start, cross]
+  dim groove_w in=sec_a linear between=[groove.side(groove_sk.r.bottom), groove.side(groove_sk.r.top)]
+  dim groove_d in=sec_a diameter of=groove.side(groove_sk.r.left)
+  hole_callout axial_c in=end of=axial
+  hole_callout cross_c in=front of=cross
+  note n1 on=s1 at=(240 mm, 80 mm) text="Material: {model.material}\nChamfer both ends 2 × 45°\nBreak all sharp edges"
+}

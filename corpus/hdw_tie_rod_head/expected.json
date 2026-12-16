@@ -1,0 +1,160 @@
+{
+  "note": "The tie-rod head on an ASME B sheet in third-angle projection: its top view with the size, the pitch of the tie-rod holes (a mirror of a mirror: four holes), a corner radius and the ties' callout, a section through the rod bore (H8 from the PMI) with the thickness \u00b10.1, and the right view with the port's callout.",
+  "codes": [],
+  "fails": false,
+  "dimensions": {
+    "size": 100.0,
+    "tie_pitch": 72.0,
+    "corner": 8.0,
+    "thick": 40.0,
+    "bore_d": 50.0
+  },
+  "sweeps": [
+    {
+      "set": {
+        "head": "90 mm",
+        "thick": "30 mm",
+        "bore": "32 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "size": 90.0,
+        "tie_pitch": 72.0,
+        "corner": 8.0,
+        "thick": 30.0,
+        "bore_d": 32.0
+      }
+    },
+    {
+      "set": {
+        "head": "90 mm",
+        "thick": "60 mm",
+        "bore": "70 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "size": 90.0,
+        "tie_pitch": 72.0,
+        "corner": 8.0,
+        "thick": 60.0,
+        "bore_d": 70.0
+      }
+    },
+    {
+      "set": {
+        "head": "140 mm",
+        "thick": "30 mm",
+        "bore": "32 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "size": 140.0,
+        "tie_pitch": 72.0,
+        "corner": 8.0,
+        "thick": 30.0,
+        "bore_d": 32.0
+      }
+    },
+    {
+      "set": {
+        "head": "140 mm",
+        "thick": "60 mm",
+        "bore": "70 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "size": 140.0,
+        "tie_pitch": 72.0,
+        "corner": 8.0,
+        "thick": 60.0,
+        "bore_d": 70.0
+      }
+    },
+    {
+      "set": {},
+      "codes": [],
+      "dimensions": {
+        "size": 100.0,
+        "tie_pitch": 72.0,
+        "corner": 8.0,
+        "thick": 40.0,
+        "bore_d": 50.0
+      }
+    },
+    {
+      "set": {
+        "head": "110 mm",
+        "thick": "35 mm",
+        "bore": "40 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "size": 110.0,
+        "tie_pitch": 72.0,
+        "corner": 8.0,
+        "thick": 35.0,
+        "bore_d": 40.0
+      }
+    },
+    {
+      "set": {
+        "head": "120 mm",
+        "thick": "50 mm",
+        "bore": "60 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "size": 120.0,
+        "tie_pitch": 72.0,
+        "corner": 8.0,
+        "thick": 50.0,
+        "bore_d": 60.0
+      }
+    },
+    {
+      "set": {
+        "head": "130 mm",
+        "thick": "45 mm",
+        "bore": "55 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "size": 130.0,
+        "tie_pitch": 72.0,
+        "corner": 8.0,
+        "thick": 45.0,
+        "bore_d": 55.0
+      }
+    },
+    {
+      "set": {
+        "head": "95 mm",
+        "thick": "55 mm",
+        "bore": "36 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "size": 95.0,
+        "tie_pitch": 72.0,
+        "corner": 8.0,
+        "thick": 55.0,
+        "bore_d": 36.0
+      }
+    },
+    {
+      "set": {
+        "head": "135 mm",
+        "thick": "32 mm",
+        "bore": "66 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "size": 135.0,
+        "tie_pitch": 72.0,
+        "corner": 8.0,
+        "thick": 32.0,
+        "bore_d": 66.0
+      }
+    }
+  ]
+}

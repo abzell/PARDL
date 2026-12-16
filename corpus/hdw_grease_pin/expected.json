@@ -1,0 +1,150 @@
+{
+  "note": "The grease pin on an ISO A3 sheet: its back view (where the cross hole is seen end on), a section along its axis through the grease groove, and an end view of the axial hole; the diameter f7 from the PMI, the groove's width and floor diameter, the cross hole's place and both callouts. The sweep covers the corners of the diameter and length ranges and points between.",
+  "codes": [],
+  "fails": false,
+  "dimensions": {
+    "length": 120.0,
+    "dia": 40.0,
+    "cross_at": 60.0,
+    "groove_w": 8.0,
+    "groove_d": 37.0
+  },
+  "sweeps": [
+    {
+      "set": {
+        "pin_d": "30 mm",
+        "pin_len": "100 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "length": 100.0,
+        "dia": 30.0,
+        "cross_at": 50.0,
+        "groove_w": 8.0,
+        "groove_d": 27.0
+      }
+    },
+    {
+      "set": {
+        "pin_d": "30 mm",
+        "pin_len": "200 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "length": 200.0,
+        "dia": 30.0,
+        "cross_at": 100.0,
+        "groove_w": 8.0,
+        "groove_d": 27.0
+      }
+    },
+    {
+      "set": {},
+      "codes": [],
+      "dimensions": {
+        "length": 120.0,
+        "dia": 40.0,
+        "cross_at": 60.0,
+        "groove_w": 8.0,
+        "groove_d": 37.0
+      }
+    },
+    {
+      "set": {
+        "pin_len": "160 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "length": 160.0,
+        "dia": 40.0,
+        "cross_at": 80.0,
+        "groove_w": 8.0,
+        "groove_d": 37.0
+      }
+    },
+    {
+      "set": {
+        "pin_d": "45 mm",
+        "pin_len": "140 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "length": 140.0,
+        "dia": 45.0,
+        "cross_at": 70.0,
+        "groove_w": 8.0,
+        "groove_d": 42.0
+      }
+    },
+    {
+      "set": {
+        "pin_d": "50 mm",
+        "pin_len": "110 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "length": 110.0,
+        "dia": 50.0,
+        "cross_at": 55.0,
+        "groove_w": 8.0,
+        "groove_d": 47.0
+      }
+    },
+    {
+      "set": {
+        "pin_d": "50 mm",
+        "pin_len": "180 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "length": 180.0,
+        "dia": 50.0,
+        "cross_at": 90.0,
+        "groove_w": 8.0,
+        "groove_d": 47.0
+      }
+    },
+    {
+      "set": {
+        "pin_d": "55 mm",
+        "pin_len": "150 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "length": 150.0,
+        "dia": 55.0,
+        "cross_at": 75.0,
+        "groove_w": 8.0,
+        "groove_d": 52.0
+      }
+    },
+    {
+      "set": {
+        "pin_d": "60 mm",
+        "pin_len": "100 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "length": 100.0,
+        "dia": 60.0,
+        "cross_at": 50.0,
+        "groove_w": 8.0,
+        "groove_d": 57.0
+      }
+    },
+    {
+      "set": {
+        "pin_d": "60 mm",
+        "pin_len": "200 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "length": 200.0,
+        "dia": 60.0,
+        "cross_at": 100.0,
+        "groove_w": 8.0,
+        "groove_d": 57.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "note": "The manifold on an ISO A3 sheet: its top view with the port pattern (place, pitch and callout) and the mounting holes, a section along the gallery cut by the plane of the gallery's connector (so that it follows the gallery when the width changes), and the left view with the gallery's callout. The sweep covers the corners of the three ranges and points between.",
+  "codes": [],
+  "fails": false,
+  "dimensions": {
+    "length": 120.0,
+    "width": 60.0,
+    "port_x": 20.0,
+    "pitch": 26.666666666666668,
+    "height": 40.0,
+    "gallery_z": 20.0
+  },
+  "sweeps": [
+    {
+      "set": {
+        "len": "110 mm",
+        "wid": "50 mm",
+        "ht": "36 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "length": 110.0,
+        "width": 50.0,
+        "port_x": 20.0,
+        "pitch": 23.333333333333332,
+        "height": 36.0,
+        "gallery_z": 18.0
+      }
+    },
+    {
+      "set": {
+        "len": "110 mm",
+        "wid": "80 mm",
+        "ht": "60 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "length": 110.0,
+        "width": 80.0,
+        "port_x": 20.0,
+        "pitch": 23.333333333333332,
+        "height": 60.0,
+        "gallery_z": 30.0
+      }
+    },
+    {
+      "set": {
+        "len": "160 mm",
+        "wid": "50 mm",
+        "ht": "36 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "length": 160.0,
+        "width": 50.0,
+        "port_x": 20.0,
+        "pitch": 40.0,
+        "height": 36.0,
+        "gallery_z": 18.0
+      }
+    },
+    {
+      "set": {
+        "len": "160 mm",
+        "wid": "80 mm",
+        "ht": "60 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "length": 160.0,
+        "width": 80.0,
+        "port_x": 20.0,
+        "pitch": 40.0,
+        "height": 60.0,
+        "gallery_z": 30.0
+      }
+    },
+    {
+      "set": {},
+      "codes": [],
+      "dimensions": {
+        "length": 120.0,
+        "width": 60.0,
+        "port_x": 20.0,
+        "pitch": 26.666666666666668,
+        "height": 40.0,
+        "gallery_z": 20.0
+      }
+    },
+    {
+      "set": {
+        "len": "130 mm",
+        "wid": "55 mm",
+        "ht": "45 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "length": 130.0,
+        "width": 55.0,
+        "port_x": 20.0,
+        "pitch": 30.0,
+        "height": 45.0,
+        "gallery_z": 22.5
+      }
+    },
+    {
+      "set": {
+        "len": "140 mm",
+        "wid": "70 mm",
+        "ht": "50 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "length": 140.0,
+        "width": 70.0,
+        "port_x": 20.0,
+        "pitch": 33.333333333333336,
+        "height": 50.0,
+        "gallery_z": 25.0
+      }
+    },
+    {
+      "set": {
+        "len": "150 mm",
+        "wid": "65 mm",
+        "ht": "55 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "length": 150.0,
+        "width": 65.0,
+        "port_x": 20.0,
+        "pitch": 36.666666666666664,
+        "height": 55.0,
+        "gallery_z": 27.5
+      }
+    },
+    {
+      "set": {
+        "len": "115 mm",
+        "wid": "75 mm",
+        "ht": "38 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "length": 115.0,
+        "width": 75.0,
+        "port_x": 20.0,
+        "pitch": 25.0,
+        "height": 38.0,
+        "gallery_z": 19.0
+      }
+    },
+    {
+      "set": {
+        "len": "155 mm",
+        "wid": "52 mm",
+        "ht": "58 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "length": 155.0,
+        "width": 52.0,
+        "port_x": 20.0,
+        "pitch": 38.333333333333336,
+        "height": 58.0,
+        "gallery_z": 29.0
+      }
+    }
+  ]
+}

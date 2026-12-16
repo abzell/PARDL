@@ -14,7 +14,7 @@ rod_clevis/                 bundle directory
 ```
 
 Format 0.2 adds `assemblies/`, `skeletons/`, `library/` and `bundle.lock` (spec/assembly.md), and
-`drawings/` (spec/drawing.md, draft).
+`drawings/` (spec/drawing.md).
 
 ## `bundle.toml`
 

@@ -1,0 +1,5 @@
+format = "0.1"
+name = "hdw_rod_clevis"
+entry = "drawings/hdw_rod_clevis.pdldrw"
+units = "mm"
+license = "Apache-2.0"

@@ -44,7 +44,9 @@ patterns, fillet extras, ribs and webs, projected geometry and spline constraint
 are drafts. Of assemblies (Phase 2), files and placement, mates, joints, couplings, surface mates,
 sub-assemblies, configurations, patterns and mirrors, skeletons, BOMs and mass properties are
 normative; the rest of `spec/assembly.md` is a draft. PMI (Phase 3: tolerances, datums, feature control
-frames, finish, treatments and notes) is normative; its tolerance classes, general tolerances and fits are drafts. Later phases are drafts or planned.
+frames, finish, treatments and notes) is normative; its tolerance classes, general tolerances and fits are drafts. Drawings
+(Phase 4: sheets, templates, views, sections, dimensions, annotations, parts lists and balloons) are
+normative. Later phases are drafts or planned.
 
 Licensed under Apache-2.0 ([`LICENSE`](LICENSE), [`NOTICE`](NOTICE)). Contributions: see
 [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`DEVELOPMENT.md`](DEVELOPMENT.md); governance and the use of

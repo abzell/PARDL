@@ -1,6 +1,6 @@
 # 0058. Dimensions, annotations, tables and balloons
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-15
 
 ## Context

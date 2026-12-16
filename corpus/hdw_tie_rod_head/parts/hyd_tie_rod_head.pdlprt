@@ -1,0 +1,52 @@
+pardl 0.2
+
+part tie_rod_head "Tie-rod cylinder head" {
+  tolerance 1e-6 mm
+  material "EN-GJS-400" density=7.1 g/cm^3
+  meta number="TC-HYD-004" revision="A"
+
+  param head = 100 mm range(90 mm, 140 mm)
+  param thick = 40 mm range(30 mm, 60 mm)
+  param bore = 50 mm range(32 mm, 70 mm)
+
+  sketch plan on plane.XY {
+    rect r center=(0 mm, 0 mm) w=head h=head
+  }
+  extrude block from plan.r distance=thick
+  fillet corners edges=query(edges, parallel_to=+Z) r=8 mm
+
+  hole rod_bore on=block.cap_end at=(0 mm, 0 mm) d=bore end=through_all
+  hole tie on=block.cap_end at=(36 mm, 36 mm) d=14 mm end=through_all
+  mirror tie_x of=tie plane=plane.YZ
+  mirror tie_y of=tie_x plane=plane.XZ
+
+  sketch groove_sk on plane.XZ {
+    rect r corner=(bore / 2 - 0.5 mm, thick / 2 - 3 mm) w=3 mm h=6 mm
+  }
+  revolve seal_groove from groove_sk.r axis=axis.Z op=subtract
+
+  hole port on=block.side(plan.r.right) at=(0 mm, thick / 2) thread="M18x1.5" depth=head / 2
+
+  connector rod_axis origin=rod_bore.wall z=rod_bore.wall origin_at=middle
+  connector tie_rod from=tie_y
+  connector port_face from=port
+  connector seat origin=block.cap_start z=block.cap_start
+
+  pmi standard=asme_y14_5_2018 {
+    datum_feature a on=block.cap_start
+    datum_feature b on=rod_bore
+    datum_feature c on=block.side(plan.r.right)
+    datum_system drf_abc datums=[a, b, c]
+    size bore_d on=rod_bore class="H8"
+    size thick on=[block.cap_start, block.cap_end] pm=0.1 mm
+    size tie_d on=tie_x pm=0.2 mm
+    gdt bore_perp on=rod_bore perpendicularity=0.02 mm dia datums=[a]
+    gdt tie_pos on=tie_x position=0.25 mm dia mmc datums=[a, b max]
+    gdt top_par on=block.cap_end parallelism=0.05 mm datums=[a]
+    gdt seat_flat on=block.cap_start flatness=0.02 mm
+    gdt side_perp on=block.side(plan.r.right) perpendicularity=0.05 mm datums=[a]
+    finish base ra=250 uin
+    finish bore_f on=rod_bore ra=16 uin process=removal lay=crossed method="honed"
+    note n1 text="Groove edges free of burrs" on=rod_bore flag=1
+  }
+}

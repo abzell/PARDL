@@ -112,7 +112,7 @@ fit_decl        = "fit" , IDENT , { named_arg } ;
    § Assembly-level features: which features are allowed is checked there (E5003) *)
 
 
-(* ---------- drawings (format 0.2, spec/drawing.md, draft) ---------- *)
+(* ---------- drawings (format 0.2, spec/drawing.md) ---------- *)
 
 (* The arguments of each statement are checked in spec/drawing.md. *)
 drawing_decl    = "drawing" , IDENT , [ STRING ] , [ "of" , "=" , source_call ] , { named_arg } ,

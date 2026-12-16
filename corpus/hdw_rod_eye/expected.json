@@ -1,0 +1,176 @@
+{
+  "note": "The rod eye on an ASME B sheet in third-angle projection: front, bottom and right views and a section through the bearing bore; the bore M7, the eye's width \u00b10.1 and the shank's diameter 0/-0.1 from the PMI, the reach and the thread's callout. Where the shank is wider than the eye it breaks the eye's circle in the front view, and the diameter's leader goes to the middle of the longest arc, opposite the shank.",
+  "codes": [],
+  "fails": false,
+  "dimensions": {
+    "eye_d": 50.0,
+    "seat_d": 32.0,
+    "reach": 50.0,
+    "width": 20.0,
+    "shank_d": 18.0
+  },
+  "sweeps": [
+    {
+      "set": {
+        "eye_od": "40 mm",
+        "bore": "20 mm",
+        "shank_d": "14 mm",
+        "shank_len": "36 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "eye_d": 40.0,
+        "seat_d": 20.0,
+        "reach": 36.0,
+        "width": 20.0,
+        "shank_d": 14.0
+      }
+    },
+    {
+      "set": {},
+      "codes": [],
+      "dimensions": {
+        "eye_d": 50.0,
+        "seat_d": 32.0,
+        "reach": 50.0,
+        "width": 20.0,
+        "shank_d": 18.0
+      }
+    },
+    {
+      "set": {
+        "eye_od": "60 mm",
+        "eye_w": "30 mm",
+        "bore": "40 mm",
+        "shank_d": "16 mm",
+        "shank_len": "70 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "eye_d": 60.0,
+        "seat_d": 40.0,
+        "reach": 70.0,
+        "width": 30.0,
+        "shank_d": 16.0
+      }
+    },
+    {
+      "set": {
+        "eye_od": "80 mm",
+        "eye_w": "40 mm",
+        "bore": "50 mm",
+        "shank_d": "19 mm",
+        "shank_len": "100 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "eye_d": 80.0,
+        "seat_d": 50.0,
+        "reach": 100.0,
+        "width": 40.0,
+        "shank_d": 19.0
+      }
+    },
+    {
+      "set": {
+        "eye_od": "45 mm",
+        "eye_w": "24 mm",
+        "bore": "28 mm",
+        "shank_d": "15 mm",
+        "shank_len": "40 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "eye_d": 45.0,
+        "seat_d": 28.0,
+        "reach": 40.0,
+        "width": 24.0,
+        "shank_d": 15.0
+      }
+    },
+    {
+      "set": {
+        "eye_od": "70 mm",
+        "eye_w": "36 mm",
+        "bore": "44 mm",
+        "shank_d": "17 mm",
+        "shank_len": "90 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "eye_d": 70.0,
+        "seat_d": 44.0,
+        "reach": 90.0,
+        "width": 36.0,
+        "shank_d": 17.0
+      }
+    },
+    {
+      "set": {
+        "eye_od": "80 mm",
+        "eye_w": "16 mm",
+        "bore": "50 mm",
+        "shank_d": "19 mm",
+        "shank_len": "60 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "eye_d": 80.0,
+        "seat_d": 50.0,
+        "reach": 60.0,
+        "width": 16.0,
+        "shank_d": 19.0
+      }
+    },
+    {
+      "set": {
+        "eye_od": "40 mm",
+        "eye_w": "12 mm",
+        "bore": "20 mm",
+        "shank_d": "14 mm",
+        "shank_len": "38 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "eye_d": 40.0,
+        "seat_d": 20.0,
+        "reach": 38.0,
+        "width": 12.0,
+        "shank_d": 14.0
+      }
+    },
+    {
+      "set": {
+        "eye_od": "55 mm",
+        "eye_w": "28 mm",
+        "bore": "34 mm",
+        "shank_len": "80 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "eye_d": 55.0,
+        "seat_d": 34.0,
+        "reach": 80.0,
+        "width": 28.0,
+        "shank_d": 18.0
+      }
+    },
+    {
+      "set": {
+        "eye_od": "65 mm",
+        "eye_w": "22 mm",
+        "bore": "45 mm",
+        "shank_d": "16 mm",
+        "shank_len": "75 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "eye_d": 65.0,
+        "seat_d": 45.0,
+        "reach": 75.0,
+        "width": 22.0,
+        "shank_d": 16.0
+      }
+    }
+  ]
+}

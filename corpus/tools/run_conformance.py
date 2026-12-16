@@ -113,7 +113,7 @@ class Case:
             self.level = 3
         else:
             self.level = 2
-        self.naming = "sweeps" in self.expected
+        self.naming = "sweeps" in self.expected and self.scope == "parts"
         syntax = any(c.startswith(SYNTAX_CODES) for c in codes)
         self.canonical = {} if (syntax or self.migration) else {
             p: open(os.path.join(self.dir, p), encoding="utf-8", newline="").read()
@@ -136,7 +136,8 @@ def load_cases(root, patterns):
 def want_of(key, value):
     """What the request asks for an expected key: its inputs, without the expected values."""
     if key in ("sweeps", "builds"):
-        return [{"set": e["set"], "keys": [k for k in e if k != "set"]} for e in value]
+        return [{k: e[k] for k in ("set", "config") if k in e}
+                | {"keys": [k for k in e if k not in ("set", "config")]} for e in value]
     if key == "sweep":
         first = value["results"][0] if value["results"] else {}
         return {k: value[k] for k in ("param", "from", "to", "steps")} | {
@@ -225,6 +226,8 @@ def tolerance(path):
     top = path[0]
     keys = [p for p in path if isinstance(p, str)]
     leaf = keys[-1]
+    if "dimensions" in keys and keys.index("dimensions") == len(keys) - 2:  # a drawing's dimensions
+        return ("abs", 1e-6)
     if leaf in EXACT:
         return ("abs", 0.0)
     if top == "views":

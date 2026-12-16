@@ -1,0 +1,102 @@
+{
+  "note": "The basic cylinder (barrel, rod and eye) at 1:3 on an ISO A3 sheet: the front and left views, the reach of the rod's tip from the barrel's bore (250 mm and the extension), a parts list on the title block and a balloon on each part. The sweep runs every configuration, and the rod's extension over its stroke in the `side` configuration: at each set there is no diagnostic, the balloons and texts keep clear, and the reach follows the extension.",
+  "codes": [],
+  "fails": false,
+  "dimensions": {
+    "reach": 250.0
+  },
+  "sweeps": [
+    {
+      "set": {},
+      "config": "retracted",
+      "codes": [],
+      "dimensions": {
+        "reach": 250.0
+      }
+    },
+    {
+      "set": {},
+      "config": "extended",
+      "codes": [],
+      "dimensions": {
+        "reach": 550.0
+      }
+    },
+    {
+      "set": {},
+      "config": "side",
+      "codes": [],
+      "dimensions": {
+        "reach": 370.0
+      }
+    },
+    {
+      "set": {},
+      "config": "long",
+      "codes": [],
+      "dimensions": {
+        "reach": 370.0
+      }
+    },
+    {
+      "set": {
+        "extension": "30 mm"
+      },
+      "config": "side",
+      "codes": [],
+      "dimensions": {
+        "reach": 280.0
+      }
+    },
+    {
+      "set": {
+        "extension": "60 mm"
+      },
+      "config": "side",
+      "codes": [],
+      "dimensions": {
+        "reach": 310.0
+      }
+    },
+    {
+      "set": {
+        "extension": "90 mm"
+      },
+      "config": "side",
+      "codes": [],
+      "dimensions": {
+        "reach": 340.0
+      }
+    },
+    {
+      "set": {
+        "extension": "150 mm"
+      },
+      "config": "side",
+      "codes": [],
+      "dimensions": {
+        "reach": 400.0
+      }
+    },
+    {
+      "set": {
+        "extension": "210 mm"
+      },
+      "config": "side",
+      "codes": [],
+      "dimensions": {
+        "reach": 460.0
+      }
+    },
+    {
+      "set": {
+        "extension": "270 mm"
+      },
+      "config": "side",
+      "codes": [],
+      "dimensions": {
+        "reach": 520.0
+      }
+    }
+  ]
+}

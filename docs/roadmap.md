@@ -9,7 +9,7 @@ GitHub issues in this repository, one epic per phase. Items that need the mainta
 | 1 — Parts | Parameters, sketches, features, naming, metadata, STEP import | specified; open items below | #4, #68 |
 | 2 — Assemblies and BOM | `spec/assembly.md` | draft; connectors and `publish` (#28), assembly files and placement (#29) normative | #5 |
 | 3 — PMI, GD&T, MBD | `spec/pmi.md` | normative (format 0.2), except tolerance classes, general tolerances and fits (draft until #141); the gate (#61) holds | #6 |
-| 4 — 2D drawings | `spec/drawing.md` | draft: drawing files, sheets, templates, title blocks (#77); views (#78) | #69 |
+| 4 — 2D drawings | `spec/drawing.md` | normative: drawing files, sheets, templates, title blocks (#77), views (#78), derived views (#79), dimensions and annotations (#80), tables and balloons (#81); the gate's hydraulic drawings (#84) | #69 |
 | 5 — Surfacing, sheet metal, weldments | new chapters | planned | #7 |
 | Governance and evaluations | conformance levels, governance, direct editing | planned | #70 |
 

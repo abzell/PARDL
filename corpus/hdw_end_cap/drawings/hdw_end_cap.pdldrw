@@ -1,0 +1,18 @@
+pardl 0.2
+
+drawing hdw_end_cap "End cap" of=part("../parts/hyd_end_cap.pdlprt") {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+  title_block date="2026-12-16" drawn_by="PARDL corpus"
+  view top on=s1 orient=top at=(120 mm, 170 mm)
+  section sec_a on=s1 of=top cut=line((90 mm, 0 mm), (-90 mm, 0 mm)) at=(300 mm, 170 mm)
+  detail det_b on=s1 of=sec_a center=(0 mm, 30 mm) radius=14 mm at=(300 mm, 240 mm) scale=2
+  dim od in=sec_a diameter of=cap.side(cap_sk.c)
+  dim thick in=sec_a linear between=[cap.cap_start, cap.cap_end]
+  dim pilot in=sec_a diameter of=pilot.side(pilot_sk.c)
+  dim step in=sec_a linear between=[pilot.cap_end, cap.cap_start]
+  dim cb_depth in=det_b linear between=[cap.cap_end, port.cbore_floor]
+  dim cb_d in=det_b diameter of=port.cbore_wall
+  hole_callout ties_c in=top of=ties
+  hole_callout port_c in=top of=port
+  note n1 on=s1 at=(30 mm, 60 mm) text="Material: {model.material}\nChamfer the rim 2 × 45°\nBreak all sharp edges"
+}

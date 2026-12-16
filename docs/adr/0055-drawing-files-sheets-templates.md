@@ -1,6 +1,6 @@
 # 0055. Drawing files, sheets and templates
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-15
 
 ## Context
@@ -56,4 +56,4 @@ diagnostics; views, sections, dimensions and tables (#78 to #81) build on it.
 `.pdldrw` files hold a drawing or a template; bundles gain `drawings/`, and the standard library
 gains `templates/iso_a3.pdldrw` and `templates/ansi_b.pdldrw`. A drawing's source hash covers its
 model and templates. Conformance cases for drawings (`drw_*`) need the model built (Level 3) and
-count toward a third scope, every case. The chapter stays a draft until the Phase 4 gate (#84).
+count toward a third scope, every case. The chapter became normative with the Phase 4 gate (#84).

@@ -1,0 +1,17 @@
+pardl 0.2
+
+drawing hdw_tie_rod_head "Tie-rod head" of=part("../parts/hyd_tie_rod_head.pdlprt") standard=asme {
+  sheet s1 size=ansi_b template="lib:std/templates/ansi_b.pdldrw"
+  title_block date="2026-12-16" drawn_by="PARDL corpus"
+  view top on=s1 orient=top at=(130 mm, 175 mm)
+  section sec_a on=s1 of=top cut=line((90 mm, 0 mm), (-90 mm, 0 mm)) at=(130 mm, 55 mm)
+  view right on=s1 projected_from=top direction=right gap=60 mm
+  dim size in=top linear between=[block.side(plan.r.left), block.side(plan.r.right)]
+  dim tie_pitch in=top linear between=[tie, tie_x.wall] direction=horizontal
+  dim corner in=top radius of=corners.face(block.side(plan.r.left) & block.side(plan.r.top))
+  dim thick in=sec_a linear between=[block.cap_start, block.cap_end]
+  dim bore_d in=sec_a diameter of=rod_bore
+  hole_callout ties_c in=top of=tie_y
+  hole_callout port_c in=right of=port
+  note n1 on=s1 at=(250 mm, 80 mm) text="MATERIAL: {model.material}\nBREAK ALL SHARP EDGES"
+}

@@ -1,0 +1,20 @@
+pardl 0.2
+
+drawing hdw_manifold_4port "Four-port manifold" of=part("../parts/hyd_manifold_4port.pdlprt") {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+  title_block date="2026-12-16" drawn_by="PARDL corpus"
+  view top on=s1 orient=top at=(140 mm, 210 mm)
+  section sec_a on=s1 of=top cut=gallery_plug.yz at=(140 mm, 110 mm) flip
+  view left on=s1 orient=left at=(300 mm, 110 mm)
+  dim length in=top linear between=[block.side(plan.r.left), block.side(plan.r.right)]
+  dim width in=top linear between=[block.side(plan.r.bottom), block.side(plan.r.top)]
+  dim port_x in=top linear between=[block.side(plan.r.left), port] direction=horizontal
+  dim pitch in=top linear between=[port, ports.i2.wall] direction=horizontal
+  dim height in=sec_a linear between=[block.cap_start, block.cap_end]
+  dim gallery_z in=left linear between=[block.cap_start, gallery] direction=vertical
+  hole_callout ports_c in=top of=ports
+  hole_callout mounts_c in=top of=mount_grid
+  hole_callout gallery_c in=left of=gallery
+  hole_callout cross_c in=sec_a of=cross
+  note n1 on=s1 at=(30 mm, 40 mm) text="Material: {model.material}\nBreak all sharp edges"
+}

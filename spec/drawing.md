@@ -1,6 +1,6 @@
 # Drawings
 
-Status: **draft** (format 0.2, #69: #77, #78, #79, #80, #81). Decisions: ADR 0055, ADR 0056, ADR 0057,
+Status: **normative** (format 0.2, #69: #77, #78, #79, #80, #81, #84). Decisions: ADR 0055, ADR 0056, ADR 0057,
 ADR 0058.
 
 A **drawing** shows a part or an assembly on sheets of paper, the way a workshop or a supplier reads
@@ -33,8 +33,6 @@ drawing rod_clevis_dwg "Rod clevis" of=part("../parts/rod_clevis.pdlprt") config
   minor version). Under a `pardl 0.1` header `drawing` is a reserved word (`E0001`) and `template`
   is `E0103`. Inside a drawing block, the drawing statements below are keywords, `view` and
   `section` among them; elsewhere `view` and `section` stay reserved words (spec/reserved.md).
-- An implementation that does not implement drawings reports a `drawing` or `template` statement as
-  `E0001` (spec/versioning.md).
 
 ### The drawing statement
 
@@ -932,7 +930,8 @@ direction** `m`, a unit vector of the view plane:
   model. A value below ε is `E9018`.
 - **Placement.** Let `n = (−m_y, m_x)`. The dimension lies on the side `+n` of the view (above it, for
   a horizontal dimension) when the mean of the two elements' middles, mapped to the sheet, is not
-  below the view's box centre along `n` (`(p − c) · n ≥ 0`), else on the side `−n`. Its
+  below the view's box centre along `n` by more than ε (`(p − c) · n ≥ −ε`: a mean on the centre, as
+  a symmetric part gives, takes `+n`), else on the side `−n`. Its
   **dimension line** is the line `p · n = H ± o` on the sheet, `H` the largest (side `+n`) or
   smallest (side `−n`) value of `p · n` over the corners of the view's box, `o` its **offset**.
   `offset=` gives `o`; otherwise the linear and diameter dimensions of the view placed this way that
@@ -1292,7 +1291,8 @@ leader to a visible point of a part, with a dot at the leader's tip.
   placed as a balloon of the bolt; each next one lies 10 mm above the one before it, touching it,
   with no leader of its own. An unknown stack is `E6001`.
 - Balloons take part in § Collisions with their boxes, the circles' bounding squares, as
-  annotations do with their texts'.
+  annotations do with their texts', each balloon as an annotation of its own: the balloons of one
+  statement keep clear of each other too (a stack's balloons touch and do not overlap).
 
 ### Table and balloon results
 

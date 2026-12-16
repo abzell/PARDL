@@ -1,0 +1,19 @@
+pardl 0.2
+
+drawing hdw_rod_clevis "Rod clevis" of=part("../parts/hyd_rod_clevis.pdlprt") {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+  title_block date="2026-12-16" drawn_by="PARDL corpus"
+  view front on=s1 orient=front at=(100 mm, 210 mm)
+  view top on=s1 projected_from=front direction=down gap=50 mm
+  view left on=s1 projected_from=front direction=right gap=50 mm
+  section sec_a on=s1 of=front cut=line((50 mm, -40 mm), (50 mm, 40 mm)) at=(300 mm, 210 mm)
+  dim length in=top linear between=[body.side(side.outline.left), body.side(side.outline.right)#1]
+  dim height in=front linear between=[body.cap_start, body.cap_end]
+  dim bore_at in=front linear between=[body.side(side.outline.left), pin_bore] direction=horizontal offset=17 mm
+  dim bore_d in=front diameter of=pin_bore
+  dim width in=top linear between=[body.side(side.outline.top), body.side(side.outline.bottom)]
+  dim gap in=top linear between=[jaw_inner_a, jaw_inner_b]
+  dim slot in=top linear between=[gap_floor, body.side(side.outline.right)#1]
+  hole_callout rod in=left of=rod_thread
+  note n1 on=s1 at=(30 mm, 60 mm) text="Material: {model.material}\nBreak all sharp edges"
+}

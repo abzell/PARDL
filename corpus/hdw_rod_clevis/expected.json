@@ -1,0 +1,165 @@
+{
+  "note": "The rod clevis on an ISO A3 sheet: front, top and left views in first-angle projection, a section through the pin bore, its functional dimensions (the gap H11 and the bore H9 from the part's PMI, the width without a tolerance as the PMI's general one), the rod thread's callout and a note. The sweep runs the pin over the diameters that keep the part's names, and the heavy configuration widens the jaws; at each set there is no diagnostic and every dimension takes its value from the parameters.",
+  "codes": [],
+  "fails": false,
+  "dimensions": {
+    "length": 70.0,
+    "height": 40.0,
+    "bore_at": 50.0,
+    "bore_d": 20.0,
+    "width": 58.0,
+    "gap": 26.0,
+    "slot": 40.0
+  },
+  "sweeps": [
+    {
+      "set": {
+        "pin_dia": "10 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "length": 70.0,
+        "height": 40.0,
+        "bore_at": 50.0,
+        "bore_d": 10.0,
+        "width": 58.0,
+        "gap": 26.0,
+        "slot": 40.0
+      }
+    },
+    {
+      "set": {
+        "pin_dia": "12 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "length": 70.0,
+        "height": 40.0,
+        "bore_at": 50.0,
+        "bore_d": 12.0,
+        "width": 58.0,
+        "gap": 26.0,
+        "slot": 40.0
+      }
+    },
+    {
+      "set": {
+        "pin_dia": "14 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "length": 70.0,
+        "height": 40.0,
+        "bore_at": 50.0,
+        "bore_d": 14.0,
+        "width": 58.0,
+        "gap": 26.0,
+        "slot": 40.0
+      }
+    },
+    {
+      "set": {
+        "pin_dia": "16 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "length": 70.0,
+        "height": 40.0,
+        "bore_at": 50.0,
+        "bore_d": 16.0,
+        "width": 58.0,
+        "gap": 26.0,
+        "slot": 40.0
+      }
+    },
+    {
+      "set": {
+        "pin_dia": "18 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "length": 70.0,
+        "height": 40.0,
+        "bore_at": 50.0,
+        "bore_d": 18.0,
+        "width": 58.0,
+        "gap": 26.0,
+        "slot": 40.0
+      }
+    },
+    {
+      "set": {
+        "pin_dia": "22 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "length": 70.0,
+        "height": 40.0,
+        "bore_at": 50.0,
+        "bore_d": 22.0,
+        "width": 58.0,
+        "gap": 26.0,
+        "slot": 40.0
+      }
+    },
+    {
+      "set": {
+        "pin_dia": "24 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "length": 70.0,
+        "height": 40.0,
+        "bore_at": 50.0,
+        "bore_d": 24.0,
+        "width": 58.0,
+        "gap": 26.0,
+        "slot": 40.0
+      }
+    },
+    {
+      "set": {
+        "pin_dia": "26 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "length": 70.0,
+        "height": 40.0,
+        "bore_at": 50.0,
+        "bore_d": 26.0,
+        "width": 58.0,
+        "gap": 26.0,
+        "slot": 40.0
+      }
+    },
+    {
+      "set": {
+        "pin_dia": "28 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "length": 70.0,
+        "height": 40.0,
+        "bore_at": 50.0,
+        "bore_d": 28.0,
+        "width": 58.0,
+        "gap": 26.0,
+        "slot": 40.0
+      }
+    },
+    {
+      "set": {},
+      "config": "heavy",
+      "codes": [],
+      "dimensions": {
+        "length": 70.0,
+        "height": 40.0,
+        "bore_at": 50.0,
+        "bore_d": 25.0,
+        "width": 66.0,
+        "gap": 26.0,
+        "slot": 40.0
+      }
+    }
+  ]
+}

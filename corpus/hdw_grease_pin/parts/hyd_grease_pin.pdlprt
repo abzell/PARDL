@@ -1,0 +1,48 @@
+pardl 0.2
+
+part grease_pin "Pin with a grease groove and cross hole" {
+  tolerance 1e-6 mm
+  material "AISI 1045" density=7.85 g/cm^3
+  meta number="TC-HYD-006" revision="A"
+
+  param pin_d = 40 mm range(30 mm, 60 mm)
+  param pin_len = 120 mm range(100 mm, 200 mm)
+
+  sketch pin_sk on plane.XY {
+    circle c center=(0 mm, 0 mm) r=pin_d / 2
+  }
+  extrude pin from pin_sk.c distance=pin_len
+
+  hole axial on=pin.cap_start at=(0 mm, 0 mm) d=8 mm depth=pin_len / 2
+  sketch groove_sk on plane.XZ {
+    rect r corner=(pin_d / 2 - 1.5 mm, pin_len / 2 - 4 mm) w=3 mm h=8 mm
+  }
+  revolve groove from groove_sk.r axis=axis.Z op=subtract
+  hole cross on=plane.XZ at=(0 mm, pin_len / 2) d=6 mm depth=pin_d / 2 + 2 mm
+
+  chamfer ends edges=[edge(pin.cap_end & pin.side(pin_sk.c)#2), edge(pin.cap_start & pin.side(pin_sk.c)#1)] d=2 mm
+
+  connector pin_axis origin=pin.side(pin_sk.c) z=pin.side(pin_sk.c) origin_at=middle
+  connector grease from=axial
+  connector cross_in from=cross
+  connector end_a origin=pin.cap_start z=pin.cap_start
+  connector end_b origin=pin.cap_end z=pin.cap_end
+  publish bearing_surface = pin.side(pin_sk.c)
+
+  pmi standard=iso_1101_2017 general=iso_2768_f {
+    datum_feature a on=pin.side(pin_sk.c)
+    datum_feature b on=pin.cap_start
+    datum_system drf_ab datums=[a, b]
+    size pin_dia on=pin.side(pin_sk.c) class="f7"
+    size length on=[pin.cap_start, pin.cap_end]
+    size axial_d on=axial pm=0.1 mm
+    gdt cyl on=pin.side(pin_sk.c) cylindricity=0.01 mm
+    gdt end_run on=pin.cap_end total_runout=0.03 mm datums=[a]
+    gdt end_perp on=pin.cap_start perpendicularity=0.02 mm datums=[a]
+    gdt axial_pos on=axial position=0.1 mm dia datums=[a]
+    finish base ra=3.2 um process=removal
+    finish bearing on=pin.side(pin_sk.c) ra=0.4 um rz=2.5 um process=removal lay=circular method="ground"
+    treatment hard on=pin.side(pin_sk.c) process=induction_hardening hardness=[50, 55] scale=hrc depth=1 mm
+    note grease text="Fill with grease before assembly" on=axial flag=1
+  }
+}
