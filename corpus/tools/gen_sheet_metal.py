@@ -674,7 +674,7 @@ part dimple "Forming tool: a round boss with a hole" {
   sketch u on plane.XY {
     circle c center=(0 mm, 0 mm) r=2 mm
   }
-  extrude bore from u.c distance=6 mm symmetric new_body=cut
+  extrude bore from u.c distance=6 mm new_body=cut symmetric
 }
 """
 
