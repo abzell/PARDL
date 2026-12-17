@@ -1,5 +1,5 @@
 pardl 0.2
 
-drawing drw_err_argument of=part("../parts/plate.pdlprt") units=mm {
+drawing drw_err_argument of=part("../parts/plate.pdlprt") size=a3 {
   sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
 }

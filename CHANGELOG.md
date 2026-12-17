@@ -483,6 +483,8 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   `docs/PARDL-Requirements.md`. Earlier entries in this file use the new name and extensions too.
 
 ### Fixed
+- `drw_err_argument` used `units=` as an argument `drawing` does not have, but § Dimensions and
+  annotations made `units=` an argument of `drawing`. It now writes a sheet's `size=` on the drawing.
 - After the rename, `asm_gear_free` was not in canonical form: the longer extension took one
   instance line past 100 columns, so its override block now stands on its own lines. `.gitattributes`
   keeps `.pdlasm` and `.pdldrw` files at LF line endings, like `.pdlprt`.
