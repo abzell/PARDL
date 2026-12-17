@@ -1,0 +1,310 @@
+{
+  "note": "A 60 x 40 x 20 mm block in isometric, dimetric and trimetric axonometry. An edge of length l along a model axis i is l sqrt(1 - e_i^2) long on the sheet; the three edges at the corner farthest from the viewer (x min, y max, z min) are hidden, the other nine visible. Up on the sheet is the model's Z axis.",
+  "codes": [],
+  "fails": false,
+  "views": {
+    "iso": {
+      "sheet": "s1",
+      "scale": 1,
+      "scale_text": "1:1",
+      "eye": [
+        0.5773502691896258,
+        -0.5773502691896258,
+        0.5773502691896258
+      ],
+      "up": [
+        -0.40824829046386313,
+        0.40824829046386313,
+        0.8164965809277258
+      ],
+      "right": [
+        0.7071067811865476,
+        0.7071067811865476,
+        0.0
+      ],
+      "center_mm": [
+        100.0,
+        200.0
+      ],
+      "box_mm": [
+        64.64466094067262,
+        171.42261966752957,
+        135.35533905932738,
+        228.57738033247043
+      ],
+      "hidden_lines": "none",
+      "tangent_edges": "none",
+      "centers": "auto",
+      "visible": {
+        "pieces": 9,
+        "length_mm": 293.93876913398134
+      },
+      "hidden": {
+        "pieces": 3,
+        "length_mm": 97.97958971132711
+      },
+      "tangent": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "sources": {
+        "edge(body.cap_end & body.side(s.r.bottom))": {
+          "visible_mm": 48.989794855663554,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_end & body.side(s.r.left))": {
+          "visible_mm": 32.659863237109036,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_end & body.side(s.r.right))": {
+          "visible_mm": 32.659863237109036,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_end & body.side(s.r.top))": {
+          "visible_mm": 48.989794855663554,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_start & body.side(s.r.bottom))": {
+          "visible_mm": 48.989794855663554,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_start & body.side(s.r.left))": {
+          "visible_mm": 0.0,
+          "hidden_mm": 32.659863237109036
+        },
+        "edge(body.cap_start & body.side(s.r.right))": {
+          "visible_mm": 32.659863237109036,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_start & body.side(s.r.top))": {
+          "visible_mm": 0.0,
+          "hidden_mm": 48.989794855663554
+        },
+        "edge(body.side(s.r.bottom) & body.side(s.r.left))": {
+          "visible_mm": 16.329931618554518,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.r.bottom) & body.side(s.r.right))": {
+          "visible_mm": 16.329931618554518,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.r.left) & body.side(s.r.top))": {
+          "visible_mm": 0.0,
+          "hidden_mm": 16.329931618554518
+        },
+        "edge(body.side(s.r.right) & body.side(s.r.top))": {
+          "visible_mm": 16.329931618554518,
+          "hidden_mm": 0.0
+        }
+      },
+      "center_lines": [],
+      "center_marks": [],
+      "thread_lines": {
+        "pieces": 0,
+        "length_mm": 0.0
+      }
+    },
+    "dimetric": {
+      "sheet": "s1",
+      "scale": 1,
+      "scale_text": "1:1",
+      "eye": [
+        0.3333333333333333,
+        -0.8819171036881969,
+        0.3333333333333333
+      ],
+      "up": [
+        -0.11785113019775792,
+        0.3118047822311618,
+        0.9428090415820634
+      ],
+      "right": [
+        0.9354143466934853,
+        0.35355339059327373,
+        0.0
+      ],
+      "center_mm": [
+        220.0,
+        200.0
+      ],
+      "box_mm": [
+        184.86650178732998,
+        180.80028003362338,
+        255.13349821267002,
+        219.19971996637662
+      ],
+      "hidden_lines": "none",
+      "tangent_edges": "none",
+      "centers": "auto",
+      "visible": {
+        "pieces": 9,
+        "length_mm": 282.842712474619
+      },
+      "hidden": {
+        "pieces": 3,
+        "length_mm": 94.28090415820634
+      },
+      "tangent": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "sources": {
+        "edge(body.cap_end & body.side(s.r.bottom))": {
+          "visible_mm": 56.568542494923804,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_end & body.side(s.r.left))": {
+          "visible_mm": 18.856180831641268,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_end & body.side(s.r.right))": {
+          "visible_mm": 18.856180831641268,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_end & body.side(s.r.top))": {
+          "visible_mm": 56.568542494923804,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_start & body.side(s.r.bottom))": {
+          "visible_mm": 56.568542494923804,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_start & body.side(s.r.left))": {
+          "visible_mm": 0.0,
+          "hidden_mm": 18.856180831641268
+        },
+        "edge(body.cap_start & body.side(s.r.right))": {
+          "visible_mm": 18.856180831641268,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_start & body.side(s.r.top))": {
+          "visible_mm": 0.0,
+          "hidden_mm": 56.568542494923804
+        },
+        "edge(body.side(s.r.bottom) & body.side(s.r.left))": {
+          "visible_mm": 18.856180831641268,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.r.bottom) & body.side(s.r.right))": {
+          "visible_mm": 18.856180831641268,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.r.left) & body.side(s.r.top))": {
+          "visible_mm": 0.0,
+          "hidden_mm": 18.856180831641268
+        },
+        "edge(body.side(s.r.right) & body.side(s.r.top))": {
+          "visible_mm": 18.856180831641268,
+          "hidden_mm": 0.0
+        }
+      },
+      "center_lines": [],
+      "center_marks": [],
+      "thread_lines": {
+        "pieces": 0,
+        "length_mm": 0.0
+      }
+    },
+    "trimetric": {
+      "sheet": "s1",
+      "scale": 1,
+      "scale_text": "1:1",
+      "eye": [
+        0.2672612419124244,
+        -0.8017837257372732,
+        0.5345224838248488
+      ],
+      "up": [
+        -0.16903085094570333,
+        0.50709255283711,
+        0.8451542547285165
+      ],
+      "right": [
+        0.9486832980505138,
+        0.31622776601683794,
+        0.0
+      ],
+      "center_mm": [
+        340.0,
+        200.0
+      ],
+      "box_mm": [
+        305.21494573814783,
+        176.33568086760152,
+        374.78505426185217,
+        223.66431913239848
+      ],
+      "hidden_lines": "none",
+      "tangent_edges": "none",
+      "centers": "auto",
+      "visible": {
+        "pieces": 9,
+        "length_mm": 295.8753119424723
+      },
+      "hidden": {
+        "pieces": 3,
+        "length_mm": 98.6251039808241
+      },
+      "tangent": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "sources": {
+        "edge(body.cap_end & body.side(s.r.bottom))": {
+          "visible_mm": 57.81744669956589,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_end & body.side(s.r.left))": {
+          "visible_mm": 23.904572186687872,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_end & body.side(s.r.right))": {
+          "visible_mm": 23.904572186687872,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_end & body.side(s.r.top))": {
+          "visible_mm": 57.81744669956589,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_start & body.side(s.r.bottom))": {
+          "visible_mm": 57.81744669956589,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_start & body.side(s.r.left))": {
+          "visible_mm": 0.0,
+          "hidden_mm": 23.904572186687872
+        },
+        "edge(body.cap_start & body.side(s.r.right))": {
+          "visible_mm": 23.904572186687872,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_start & body.side(s.r.top))": {
+          "visible_mm": 0.0,
+          "hidden_mm": 57.81744669956589
+        },
+        "edge(body.side(s.r.bottom) & body.side(s.r.left))": {
+          "visible_mm": 16.903085094570333,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.r.bottom) & body.side(s.r.right))": {
+          "visible_mm": 16.903085094570333,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.r.left) & body.side(s.r.top))": {
+          "visible_mm": 0.0,
+          "hidden_mm": 16.903085094570333
+        },
+        "edge(body.side(s.r.right) & body.side(s.r.top))": {
+          "visible_mm": 16.903085094570333,
+          "hidden_mm": 0.0
+        }
+      },
+      "center_lines": [],
+      "center_marks": [],
+      "thread_lines": {
+        "pieces": 0,
+        "length_mm": 0.0
+      }
+    }
+  }
+}

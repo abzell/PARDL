@@ -1,0 +1,88 @@
+{
+  "note": "A 60 x 40 x 20 mm block and, 10 mm above it, a rod of radius 20 mm standing on its end, its axis 0.25 mm right of the block's centre. From above, the rod's top circle touches the block's front and back top edges: curves that only touch do not lie on one another, so each edge is one 60 mm piece and the circle is whole. The rod's lower circle lies under its upper one and is not drawn; the rod has a centre mark.",
+  "codes": [],
+  "fails": false,
+  "views": {
+    "top": {
+      "sheet": "s1",
+      "scale": 1,
+      "scale_text": "1:1",
+      "eye": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "right": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "center_mm": [
+        200.0,
+        150.0
+      ],
+      "box_mm": [
+        170.0,
+        130.0,
+        230.0,
+        170.0
+      ],
+      "hidden_lines": "dashed",
+      "tangent_edges": "none",
+      "centers": "auto",
+      "visible": {
+        "pieces": 5,
+        "length_mm": 325.66370614359175
+      },
+      "hidden": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "tangent": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "sources": {
+        "block/edge(body.cap_end & body.side(s.r.bottom))": {
+          "visible_mm": 60.0,
+          "hidden_mm": 0.0
+        },
+        "block/edge(body.cap_end & body.side(s.r.left))": {
+          "visible_mm": 40.0,
+          "hidden_mm": 0.0
+        },
+        "block/edge(body.cap_end & body.side(s.r.right))": {
+          "visible_mm": 40.0,
+          "hidden_mm": 0.0
+        },
+        "block/edge(body.cap_end & body.side(s.r.top))": {
+          "visible_mm": 60.0,
+          "hidden_mm": 0.0
+        },
+        "rod/edge(rod.cap_end & rod.side(s.c))": {
+          "visible_mm": 125.66370614359172,
+          "hidden_mm": 0.0
+        }
+      },
+      "center_lines": [],
+      "center_marks": [
+        {
+          "center_mm": [
+            200.25,
+            150.0
+          ],
+          "size_mm": 46.0
+        }
+      ],
+      "thread_lines": {
+        "pieces": 0,
+        "length_mm": 0.0
+      }
+    }
+  }
+}

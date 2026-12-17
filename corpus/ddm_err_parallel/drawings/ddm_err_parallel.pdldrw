@@ -1,0 +1,8 @@
+pardl 0.2
+
+drawing ddm_err_parallel of=part("../parts/bracket.pdlprt") {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+  view front on=s1 orient=front at=(120 mm, 200 mm)
+  view top on=s1 projected_from=front direction=down gap=40 mm
+  dim a1 in=front angle between=[body.side(s.r.left), body.side(s.r.right)]
+}

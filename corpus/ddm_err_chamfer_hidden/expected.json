@@ -1,0 +1,7 @@
+{
+  "note": "The chamfer of the bore's entry in the front view, which does not cut the sleeve: none of its visible pieces lies on its outline, so the dimension is an orphan.",
+  "codes": [
+    "E9017"
+  ],
+  "fails": true
+}

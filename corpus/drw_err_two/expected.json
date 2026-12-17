@@ -1,0 +1,7 @@
+{
+  "note": "A `.pdldrw` file holds one drawing or one template, not both.",
+  "codes": [
+    "E2701"
+  ],
+  "fails": true
+}

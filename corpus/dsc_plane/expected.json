@@ -1,0 +1,260 @@
+{
+  "note": "The plate's top view cut by the plane XZ. Its cut line runs from left to right on the sheet; `flip` reverses it, so the viewer stands in front (-Y) and keeps the back half: the section is the front view. The bore splits the cut into two faces, 800 mm^2 each, numbered by their centroids (x first); between them the back half of the bore shows its two half circles edge on. `label=` and the hatching are given; the cutting line's first end is on the right.",
+  "codes": [],
+  "fails": false,
+  "views": {
+    "top": {
+      "sheet": "s1",
+      "scale": 1,
+      "scale_text": "1:1",
+      "eye": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "right": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "center_mm": [
+        120.0,
+        200.0
+      ],
+      "box_mm": [
+        70.0,
+        170.0,
+        170.0,
+        230.0
+      ],
+      "hidden_lines": "dashed",
+      "tangent_edges": "none",
+      "centers": "auto",
+      "visible": {
+        "pieces": 5,
+        "length_mm": 382.8318530717959
+      },
+      "hidden": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "tangent": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "sources": {
+        "edge(body.cap_end & body.side(s.r.bottom))": {
+          "visible_mm": 100.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_end & body.side(s.r.left))": {
+          "visible_mm": 60.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_end & body.side(s.r.right))": {
+          "visible_mm": 60.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_end & body.side(s.r.top))": {
+          "visible_mm": 100.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_end & bore.wall)": {
+          "visible_mm": 62.83185307179586,
+          "hidden_mm": 0.0
+        }
+      },
+      "center_lines": [],
+      "center_marks": [
+        {
+          "center_mm": [
+            120.0,
+            200.0
+          ],
+          "size_mm": 26.0
+        }
+      ],
+      "thread_lines": {
+        "pieces": 0,
+        "length_mm": 0.0
+      }
+    },
+    "sec_b": {
+      "sheet": "s1",
+      "scale": 1,
+      "scale_text": "1:1",
+      "eye": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "right": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "center_mm": [
+        300.0,
+        200.0
+      ],
+      "box_mm": [
+        250.0,
+        190.0,
+        350.0,
+        210.0
+      ],
+      "hidden_lines": "none",
+      "tangent_edges": "none",
+      "centers": "auto",
+      "visible": {
+        "pieces": 10,
+        "length_mm": 280.0
+      },
+      "hidden": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "tangent": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "sources": {
+        "edge(body.cap_end & bore.wall)": {
+          "visible_mm": 20.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_end & cut(sec_b)#1)": {
+          "visible_mm": 40.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_end & cut(sec_b)#2)": {
+          "visible_mm": 40.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_start & bore.wall)": {
+          "visible_mm": 20.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_start & cut(sec_b)#1)": {
+          "visible_mm": 40.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_start & cut(sec_b)#2)": {
+          "visible_mm": 40.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.r.left) & cut(sec_b)#1)": {
+          "visible_mm": 20.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.r.right) & cut(sec_b)#2)": {
+          "visible_mm": 20.0,
+          "hidden_mm": 0.0
+        },
+        "edge(bore.wall & cut(sec_b)#1)": {
+          "visible_mm": 20.0,
+          "hidden_mm": 0.0
+        },
+        "edge(bore.wall & cut(sec_b)#2)": {
+          "visible_mm": 20.0,
+          "hidden_mm": 0.0
+        }
+      },
+      "center_lines": [
+        {
+          "ends_mm": [
+            [
+              300.0,
+              187.0
+            ],
+            [
+              300.0,
+              213.0
+            ]
+          ]
+        }
+      ],
+      "center_marks": [],
+      "thread_lines": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "kind": "section",
+      "parent": "top",
+      "label": "B",
+      "caption": {
+        "text": "B-B",
+        "anchor_mm": [
+          300.0,
+          213.0
+        ]
+      },
+      "cut_faces": [
+        {
+          "source": "cut(sec_b)#1",
+          "area_mm2": 800.0,
+          "hatch_angle_deg": 30.0,
+          "hatch_spacing_mm": 4.0,
+          "hatch_lines": {
+            "pieces": 10,
+            "length_mm": 199.99999999999994
+          }
+        },
+        {
+          "source": "cut(sec_b)#2",
+          "area_mm2": 800.0,
+          "hatch_angle_deg": 30.0,
+          "hatch_spacing_mm": 4.0,
+          "hatch_lines": {
+            "pieces": 9,
+            "length_mm": 199.99999999999977
+          }
+        }
+      ],
+      "cutting_line": {
+        "points_mm": [
+          [
+            175.0,
+            200.0
+          ],
+          [
+            65.0,
+            200.0
+          ]
+        ],
+        "arrows": [
+          {
+            "tail_mm": [
+              175.0,
+              190.0
+            ],
+            "tip_mm": [
+              175.0,
+              200.0
+            ]
+          },
+          {
+            "tail_mm": [
+              65.0,
+              190.0
+            ],
+            "tip_mm": [
+              65.0,
+              200.0
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

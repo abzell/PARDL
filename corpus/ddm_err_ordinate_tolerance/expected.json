@@ -1,0 +1,7 @@
+{
+  "note": "An ordinate dimension takes no tolerance.",
+  "codes": [
+    "E9001"
+  ],
+  "fails": true
+}

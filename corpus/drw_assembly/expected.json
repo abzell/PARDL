@@ -1,0 +1,45 @@
+{
+  "note": "A drawing of an assembly: the mass is the sum of its parts' (2 x 0.89268 kg), the assembly has no material and no revision, so those defaults stay empty, without a warning.",
+  "codes": [],
+  "fails": false,
+  "sheets": {
+    "s1": {
+      "number": 1,
+      "size_mm": [
+        420.0,
+        297.0
+      ],
+      "scale": 1,
+      "scale_text": "1:1",
+      "template": "lib:std/templates/iso_a3.pdldrw",
+      "frame_mm": [
+        20.0,
+        10.0,
+        410.0,
+        287.0
+      ],
+      "zones": {
+        "columns": 8,
+        "rows": 6
+      },
+      "fields": {
+        "owner": "",
+        "title": "Two plates",
+        "number": "AS-200",
+        "revision": "",
+        "date": "",
+        "sheet": "1/1",
+        "scale": "1:1",
+        "size": "A3",
+        "mass": "1.785 kg",
+        "material": "",
+        "tolerances": "",
+        "drawn_by": "",
+        "checked_by": "",
+        "approved_by": "",
+        "document_type": ""
+      }
+    }
+  },
+  "revisions": []
+}

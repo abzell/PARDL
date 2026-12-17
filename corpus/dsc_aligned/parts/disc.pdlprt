@@ -1,0 +1,13 @@
+pardl 0.2
+
+part disc "Disc with two holes" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=30 mm
+  }
+  extrude body from s.c distance=20 mm
+  sketch h on plane.XY {
+    circle a center=(0 mm, 20 mm) r=4 mm
+    circle b center=(-12 mm, -16 mm) r=4 mm
+  }
+  extrude holes from h op=subtract through_all
+}

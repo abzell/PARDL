@@ -1,0 +1,5 @@
+pardl 0.2
+
+drawing drw_err_template_field_twice of=part("../parts/plate.pdlprt") {
+  sheet s1 size=a3 template="../templates/local.pdldrw"
+}

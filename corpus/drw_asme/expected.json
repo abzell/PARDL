@@ -1,0 +1,82 @@
+{
+  "note": "`standard=asme` (third-angle projection by default) on two ANSI B sheets: the sheet label counts the sheets (1/2, 2/2) and each sheet has its own scale text.",
+  "codes": [],
+  "fails": false,
+  "sheets": {
+    "front": {
+      "number": 1,
+      "size_mm": [
+        431.8,
+        279.4
+      ],
+      "scale": 2,
+      "scale_text": "2:1",
+      "template": "lib:std/templates/ansi_b.pdldrw",
+      "frame_mm": [
+        12.7,
+        12.7,
+        419.1,
+        266.7
+      ],
+      "zones": {
+        "columns": 8,
+        "rows": 4
+      },
+      "fields": {
+        "owner": "",
+        "title": "Plate",
+        "number": "PL-100",
+        "revision": "3",
+        "date": "",
+        "sheet": "1/2",
+        "scale": "2:1",
+        "size": "ANSI B",
+        "mass": "0.893 kg",
+        "material": "S355",
+        "tolerances": "",
+        "drawn_by": "R. Miller",
+        "checked_by": "",
+        "approved_by": "",
+        "document_type": ""
+      }
+    },
+    "back": {
+      "number": 2,
+      "size_mm": [
+        431.8,
+        279.4
+      ],
+      "scale": 1,
+      "scale_text": "1:1",
+      "template": "lib:std/templates/ansi_b.pdldrw",
+      "frame_mm": [
+        12.7,
+        12.7,
+        419.1,
+        266.7
+      ],
+      "zones": {
+        "columns": 8,
+        "rows": 4
+      },
+      "fields": {
+        "owner": "",
+        "title": "Plate",
+        "number": "PL-100",
+        "revision": "3",
+        "date": "",
+        "sheet": "2/2",
+        "scale": "1:1",
+        "size": "ANSI B",
+        "mass": "0.893 kg",
+        "material": "S355",
+        "tolerances": "",
+        "drawn_by": "R. Miller",
+        "checked_by": "",
+        "approved_by": "",
+        "document_type": ""
+      }
+    }
+  },
+  "revisions": []
+}

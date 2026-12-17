@@ -1,0 +1,7 @@
+pardl 0.2
+
+drawing drw_asme of=part("../parts/plate.pdlprt") standard=asme {
+  sheet front size=ansi_b scale=2 template="lib:std/templates/ansi_b.pdldrw"
+  sheet back size=ansi_b scale=1 template="lib:std/templates/ansi_b.pdldrw"
+  title_block drawn_by="R. Miller"
+}

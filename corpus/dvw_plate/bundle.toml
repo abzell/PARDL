@@ -1,0 +1,5 @@
+format = "0.1"
+name = "dvw_plate"
+entry = "drawings/dvw_plate.pdldrw"
+units = "mm"
+license = "Apache-2.0"

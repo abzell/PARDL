@@ -1,0 +1,7 @@
+{
+  "note": "A breakout belongs to a base, projected or auxiliary view, not a section.",
+  "codes": [
+    "E9001"
+  ],
+  "fails": true
+}

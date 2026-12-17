@@ -1,0 +1,8 @@
+{
+  "note": "Two notes whose text boxes overlap, and a note over the title block's rectangle: `W9020` once for each.",
+  "codes": [
+    "W9020",
+    "W9020"
+  ],
+  "fails": false
+}

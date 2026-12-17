@@ -1,0 +1,11 @@
+pardl 0.2
+
+part sleeve "Sleeve" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) d=40 mm
+  }
+  extrude body from s.c distance=60 mm
+  hole bore on=body.cap_end at=(0 mm, 0 mm) d=20 mm end=through_all
+  chamfer ch_out edges=[edge(body.cap_end & body.side(s.c))] d=3 mm
+  chamfer ch_in edges=[edge(body.cap_end & bore.wall)] d=2 mm
+}

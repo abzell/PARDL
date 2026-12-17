@@ -1,0 +1,11 @@
+pardl 0.2
+
+assembly frame "A post welded to a base" {
+  instance base = part("../parts/base.pdlprt") weldment=frame
+  instance post = part("../parts/post.pdlprt") at=(0 mm, 0 mm, 10 mm) weldment=frame
+
+  ground base
+  ground post
+
+  weld w1 between=[post, base] type=fillet size=6 mm
+}

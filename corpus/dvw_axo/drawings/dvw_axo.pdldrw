@@ -1,0 +1,8 @@
+pardl 0.2
+
+drawing dvw_axo of=part("../parts/block.pdlprt") {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+  view iso on=s1 orient=iso at=(100 mm, 200 mm)
+  view dimetric on=s1 orient=dimetric at=(220 mm, 200 mm)
+  view trimetric on=s1 orient=trimetric at=(340 mm, 200 mm)
+}

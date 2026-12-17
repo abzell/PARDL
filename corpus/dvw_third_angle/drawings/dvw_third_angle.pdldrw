@@ -1,0 +1,8 @@
+pardl 0.2
+
+drawing dvw_third_angle of=part("../parts/block.pdlprt") standard=asme {
+  sheet s1 size=ansi_b template="lib:std/templates/ansi_b.pdldrw"
+  view front on=s1 orient=front at=(120 mm, 150 mm)
+  view top on=s1 projected_from=front direction=up
+  view right on=s1 projected_from=front direction=right gap=30 mm
+}

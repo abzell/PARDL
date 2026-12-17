@@ -1,0 +1,259 @@
+{
+  "note": "The exploded view `apart` lifts the upper plate by 40 mm, clear of the lower one. A view projected from it shows the same placement: in first-angle projection the view on the right of the front view looks from the left (-X).",
+  "codes": [],
+  "fails": false,
+  "views": {
+    "front": {
+      "sheet": "s1",
+      "scale": 1,
+      "scale_text": "1:1",
+      "eye": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "right": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "center_mm": [
+        130.0,
+        200.0
+      ],
+      "box_mm": [
+        65.0,
+        165.0,
+        195.0,
+        235.0
+      ],
+      "hidden_lines": "dashed",
+      "tangent_edges": "none",
+      "centers": "auto",
+      "visible": {
+        "pieces": 8,
+        "length_mm": 480.0
+      },
+      "hidden": {
+        "pieces": 4,
+        "length_mm": 80.0
+      },
+      "tangent": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "sources": {
+        "lower/edge(body.cap_end & body.side(s.r.bottom))": {
+          "visible_mm": 100.0,
+          "hidden_mm": 0.0
+        },
+        "lower/edge(body.cap_start & body.side(s.r.bottom))": {
+          "visible_mm": 100.0,
+          "hidden_mm": 0.0
+        },
+        "lower/edge(body.side(s.r.bottom) & body.side(s.r.left))": {
+          "visible_mm": 20.0,
+          "hidden_mm": 0.0
+        },
+        "lower/edge(body.side(s.r.bottom) & body.side(s.r.right))": {
+          "visible_mm": 20.0,
+          "hidden_mm": 0.0
+        },
+        "lower/silhouette(bore.wall)#1": {
+          "visible_mm": 0.0,
+          "hidden_mm": 20.0
+        },
+        "lower/silhouette(bore.wall)#2": {
+          "visible_mm": 0.0,
+          "hidden_mm": 20.0
+        },
+        "upper/edge(body.cap_end & body.side(s.r.bottom))": {
+          "visible_mm": 100.0,
+          "hidden_mm": 0.0
+        },
+        "upper/edge(body.cap_start & body.side(s.r.bottom))": {
+          "visible_mm": 100.0,
+          "hidden_mm": 0.0
+        },
+        "upper/edge(body.side(s.r.bottom) & body.side(s.r.left))": {
+          "visible_mm": 20.0,
+          "hidden_mm": 0.0
+        },
+        "upper/edge(body.side(s.r.bottom) & body.side(s.r.right))": {
+          "visible_mm": 20.0,
+          "hidden_mm": 0.0
+        },
+        "upper/silhouette(bore.wall)#1": {
+          "visible_mm": 0.0,
+          "hidden_mm": 20.0
+        },
+        "upper/silhouette(bore.wall)#2": {
+          "visible_mm": 0.0,
+          "hidden_mm": 20.0
+        }
+      },
+      "center_lines": [
+        {
+          "ends_mm": [
+            [
+              115.0,
+              162.0
+            ],
+            [
+              115.0,
+              188.0
+            ]
+          ]
+        },
+        {
+          "ends_mm": [
+            [
+              145.0,
+              212.0
+            ],
+            [
+              145.0,
+              238.0
+            ]
+          ]
+        }
+      ],
+      "center_marks": [],
+      "thread_lines": {
+        "pieces": 0,
+        "length_mm": 0.0
+      }
+    },
+    "left": {
+      "sheet": "s1",
+      "scale": 1,
+      "scale_text": "1:1",
+      "eye": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "right": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "center_mm": [
+        265.0,
+        200.0
+      ],
+      "box_mm": [
+        215.0,
+        165.0,
+        315.0,
+        235.0
+      ],
+      "hidden_lines": "dashed",
+      "tangent_edges": "none",
+      "centers": "auto",
+      "visible": {
+        "pieces": 8,
+        "length_mm": 320.0
+      },
+      "hidden": {
+        "pieces": 4,
+        "length_mm": 80.0
+      },
+      "tangent": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "sources": {
+        "lower/edge(body.cap_end & body.side(s.r.left))": {
+          "visible_mm": 60.0,
+          "hidden_mm": 0.0
+        },
+        "lower/edge(body.cap_start & body.side(s.r.left))": {
+          "visible_mm": 60.0,
+          "hidden_mm": 0.0
+        },
+        "lower/edge(body.side(s.r.bottom) & body.side(s.r.left))": {
+          "visible_mm": 20.0,
+          "hidden_mm": 0.0
+        },
+        "lower/edge(body.side(s.r.left) & body.side(s.r.top))": {
+          "visible_mm": 20.0,
+          "hidden_mm": 0.0
+        },
+        "lower/silhouette(bore.wall)#1": {
+          "visible_mm": 0.0,
+          "hidden_mm": 20.0
+        },
+        "lower/silhouette(bore.wall)#2": {
+          "visible_mm": 0.0,
+          "hidden_mm": 20.0
+        },
+        "upper/edge(body.cap_end & body.side(s.r.left))": {
+          "visible_mm": 60.0,
+          "hidden_mm": 0.0
+        },
+        "upper/edge(body.cap_start & body.side(s.r.left))": {
+          "visible_mm": 60.0,
+          "hidden_mm": 0.0
+        },
+        "upper/edge(body.side(s.r.bottom) & body.side(s.r.left))": {
+          "visible_mm": 20.0,
+          "hidden_mm": 0.0
+        },
+        "upper/edge(body.side(s.r.left) & body.side(s.r.top))": {
+          "visible_mm": 20.0,
+          "hidden_mm": 0.0
+        },
+        "upper/silhouette(bore.wall)#1": {
+          "visible_mm": 0.0,
+          "hidden_mm": 20.0
+        },
+        "upper/silhouette(bore.wall)#2": {
+          "visible_mm": 0.0,
+          "hidden_mm": 20.0
+        }
+      },
+      "center_lines": [
+        {
+          "ends_mm": [
+            [
+              245.0,
+              162.0
+            ],
+            [
+              245.0,
+              188.0
+            ]
+          ]
+        },
+        {
+          "ends_mm": [
+            [
+              285.0,
+              212.0
+            ],
+            [
+              285.0,
+              238.0
+            ]
+          ]
+        }
+      ],
+      "center_marks": [],
+      "thread_lines": {
+        "pieces": 0,
+        "length_mm": 0.0
+      }
+    }
+  }
+}

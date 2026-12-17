@@ -1,0 +1,39 @@
+{
+  "note": "A template of the bundle for a 500 x 250 mm sheet: its fields default to the sheet's size, scale (1 / 3 is 1:3), number and count, the drawing's name and title (none here: empty) and the model's name and kind.",
+  "codes": [],
+  "fails": false,
+  "sheets": {
+    "s1": {
+      "number": 1,
+      "size_mm": [
+        500.0,
+        250.0
+      ],
+      "scale": 0.3333333333333333,
+      "scale_text": "1:3",
+      "template": "../templates/wide.pdldrw",
+      "frame_mm": [
+        10.0,
+        10.0,
+        490.0,
+        240.0
+      ],
+      "zones": {
+        "columns": 10,
+        "rows": 5
+      },
+      "fields": {
+        "a": "500 x 250",
+        "b": "1:3",
+        "c": "1",
+        "d": "1",
+        "e": "drw_template_local",
+        "f": "",
+        "g": "plate",
+        "h": "made",
+        "i": "Acme"
+      }
+    }
+  },
+  "revisions": []
+}

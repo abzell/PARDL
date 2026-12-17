@@ -6,7 +6,9 @@ expected.json at determinism tier T2 (requirements 8.2): volume and area to 1e-6
 center of mass and bounding box to 1e-5 mm (10 x the default modeling tolerance of 1e-6 mm);
 connector frames: origins to 1e-5 mm, axis components to 1e-9; published entities likewise;
 the nominal of every PMI size, where the reference measures them (`pmi_nominals`), to 1e-5 mm;
-topology: every count in expected.json exactly, counted by the rule of corpus/README.md § Topology.
+topology: every count in expected.json exactly, counted by the rule of corpus/README.md § Topology;
+drawing views: the total visible and hidden length of each view on the sheet, to 1e-4 mm, and
+the total area of a section's or a breakout's cut faces, to 1e-6 relative.
 
 Usage: python3 corpus/tools/compare_reference.py [corpus_dir]
 Needs `pip install build123d`. Run in CI only; build123d is never part of the product.
@@ -19,6 +21,7 @@ import sys
 REL = 1e-6
 ABS = 1e-5
 AXIS = 1e-9
+VIEW = 1e-4
 
 
 def close_rel(a, b):
@@ -78,6 +81,8 @@ def main():
         got = json.loads(out.stdout.strip().splitlines()[-1])
         problems = []
         for key in ("volume_mm3", "area_mm2"):
+            if key not in exp:
+                continue
             if not close_rel(got[key], exp[key]):
                 problems.append(f"{key}: build123d {got[key]!r} vs expected {exp[key]!r}")
         for key in ("center_of_mass_mm", "bbox_min_mm", "bbox_max_mm"):
@@ -134,6 +139,30 @@ def main():
                 g = got["pmi_nominals"].get(n)
                 if g is not None and not close_abs(g, v):
                     problems.append(f"pmi.{n}.nominal_mm: build123d {g} vs expected {v}")
+        # drawing views (corpus/README.md § Drawings): the total visible (with tangent) and hidden
+        # length on the sheet, at 1e-4 mm
+        for v, g in got.get("views", {}).items():
+            e = exp.get("views", {}).get(v)
+            if e is None:
+                problems.append(f"views.{v}: not in expected.json")
+                continue
+            want_v = e["visible"]["length_mm"] + e["tangent"]["length_mm"]
+            want_h = e["hidden"]["length_mm"]
+            # a reference may give only the visible length (hidden tangent edges, which views do
+            # not count, are hidden lines to build123d)
+            if abs(g["visible_mm"] - want_v) > VIEW or abs(g.get("hidden_mm", want_h) - want_h) > VIEW:
+                problems.append(f"views.{v}: build123d visible {g['visible_mm']}, hidden {g['hidden_mm']} "
+                                f"vs expected {want_v}, {want_h}")
+        # sections and breakouts (corpus/README.md § Derived views): the total area of each view's
+        # cut faces in the model, to 1e-6 relative
+        for v, g in got.get("cut_areas", {}).items():
+            e = exp.get("views", {}).get(v)
+            if e is None:
+                problems.append(f"cut_areas.{v}: not in expected.json")
+                continue
+            want = sum(c["area_mm2"] for c in e.get("cut_faces", []))
+            if not close_rel(g, want):
+                problems.append(f"cut_areas.{v}: build123d {g} vs expected {want}")
         for key, want in exp.get("topology", {}).items():
             have = got.get("topology", {}).get(key)
             if have != want:

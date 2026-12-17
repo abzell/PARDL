@@ -1,0 +1,9 @@
+pardl 0.2
+
+assembly stack "Two plates and a pin" {
+  instance p1 = part("../parts/plate.pdlprt")
+  instance p2 = part("../parts/plate.pdlprt") at=(0 mm, 0 mm, 25 mm)
+  instance pin = part("../parts/pin.pdlprt")
+
+  ground p1
+}

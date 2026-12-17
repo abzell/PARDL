@@ -1,0 +1,7 @@
+{
+  "note": "Two template fields named `title`.",
+  "codes": [
+    "E2101"
+  ],
+  "fails": true
+}

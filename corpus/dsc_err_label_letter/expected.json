@@ -1,0 +1,7 @@
+{
+  "note": "`O` is not a label: I, O and Q are left out.",
+  "codes": [
+    "E9001"
+  ],
+  "fails": true
+}

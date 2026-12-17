@@ -1,0 +1,7 @@
+{
+  "note": "A table continues one without `rows=`.",
+  "codes": [
+    "E9001"
+  ],
+  "fails": true
+}

@@ -1,0 +1,5 @@
+format = "0.1"
+name = "ddm_iso_formats"
+entry = "drawings/ddm_iso_formats.pdldrw"
+units = "mm"
+license = "Apache-2.0"

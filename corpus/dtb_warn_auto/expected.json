@@ -1,0 +1,8 @@
+{
+  "note": "`items=auto` in the top view only: the post lies under the cap and the pads under the base, so no view of the statement shows their lines: `W9023` once for each.",
+  "codes": [
+    "W9023",
+    "W9023"
+  ],
+  "fails": false
+}

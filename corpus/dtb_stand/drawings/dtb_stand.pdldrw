@@ -1,0 +1,11 @@
+pardl 0.2
+
+drawing dtb_stand of=assembly("../assemblies/stand.pdlasm") {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+  view front on=s1 orient=front at=(150 mm, 200 mm)
+  bom_table parts on=s1 at=(230 mm, 65 mm)
+  bom_table flat on=s1 at=(20 mm, 287 mm) columns=[item, number, kind, material, mass, vendor] structure=flat grow=down
+  balloon b_cap in=front item_of=column.cap
+  balloon b_pad in=front item_of=pad2 at=(220 mm, 150 mm)
+  balloon auto in=front items=auto
+}

@@ -1,0 +1,7 @@
+{
+  "note": "A breakout polygon that crosses itself.",
+  "codes": [
+    "E9001"
+  ],
+  "fails": true
+}

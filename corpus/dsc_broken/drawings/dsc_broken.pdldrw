@@ -1,0 +1,9 @@
+pardl 0.2
+
+drawing dsc_broken of=part("../parts/block.pdlprt") {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+  view front on=s1 orient=front at=(140 mm, 230 mm) scale=1 / 2 breaks=[(-100 mm, 100 mm)]
+  view side on=s1 projected_from=front direction=left
+  section sec_a on=s1 of=front cut=line((-250 mm, 10 mm), (250 mm, 10 mm)) at=(140 mm, 170 mm) breaks=[(-100 mm, 100 mm)]
+  view tall on=s1 orient=normal_to(body.side(s.r.bottom)) at=(330 mm, 150 mm) up=-X scale=1 / 2 breaks=[(-100 mm, 100 mm)] break_direction=vertical
+}

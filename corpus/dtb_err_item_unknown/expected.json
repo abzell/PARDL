@@ -1,0 +1,7 @@
+{
+  "note": "`item_of=` names no instance.",
+  "codes": [
+    "E6001"
+  ],
+  "fails": true
+}

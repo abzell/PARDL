@@ -1,0 +1,10 @@
+pardl 0.2
+
+assembly pair "Two plates" {
+  meta number="AS-200"
+
+  instance lower = part("../parts/plate.pdlprt")
+  instance upper = part("../parts/plate.pdlprt") at=(0 mm, 0 mm, 20 mm)
+
+  ground lower
+}

@@ -1,0 +1,7 @@
+{
+  "note": "`config=` names a configuration the plate does not declare.",
+  "codes": [
+    "E6006"
+  ],
+  "fails": true
+}

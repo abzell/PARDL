@@ -1,0 +1,5 @@
+pardl 0.2
+
+drawing drw_err_template_orientation of=part("../parts/plate.pdlprt") {
+  sheet s1 size=a3 orientation=portrait template="lib:std/templates/iso_a3.pdldrw"
+}

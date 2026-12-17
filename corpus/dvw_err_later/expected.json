@@ -1,0 +1,7 @@
+{
+  "note": "A projected view's parent must be declared before it.",
+  "codes": [
+    "E2103"
+  ],
+  "fails": true
+}

@@ -1,0 +1,66 @@
+{
+  "note": "A fillet weld of 6 mm between a post and a base, its symbol in an isometric view: the leader points at the middle of the first common edge, by its middle's coordinates, that is not hidden (the edge at x = -10 mm lies behind the post), and the size text is `z6` under ISO.",
+  "codes": [],
+  "fails": false,
+  "annotations": {
+    "w1": {
+      "kind": "weld_symbol",
+      "view": "iso",
+      "sheet": "s1",
+      "sources": [
+        [
+          "post/edge(body.cap_start & body.side(s.r.bottom))"
+        ]
+      ],
+      "value": null,
+      "text": "z6",
+      "upper": null,
+      "lower": null,
+      "text_line": null,
+      "basic": false,
+      "reference": false,
+      "lines_mm": [
+        [
+          [
+            142.92893218813452,
+            145.91751709536138
+          ],
+          [
+            150.0,
+            152.98858490722685
+          ]
+        ]
+      ],
+      "arcs": [],
+      "arrows_mm": [
+        [
+          142.92893218813452,
+          145.91751709536138
+        ]
+      ],
+      "texts": [
+        {
+          "text": "z6",
+          "anchor_mm": [
+            150.0,
+            152.98858490722685
+          ],
+          "rotation_deg": 0.0,
+          "align": "left",
+          "box_mm": [
+            150.0,
+            152.98858490722685,
+            154.2,
+            156.48858490722685
+          ]
+        }
+      ],
+      "type": "fillet",
+      "side": "arrow",
+      "size_text": "z6",
+      "length_text": null,
+      "all_around": false,
+      "field": false
+    }
+  }
+}

@@ -1,0 +1,10 @@
+pardl 0.2
+
+drawing ddm_pmi of=part("../parts/bracket.pdlprt") {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+  view front on=s1 orient=front at=(120 mm, 200 mm)
+  view top on=s1 projected_from=front direction=down gap=40 mm
+  show_pmi p_front in=front items=[a, flat, side_ra, thick]
+  show_pmi p_top in=top items=[pos1, n1]
+  dim bore_d in=top diameter of=bore
+}

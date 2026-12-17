@@ -1,0 +1,8 @@
+pardl 0.2
+
+drawing dtb_weld of=assembly("../assemblies/frame_asm.pdlasm") {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+  bom_table parts on=s1 at=(230 mm, 65 mm) columns=[item, description, quantity, mass]
+  bom_table cut on=s1 at=(20 mm, 287 mm) weldment=frame grow=down
+  weld_table welds on=s1 at=(20 mm, 240 mm) grow=down
+}

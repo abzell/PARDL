@@ -1,0 +1,5 @@
+format = "0.1"
+name = "ddm_err_chamfer_face"
+entry = "drawings/ddm_err_chamfer_face.pdldrw"
+units = "mm"
+license = "Apache-2.0"

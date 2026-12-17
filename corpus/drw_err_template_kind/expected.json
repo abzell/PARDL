@@ -1,0 +1,7 @@
+{
+  "note": "`template=` names a part.",
+  "codes": [
+    "E6002"
+  ],
+  "fails": true
+}

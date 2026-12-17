@@ -1,0 +1,173 @@
+{
+  "note": "The stand under ASME: a flat parts list in two tables, the first showing two entries (`rows=2`) and the second continuing it above, with ASME headers (`FIND NO.`, `QTY`, `PART NO.`, `DESCRIPTION`); `items=auto` balloons every flat line in item order, each on the ray from the view's centre through its tip, 10 mm beyond the view's box (the pad's tip lies on the box's edge).",
+  "codes": [],
+  "fails": false,
+  "tables": {
+    "p1": {
+      "sheet": "s1",
+      "box_mm": [
+        241.3,
+        67.7,
+        363.3,
+        88.7
+      ],
+      "columns": [
+        "item",
+        "quantity",
+        "number",
+        "description"
+      ],
+      "rows": [
+        [
+          "FIND NO.",
+          "QTY",
+          "PART NO.",
+          "DESCRIPTION"
+        ],
+        [
+          "1",
+          "1",
+          "BS-1",
+          "Base"
+        ],
+        [
+          "2",
+          "1",
+          "PO-1",
+          "Post"
+        ]
+      ]
+    },
+    "p2": {
+      "sheet": "s1",
+      "box_mm": [
+        241.3,
+        88.7,
+        363.3,
+        109.7
+      ],
+      "columns": [
+        "item",
+        "quantity",
+        "number",
+        "description"
+      ],
+      "rows": [
+        [
+          "FIND NO.",
+          "QTY",
+          "PART NO.",
+          "DESCRIPTION"
+        ],
+        [
+          "3",
+          "1",
+          "CP-1",
+          "Cap"
+        ],
+        [
+          "4",
+          "2",
+          "PD-1",
+          "Pad"
+        ]
+      ]
+    }
+  },
+  "balloons": {
+    "all": {
+      "view": "front",
+      "kind": "auto",
+      "balloons": [
+        {
+          "item": 1,
+          "instance": "base",
+          "tip_mm": [
+            120.0,
+            125.0
+          ],
+          "center_mm": [
+            120.0,
+            110.0
+          ],
+          "leader_mm": [
+            [
+              120.0,
+              125.0
+            ],
+            [
+              120.0,
+              115.0
+            ]
+          ]
+        },
+        {
+          "item": 2,
+          "instance": "column.post",
+          "tip_mm": [
+            110.0,
+            155.0
+          ],
+          "center_mm": [
+            61.05572809000084,
+            179.47213595499957
+          ],
+          "leader_mm": [
+            [
+              110.0,
+              155.0
+            ],
+            [
+              65.52786404500043,
+              177.23606797749977
+            ]
+          ]
+        },
+        {
+          "item": 3,
+          "instance": "column.cap",
+          "tip_mm": [
+            120.0,
+            175.0
+          ],
+          "center_mm": [
+            120.0,
+            190.0
+          ],
+          "leader_mm": [
+            [
+              120.0,
+              175.0
+            ],
+            [
+              120.0,
+              185.0
+            ]
+          ]
+        },
+        {
+          "item": 4,
+          "instance": "pad1",
+          "tip_mm": [
+            80.0,
+            120.0
+          ],
+          "center_mm": [
+            72.0,
+            114.0
+          ],
+          "leader_mm": [
+            [
+              80.0,
+              120.0
+            ],
+            [
+              76.0,
+              117.0
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

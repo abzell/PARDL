@@ -1,0 +1,8 @@
+pardl 0.2
+
+part rod "Rod" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=15 mm
+  }
+  extrude rod from s.c distance=50 mm
+}

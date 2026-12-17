@@ -1,0 +1,7 @@
+pardl 0.2
+
+drawing dsc_plane of=part("../parts/plate.pdlprt") {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+  view top on=s1 orient=top at=(120 mm, 200 mm)
+  section sec_b on=s1 of=top cut=plane.XZ at=(300 mm, 200 mm) label="B" hatch_angle=30 deg hatch_spacing=4 mm flip
+}

@@ -1,0 +1,13 @@
+pardl 0.2
+
+assembly frame_asm "A welded frame and a clip" {
+  instance base = part("../parts/base.pdlprt") weldment=frame
+  instance post = part("../parts/post.pdlprt") at=(0 mm, 0 mm, 10 mm) weldment=frame
+  instance clip = part("../parts/clip.pdlprt") at=(100 mm, 0 mm, 0 mm)
+
+  ground base
+  ground post
+  ground clip
+
+  weld w1 between=[post, base] type=fillet size=6 mm
+}

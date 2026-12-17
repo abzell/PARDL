@@ -1,0 +1,7 @@
+{
+  "note": "`stack_balloon` names no fastener stack.",
+  "codes": [
+    "E6001"
+  ],
+  "fails": true
+}

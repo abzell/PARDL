@@ -1,0 +1,121 @@
+{
+  "note": "A weldment's tables: the parts list (the weldment `frame` as item 1 with its cut list as 1.1 and 1.2, its mass the sum of its members'), the cut list alone (`weldment=frame`, numbered as its own list), and the weld table: a fillet weld `z6` along the post's foot, its length the welded length (4 x 20 mm).",
+  "codes": [],
+  "fails": false,
+  "tables": {
+    "parts": {
+      "sheet": "s1",
+      "box_mm": [
+        230.0,
+        65.0,
+        342.0,
+        100.0
+      ],
+      "columns": [
+        "item",
+        "description",
+        "quantity",
+        "mass"
+      ],
+      "rows": [
+        [
+          "Item",
+          "Description",
+          "Qty",
+          "Mass (kg)"
+        ],
+        [
+          "1",
+          "frame",
+          "1",
+          "0,597"
+        ],
+        [
+          "1.1",
+          "Base",
+          "1",
+          "0,471"
+        ],
+        [
+          "1.2",
+          "Post",
+          "1",
+          "0,126"
+        ],
+        [
+          "2",
+          "Clip",
+          "1",
+          "0,031"
+        ]
+      ]
+    },
+    "cut": {
+      "sheet": "s1",
+      "box_mm": [
+        20.0,
+        266.0,
+        142.0,
+        287.0
+      ],
+      "columns": [
+        "item",
+        "number",
+        "description",
+        "quantity"
+      ],
+      "rows": [
+        [
+          "Item",
+          "Number",
+          "Description",
+          "Qty"
+        ],
+        [
+          "1",
+          "BS-1",
+          "Base",
+          "1"
+        ],
+        [
+          "2",
+          "PO-1",
+          "Post",
+          "1"
+        ]
+      ]
+    },
+    "welds": {
+      "sheet": "s1",
+      "box_mm": [
+        20.0,
+        226.0,
+        200.0,
+        240.0
+      ],
+      "columns": [
+        "name",
+        "type",
+        "size",
+        "length",
+        "between"
+      ],
+      "rows": [
+        [
+          "Weld",
+          "Type",
+          "Size",
+          "Length",
+          "Between"
+        ],
+        [
+          "w1",
+          "fillet",
+          "z6",
+          "80",
+          "post, base"
+        ]
+      ]
+    }
+  }
+}

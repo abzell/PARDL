@@ -1,0 +1,7 @@
+pardl 0.2
+
+drawing dsc_half of=part("../parts/plate.pdlprt") {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+  view top on=s1 orient=top at=(120 mm, 200 mm)
+  section sec_c on=s1 of=top cut=steps([(60 mm, 0 mm), (0 mm, 0 mm), (0 mm, -40 mm)]) at=(300 mm, 200 mm)
+}

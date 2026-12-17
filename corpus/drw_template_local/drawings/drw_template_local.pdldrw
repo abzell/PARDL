@@ -1,0 +1,6 @@
+pardl 0.2
+
+drawing drw_template_local of=part("../parts/plate.pdlprt") projection=third_angle {
+  sheet s1 size=(500 mm, 250 mm) scale=1 / 3 template="../templates/wide.pdldrw"
+  title_block i="Acme"
+}

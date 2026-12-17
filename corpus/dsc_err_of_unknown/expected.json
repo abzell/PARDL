@@ -1,0 +1,7 @@
+{
+  "note": "`of=` names no view.",
+  "codes": [
+    "E2102"
+  ],
+  "fails": true
+}

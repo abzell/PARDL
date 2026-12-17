@@ -1,0 +1,7 @@
+{
+  "note": "`normal_to(...)` needs a planar face; the bore's wall is a cylinder.",
+  "codes": [
+    "E3005"
+  ],
+  "fails": true
+}

@@ -40,7 +40,8 @@ DERIVED = {"codes", "info", "lines", "fails", "strict_codes", "lock_written", "a
 CONFIG_MAPS = {"bom", "mass_properties", "checks", "fasteners", "routes", "volumes_configs",
                "explode_configs"}
 # Keys whose value is a map from a name to a result, of which only the listed names are compared.
-NAMED = {"points", "entities", "parts", "topology", "curves", "threads"}
+NAMED = {"points", "entities", "parts", "topology", "curves", "threads", "views", "annotations",
+         "tables", "balloons"}
 # Statements that make a part's case Level 3: features, connectors and published geometry, which a
 # tool evaluates when it regenerates the part (spec/conformance.md § Levels).
 GEOMETRY_STATEMENTS = re.compile(
@@ -48,11 +49,12 @@ GEOMETRY_STATEMENTS = re.compile(
     r"circular_pattern|mirror|combine|connector|publish|boolean|split|delete_body|move|curve3d|helix|thread)\b", re.M)
 # Numbers that are counts or ordinals, compared exactly.
 EXACT = {"dof", "solids", "faces", "edges", "vertices", "translations", "rotations", "item",
-         "quantity", "steps", "entity_count", "step"}
+         "quantity", "steps", "entity_count", "step", "pieces"}
 UNIT_VECTORS = {"x", "y", "z", "axis", "normal"}
 ANGLE_COORDINATES = {"angle", "angle1", "angle2", "rx", "ry", "rz"}
 
-SCOPES = ("parts", "assemblies")
+SCOPES = ("parts", "assemblies", "all")
+SCOPE_NAMES = {"parts": "parts", "assemblies": "parts and assemblies", "all": "every case"}
 
 
 # --- cases -----------------------------------------------------------------------------------------
@@ -95,18 +97,23 @@ class Case:
         self.migration = not os.path.isfile(path)
         self.expected = {} if self.migration else json.load(open(path, encoding="utf-8"))
         self.entry = entry_of(self.dir, name)
-        self.scope = "assemblies" if (os.path.isdir(os.path.join(self.dir, "assemblies"))
-                                      or self.entry.endswith(".pdlasm")) else "parts"
+        if os.path.isdir(os.path.join(self.dir, "drawings")) or self.entry.endswith(".pdldrw"):
+            self.scope = "drawings"
+        elif (os.path.isdir(os.path.join(self.dir, "assemblies"))
+              or self.entry.endswith(".pdlasm")):
+            self.scope = "assemblies"
+        else:
+            self.scope = "parts"
         codes = self.expected.get("codes", [])
         texts = [open(os.path.join(self.dir, p), encoding="utf-8", newline="").read()
                  for p in sources(self.dir)]
         if self.migration:
             self.level = 2
-        elif self.scope == "assemblies" or any(GEOMETRY_STATEMENTS.search(t) for t in texts):
+        elif self.scope != "parts" or any(GEOMETRY_STATEMENTS.search(t) for t in texts):
             self.level = 3
         else:
             self.level = 2
-        self.naming = "sweeps" in self.expected
+        self.naming = "sweeps" in self.expected and self.scope == "parts"
         syntax = any(c.startswith(SYNTAX_CODES) for c in codes)
         self.canonical = {} if (syntax or self.migration) else {
             p: open(os.path.join(self.dir, p), encoding="utf-8", newline="").read()
@@ -129,7 +136,8 @@ def load_cases(root, patterns):
 def want_of(key, value):
     """What the request asks for an expected key: its inputs, without the expected values."""
     if key in ("sweeps", "builds"):
-        return [{"set": e["set"], "keys": [k for k in e if k != "set"]} for e in value]
+        return [{k: e[k] for k in ("set", "config") if k in e}
+                | {"keys": [k for k in e if k not in ("set", "config")]} for e in value]
     if key == "sweep":
         first = value["results"][0] if value["results"] else {}
         return {k: value[k] for k in ("param", "from", "to", "steps")} | {
@@ -218,8 +226,18 @@ def tolerance(path):
     top = path[0]
     keys = [p for p in path if isinstance(p, str)]
     leaf = keys[-1]
+    if "dimensions" in keys and keys.index("dimensions") == len(keys) - 2:  # a drawing's dimensions
+        return ("abs", 1e-6)
     if leaf in EXACT:
         return ("abs", 0.0)
+    if top == "views":
+        if leaf in ("eye", "up", "right", "scale", "hatch_angle_deg"):
+            return ("abs", 1e-9)
+        if leaf == "area_mm2":  # spec/drawing.md § Derived view results
+            return ("rel_abs", (1e-6, 1e-4))
+        return ("abs", 1e-4)
+    if top in ("annotations", "tables", "balloons"):  # spec/drawing.md § Annotation results
+        return ("abs", 1e-6) if leaf == "value" else ("abs", 1e-4)
     if top in ("explode", "explode_configs"):
         return ("abs", 1e-9)
     if top == "points":
@@ -249,6 +267,13 @@ def tolerance(path):
     return ("abs", 1e-9)
 
 
+def allowed(kind, tol, value):
+    """The largest difference from `value` that a tolerance allows."""
+    if kind == "rel_abs":  # relative or absolute, whichever is larger
+        return max(tol[0] * abs(value), tol[1])
+    return tol * max(abs(value), 1e-300) if kind == "rel" else tol
+
+
 def where(path):
     return "".join(f"[{p}]" if isinstance(p, int) else f".{p}" for p in path).lstrip(".")
 
@@ -270,7 +295,9 @@ def compare(path, exp, got, out):
             out.append(f"{where(path)}: expected {exp}, got {json.dumps(got)}")
             return
         kind, tol = tolerance(path)
-        bound = tol * max(abs(exp), 1e-300) if kind == "rel" else tol
+        bound = allowed(kind, tol, exp)
+        if kind == "rel_abs":
+            kind, tol = "abs", bound
         if abs(got - exp) > bound:
             out.append(f"{where(path)}: expected {exp}, got {got} (tolerance {kind} {tol:g})")
         return
@@ -508,10 +535,12 @@ def run_case(tool, case, level, timeout):
 def summarize(results, level):
     rows = []
     claims = {}
-    for scope in ("parts", "all"):
+    within = {"parts": ("parts",), "assemblies": ("parts", "assemblies"),
+              "all": ("parts", "assemblies", "drawings")}
+    for scope in SCOPES:
         claim = 0
         for lv in range(1, level + 1):
-            relevant = [c for r in results if scope == "all" or r["scope"] == "parts"
+            relevant = [c for r in results if r["scope"] in within[scope]
                         for c in r["checks"] if c["level"] == lv]
             passed = sum(c["ok"] for c in relevant)
             rows.append((lv, scope, passed, len(relevant)))
@@ -543,12 +572,11 @@ def print_report(rows, claims):
     print("| --- | --- | ---: | ---: |")
     names = {1: "1 reader", 2: "2 evaluator", 3: "3 geometry", 4: "4 naming"}
     for lv, scope, passed, total in rows:
-        print(f"| {names[lv]} | {'parts' if scope == 'parts' else 'parts and assemblies'} "
+        print(f"| {names[lv]} | {SCOPE_NAMES[scope]} "
               f"| {passed} | {total} |")
     print()
     for scope, claim in claims.items():
-        what = "parts" if scope == "parts" else "parts and assemblies"
-        print(f"Level passed for {what}: {claim or 'none'}")
+        print(f"Level passed for {SCOPE_NAMES[scope]}: {claim or 'none'}")
 
 
 # --- the self-test oracle --------------------------------------------------------------------------
@@ -559,7 +587,7 @@ def perturb(path, value, scale):
         kind, tol = tolerance(path)
         if tol == 0.0 or isinstance(value, bool):
             return value
-        step = scale * (tol * abs(value) if kind == "rel" else tol)
+        step = scale * (tol * abs(value) if kind == "rel" else allowed(kind, tol, value))
         return value + step if value >= 0 else value - step
     if isinstance(value, dict):
         if (path and path[-1] == "mass_properties") or (len(path) >= 2 and path[0] == "mass_properties"):
@@ -616,7 +644,7 @@ def oracle(corpus, scale, mutate=False):
 def has_numbers(case):
     def walk(path, v):
         if number(v):
-            return tolerance(path)[1] > 0
+            return tolerance(path)[1] != 0.0
         if isinstance(v, dict):
             return any(walk(path + [k], x) for k, x in v.items())
         if isinstance(v, list):
@@ -658,7 +686,7 @@ def main():
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
     ap.add_argument("--json", help="write the report to this file")
     ap.add_argument("--require-level", type=int, choices=range(1, 5))
-    ap.add_argument("--scope", choices=("parts", "all"), default="all",
+    ap.add_argument("--scope", choices=SCOPES, default="all",
                     help="the scope --require-level applies to")
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--oracle", help=argparse.SUPPRESS)

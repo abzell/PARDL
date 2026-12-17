@@ -1,0 +1,154 @@
+{
+  "note": "A cosmetic M24x2 thread, 30 mm from the rod's end, under `standard=iso`. Side on: the root's two lines at the minor diameter d1 = 21.8349 mm over the thread's length and the thread limit across the 24 mm crest, three thread lines. End on: the root circle at the end nearer the viewer, three quarters of a turn (ISO 6410-1). The thread changes neither the outline nor the centre line and mark.",
+  "codes": [],
+  "fails": false,
+  "views": {
+    "front": {
+      "sheet": "s1",
+      "scale": 1,
+      "scale_text": "1:1",
+      "eye": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "right": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "center_mm": [
+        120.0,
+        180.0
+      ],
+      "box_mm": [
+        108.0,
+        150.0,
+        132.0,
+        210.0
+      ],
+      "hidden_lines": "dashed",
+      "tangent_edges": "none",
+      "centers": "auto",
+      "visible": {
+        "pieces": 4,
+        "length_mm": 168.0
+      },
+      "hidden": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "tangent": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "sources": {
+        "edge(rod.cap_end & rod.side(s.c))": {
+          "visible_mm": 24.0,
+          "hidden_mm": 0.0
+        },
+        "edge(rod.cap_start & rod.side(s.c))": {
+          "visible_mm": 24.0,
+          "hidden_mm": 0.0
+        },
+        "silhouette(rod.side(s.c))#1": {
+          "visible_mm": 60.0,
+          "hidden_mm": 0.0
+        },
+        "silhouette(rod.side(s.c))#2": {
+          "visible_mm": 60.0,
+          "hidden_mm": 0.0
+        }
+      },
+      "center_lines": [
+        {
+          "ends_mm": [
+            [
+              120.0,
+              147.0
+            ],
+            [
+              120.0,
+              213.0
+            ]
+          ]
+        }
+      ],
+      "center_marks": [],
+      "thread_lines": {
+        "pieces": 3,
+        "length_mm": 84.0
+      }
+    },
+    "top": {
+      "sheet": "s1",
+      "scale": 1,
+      "scale_text": "1:1",
+      "eye": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "right": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "center_mm": [
+        120.0,
+        118.0
+      ],
+      "box_mm": [
+        108.0,
+        106.0,
+        132.0,
+        130.0
+      ],
+      "hidden_lines": "dashed",
+      "tangent_edges": "none",
+      "centers": "auto",
+      "visible": {
+        "pieces": 1,
+        "length_mm": 75.39822368615503
+      },
+      "hidden": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "tangent": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "sources": {
+        "edge(rod.cap_end & rod.side(s.c))": {
+          "visible_mm": 75.39822368615503,
+          "hidden_mm": 0.0
+        }
+      },
+      "center_lines": [],
+      "center_marks": [
+        {
+          "center_mm": [
+            120.0,
+            118.0
+          ],
+          "size_mm": 30.0
+        }
+      ],
+      "thread_lines": {
+        "pieces": 1,
+        "length_mm": 51.447357052707545
+      }
+    }
+  }
+}

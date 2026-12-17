@@ -1,0 +1,45 @@
+{
+  "note": "`config=long` builds the plate 140 mm long: its configured number and mass (1.269 kg) fill the title block, `model.config` gives the configuration's name, and the scale 1 / 2.5 is written 1:2.5.",
+  "codes": [],
+  "fails": false,
+  "sheets": {
+    "s1": {
+      "number": 1,
+      "size_mm": [
+        420.0,
+        297.0
+      ],
+      "scale": 0.4,
+      "scale_text": "1:2.5",
+      "template": "lib:std/templates/iso_a3.pdldrw",
+      "frame_mm": [
+        20.0,
+        10.0,
+        410.0,
+        287.0
+      ],
+      "zones": {
+        "columns": 8,
+        "rows": 6
+      },
+      "fields": {
+        "owner": "",
+        "title": "Plate",
+        "number": "PL-140",
+        "revision": "3",
+        "date": "",
+        "sheet": "1/1",
+        "scale": "1:2.5",
+        "size": "A3",
+        "mass": "1.269 kg",
+        "material": "S355",
+        "tolerances": "",
+        "drawn_by": "",
+        "checked_by": "",
+        "approved_by": "",
+        "document_type": "long"
+      }
+    }
+  },
+  "revisions": []
+}

@@ -1,0 +1,306 @@
+{
+  "note": "Number writing under ISO: one decimal place for the drawing, two for one dimension (its deviations padded to the same places, `+0,10` over `-0,25`), inches as a secondary unit in brackets with their own three places, a tolerance class, a `{value} TYP` text that keeps the value driven, and a reference dimension in parentheses.",
+  "codes": [],
+  "fails": false,
+  "annotations": {
+    "height": {
+      "kind": "linear",
+      "view": "front",
+      "sheet": "s1",
+      "sources": [
+        [
+          "edge(body.cap_start & body.side(s.r.bottom))"
+        ],
+        [
+          "edge(body.cap_end & body.side(s.r.bottom))"
+        ]
+      ],
+      "value": 20.0,
+      "text": "20 [0,787] TYP",
+      "upper": null,
+      "lower": null,
+      "text_line": "20 [0,787] TYP",
+      "basic": false,
+      "reference": false,
+      "lines_mm": [
+        [
+          [
+            60.0,
+            190.0
+          ],
+          [
+            60.0,
+            210.0
+          ]
+        ],
+        [
+          [
+            70.0,
+            190.0
+          ],
+          [
+            58.0,
+            190.0
+          ]
+        ],
+        [
+          [
+            70.0,
+            210.0
+          ],
+          [
+            58.0,
+            210.0
+          ]
+        ]
+      ],
+      "arcs": [],
+      "arrows_mm": [
+        [
+          60.0,
+          190.0
+        ],
+        [
+          60.0,
+          210.0
+        ]
+      ],
+      "texts": [
+        {
+          "text": "20 [0,787] TYP",
+          "anchor_mm": [
+            58.5,
+            200.0
+          ],
+          "rotation_deg": 90.0,
+          "align": "center",
+          "box_mm": [
+            55.0,
+            185.3,
+            58.5,
+            214.7
+          ]
+        }
+      ]
+    },
+    "width": {
+      "kind": "linear",
+      "view": "front",
+      "sheet": "s1",
+      "sources": [
+        [
+          "edge(body.side(s.r.bottom) & body.side(s.r.left))"
+        ],
+        [
+          "edge(body.side(s.r.bottom) & body.side(s.r.right))"
+        ]
+      ],
+      "value": 100.0,
+      "text": "100 [3,937]",
+      "upper": "+0,10",
+      "lower": "-0,25",
+      "text_line": "100 +0,10/-0,25 [3,937]",
+      "basic": false,
+      "reference": false,
+      "lines_mm": [
+        [
+          [
+            70.0,
+            180.0
+          ],
+          [
+            170.0,
+            180.0
+          ]
+        ],
+        [
+          [
+            70.0,
+            190.0
+          ],
+          [
+            70.0,
+            178.0
+          ]
+        ],
+        [
+          [
+            170.0,
+            190.0
+          ],
+          [
+            170.0,
+            178.0
+          ]
+        ]
+      ],
+      "arcs": [],
+      "arrows_mm": [
+        [
+          70.0,
+          180.0
+        ],
+        [
+          170.0,
+          180.0
+        ]
+      ],
+      "texts": [
+        {
+          "text": "100 +0,10/-0,25 [3,937]",
+          "anchor_mm": [
+            120.0,
+            181.5
+          ],
+          "rotation_deg": 0.0,
+          "align": "center",
+          "box_mm": [
+            95.85,
+            181.5,
+            144.15,
+            185.0
+          ]
+        }
+      ]
+    },
+    "depth": {
+      "kind": "linear",
+      "view": "top",
+      "sheet": "s1",
+      "sources": [
+        [
+          "edge(body.cap_end & body.side(s.r.bottom))",
+          "edge(body.side(s.r.bottom) & ch.face(body.cap_end & body.side(s.r.right)))"
+        ],
+        [
+          "edge(body.cap_end & body.side(s.r.top))",
+          "edge(body.side(s.r.top) & ch.face(body.cap_end & body.side(s.r.right)))"
+        ]
+      ],
+      "value": 60.0,
+      "text": "(60 [2,362])",
+      "upper": null,
+      "lower": null,
+      "text_line": "(60 [2,362])",
+      "basic": false,
+      "reference": true,
+      "lines_mm": [
+        [
+          [
+            180.0,
+            90.0
+          ],
+          [
+            180.0,
+            150.0
+          ]
+        ],
+        [
+          [
+            170.0,
+            90.0
+          ],
+          [
+            182.0,
+            90.0
+          ]
+        ],
+        [
+          [
+            170.0,
+            150.0
+          ],
+          [
+            182.0,
+            150.0
+          ]
+        ]
+      ],
+      "arcs": [],
+      "arrows_mm": [
+        [
+          180.0,
+          90.0
+        ],
+        [
+          180.0,
+          150.0
+        ]
+      ],
+      "texts": [
+        {
+          "text": "(60 [2,362])",
+          "anchor_mm": [
+            178.5,
+            120.0
+          ],
+          "rotation_deg": 90.0,
+          "align": "center",
+          "box_mm": [
+            175.0,
+            107.4,
+            178.5,
+            132.6
+          ]
+        }
+      ]
+    },
+    "bore_d": {
+      "kind": "diameter",
+      "view": "top",
+      "sheet": "s1",
+      "sources": [
+        [
+          "edge(body.cap_end & bore.wall)"
+        ]
+      ],
+      "value": 20.0,
+      "text": "\u230020 H7 [0,787]",
+      "upper": null,
+      "lower": null,
+      "text_line": "\u230020 H7 [0,787]",
+      "basic": false,
+      "reference": false,
+      "lines_mm": [
+        [
+          [
+            112.92893218813452,
+            122.92893218813452
+          ],
+          [
+            134.14213562373095,
+            144.14213562373095
+          ]
+        ]
+      ],
+      "arcs": [],
+      "arrows_mm": [
+        [
+          112.92893218813452,
+          122.92893218813452
+        ],
+        [
+          127.07106781186548,
+          137.07106781186548
+        ]
+      ],
+      "texts": [
+        {
+          "text": "\u230020 H7 [0,787]",
+          "anchor_mm": [
+            134.14213562373095,
+            144.14213562373095
+          ],
+          "rotation_deg": 0.0,
+          "align": "left",
+          "box_mm": [
+            134.14213562373095,
+            144.14213562373095,
+            163.54213562373096,
+            147.64213562373095
+          ]
+        }
+      ]
+    }
+  }
+}

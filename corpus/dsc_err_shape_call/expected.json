@@ -1,0 +1,7 @@
+{
+  "note": "A shape call for the wrong argument: a section's cut is not a circle.",
+  "codes": [
+    "E9001"
+  ],
+  "fails": true
+}

@@ -1,0 +1,62 @@
+pardl 0.2
+
+part rod_clevis "Rod clevis, 20 mm pin" {
+  tolerance 1e-6 mm
+  material "AISI 1045" density=7.85 g/cm^3
+  meta number="TC-HYD-001" revision="A"
+
+  param pin_dia = 20 mm range(10 mm, 36 mm)
+  param jaw_gap = 26 mm
+  param jaw_thk = 16 mm
+  param body_len = 70 mm
+  param thread = "M24x2"
+
+  sketch side on plane.XY {
+    rect outline corner=(0 mm, -(jaw_gap / 2 + jaw_thk)) w=body_len h=jaw_gap + 2 * jaw_thk
+  }
+  extrude body from side.outline distance=40 mm symmetric
+
+  sketch fork on plane.XY {
+    rect gap corner=(30 mm, -(jaw_gap / 2)) w=body_len - 30 mm + 5 mm h=jaw_gap
+  }
+  extrude slot from fork.gap op=subtract symmetric through_all
+
+  tag jaw_inner_a = slot.side(fork.gap.top)
+  tag jaw_inner_b = slot.side(fork.gap.bottom)
+  tag gap_floor = slot.side(fork.gap.left)
+
+  fillet root_round edges=[edge(gap_floor & jaw_inner_a), edge(gap_floor & jaw_inner_b)] r=4 mm
+  fillet nose_round edges=[edge(body.side(side.outline.right)#2 & body.side(side.outline.top)), edge(body.side(side.outline.right)#1 & body.side(side.outline.bottom))] r=4 mm
+
+  hole pin_bore on=body.side(side.outline.top) at=(-(body_len - 20 mm), 0 mm) d=pin_dia end=through_all
+  hole rod_thread on=body.side(side.outline.left) at=(0 mm, 0 mm) thread=thread depth=28 mm
+
+  chamfer bore_edges edges=[edge(body.side(side.outline.top) & pin_bore.wall#2), edge(body.side(side.outline.bottom) & pin_bore.wall#1)] d=1.5 mm
+
+  connector pin origin=pin_bore.wall z=pin_bore.wall origin_at=middle
+  connector rod from=rod_thread
+  publish pin_surface = pin_bore.wall
+
+  pmi standard=iso_1101_2017 general=iso_2768_m {
+    datum_feature a on=body.side(side.outline.left)
+    datum_feature b on=pin_bore
+    datum_system drf_ab datums=[a, b]
+    size bore on=pin_bore class="H9"
+    size gap on=[jaw_inner_a, jaw_inner_b] class="H11"
+    size width on=[body.side(side.outline.top), body.side(side.outline.bottom)]
+    gdt bore_par on=pin_bore parallelism=0.05 mm datums=[a]
+    gdt bore_pos on=pin_bore position=0.1 mm dia mmc datums=[a]
+    gdt rod_perp on=rod_thread perpendicularity=0.05 mm dia datums=[a]
+    gdt rod_pos on=rod_thread position=0.2 mm dia datums=[a, b]
+    gdt face_flat on=body.side(side.outline.left) flatness=0.02 mm
+    finish base ra=6.3 um process=removal
+    finish bore_f on=pin_bore ra=1.6 um process=removal method="reamed"
+    finish jaws on=[jaw_inner_a, jaw_inner_b] ra=3.2 um process=removal lay=parallel
+    treatment zinc process=zinc_plating thickness=8 um
+    note burrs text="Break all sharp edges" flag=1
+    note mark text="Mark the part number here" on=body.side(side.outline.bottom)
+  }
+
+  config heavy { pin_dia = 25 mm; jaw_thk = 20 mm; thread = "M30x2" }
+  config default standard { }
+}

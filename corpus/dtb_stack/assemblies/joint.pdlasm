@@ -1,0 +1,11 @@
+pardl 0.2
+
+assembly joint "Two plates bolted at both holes" {
+  instance frame = part("../parts/plate.pdlprt")
+  instance cover = part("../parts/plate.pdlprt") at=(0 mm, 0 mm, 10 mm)
+
+  ground frame
+  ground cover
+
+  fastener m8 at=cover.seat through=[cover, frame] bolt="lib:std/iso4762.pdlprt" size="M8" washer="lib:std/iso7089.pdlprt" nut="lib:std/iso4032.pdlprt"
+}

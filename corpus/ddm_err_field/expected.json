@@ -1,0 +1,7 @@
+{
+  "note": "`{thread}` on a leader to a hole without a thread.",
+  "codes": [
+    "E9018"
+  ],
+  "fails": true
+}

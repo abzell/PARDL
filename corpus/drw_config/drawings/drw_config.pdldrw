@@ -1,0 +1,6 @@
+pardl 0.2
+
+drawing drw_config of=part("../parts/plate.pdlprt") config=long {
+  sheet s1 size=a3 scale=1 / 2.5 template="lib:std/templates/iso_a3.pdldrw"
+  title_block document_type=model.config number=model.meta.number
+}

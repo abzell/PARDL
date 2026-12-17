@@ -1,0 +1,17 @@
+pardl 0.2
+
+drawing hdw_rod_eye "Rod eye" of=part("../parts/hyd_rod_eye.pdlprt") standard=asme {
+  sheet s1 size=ansi_b template="lib:std/templates/ansi_b.pdldrw"
+  title_block date="2026-12-16" drawn_by="PARDL corpus"
+  view front on=s1 orient=front at=(150 mm, 170 mm)
+  view top on=s1 projected_from=front direction=down gap=40 mm
+  view side on=s1 projected_from=front direction=right gap=50 mm
+  section sec_a on=s1 of=front cut=line((-60 mm, 0 mm), (160 mm, 0 mm)) at=(330 mm, 100 mm)
+  dim eye_d in=front diameter of=eye.side(eye_sk.c)
+  dim seat_d in=sec_a diameter of=seat
+  dim reach in=front linear between=[seat, shank.cap_end] direction=horizontal
+  dim width in=top linear between=[eye.cap_start, eye.cap_end]
+  dim shank_d in=top diameter of=shank.side(shank_sk.c)
+  hole_callout thread_c in=side of=rod_thread
+  note n1 on=s1 at=(30 mm, 40 mm) text="MATERIAL: {model.material}\nBREAK ALL SHARP EDGES"
+}

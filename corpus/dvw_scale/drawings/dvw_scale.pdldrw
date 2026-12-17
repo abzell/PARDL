@@ -1,0 +1,8 @@
+pardl 0.2
+
+drawing dvw_scale of=part("../parts/plate.pdlprt") {
+  sheet s1 size=a3 scale=1 / 2 template="lib:std/templates/iso_a3.pdldrw"
+  view front on=s1 orient=front at=(120 mm, 220 mm) scale=2
+  view top on=s1 projected_from=front direction=down gap=10 mm
+  view right on=s1 orient=right at=(320 mm, 200 mm)
+}

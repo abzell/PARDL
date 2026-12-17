@@ -1,0 +1,8 @@
+pardl 0.2
+
+drawing dsc_aux of=part("../parts/wedge.pdlprt") standard=asme {
+  sheet s1 size=ansi_b template="lib:std/templates/ansi_b.pdldrw"
+  view top on=s1 orient=top at=(120 mm, 180 mm)
+  auxiliary aux_a on=s1 of=top normal_to=body.side(s.l3) at=(300 mm, 180 mm)
+  section sec_b on=s1 of=top cut=line((40 mm, -5 mm), (-40 mm, -5 mm)) at=(120 mm, 100 mm)
+}

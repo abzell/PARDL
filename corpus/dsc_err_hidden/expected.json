@@ -1,0 +1,7 @@
+{
+  "note": "An unknown value of `hidden=` on a section.",
+  "codes": [
+    "E2501"
+  ],
+  "fails": true
+}

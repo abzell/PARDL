@@ -1,0 +1,6 @@
+pardl 0.2
+
+drawing drw_err_field_blank of=part("../parts/plate.pdlprt") {
+  sheet s1 size=a3
+  title_block owner="Acme"
+}

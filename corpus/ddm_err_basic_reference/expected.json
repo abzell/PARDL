@@ -1,0 +1,7 @@
+{
+  "note": "`basic` and `reference` exclude each other.",
+  "codes": [
+    "E9001"
+  ],
+  "fails": true
+}

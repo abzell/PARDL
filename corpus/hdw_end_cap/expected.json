@@ -1,0 +1,214 @@
+{
+  "note": "The end cap on an ISO A3 sheet: its top view with the callouts of the tie-rod holes (a circular pattern, four holes) and of the SAE port (tap drill, thread and counterbore), a section through the port with the diameters seen side on (the spigot f7 from the PMI), and a 2:1 detail of the port's counterbore with its depth and diameter. The sweep moves the cap's diameter and thickness and the spigot's diameter together over their ranges, the detail holding the counterbore at every thickness.",
+  "codes": [],
+  "fails": false,
+  "dimensions": {
+    "od": 120.0,
+    "thick": 25.0,
+    "pilot": 80.0,
+    "step": 6.0,
+    "cb_depth": 2.0,
+    "cb_d": 30.0,
+    "rim_c": [
+      2.0,
+      45.0
+    ]
+  },
+  "sweeps": [
+    {
+      "set": {
+        "cap_t": "20 mm",
+        "pilot_d": "60 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "od": 120.0,
+        "thick": 20.0,
+        "pilot": 60.0,
+        "step": 6.0,
+        "cb_depth": 2.0,
+        "cb_d": 30.0,
+        "rim_c": [
+          2.0,
+          45.0
+        ]
+      }
+    },
+    {
+      "set": {
+        "cap_od": "130 mm",
+        "pilot_d": "70 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "od": 130.0,
+        "thick": 25.0,
+        "pilot": 70.0,
+        "step": 6.0,
+        "cb_depth": 2.0,
+        "cb_d": 30.0,
+        "rim_c": [
+          2.0,
+          45.0
+        ]
+      }
+    },
+    {
+      "set": {
+        "cap_od": "140 mm",
+        "cap_t": "30 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "od": 140.0,
+        "thick": 30.0,
+        "pilot": 80.0,
+        "step": 6.0,
+        "cb_depth": 2.0,
+        "cb_d": 30.0,
+        "rim_c": [
+          2.0,
+          45.0
+        ]
+      }
+    },
+    {
+      "set": {
+        "cap_od": "150 mm",
+        "cap_t": "35 mm",
+        "pilot_d": "84 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "od": 150.0,
+        "thick": 35.0,
+        "pilot": 84.0,
+        "step": 6.0,
+        "cb_depth": 2.0,
+        "cb_d": 30.0,
+        "rim_c": [
+          2.0,
+          45.0
+        ]
+      }
+    },
+    {
+      "set": {
+        "cap_od": "160 mm",
+        "cap_t": "40 mm",
+        "pilot_d": "84 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "od": 160.0,
+        "thick": 40.0,
+        "pilot": 84.0,
+        "step": 6.0,
+        "cb_depth": 2.0,
+        "cb_d": 30.0,
+        "rim_c": [
+          2.0,
+          45.0
+        ]
+      }
+    },
+    {
+      "set": {
+        "cap_od": "160 mm",
+        "cap_t": "20 mm",
+        "pilot_d": "60 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "od": 160.0,
+        "thick": 20.0,
+        "pilot": 60.0,
+        "step": 6.0,
+        "cb_depth": 2.0,
+        "cb_d": 30.0,
+        "rim_c": [
+          2.0,
+          45.0
+        ]
+      }
+    },
+    {
+      "set": {
+        "cap_t": "40 mm",
+        "pilot_d": "84 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "od": 120.0,
+        "thick": 40.0,
+        "pilot": 84.0,
+        "step": 6.0,
+        "cb_depth": 2.0,
+        "cb_d": 30.0,
+        "rim_c": [
+          2.0,
+          45.0
+        ]
+      }
+    },
+    {
+      "set": {
+        "cap_od": "140 mm",
+        "pilot_d": "70 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "od": 140.0,
+        "thick": 25.0,
+        "pilot": 70.0,
+        "step": 6.0,
+        "cb_depth": 2.0,
+        "cb_d": 30.0,
+        "rim_c": [
+          2.0,
+          45.0
+        ]
+      }
+    },
+    {
+      "set": {
+        "cap_od": "125 mm",
+        "cap_t": "30 mm",
+        "pilot_d": "75 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "od": 125.0,
+        "thick": 30.0,
+        "pilot": 75.0,
+        "step": 6.0,
+        "cb_depth": 2.0,
+        "cb_d": 30.0,
+        "rim_c": [
+          2.0,
+          45.0
+        ]
+      }
+    },
+    {
+      "set": {
+        "cap_od": "155 mm",
+        "cap_t": "22 mm",
+        "pilot_d": "66 mm"
+      },
+      "codes": [],
+      "dimensions": {
+        "od": 155.0,
+        "thick": 22.0,
+        "pilot": 66.0,
+        "step": 6.0,
+        "cb_depth": 2.0,
+        "cb_d": 30.0,
+        "rim_c": [
+          2.0,
+          45.0
+        ]
+      }
+    }
+  ]
+}

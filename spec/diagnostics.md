@@ -5,7 +5,8 @@ Status: **normative** (format 0.2). Source requirements: 4.7.
 A file is **valid** if it has no diagnostic of severity `error`. The codes below are the format's
 standard names for problems, so that every tool reports the same problem the same way and an agent or
 a person can look a code up here. Implementations must report the listed condition as an error (or
-warning) and should use the listed code; they may add tool-specific codes outside the ranges below.
+warning) and should use the listed code; they may add tool-specific codes outside the ranges below, in the
+range the table leaves to them.
 
 ## Shape
 
@@ -36,6 +37,8 @@ Every diagnostic has:
 | E5xxx | Features and geometry |
 | E6xxx | Assemblies and connectors (spec/assembly.md: the codes listed here are normative, the others draft) |
 | E7xxx, I7xxx | Product and manufacturing information (spec/pmi.md) |
+| E9xxx, W9xxx | Drawings (spec/drawing.md), up to 9899 |
+| E99xx, W99xx, I99xx | Never used by the format: left to implementations for codes of their own |
 
 ## Codes
 
@@ -83,7 +86,7 @@ Every diagnostic has:
 | W2405 | configurations exist but none is marked default |
 | E2501 | unknown value for an enumerated argument |
 | E2601 | `suppress if` condition is not boolean |
-| E2701 | a file must contain exactly one part (format 0.2: one part or one assembly) |
+| E2701 | a file must contain exactly one part (format 0.2: one part, one assembly, one drawing or one template) |
 | W2702 | the file's extension does not match what it holds (spec/name.md); the message names the right one |
 | E4001 | invalid sketch entity argument |
 | E4002 | unknown sketch constraint |
@@ -161,6 +164,30 @@ Every diagnostic has:
 | E7020 | an orientation tolerance whose feature does not lie at the orientation it names to its primary datum (spec/pmi.md) |
 | E7021 | a second `finish` without `on=`, or a face that two finishes name (spec/pmi.md) |
 | E7022 | two notes of a `pmi` block with the same `flag=` number (spec/pmi.md) |
+| E9001 | invalid argument of a drawing or template statement: unknown, missing, misplaced, repeated, of the wrong kind or outside its rule (spec/drawing.md) |
+| E9002 | a drawing without a sheet |
+| E9003 | a sheet's template is for another size or orientation; the message names both |
+| E9004 | an unknown binding, or a metadata key that is not a binding; the message lists the nearest names |
+| E9005 | a title-block field that no sheet's template has; the message lists the nearest field names |
+| W9006 | a title-block binding resolves to nothing; the field is empty |
+| E9007 | a revision label used twice |
+| E9008 | template content outside its sheet |
+| W9009 | a drawing with revisions has no revision table on any sheet |
+| E9010 | a view's box leaves its sheet's frame |
+| E9011 | a view's box overlaps another view, a template rectangle or the revision table |
+| E9012 | a projected view on another sheet than its parent |
+| E9013 | a view's up direction is parallel to its eye |
+| E9014 | a cut or an auxiliary view that does not fit its parent (perpendicularity, steps, an aligned cut on one line, coincident points, breakout depth plane); the message names the angle |
+| E9015 | a label used by two views; the message names both |
+| W9016 | a section or a breakout that removes or cuts no material |
+| E9017 | an orphan: a reference of an annotation or balloon that does not resolve, or is not shown in its view; the message lists the nearest names |
+| E9018 | a reference an annotation cannot measure or point at: wrong element, not parallel or perpendicular, zero value, several features, a missing field, a PMI item not shown in views |
+| W9019 | a dimension whose `text=` hides its value |
+| W9020 | annotations or balloons that overlap, or one outside the frame or over a template rectangle or the revision table |
+| W9021 | a table cell whose text is wider than its column |
+| W9022 | entries of a table that no table shows |
+| W9023 | a line of the parts list that no `items=auto` balloon shows |
+| E9024 | a balloon for an instance that has no line in the BOM |
 | I7001 | a PMI item or a fit is suppressed with the feature, connector or instance it refers to (information; spec/pmi.md) |
 
 ## Recovery (recommended)

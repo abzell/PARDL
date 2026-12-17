@@ -1,0 +1,7 @@
+pardl 0.2
+
+drawing dsc_aligned of=part("../parts/disc.pdlprt") {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+  view top on=s1 orient=top at=(120 mm, 200 mm)
+  section sec_d on=s1 of=top cut=aligned([(0 mm, 40 mm), (0 mm, 0 mm), (-24 mm, -32 mm)]) at=(225 mm, 200 mm)
+}

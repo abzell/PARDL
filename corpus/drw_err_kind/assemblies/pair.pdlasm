@@ -1,0 +1,7 @@
+pardl 0.2
+
+assembly pair {
+  instance a = part("../parts/plate.pdlprt")
+
+  ground a
+}

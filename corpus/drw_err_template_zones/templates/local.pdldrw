@@ -1,0 +1,5 @@
+pardl 0.2
+
+template local size=a3 {
+  zones columns=8 rows=6
+}

@@ -111,6 +111,71 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   `runout`, `side_a`, `end_near` and the rest) and errors. `groove` is a soft keyword, `keyway` a
   keyword. Twenty-six `grv_*` and `key_*` cases from `tools/gen_grooves.py`.
 
+- The drawings of the hydraulic parts, the Phase 4 gate (format 0.2; #84). `hdw_*` cases from
+  `tools/gen_drawing_hyd.py`: a drawing of each `hyd_*` part (title block, views, a section through
+  its main bore, a detail where one helps, functional dimensions with the tolerances of its PMI, hole
+  callouts, chamfers of round edges, notes; ISO A3 first angle and ASME B third angle) and of the
+  basic cylinder (a parts list
+  and balloons); each swept over ten or more parameter sets with no diagnostic and every dimension in
+  closed form. A drawing case's `expected.json` gains `dimensions` (`{name: value}`, 1e-6 mm or
+  1e-6 deg) and `sweeps` with `set` and `config` (spec/conformance.md, corpus/README.md). The drawing
+  chapter becomes normative; ADRs 0055 to 0058 are accepted.
+- Drawing files, sheets, templates and title blocks (format 0.2; #77, ADR 0055). New
+  `spec/drawing.md`: `drawing <name> "<title>" of=part("...")|assembly("...") config= standard=iso|asme
+  projection=first_angle|third_angle { ... }` in a `.pdldrw` file, with `sheet <name> size= orientation=
+  scale= template=` (ISO A0 to A4, ANSI A to E, or `(w, h)`; sheet coordinates in mm on paper),
+  `title_block` (fields by name: strings or bindings such as `model.meta.number`, `model.mass`,
+  `sheet.scale`) and `revision_table { rev "A" date= text= by= }`. A `template` (border, zones, lines,
+  rectangles, texts, fields with default bindings, the projection symbol, the revision table) is a
+  `.pdldrw` file of its own; the standard library gains `templates/iso_a3.pdldrw` and
+  `templates/ansi_b.pdldrw`. `drawing` leaves the reserved list in format 0.2 and `template` is a new
+  top-level keyword; diagnostics `E9001` to `W9009`; a drawing's source hash covers its model and
+  templates. The conformance scopes gain "every case", with the drawings. Forty-seven `drw_*` cases
+  from `tools/gen_drawings.py`.
+- Dimensions and annotations (format 0.2; #80, ADR 0058). `spec/drawing.md`
+  § Dimensions and annotations: driven dimensions `dim <name> in=<view> linear|diameter|radius|angle|
+  ordinate|chamfer ...` measured between the elements of faces, axes, edges, vertices and connectors
+  in a view, placed and stacked by rule, with `pm=`, `dev=`, `limits=`, `class=` (or the size item of
+  the model's PMI), `basic`, `reference` and `text=` with `{value}`; the drawing's `units=`, `dual=`,
+  `decimals=` and `decimal=` and the number writing of ISO 129-1 and ASME Y14.5; `show_pmi` (sizes,
+  angles, feature control frames, datum symbols, surface texture symbols and flag notes on leaders),
+  `note` with bindings, `leader` with the fields of its target, `hole_callout` and `weld_symbol`.
+  Nominal lettering (3.5 mm, boxes of 0.6 h per character), orphans (`E9017`), measuring errors
+  (`E9018`), text overrides (`W9019`) and collisions (`W9020`). Annotation results; the longest
+  visible piece of a reference breaks ties by its middle. A chamfer dimension takes the chamfer of a
+  round edge, a conical face seen side on, on its outline, its leader out of the material (#148).
+  Thirty-seven `ddm_*` cases from `tools/gen_drawing_dims.py`.
+- Tables and balloons (format 0.2; #81, ADR 0058). `spec/drawing.md` § Tables and
+  balloons: `bom_table` (a parts list, indented or flat, or with `weldment=` a cut list; columns with
+  ISO and ASME headers; `rows=` and `continues=` to run a list over several tables; `grow=up|down`),
+  `weld_table`, `balloon ... item_of=|items=auto` and `stack_balloon`. Codes `W9021` to `W9023` and
+  `E9024`; tables take part in the placement checks `E9010` and `E9011`. Table and balloon results.
+  Twenty-three `dtb_*` cases from `tools/gen_drawing_tables.py`.
+- Sections and derived views (format 0.2; #79, ADR 0057). `spec/drawing.md`
+  § Derived views: `section <name> of=<view> cut=line(p0, p1)|<ref>|steps([...])|aligned([p0, c, p1])`
+  (full, plane, stepped, half and aligned sections, `flip`, `no_section=` for assemblies), `detail`
+  (a circle or rectangle of its parent at a larger scale), `auxiliary ... normal_to=<ref>`,
+  `breakout <name> in=<view> boundary=circle(...)|polygon([...]) depth=<length>|to(<ref>)`, and
+  `breaks=`, `break_direction=` and `break_gap=` on views. The shape calls `line(...)`, `steps(...)`,
+  `aligned(...)`, `circle(...)` and `polygon(...)` are values of `cut=` and `boundary=` (the grammar's
+  `shape_call`). Kept material by a viewing-direction rule, cut faces named `cut(<view>)` with
+  ordinals by centroid, hatching by angle and spacing with assembly instances alternating,
+  labels without I, O and Q, captions after ISO 128-44 or ASME Y14.3, cutting lines and arrows in the
+  parent. Codes `E9014`, `E9015` and `W9016`; view results gain cut faces, cutting lines, arrows,
+  labels, captions, break lines and breakouts. A conformance request names the views it compares.
+  Thirty-nine `dsc_*` cases from `tools/gen_drawing_sections.py`, the areas checked against
+  build123d by `compare_reference.py`.
+- Drawing views (format 0.2; #78, ADR 0056). `spec/drawing.md` § Views: `view <name>
+  on=<sheet> orient=front|back|top|bottom|left|right|iso|dimetric|trimetric|normal_to(<ref>) at=(x, y)
+  [up=] [scale=]` and projected views `projected_from=<view> direction=up|down|left|right [gap=]`,
+  placed by first- or third-angle projection; `hidden=`, `tangent_edges=`, `centers=`, and for
+  assemblies `exclude=` and `explode=`. A view shows every edge and the silhouettes of curved faces,
+  visible or hidden by a ray rule, drawn once where they lie on one another; tangent edges, centre
+  lines and marks, and cosmetic threads after ISO 6410-1 or ASME Y14.6. Every curve names its source
+  (`edge(a & b)`, `silhouette(face)`, with the instance path in assemblies). Views keep within the
+  frame and clear of each other and of the title block (`E9010` to `E9013`). Results `views`; the
+  runner compares them at 1e-4 mm, and `compare_reference.py` cross-checks each view's totals with
+  build123d. Twenty-nine `dvw_*` cases from `tools/gen_drawing_views.py`.
 - Threads by profile and dimensions (draft, format 0.2; #145, ADR 0054 proposed). `spec/threads.md`:
   `thread ... form=<profile> d=<length> pitch=<length>|tpi=<number> label="..."` instead of `spec=`,
   with optional `taper=`, `gauge=` (the gauge plane's distance from the start) and `starts=` (lead n P),
@@ -455,6 +520,10 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   assumed.
 
 ### Clarified
+- `spec/drawing.md` § Dimensions and annotations: a linear dimension whose elements' mean lies on the
+  view's centre (as a symmetric part's do) is placed on the side `+n` (`(p − c) · n ≥ −ε`); the
+  balloons of one statement are each an annotation for the collision check, so they keep clear of
+  each other (#84).
 - `spec/features.md` § Fillet geometry: a round's section in every plane normal to the edge is the
   arc of radius r tangent to both faces; `r=(start, end)` varies linearly in arc length from the end
   that sorts first by (x, y, z) (#22). Format 0.1 had left the start and the law to the kernel.

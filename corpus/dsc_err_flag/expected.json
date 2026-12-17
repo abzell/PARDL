@@ -1,0 +1,7 @@
+{
+  "note": "`flip` is a section's only flag.",
+  "codes": [
+    "E9001"
+  ],
+  "fails": true
+}

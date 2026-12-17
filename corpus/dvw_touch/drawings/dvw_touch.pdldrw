@@ -1,0 +1,6 @@
+pardl 0.2
+
+drawing dvw_touch of=assembly("../assemblies/stack.pdlasm") {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+  view top on=s1 orient=top at=(200 mm, 150 mm)
+}

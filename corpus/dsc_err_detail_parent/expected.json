@@ -1,0 +1,7 @@
+{
+  "note": "A detail cannot be the parent of a section.",
+  "codes": [
+    "E9001"
+  ],
+  "fails": true
+}

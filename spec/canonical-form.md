@@ -36,7 +36,8 @@ a formatter formats such a file like a valid one.
    Equal keys keep their relative order. Parentheses and brackets written by the author are kept.
 6. **Config blocks.** A `config` block is written on one line, `config heavy { a = 1 mm; b = 2 mm }`,
    if it contains no comments and the line is at most 100 columns wide; otherwise one override per
-   line. An empty block is `{ }`. All other blocks (`part`, `sketch`, `pmi`) are multi-line.
+   line. An empty block is `{ }`. All other blocks (`part`, `sketch`, `pmi`, and in format 0.2 `drawing`, `template` and
+   `revision_table`) are multi-line.
 7. **Blank lines and comments.** Runs of blank lines collapse to one; blank lines at the start and end
    of a block are removed. Comments keep their text. A trailing comment is preceded by two spaces. A
    comment on its own line is indented like the statement that follows it. A comment inside brackets
@@ -112,3 +113,6 @@ Formatting is idempotent: `format(format(x)) == format(x)` for every input that 
 | delete_body | body |
 | move | body, translate, rotate, axis, from, to, copy |
 | query | type, normal, parallel_to, axis, radius, created_by, adjacent_to, nearest |
+
+The statements of drawings and templates are ordered by the table in spec/drawing.md § Canonical
+form (draft).

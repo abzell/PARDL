@@ -1,0 +1,7 @@
+{
+  "note": "A title-block value is a string or a binding, not a number.",
+  "codes": [
+    "E9001"
+  ],
+  "fails": true
+}

@@ -1,0 +1,5 @@
+format = "0.1"
+name = "drw_err_sheet_twice"
+entry = "drawings/drw_err_sheet_twice.pdldrw"
+units = "mm"
+license = "Apache-2.0"

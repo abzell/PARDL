@@ -1,0 +1,8 @@
+pardl 0.2
+
+assembly stack "A rod above a block" {
+  instance block = part("../parts/block.pdlprt")
+  instance rod = part("../parts/rod.pdlprt") at=(0.25 mm, 0 mm, 30 mm)
+
+  ground block
+}

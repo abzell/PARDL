@@ -1,0 +1,5 @@
+format = "0.1"
+name = "hdw_rod_eye"
+entry = "drawings/hdw_rod_eye.pdldrw"
+units = "mm"
+license = "Apache-2.0"

@@ -1,0 +1,49 @@
+{
+  "note": "Three bindings of the title block resolve to nothing, each `W9006`: a part without a material, an unset `meta vendor`, and `drawing.revision` without a revision table. The default `mass` cannot be filled either (no material), without a warning.",
+  "codes": [
+    "W9006",
+    "W9006",
+    "W9006"
+  ],
+  "fails": false,
+  "sheets": {
+    "s1": {
+      "number": 1,
+      "size_mm": [
+        420.0,
+        297.0
+      ],
+      "scale": 1,
+      "scale_text": "1:1",
+      "template": "lib:std/templates/iso_a3.pdldrw",
+      "frame_mm": [
+        20.0,
+        10.0,
+        410.0,
+        287.0
+      ],
+      "zones": {
+        "columns": 8,
+        "rows": 6
+      },
+      "fields": {
+        "owner": "",
+        "title": "Plate",
+        "number": "PL-100",
+        "revision": "",
+        "date": "",
+        "sheet": "1/1",
+        "scale": "1:1",
+        "size": "A3",
+        "mass": "",
+        "material": "",
+        "tolerances": "",
+        "drawn_by": "",
+        "checked_by": "",
+        "approved_by": "",
+        "document_type": ""
+      }
+    }
+  },
+  "revisions": []
+}

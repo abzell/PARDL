@@ -1,0 +1,11 @@
+pardl 0.2
+
+assembly pair "Two plates" {
+  instance lower = part("../parts/plate.pdlprt")
+  instance upper = part("../parts/plate.pdlprt") at=(30 mm, -40 mm, 10 mm)
+
+  ground lower
+  explode apart {
+    step move=[upper] along=+Z distance=40 mm
+  }
+}

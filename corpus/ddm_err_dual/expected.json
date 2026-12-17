@@ -1,0 +1,7 @@
+{
+  "note": "`dual=` naming the drawing's own unit.",
+  "codes": [
+    "E9001"
+  ],
+  "fails": true
+}

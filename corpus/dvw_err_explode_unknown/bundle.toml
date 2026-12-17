@@ -1,0 +1,5 @@
+format = "0.1"
+name = "dvw_err_explode_unknown"
+entry = "drawings/dvw_err_explode_unknown.pdldrw"
+units = "mm"
+license = "Apache-2.0"

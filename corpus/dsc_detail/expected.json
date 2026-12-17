@@ -1,0 +1,403 @@
+{
+  "note": "Two details. B: the front view's top right corner within a circle of 8 mm about (45, 15) at 4:1, its box the circle at that scale; the right and top edges run 5 + sqrt(39) mm inside the circle. C: a 20 x 16 mm rectangle of the section A at twice its scale (the default), with the part of the cut face within it (195 mm^2), hatched at the section's angle and spacing on paper. Captions `B (4:1)` and `C (2:1)`; a detail takes its parent's settings, so C draws no hidden lines.",
+  "codes": [],
+  "fails": false,
+  "views": {
+    "front": {
+      "sheet": "s1",
+      "scale": 1,
+      "scale_text": "1:1",
+      "eye": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "right": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "center_mm": [
+        120.0,
+        220.0
+      ],
+      "box_mm": [
+        70.0,
+        210.0,
+        170.0,
+        230.0
+      ],
+      "hidden_lines": "dashed",
+      "tangent_edges": "none",
+      "centers": "auto",
+      "visible": {
+        "pieces": 4,
+        "length_mm": 240.0
+      },
+      "hidden": {
+        "pieces": 2,
+        "length_mm": 40.0
+      },
+      "tangent": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "sources": {
+        "edge(body.cap_end & body.side(s.r.bottom))": {
+          "visible_mm": 100.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.cap_start & body.side(s.r.bottom))": {
+          "visible_mm": 100.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.r.bottom) & body.side(s.r.left))": {
+          "visible_mm": 20.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.r.bottom) & body.side(s.r.right))": {
+          "visible_mm": 20.0,
+          "hidden_mm": 0.0
+        },
+        "silhouette(bore.wall)#1": {
+          "visible_mm": 0.0,
+          "hidden_mm": 20.0
+        },
+        "silhouette(bore.wall)#2": {
+          "visible_mm": 0.0,
+          "hidden_mm": 20.0
+        }
+      },
+      "center_lines": [
+        {
+          "ends_mm": [
+            [
+              120.0,
+              207.0
+            ],
+            [
+              120.0,
+              233.0
+            ]
+          ]
+        }
+      ],
+      "center_marks": [],
+      "thread_lines": {
+        "pieces": 0,
+        "length_mm": 0.0
+      }
+    },
+    "sec_a": {
+      "sheet": "s1",
+      "scale": 1,
+      "scale_text": "1:1",
+      "eye": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "right": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "center_mm": [
+        120.0,
+        120.0
+      ],
+      "box_mm": [
+        70.0,
+        90.0,
+        170.0,
+        150.0
+      ],
+      "hidden_lines": "none",
+      "tangent_edges": "none",
+      "centers": "auto",
+      "visible": {
+        "pieces": 5,
+        "length_mm": 382.8318530717959
+      },
+      "hidden": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "tangent": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "sources": {
+        "edge(body.side(s.r.bottom) & cut(sec_a))": {
+          "visible_mm": 100.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.r.left) & cut(sec_a))": {
+          "visible_mm": 60.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.r.right) & cut(sec_a))": {
+          "visible_mm": 60.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.r.top) & cut(sec_a))": {
+          "visible_mm": 100.0,
+          "hidden_mm": 0.0
+        },
+        "edge(bore.wall & cut(sec_a))": {
+          "visible_mm": 62.83185307179586,
+          "hidden_mm": 0.0
+        }
+      },
+      "center_lines": [],
+      "center_marks": [
+        {
+          "center_mm": [
+            120.0,
+            120.0
+          ],
+          "size_mm": 26.0
+        }
+      ],
+      "thread_lines": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "kind": "section",
+      "parent": "front",
+      "label": "A",
+      "caption": {
+        "text": "A-A",
+        "anchor_mm": [
+          120.0,
+          153.0
+        ]
+      },
+      "cut_faces": [
+        {
+          "source": "cut(sec_a)",
+          "area_mm2": 5685.84073464102,
+          "hatch_angle_deg": 45.0,
+          "hatch_spacing_mm": 3.0,
+          "hatch_lines": {
+            "pieces": 44,
+            "length_mm": 1891.9205395663632
+          }
+        }
+      ],
+      "cutting_line": {
+        "points_mm": [
+          [
+            65.0,
+            220.0
+          ],
+          [
+            175.0,
+            220.0
+          ]
+        ],
+        "arrows": [
+          {
+            "tail_mm": [
+              65.0,
+              230.0
+            ],
+            "tip_mm": [
+              65.0,
+              220.0
+            ]
+          },
+          {
+            "tail_mm": [
+              175.0,
+              230.0
+            ],
+            "tip_mm": [
+              175.0,
+              220.0
+            ]
+          }
+        ]
+      }
+    },
+    "det_b": {
+      "sheet": "s1",
+      "scale": 4,
+      "scale_text": "4:1",
+      "eye": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "right": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "center_mm": [
+        300.0,
+        200.0
+      ],
+      "box_mm": [
+        268.0,
+        168.0,
+        332.0,
+        232.0
+      ],
+      "hidden_lines": "dashed",
+      "tangent_edges": "none",
+      "centers": "auto",
+      "visible": {
+        "pieces": 2,
+        "length_mm": 89.95998398718719
+      },
+      "hidden": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "tangent": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "sources": {
+        "edge(body.cap_end & body.side(s.r.bottom))": {
+          "visible_mm": 44.97999199359359,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.r.bottom) & body.side(s.r.right))": {
+          "visible_mm": 44.97999199359359,
+          "hidden_mm": 0.0
+        }
+      },
+      "center_lines": [],
+      "center_marks": [],
+      "thread_lines": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "kind": "detail",
+      "parent": "front",
+      "label": "B",
+      "caption": {
+        "text": "B (4:1)",
+        "anchor_mm": [
+          300.0,
+          235.0
+        ]
+      },
+      "boundary": {
+        "center_mm": [
+          165.0,
+          225.0
+        ],
+        "radius_mm": 8.0
+      }
+    },
+    "det_c": {
+      "sheet": "s1",
+      "scale": 2,
+      "scale_text": "2:1",
+      "eye": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "right": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "center_mm": [
+        300.0,
+        110.0
+      ],
+      "box_mm": [
+        280.0,
+        94.0,
+        320.0,
+        126.0
+      ],
+      "hidden_lines": "none",
+      "tangent_edges": "none",
+      "centers": "auto",
+      "visible": {
+        "pieces": 2,
+        "length_mm": 56.0
+      },
+      "hidden": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "tangent": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "sources": {
+        "edge(body.side(s.r.left) & cut(sec_a))": {
+          "visible_mm": 26.0,
+          "hidden_mm": 0.0
+        },
+        "edge(body.side(s.r.top) & cut(sec_a))": {
+          "visible_mm": 30.0,
+          "hidden_mm": 0.0
+        }
+      },
+      "center_lines": [],
+      "center_marks": [],
+      "thread_lines": {
+        "pieces": 0,
+        "length_mm": 0.0
+      },
+      "kind": "detail",
+      "parent": "sec_a",
+      "label": "C",
+      "caption": {
+        "text": "C (2:1)",
+        "anchor_mm": [
+          300.0,
+          129.0
+        ]
+      },
+      "cut_faces": [
+        {
+          "source": "cut(sec_a)",
+          "area_mm2": 195.0,
+          "hatch_angle_deg": 45.0,
+          "hatch_spacing_mm": 3.0,
+          "hatch_lines": {
+            "pieces": 13,
+            "length_mm": 259.9453095790604
+          }
+        }
+      ],
+      "boundary": {
+        "rect_mm": [
+          65.0,
+          137.0,
+          85.0,
+          153.0
+        ]
+      }
+    }
+  }
+}

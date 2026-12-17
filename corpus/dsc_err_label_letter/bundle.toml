@@ -1,0 +1,5 @@
+format = "0.1"
+name = "dsc_err_label_letter"
+entry = "drawings/dsc_err_label_letter.pdldrw"
+units = "mm"
+license = "Apache-2.0"

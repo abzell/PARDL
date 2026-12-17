@@ -1,0 +1,7 @@
+{
+  "note": "`in=` names no view of the drawing.",
+  "codes": [
+    "E2102"
+  ],
+  "fails": true
+}

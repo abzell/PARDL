@@ -1,0 +1,66 @@
+"""Independent build123d drawing of the same views (CI only; never part of the product)."""
+import json
+from build123d import *
+
+shape = Box(100, 60, 20, align=(Align.CENTER, Align.CENTER, Align.MIN))
+shape = shape - Cylinder(10.0, 20, align=(Align.CENTER, Align.CENTER, Align.MIN))
+
+
+def _carrier(e):
+    a, b = e.start_point(), e.end_point()
+    d = (b - a).normalized()
+    if d.X < -1e-9 or (abs(d.X) <= 1e-9 and d.Y < 0):
+        d = -d
+    off = d.X * a.Y - d.Y * a.X
+    key = (round(d.X, 6), round(d.Y, 6), round(off, 6))
+    t = sorted([d.X * a.X + d.Y * a.Y, d.X * b.X + d.Y * b.Y])
+    return key, t
+
+
+def _union(ivs):
+    out = []
+    for a, b in sorted(ivs):
+        if out and a <= out[-1][1] + 1e-9:
+            out[-1][1] = max(out[-1][1], b)
+        else:
+            out.append([a, b])
+    return out
+
+
+def _minus(ivs, cut):
+    """Length of the union of `ivs` outside the union of `cut`."""
+    total = 0.0
+    for a, b in _union(ivs):
+        covered = sum(max(0.0, min(b, d) - max(a, c)) for c, d in _union(cut))
+        total += b - a - covered
+    return total
+
+
+def totals(vis, hid):
+    """Visible and hidden length, a hidden line counted only where no visible line lies on
+    it (build123d drops a hidden line only when a visible one covers all of it)."""
+    seen = {}
+    v = 0.0
+    h = 0.0
+    for e in vis:
+        if e.geom_type == GeomType.LINE:
+            k, t = _carrier(e)
+            seen.setdefault(k, []).append(t)
+        v += e.length
+    for e in hid:
+        if e.geom_type == GeomType.LINE:
+            k, t = _carrier(e)
+            h += _minus([t], seen.get(k, []))
+        else:
+            h += e.length
+    return v, h
+
+
+views = {}
+vis, hid = totals(*shape.drawing_view((-0.0, -1000.0, -0.0), (0.0, 0.0, 1.0), (0, 0, 0)))
+views['front'] = {'visible_mm': 1 * vis, 'hidden_mm': 1 * hid}
+vis, hid = totals(*shape.drawing_view((0.0, 0.0, 1000.0), (0.0, 1.0, 0.0), (0, 0, 0)))
+views['top'] = {'visible_mm': 1 * vis, 'hidden_mm': 1 * hid}
+vis, hid = totals(*shape.drawing_view((1000.0, 0.0, 0.0), (0.0, 0.0, 1.0), (0, 0, 0)))
+views['side'] = {'visible_mm': 1 * vis, 'hidden_mm': 1 * hid}
+print(json.dumps({"views": views}))

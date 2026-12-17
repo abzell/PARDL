@@ -1,0 +1,13 @@
+pardl 0.2
+
+part cover "Cover" {
+  material "S355" density=7.85 g/cm^3
+
+  sketch s on plane.XY {
+    rect r center=(0 mm, 0 mm) w=120 mm h=80 mm
+  }
+  extrude body from s.r distance=30 mm
+  hole taps on=body.cap_end at=[(-35 mm, -20 mm), (35 mm, -20 mm)] thread="M8x1.25" depth=20 mm thread_depth=16 mm
+  hole cb on=body.cap_end at=(-30 mm, 20 mm) d=9 mm cbore_d=15 mm cbore_depth=8 mm end=through_all
+  hole cs on=body.cap_end at=(30 mm, 20 mm) d=6.6 mm csk_d=12 mm end=through_all
+}

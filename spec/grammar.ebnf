@@ -18,7 +18,8 @@ file            = header , { top_item } ;
 header          = "pardl" , VERSION , NEWLINE ;                  (* VERSION = INT "." INT, e.g. 0.2 *)
 (* The header's version selects the keyword set: keywords added in a later minor version are
    ordinary identifiers in older files (spec/versioning.md). *)
-top_item        = part_decl | assembly_decl | reserved_stmt ;       (* assembly_decl: format 0.2 *)
+top_item        = part_decl | assembly_decl | drawing_decl | template_decl | reserved_stmt ;
+                  (* assembly_decl, drawing_decl, template_decl: format 0.2 *)
 
 
 (* ---------- part ---------- *)
@@ -109,6 +110,36 @@ check_decl      = "check" , IDENT , IDENT , [ "(" , reference , { "," , referenc
 fit_decl        = "fit" , IDENT , { named_arg } ;
 (* in an assembly, sketch_decl and feature_stmt are the assembly features of spec/assembly.md
    § Assembly-level features: which features are allowed is checked there (E5003) *)
+
+
+(* ---------- drawings (format 0.2, spec/drawing.md) ---------- *)
+
+(* The arguments of each statement are checked in spec/drawing.md. *)
+drawing_decl    = "drawing" , IDENT , [ STRING ] , [ "of" , "=" , source_call ] , { named_arg } ,
+                  "{" , { drawing_item } , "}" ;
+drawing_item    = sheet_decl | title_block_decl | revision_table_decl | view_decl | section_decl
+                | detail_decl | auxiliary_decl | breakout_decl | dim_decl | annotation_decl
+                | reserved_stmt ;
+sheet_decl      = "sheet" , IDENT , { named_arg } ;
+view_decl       = "view" , IDENT , { named_arg } ;
+section_decl    = "section" , IDENT , { drawing_arg | "flip" } ;
+detail_decl     = "detail" , IDENT , { drawing_arg } ;
+auxiliary_decl  = "auxiliary" , IDENT , { drawing_arg } ;
+breakout_decl   = "breakout" , IDENT , { drawing_arg } ;
+dim_decl        = "dim" , IDENT , { named_arg | IDENT } ;   (* the kind word and the flags *)
+annotation_decl = ( "show_pmi" | "note" | "leader" | "hole_callout" | "weld_symbol" | "bom_table"
+                  | "weld_table" | "balloon" | "stack_balloon" ) , IDENT , { named_arg } ;
+drawing_arg     = IDENT , "=" , ( shape_call | value_list ) ;
+shape_call      = shape_kw , "(" , [ value , { "," , value } ] , ")" ;   (* "(" directly after the word *)
+shape_kw        = "line" | "steps" | "aligned" | "circle" | "polygon" ;
+title_block_decl = "title_block" , { named_arg } ;
+revision_table_decl = "revision_table" , "{" , { "rev" , STRING , { named_arg } , [ ";" ] } , "}" ;
+
+template_decl   = "template" , IDENT , [ STRING ] , { named_arg } , "{" , { template_item } , "}" ;
+template_item   = ( "border" | "zones" | "line" | "rect" | "projection_symbol" | "revision_table" ) ,
+                  { named_arg }
+                | "text" , STRING , { named_arg }
+                | "field" , IDENT , { named_arg } ;
 
 
 (* ---------- product and manufacturing information (format 0.2, spec/pmi.md) ---------- *)

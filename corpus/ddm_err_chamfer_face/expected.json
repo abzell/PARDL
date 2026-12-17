@@ -1,0 +1,7 @@
+{
+  "note": "`chamfer of=` names a face that no chamfer makes.",
+  "codes": [
+    "E9018"
+  ],
+  "fails": true
+}

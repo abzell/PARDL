@@ -1,0 +1,7 @@
+pardl 0.2
+
+drawing ddm_weld of=assembly("../assemblies/frame.pdlasm") {
+  sheet s1 size=a3 template="lib:std/templates/iso_a3.pdldrw"
+  view iso on=s1 orient=iso at=(150 mm, 150 mm)
+  weld_symbol w1 in=iso of=w1
+}

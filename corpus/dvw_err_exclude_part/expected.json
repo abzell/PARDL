@@ -1,0 +1,7 @@
+{
+  "note": "`exclude=` belongs to drawings of assemblies.",
+  "codes": [
+    "E9001"
+  ],
+  "fails": true
+}

@@ -1,0 +1,7 @@
+{
+  "note": "A base view without `at=`.",
+  "codes": [
+    "E9001"
+  ],
+  "fails": true
+}

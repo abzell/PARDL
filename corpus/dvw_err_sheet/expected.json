@@ -1,0 +1,7 @@
+{
+  "note": "`on=` names no sheet of the drawing.",
+  "codes": [
+    "E2102"
+  ],
+  "fails": true
+}

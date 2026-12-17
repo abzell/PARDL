@@ -25,10 +25,11 @@ state, beside its level, that it reproduces T1 across platforms.
 
 ### Scopes
 
-A level is claimed for one of two scopes:
+A level is claimed for one of three scopes:
 
 - **parts**: the cases whose entry is a part;
-- **parts and assemblies**: every case.
+- **parts and assemblies**: the cases whose entry is a part or an assembly;
+- **every case**: the drawings too (spec/drawing.md), whose entry is a drawing.
 
 ### Which cases count toward which level
 
@@ -39,10 +40,11 @@ Every case is checked at Level 1. Each case is also checked as a whole, with eve
   `extrude revolve sweep loft hole fillet chamfer shell draft rib linear_pattern circular_pattern
   mirror combine connector publish boolean split delete_body move curve3d helix thread`), and every
   migration case (`mig_*`).
-- **Level 3**: every other part, and every assembly (placing an instance needs the geometry of its
-  connectors).
+- **Level 3**: every other part, every assembly (placing an instance needs the geometry of its
+  connectors) and every drawing (its model is built).
 
-A case with `sweeps` is also checked at **Level 4**.
+A part case with `sweeps` is also checked at **Level 4**. A drawing's `sweeps` are Level 3 results
+(§ Request).
 
 So a tool without a geometry kernel can reach Level 2. A diagnostic of features or references is a
 Level 3 result even where it could be found without geometry: a tool may report it when it
@@ -78,8 +80,8 @@ set in every one.
   parser recovers from** (`E1001` to `E1005`, `E1101` to `E1103`, `E1201`, `E1203` to `E1205`)
   only the first diagnostic is compared, with its line: which errors follow depends on how a parser
   recovers, which this specification does not fix.
-- **Objects** have exactly the expected keys, except `points`, `entities`, `parts`, `topology`, `curves` and `threads`, of
-  which only the listed names are compared. **Lists** have the expected length and order, except a published
+- **Objects** have exactly the expected keys, except `points`, `entities`, `parts`, `topology`, `curves`, `threads`,
+  `views`, `annotations`, `tables` and `balloons`, of which only the listed names are compared. **Lists** have the expected length and order, except a published
   line's `ends_mm`, an unordered pair.
 - **Strings, booleans and `null`** are equal. **Counts** are equal: `dof`, `solids`, `faces`,
   `edges`, `vertices`, `translations`, `rotations`, `item`, `quantity`, `steps`, `entity_count` and a
@@ -89,6 +91,9 @@ set in every one.
 | Where | Tolerance |
 | --- | --- |
 | `explode`, `explode_configs` | 1e-9 mm |
+| `views` (spec/drawing.md) | `eye`, `up`, `right`, `scale` and `hatch_angle_deg` 1e-9; `area_mm2` 1e-6 relative or 1e-4 mm², whichever is larger; other numbers 1e-4 mm |
+| `annotations`, `tables`, `balloons` (spec/drawing.md) | values 1e-6 mm or 1e-6 deg; other numbers 1e-4 mm or 1e-4 deg |
+| `dimensions` of a drawing, and in its `sweeps` | 1e-6 mm or 1e-6 deg |
 | `points` (sketches) | 1e-6 mm |
 | `welds` | 1e-6 relative |
 | `bom` | `mass_kg` 1e-9 relative; other numbers 1e-6 |
@@ -156,15 +161,20 @@ shown to the user and not read.
 | `lock` | `true` | the text of the `bundle.lock` the tool writes for the bundle |
 | `migrate` | `{ "file", "to" }` | `{ "text" }`: the migrated file; or `{ "refused": true }` |
 | `names` | `true` | the persistent names of the part (§ Names) |
-| `sweeps`, `builds` | `[ { "set": { param: value }, "keys": [...] } ]` | the results for each parameter set, in order: each an object with the listed keys (and `names`, at Level 4) |
+| `sweeps`, `builds` | `[ { "set": { param: value }, "config"?, "keys": [...] } ]` | the results for each parameter set, in order: each an object with `set` (and `config`) as asked and the listed keys (and `names`, at Level 4) |
 | `sweep` | `{ "param", "from", "to", "steps", "keys" }` | `{ "param", "from", "to", "steps", "results" }`, each result with `value` and the listed keys |
 | `configs` | `{ config: [keys] }` | `{ config: { key: value } }` |
 | `bom`, `mass_properties`, `checks`, `fasteners`, `routes`, `volumes_configs`, `explode_configs` | `[configs]` | `{ config: value }` |
 | `source_hashes` | `{ file: [configs] }` | `{ file: { config: hash } }` |
-| `points`, `entities`, `parts`, `topology`, `curves`, `threads` | `[names]` | `{ name: value }` |
+| `points`, `entities`, `parts`, `topology`, `curves`, `threads`, `views`, `annotations`, `tables`, `balloons` | `[names]` | `{ name: value }` |
 | any other key of `expected.json` | `true` | its value, in the form `corpus/README.md` defines |
 
-A parameter value in `set` is written as in source (`"6 mm"`). A configuration name is as in the
+A parameter value in `set` is written as in source (`"6 mm"`). In a drawing's `sweeps`, `set` gives
+values of the drawn model's parameters, and `config`, where an entry has it, the configuration the
+drawing shows (as `config=` of its `of=`); a value in `set` takes the place of the one the
+configuration gives. Each result has `codes`, the codes of the diagnostics of checking and building
+the drawing at that set, in code point order, and `dimensions`, `{ name: value }`: the value of each
+of the drawing's dimensions (spec/drawing.md § Annotation results). A configuration name is as in the
 source; `default` names the default configuration of an assembly that declares none.
 
 ### Reply
@@ -189,7 +199,7 @@ python3 corpus/tools/run_conformance.py --tool "<command>" corpus
 
 It prints each failing check and a table of passed checks per level and scope, and the highest level
 passed for each scope. `--level N` checks up to level N only; `--case PATTERN` selects cases;
-`--json FILE` writes the report; `--require-level N --scope parts|all` makes the exit status 1 unless
+`--json FILE` writes the report; `--require-level N --scope parts|assemblies|all` makes the exit status 1 unless
 level N is passed. `--self-test` checks the runner itself against a stand-in tool that answers from
 the expected values (answers within the tolerances must pass, answers outside them must fail).
 
@@ -199,7 +209,8 @@ An implementation that passes a level may say so as
 
 > PARDL Level *N* conformant (format *M.m*, *scope*)
 
-for example "PARDL Level 3 conformant (format 0.2, parts and assemblies)", when it publishes the
+for example "PARDL Level 3 conformant (format 0.2, parts and assemblies)" or "(format 0.2, every
+case)", when it publishes the
 runner's JSON report together with the format version and the corpus commit it was run against, and
 the implementation's version. A claim is made by the implementation's authors; no one certifies it.
 The name's other uses are governed by `GOVERNANCE.md` § Name.

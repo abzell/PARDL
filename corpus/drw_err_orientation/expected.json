@@ -1,0 +1,7 @@
+{
+  "note": "`orientation=` only goes with a named size.",
+  "codes": [
+    "E9001"
+  ],
+  "fails": true
+}

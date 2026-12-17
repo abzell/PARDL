@@ -1,0 +1,7 @@
+{
+  "note": "`of=` names no feature of the bracket (`bores`): an orphan.",
+  "codes": [
+    "E9017"
+  ],
+  "fails": true
+}
