@@ -1,0 +1,10 @@
+pardl 0.2
+
+part sm_err_short "A flange shorter than its setback" {
+  sheet_metal thickness=1 mm bend_radius=1 mm
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=100 mm h=60 mm
+  }
+  flange base from s.r
+  edge_flange f1 edge=base.side(s.r.top) length=1.5 mm
+}

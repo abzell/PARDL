@@ -1,0 +1,10 @@
+pardl 0.2
+
+part sm_err_hole "A hole across the edge of the sheet" {
+  sheet_metal thickness=1 mm bend_radius=1 mm
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=100 mm h=60 mm
+  }
+  flange base from s.r
+  hole h on=base.face_b at=(50 mm, 58 mm) d=6 mm
+}

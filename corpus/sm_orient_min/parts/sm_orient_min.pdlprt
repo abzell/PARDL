@@ -1,0 +1,14 @@
+pardl 0.2
+
+part sm_orient_min "Flat pattern orientation: orient=min_area" {
+  sheet_metal thickness=1 mm bend_radius=1 mm k_factor=0.4
+  sketch s on plane.XY {
+    line e0 start=(0 mm, 0 mm) end=(80 mm * cos(30 deg), 80 mm * sin(30 deg))
+    line e1 start=(80 mm * cos(30 deg), 80 mm * sin(30 deg)) end=(80 mm * cos(30 deg) - 50 mm * sin(30 deg), 80 mm * sin(30 deg) + 50 mm * cos(30 deg))
+    line e2 start=(80 mm * cos(30 deg) - 50 mm * sin(30 deg), 80 mm * sin(30 deg) + 50 mm * cos(30 deg)) end=(-50 mm * sin(30 deg), 50 mm * cos(30 deg))
+    line e3 start=(-50 mm * sin(30 deg), 50 mm * cos(30 deg)) end=(0 mm, 0 mm)
+  }
+  flange base from s
+  edge_flange f1 edge=base.side(s.e0) length=20 mm
+  flat_pattern fp fixed=base.face_b orient=min_area grain=x
+}

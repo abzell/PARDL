@@ -1,0 +1,11 @@
+pardl 0.2
+
+part sm_bracket_l "L bracket: a contour flange with one bend" {
+  sheet_metal thickness=2 mm bend_radius=3 mm k_factor=0.44
+  sketch s on plane.XZ {
+    line l1 start=(0 mm, 40 mm) end=(0 mm, 0 mm)
+    line l2 start=(0 mm, 0 mm) end=(60 mm, 0 mm)
+  }
+  flange base from s width=50 mm
+  flat_pattern fp fixed=base.face_a(s.l2)
+}

@@ -1,0 +1,5 @@
+format = "0.1"
+name = "sm_holes"
+entry = "parts/sm_holes.pdlprt"
+units = "mm"
+license = "Apache-2.0"

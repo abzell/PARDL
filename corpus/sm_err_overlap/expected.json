@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E8003"
+  ],
+  "lines": [
+    15
+  ],
+  "fails": true,
+  "note": "At the inside corner of the L both bends start on the corner and run into each other: the union is 20.9599 mm^3 short of the pieces' sum."
+}

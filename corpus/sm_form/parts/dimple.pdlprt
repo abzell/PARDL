@@ -1,0 +1,12 @@
+pardl 0.2
+
+part dimple "Forming tool: a round boss with a hole" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=6 mm
+  }
+  extrude boss from s.c distance=3 mm new_body=form
+  sketch u on plane.XY {
+    circle c center=(0 mm, 0 mm) r=2 mm
+  }
+  extrude bore from u.c distance=6 mm symmetric new_body=cut
+}

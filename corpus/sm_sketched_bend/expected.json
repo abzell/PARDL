@@ -1,0 +1,56 @@
+{
+  "note": "A 60 deg bend down along x = 50: the line is the middle of the bend zone, so the flat is the 100 mm blank; the side right of the line moves, and its hole with it.",
+  "volume_mm3": 8778.51771792192,
+  "area_mm2": 12279.40930906522,
+  "center_of_mass_mm": [
+    43.929104598540974,
+    29.99999999999778,
+    -10.15716010923649
+  ],
+  "bbox_min_mm": [
+    0.0,
+    0.0,
+    -43.12230060246969
+  ],
+  "bbox_max_mm": [
+    75.98905368841218,
+    60.0,
+    1.5
+  ],
+  "topology": {
+    "solids": 1
+  },
+  "baseline": [
+    "area_mm2",
+    "center_of_mass_mm"
+  ],
+  "flat_pattern": {
+    "size_mm": [
+      100.0,
+      60.0
+    ],
+    "area_mm2": 5842.92036732051,
+    "outline_mm": 382.8318530717959,
+    "holes": 2,
+    "bends": [
+      {
+        "name": "b1",
+        "direction": "down",
+        "angle_deg": 59.99999999999999,
+        "radius_mm": 2.0,
+        "k_factor": 0.4,
+        "allowance_mm": 2.722713633111154,
+        "line_mm": [
+          [
+            50.0,
+            0.0
+          ],
+          [
+            50.0,
+            60.0
+          ]
+        ]
+      }
+    ]
+  }
+}

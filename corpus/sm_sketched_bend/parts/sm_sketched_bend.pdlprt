@@ -1,0 +1,16 @@
+pardl 0.2
+
+part sm_sketched_bend "A bend along a sketched line" {
+  sheet_metal thickness=1.5 mm bend_radius=2 mm k_factor=0.4
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=100 mm h=60 mm
+  }
+  flange base from s.r
+  hole h1 on=base.face_b at=(25 mm, 30 mm) d=10 mm
+  hole h2 on=base.face_b at=(75 mm, 30 mm) d=10 mm
+  sketch k on base.face_b {
+    line fold start=(50 mm, 0 mm) end=(50 mm, 60 mm)
+  }
+  bend b1 line=k.fold angle=60 deg direction=down
+  flat_pattern fp fixed=base.face_b
+}

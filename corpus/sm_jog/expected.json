@@ -1,0 +1,74 @@
+{
+  "note": "Two opposite 90 deg bends raise the part right of x = 40 so that the outer faces are 8 mm apart: the web between the bends is 8 - t - 2 R - t = 4 mm (K = 0.5 by default).",
+  "volume_mm3": 5999.999999999999,
+  "area_mm2": 12339.999999999967,
+  "center_of_mass_mm": [
+    56.34302841042238,
+    25.0,
+    4.981277660702706
+  ],
+  "bbox_min_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    114.28761101961531,
+    50.0,
+    8.000000000000007
+  ],
+  "topology": {
+    "solids": 1
+  },
+  "baseline": [
+    "area_mm2",
+    "center_of_mass_mm"
+  ],
+  "flat_pattern": {
+    "size_mm": [
+      120.0,
+      50.0
+    ],
+    "area_mm2": 6000.0,
+    "outline_mm": 340.0,
+    "holes": 0,
+    "bends": [
+      {
+        "name": "j1.bend1",
+        "direction": "down",
+        "angle_deg": 90.0,
+        "radius_mm": 1.0,
+        "k_factor": 0.5,
+        "allowance_mm": 2.356194490192345,
+        "line_mm": [
+          [
+            40.00000000000001,
+            0.0
+          ],
+          [
+            40.0,
+            50.0
+          ]
+        ]
+      },
+      {
+        "name": "j1.bend2",
+        "direction": "up",
+        "angle_deg": 90.0,
+        "radius_mm": 1.0,
+        "k_factor": 0.5,
+        "allowance_mm": 2.356194490192345,
+        "line_mm": [
+          [
+            46.35619449019235,
+            0.0
+          ],
+          [
+            46.356194490192344,
+            50.0
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+pardl 0.2
+
+part sm_jog "A jog of 8 mm overall" {
+  sheet_metal thickness=1 mm bend_radius=1 mm
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=120 mm h=50 mm
+  }
+  flange base from s.r
+  sketch k on base.face_b {
+    line l start=(40 mm, 0 mm) end=(40 mm, 50 mm)
+  }
+  jog j1 line=k.l offset=8 mm position=outside
+  flat_pattern fp fixed=base.face_a
+}

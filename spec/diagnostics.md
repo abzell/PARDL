@@ -37,6 +37,7 @@ Every diagnostic has:
 | E5xxx | Features and geometry |
 | E6xxx | Assemblies and connectors (spec/assembly.md: the codes listed here are normative, the others draft) |
 | E7xxx, I7xxx | Product and manufacturing information (spec/pmi.md) |
+| E8xxx | Sheet metal (spec/sheet-metal.md) |
 | E9xxx, W9xxx | Drawings (spec/drawing.md), up to 9899 |
 | E99xx, W99xx, I99xx | Never used by the format: left to implementations for codes of their own |
 
@@ -164,6 +165,17 @@ Every diagnostic has:
 | E7020 | an orientation tolerance whose feature does not lie at the orientation it names to its primary datum (spec/pmi.md) |
 | E7021 | a second `finish` without `on=`, or a face that two finishes name (spec/pmi.md) |
 | E7022 | two notes of a `pmi` block with the same `flag=` number (spec/pmi.md) |
+| E8001 | a statement a sheet-metal part does not take, a sheet-metal statement without or before `sheet_metal`, or a second `flange` (spec/sheet-metal.md) |
+| E8002 | a sheet-metal reference that is not the entity its argument needs: a side, face_a or face_b of a flat region, a line of a sketch on such a face, or an edge flange (spec/sheet-metal.md) |
+| E8003 | a feature makes the sheet overlap itself; the message names the two pieces (spec/sheet-metal.md) |
+| E8004 | a sheet-metal length leaves a flat of 0 or less: a wall, a contour's line, a hem's return, a jog's web (spec/sheet-metal.md) |
+| E8005 | a bend or jog line that does not cross its region in two straight sides normal to it, a hole in its bend zone, or a feature on the side that moves (spec/sheet-metal.md) |
+| E8006 | a cut-back or bend relief that does not fit its region (spec/sheet-metal.md) |
+| E8007 | a bend table that cannot be read or breaks its rules, or has no value for a bend; the message names the file (spec/sheet-metal.md) |
+| E8008 | a hole, cut or forming tool that does not lie inside one flat region (spec/sheet-metal.md) |
+| E8009 | a corner whose flanges do not meet as its type requires (spec/sheet-metal.md) |
+| E8010 | a flat pattern whose pieces overlap; the message names two (spec/sheet-metal.md) |
+| E8011 | a forming tool part without a `form` body, or with a body other than `form` and `cut` (spec/sheet-metal.md) |
 | E9001 | invalid argument of a drawing or template statement: unknown, missing, misplaced, repeated, of the wrong kind or outside its rule (spec/drawing.md) |
 | E9002 | a drawing without a sheet |
 | E9003 | a sheet's template is for another size or orientation; the message names both |

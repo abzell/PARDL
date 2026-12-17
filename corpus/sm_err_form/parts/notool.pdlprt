@@ -1,0 +1,8 @@
+pardl 0.2
+
+part notool "Not a forming tool" {
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=5 mm
+  }
+  extrude boss from s.c distance=2 mm
+}

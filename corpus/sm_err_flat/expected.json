@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E8010"
+  ],
+  "lines": [
+    16
+  ],
+  "fails": true,
+  "note": "At the inside corner of the L one wall goes up and one down, so the part is valid, but unfolded both walls lie in the corner's square."
+}

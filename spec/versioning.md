@@ -67,6 +67,8 @@ keywords are **gated by the header**:
 | `groove` (soft), `keyway` | part | 0.2 | [grooves.md](grooves.md) | normative |
 | `point_pattern`, `curve_pattern` | part | 0.2 | [patterns.md](patterns.md) | normative |
 | `pmi` | part | 0.2 | [pmi.md](pmi.md) | normative; under a `pardl 0.1` header a reserved word (spec/reserved.md) |
+| `sheet_metal`, `flange`, `bend`, `flat_pattern` | part | 0.2 | [sheet-metal.md](sheet-metal.md) | draft; under a `pardl 0.1` header reserved words (spec/reserved.md) |
+| `edge_flange`, `miter_flange`, `hem`, `jog`, `corner` (soft), `form` | part | 0.2 | [sheet-metal.md](sheet-metal.md) | draft |
 | `drawing` | top level | 0.2 | [drawing.md](drawing.md) | under a `pardl 0.1` header a reserved word (spec/reserved.md) |
 | `template` | top level | 0.2 | [drawing.md](drawing.md) | |
 | `view` | drawing block | 0.2 | [drawing.md](drawing.md) § Views | a reserved word everywhere else (spec/reserved.md) |

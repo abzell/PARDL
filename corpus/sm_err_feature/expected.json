@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E8001"
+  ],
+  "lines": [
+    9
+  ],
+  "fails": true,
+  "note": "A sheet-metal part takes only the statements of spec/sheet-metal.md, holes, cuts and their patterns; a fillet is E8001."
+}

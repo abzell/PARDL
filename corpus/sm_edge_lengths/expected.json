@@ -1,0 +1,92 @@
+{
+  "note": "f1 is 20 mm to its outer virtual sharp with K = 0.3; f2 bends 120 deg down, 20 mm to its inner virtual sharp (flat 20 - R tan 60 deg); f3 bends 45 deg, 15 mm from its tangent line.",
+  "volume_mm3": 9172.832311369522,
+  "area_mm2": 18743.270828686906,
+  "center_of_mass_mm": [
+    45.002536996701934,
+    29.56348998281415,
+    1.098225401566286
+  ],
+  "bbox_min_mm": [
+    0.0,
+    -2.5000000000000018,
+    -17.820508075688778
+  ],
+  "bbox_max_mm": [
+    92.37436867076458,
+    62.5,
+    20.0
+  ],
+  "topology": {
+    "solids": 1
+  },
+  "baseline": [
+    "area_mm2",
+    "center_of_mass_mm"
+  ],
+  "flat_pattern": {
+    "size_mm": [
+      96.50796447372309,
+      101.75059577347244
+    ],
+    "area_mm2": 9130.525530301182,
+    "outline_mm": 396.51712049439107,
+    "holes": 0,
+    "bends": [
+      {
+        "name": "f1",
+        "direction": "down",
+        "angle_deg": 90.0,
+        "radius_mm": 1.5,
+        "k_factor": 0.3,
+        "allowance_mm": 2.827433388230814,
+        "line_mm": [
+          [
+            0.0,
+            82.83687907935703
+          ],
+          [
+            80.0,
+            82.83687907935703
+          ]
+        ]
+      },
+      {
+        "name": "f2",
+        "direction": "up",
+        "angle_deg": 119.99999999999999,
+        "radius_mm": 1.5,
+        "k_factor": 0.42,
+        "allowance_mm": 4.021238596594935,
+        "line_mm": [
+          [
+            0.0,
+            19.412543086944154
+          ],
+          [
+            80.0,
+            19.412543086944154
+          ]
+        ]
+      },
+      {
+        "name": "f3",
+        "direction": "down",
+        "angle_deg": 45.0,
+        "radius_mm": 1.5,
+        "k_factor": 0.42,
+        "allowance_mm": 1.5079644737231006,
+        "line_mm": [
+          [
+            80.75398223686155,
+            21.423162385241625
+          ],
+          [
+            80.75398223686155,
+            81.42316238524162
+          ]
+        ]
+      }
+    ]
+  }
+}

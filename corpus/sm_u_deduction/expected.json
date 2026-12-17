@@ -1,0 +1,74 @@
+{
+  "note": "Two 90 deg flanges 25 mm to the outer virtual sharp; the table gives BD = 3.6 mm, so BA = 2 (R + t) tan 45 deg - BD = 4.4 mm and the flat is 40 + 2 (25 + 4 - 3.6) mm long.",
+  "volume_mm3": 10970.973355292324,
+  "area_mm2": 11576.672467135402,
+  "center_of_mass_mm": [
+    30.00000000000001,
+    20.0,
+    7.306908040433698
+  ],
+  "bbox_min_mm": [
+    0.0,
+    -4.000000000000003,
+    0.0
+  ],
+  "bbox_max_mm": [
+    60.0,
+    44.0,
+    25.000000000000007
+  ],
+  "topology": {
+    "solids": 1
+  },
+  "baseline": [
+    "area_mm2",
+    "center_of_mass_mm"
+  ],
+  "flat_pattern": {
+    "size_mm": [
+      60.0,
+      90.80000000000001
+    ],
+    "area_mm2": 5448.0,
+    "outline_mm": 301.6,
+    "holes": 0,
+    "bends": [
+      {
+        "name": "f1",
+        "direction": "up",
+        "angle_deg": 90.0,
+        "radius_mm": 2.0,
+        "k_factor": null,
+        "allowance_mm": 4.399999999999999,
+        "line_mm": [
+          [
+            0.0,
+            23.2
+          ],
+          [
+            60.0,
+            23.2
+          ]
+        ]
+      },
+      {
+        "name": "f2",
+        "direction": "up",
+        "angle_deg": 90.0,
+        "radius_mm": 2.0,
+        "k_factor": null,
+        "allowance_mm": 4.399999999999999,
+        "line_mm": [
+          [
+            0.0,
+            67.6
+          ],
+          [
+            60.0,
+            67.6
+          ]
+        ]
+      }
+    ]
+  }
+}

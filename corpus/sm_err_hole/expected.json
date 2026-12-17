@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E8008"
+  ],
+  "lines": [
+    9
+  ],
+  "fails": true,
+  "note": "The hole reaches past the side y = 60: it does not lie inside one flat region."
+}

@@ -1,0 +1,12 @@
+pardl 0.2
+
+part sm_u_deduction "U channel with bend deductions from a table" {
+  sheet_metal thickness=2 mm bend_radius=2 mm bend_table="../tables/deductions.toml"
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=60 mm h=40 mm
+  }
+  flange base from s.r
+  edge_flange f1 edge=base.side(s.r.bottom) length=25 mm
+  edge_flange f2 edge=base.side(s.r.top) length=25 mm
+  flat_pattern fp fixed=base.face_b
+}

@@ -1,0 +1,16 @@
+pardl 0.2
+
+part sm_err_overlap "Two flanges up at an inside corner" {
+  sheet_metal thickness=1 mm bend_radius=1 mm
+  sketch s on plane.XY {
+    line a start=(0 mm, 0 mm) end=(100 mm, 0 mm)
+    line b start=(100 mm, 0 mm) end=(100 mm, 50 mm)
+    line c start=(100 mm, 50 mm) end=(50 mm, 50 mm)
+    line d start=(50 mm, 50 mm) end=(50 mm, 100 mm)
+    line e start=(50 mm, 100 mm) end=(0 mm, 100 mm)
+    line f start=(0 mm, 100 mm) end=(0 mm, 0 mm)
+  }
+  flange base from s
+  edge_flange f1 edge=base.side(s.c) length=20 mm
+  edge_flange f2 edge=base.side(s.d) length=20 mm
+}

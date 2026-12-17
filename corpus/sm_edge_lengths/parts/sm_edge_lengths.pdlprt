@@ -1,0 +1,13 @@
+pardl 0.2
+
+part sm_edge_lengths "Edge flanges measured three ways" {
+  sheet_metal thickness=1 mm bend_radius=1.5 mm k_factor=0.42
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=80 mm h=60 mm
+  }
+  flange base from s.r
+  edge_flange f1 edge=base.side(s.r.bottom) length=20 mm k_factor=0.3
+  edge_flange f2 edge=base.side(s.r.top) length=20 mm angle=120 deg direction=down length_ref=inner_virtual_sharp
+  edge_flange f3 edge=base.side(s.r.right) length=15 mm angle=45 deg length_ref=tangent
+  flat_pattern fp fixed=base.face_a
+}

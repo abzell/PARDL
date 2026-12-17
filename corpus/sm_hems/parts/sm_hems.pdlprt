@@ -1,0 +1,16 @@
+pardl 0.2
+
+part sm_hems "Closed, open, teardrop and rolled hems" {
+  sheet_metal thickness=1 mm bend_radius=1 mm k_factor=0.4
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=100 mm h=60 mm
+  }
+  flange base from s.r
+  edge_flange f1 edge=base.side(s.r.right) length=20 mm
+  edge_flange f2 edge=base.side(s.r.left) length=20 mm
+  hem h1 edge=base.side(s.r.bottom) type=closed length=8 mm
+  hem h2 edge=base.side(s.r.top) type=open length=10 mm gap=1 mm
+  hem h3 edge=f1.tip type=teardrop length=3 mm radius=1.5 mm angle=220 deg
+  hem h4 edge=f2.tip type=rolled radius=3 mm angle=270 deg direction=down
+  flat_pattern fp fixed=base.face_b
+}

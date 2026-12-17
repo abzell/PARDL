@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E8004"
+  ],
+  "lines": [
+    9
+  ],
+  "fails": true,
+  "note": "To the outer virtual sharp a 90 deg flange needs more than R + t = 2 mm."
+}

@@ -1,0 +1,12 @@
+pardl 0.2
+
+part sm_z_table "Z bend with allowances from a bend table" {
+  sheet_metal thickness=1.5 mm bend_radius=2 mm bend_table="../tables/bends.toml"
+  sketch s on plane.XZ {
+    line a start=(0 mm, 0 mm) end=(40 mm, 0 mm)
+    line b start=(40 mm, 0 mm) end=(40 mm + 30 mm * cos(45 deg), 30 mm * sin(45 deg))
+    line c start=(40 mm + 30 mm * cos(45 deg), 30 mm * sin(45 deg)) end=(100 mm + 30 mm * cos(45 deg), 30 mm * sin(45 deg))
+  }
+  flange z from s width=40 mm
+  flat_pattern fp fixed=z.face_a(s.a)
+}

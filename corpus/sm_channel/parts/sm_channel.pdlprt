@@ -1,0 +1,13 @@
+pardl 0.2
+
+part sm_channel "Channel: a contour flange with three bends" {
+  sheet_metal thickness=1.5 mm bend_radius=2 mm k_factor=0.33
+  sketch s on plane.XY {
+    line a start=(0 mm, 30 mm) end=(0 mm, 0 mm)
+    line b start=(0 mm, 0 mm) end=(40 mm, 0 mm)
+    line c start=(40 mm, 0 mm) end=(40 mm, 25 mm)
+    line d start=(40 mm, 25 mm) end=(60 mm, 25 mm)
+  }
+  flange ch from s width=30 mm radius=4 mm flip
+  flat_pattern fp fixed=ch.face_b(s.b)
+}
