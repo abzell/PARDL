@@ -1,0 +1,5 @@
+format = "0.1"
+name = "sm_bracket_l"
+entry = "parts/sm_bracket_l.pdlprt"
+units = "mm"
+license = "Apache-2.0"

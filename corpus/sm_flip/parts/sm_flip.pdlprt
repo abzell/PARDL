@@ -1,0 +1,11 @@
+pardl 0.2
+
+part sm_flip "A base flange thickened below its sketch, with a flange down" {
+  sheet_metal thickness=2 mm bend_radius=3 mm k_factor=0.38
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=70 mm h=40 mm
+  }
+  flange base from s.r flip
+  edge_flange f1 edge=base.side(s.r.right) length=30 mm direction=down
+  flat_pattern fp fixed=base.face_b
+}

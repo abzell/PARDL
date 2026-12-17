@@ -1,0 +1,5 @@
+format = "0.1"
+name = "sm_err_feature"
+entry = "parts/sm_err_feature.pdlprt"
+units = "mm"
+license = "Apache-2.0"

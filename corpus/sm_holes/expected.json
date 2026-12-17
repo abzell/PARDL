@@ -1,0 +1,56 @@
+{
+  "note": "Through holes (a pattern of two by three), a square cut and a hole in a flange's wall: each goes through its own flat region and is an inner loop of the flat pattern.",
+  "volume_mm3": 11900.27653166635,
+  "area_mm2": 16750.983365897922,
+  "center_of_mass_mm": [
+    49.41928913308898,
+    19.858620530894427,
+    4.37439451571121
+  ],
+  "bbox_min_mm": [
+    0.0,
+    -3.000000000000002,
+    0.0
+  ],
+  "bbox_max_mm": [
+    100.0,
+    60.0,
+    25.0
+  ],
+  "topology": {
+    "solids": 1
+  },
+  "baseline": [
+    "area_mm2",
+    "center_of_mass_mm"
+  ],
+  "flat_pattern": {
+    "size_mm": [
+      100.0,
+      85.39292006587698
+    ],
+    "area_mm2": 7919.380520836413,
+    "outline_mm": 589.0159168897048,
+    "holes": 8,
+    "bends": [
+      {
+        "name": "f1",
+        "direction": "up",
+        "angle_deg": 90.0,
+        "radius_mm": 1.5,
+        "k_factor": 0.44,
+        "allowance_mm": 3.392920065876977,
+        "line_mm": [
+          [
+            0.0,
+            23.69646003293849
+          ],
+          [
+            100.0,
+            23.69646003293849
+          ]
+        ]
+      }
+    ]
+  }
+}

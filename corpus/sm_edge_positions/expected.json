@@ -1,0 +1,110 @@
+{
+  "note": "material_inside sets the flange's outer face on the old edge (the base loses R + t), material_outside its inner face (the base loses R); trimmed spans get rectangular, obround and tear reliefs, an untrimmed one shortens the sides beside it.",
+  "volume_mm3": 28874.849314766707,
+  "area_mm2": 30027.38027968158,
+  "center_of_mass_mm": [
+    59.82084049210478,
+    42.731283514536464,
+    4.22640458318662
+  ],
+  "bbox_min_mm": [
+    -2.000000000000001,
+    -1.7763568394002505e-15,
+    0.0
+  ],
+  "bbox_max_mm": [
+    120.0,
+    82.0,
+    20.0
+  ],
+  "topology": {
+    "solids": 1
+  },
+  "baseline": [
+    "area_mm2",
+    "center_of_mass_mm"
+  ],
+  "flat_pattern": {
+    "size_mm": [
+      144.7964594300514,
+      114.79645943005141
+    ],
+    "area_mm2": 14341.291922183507,
+    "outline_mm": 573.7522083345648,
+    "holes": 0,
+    "bends": [
+      {
+        "name": "f2",
+        "direction": "up",
+        "angle_deg": 90.0,
+        "radius_mm": 2.0,
+        "k_factor": 0.4,
+        "allowance_mm": 4.39822971502571,
+        "line_mm": [
+          [
+            13.39822971502571,
+            96.59734457253856
+          ],
+          [
+            133.3982297150257,
+            96.59734457253856
+          ]
+        ]
+      },
+      {
+        "name": "f1",
+        "direction": "up",
+        "angle_deg": 90.0,
+        "radius_mm": 2.0,
+        "k_factor": 0.4,
+        "allowance_mm": 4.39822971502571,
+        "line_mm": [
+          [
+            33.39822971502571,
+            18.199114857512853
+          ],
+          [
+            113.3982297150257,
+            18.199114857512853
+          ]
+        ]
+      },
+      {
+        "name": "f3",
+        "direction": "up",
+        "angle_deg": 90.0,
+        "radius_mm": 2.0,
+        "k_factor": 0.4,
+        "allowance_mm": 4.39822971502571,
+        "line_mm": [
+          [
+            131.59734457253856,
+            26.39822971502571
+          ],
+          [
+            131.59734457253856,
+            84.3982297150257
+          ]
+        ]
+      },
+      {
+        "name": "f4",
+        "direction": "up",
+        "angle_deg": 90.0,
+        "radius_mm": 2.0,
+        "k_factor": 0.4,
+        "allowance_mm": 4.39822971502571,
+        "line_mm": [
+          [
+            13.199114857512855,
+            31.39822971502571
+          ],
+          [
+            13.199114857512855,
+            79.3982297150257
+          ]
+        ]
+      }
+    ]
+  }
+}

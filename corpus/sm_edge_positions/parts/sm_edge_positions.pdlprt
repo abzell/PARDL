@@ -1,0 +1,14 @@
+pardl 0.2
+
+part sm_edge_positions "Edge flanges set into the outline with bend reliefs" {
+  sheet_metal thickness=2 mm bend_radius=2 mm k_factor=0.4 relief_w=2 mm relief_d=1.5 mm
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=120 mm h=80 mm
+  }
+  flange base from s.r
+  edge_flange f2 edge=base.side(s.r.top) length=20 mm position=material_outside
+  edge_flange f1 edge=base.side(s.r.bottom) length=20 mm position=material_inside trim_start=20 mm trim_end=20 mm
+  edge_flange f3 edge=base.side(s.r.right) length=15 mm position=material_inside trim_start=10 mm trim_end=10 mm relief=obround relief_w=4 mm relief_d=3 mm
+  edge_flange f4 edge=base.side(s.r.left) length=15 mm position=material_outside trim_start=15 mm trim_end=15 mm relief=tear
+  flat_pattern fp fixed=base.face_b
+}

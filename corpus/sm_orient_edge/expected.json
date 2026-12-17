@@ -1,0 +1,57 @@
+{
+  "note": "A rectangle turned 30 deg with one flange; x_along= turns the flat pattern so that it is aligned with the axes, and the bends report their angle to the grain.",
+  "volume_mm3": 5628.495559215387,
+  "area_mm2": 11557.703507409327,
+  "center_of_mass_mm": [
+    25.96611072540301,
+    35.025376948639796,
+    3.203400315779123
+  ],
+  "bbox_min_mm": [
+    -24.999999999999996,
+    -1.7320508075688785,
+    0.0
+  ],
+  "bbox_max_mm": [
+    70.2820323027551,
+    83.30127018922192,
+    20.0
+  ],
+  "topology": {
+    "solids": 1
+  },
+  "baseline": [
+    "area_mm2",
+    "center_of_mass_mm"
+  ],
+  "flat_pattern": {
+    "size_mm": [
+      70.19911485751291,
+      80.00000000000004
+    ],
+    "area_mm2": 5615.929188601029,
+    "outline_mm": 300.39822971502576,
+    "holes": 0,
+    "bends": [
+      {
+        "name": "f1",
+        "direction": "up",
+        "angle_deg": 90.0,
+        "radius_mm": 1.0,
+        "k_factor": 0.4,
+        "allowance_mm": 2.199114857512855,
+        "line_mm": [
+          [
+            51.099557428756434,
+            0.0
+          ],
+          [
+            51.099557428756476,
+            80.00000000000003
+          ]
+        ],
+        "grain_deg": 0.0
+      }
+    ]
+  }
+}

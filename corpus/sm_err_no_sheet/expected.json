@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E8001"
+  ],
+  "lines": [
+    7
+  ],
+  "fails": true,
+  "note": "flange needs a sheet_metal statement before it."
+}

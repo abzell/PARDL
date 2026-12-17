@@ -1,0 +1,5 @@
+format = "0.1"
+name = "sm_orient_edge"
+entry = "parts/sm_orient_edge.pdlprt"
+units = "mm"
+license = "Apache-2.0"

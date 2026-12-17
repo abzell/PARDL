@@ -28,7 +28,7 @@ a formatter formats such a file like a valid one.
    exponent is lowercase `e` without `+` or leading zeros (`1E-06` becomes `1e-6`), and a zero
    exponent is removed.
 5. **Arguments.** After the name of a reference-geometry, feature or sketch-entity statement or a PMI
-   item (and after the keyword `pmi`),
+   item (and after the keywords `pmi` and `sheet_metal`),
    arguments are ordered: the `from` clause; known `key=value` arguments in the order of the
    per-keyword table below; unknown `key=value` arguments alphabetically; flags alphabetically; the
    flag `construction`; the clause `suppress if ...`; the solver `@hint(...)`. The same table orders
@@ -112,6 +112,16 @@ Formatting is idempotent: `format(format(x)) == format(x)` for every input that 
 | split | body, plane |
 | delete_body | body |
 | move | body, translate, rotate, axis, from, to, copy |
+| sheet_metal | thickness, bend_radius, k_factor, bend_table, relief, relief_w, relief_d, corner_relief_size (spec/sheet-metal.md) |
+| flange | width, radius, k_factor, then the flag `flip` (spec/sheet-metal.md) |
+| edge_flange | edge, length, angle, direction, position, length_ref, radius, k_factor, trim_start, trim_end, relief, relief_w, relief_d (spec/sheet-metal.md) |
+| miter_flange | edges, length, angle, direction, length_ref, radius, k_factor, gap (spec/sheet-metal.md) |
+| bend | line, angle, direction, keep, radius, k_factor (spec/sheet-metal.md) |
+| jog | line, offset, angle, position, direction, keep, radius, k_factor (spec/sheet-metal.md) |
+| hem | edge, type, length, gap, radius, angle, direction, k_factor (spec/sheet-metal.md) |
+| corner | flanges, type, gap, size (spec/sheet-metal.md) |
+| form | tool, on, at, angle (spec/sheet-metal.md) |
+| flat_pattern | fixed, orient, x_along, grain (spec/sheet-metal.md) |
 | query | type, normal, parallel_to, axis, radius, created_by, adjacent_to, nearest |
 
 The statements of drawings and templates are ordered by the table in spec/drawing.md § Canonical

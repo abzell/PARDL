@@ -1,0 +1,9 @@
+# Bend deductions for 2 mm sheet (an example, not a standard).
+format = "0.2"
+kind = "deduction"
+
+[[bend]]
+thickness = "2 mm"
+radius = "2 mm"
+angles = ["45 deg", "90 deg", "135 deg"]
+values = ["1.2 mm", "3.6 mm", "7.9 mm"]

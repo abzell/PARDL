@@ -1,0 +1,18 @@
+pardl 0.2
+
+part sm_holes "Holes, a cut and a pattern in a sheet" {
+  sheet_metal thickness=1.5 mm bend_radius=1.5 mm k_factor=0.44
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=100 mm h=60 mm
+  }
+  flange base from s.r
+  hole h on=base.face_b at=[(20 mm, 20 mm), (20 mm, 40 mm)] d=6 mm
+  linear_pattern p of=h dir=+X count=3 spacing=10 mm
+  sketch k on base.face_b {
+    rect r corner=(60 mm, 20 mm) w=20 mm h=20 mm
+  }
+  extrude c1 from k.r op=subtract through_all
+  edge_flange f1 edge=base.side(s.r.bottom) length=25 mm
+  hole h3 on=f1.face_b at=(-50 mm, 14 mm) d=8 mm
+  flat_pattern fp fixed=base.face_b
+}

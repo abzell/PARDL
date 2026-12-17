@@ -1,0 +1,19 @@
+pardl 0.2
+
+part sm_enclosure "Enclosure: four flanges, corner reliefs and a hem" {
+  sheet_metal thickness=1 mm bend_radius=1 mm k_factor=0.45 corner_relief_size=3 mm
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=100 mm h=70 mm
+  }
+  flange base from s.r
+  edge_flange f1 edge=base.side(s.r.bottom) length=25 mm
+  edge_flange f2 edge=base.side(s.r.right) length=25 mm
+  edge_flange f3 edge=base.side(s.r.top) length=25 mm
+  edge_flange f4 edge=base.side(s.r.left) length=25 mm
+  corner c1 flanges=[f1, f2] type=square
+  corner c2 flanges=[f2, f3] type=square size=4 mm
+  corner c3 flanges=[f3, f4] type=circular
+  corner c4 flanges=[f4, f1] type=circular size=2.5 mm
+  hem h1 edge=f1.tip type=closed length=6 mm
+  flat_pattern fp fixed=base.face_a
+}

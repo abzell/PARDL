@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E8006"
+  ],
+  "lines": [
+    9
+  ],
+  "fails": true,
+  "note": "The relief beside the span is relief_w = t = 1 mm wide and would start 0.5 mm before the edge does."
+}

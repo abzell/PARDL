@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E8011"
+  ],
+  "lines": [
+    9
+  ],
+  "fails": true,
+  "note": "The tool part has only the body main."
+}

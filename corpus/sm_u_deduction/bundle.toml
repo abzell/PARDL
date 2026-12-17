@@ -1,0 +1,5 @@
+format = "0.1"
+name = "sm_u_deduction"
+entry = "parts/sm_u_deduction.pdlprt"
+units = "mm"
+license = "Apache-2.0"

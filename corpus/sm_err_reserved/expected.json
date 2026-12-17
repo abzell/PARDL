@@ -1,0 +1,12 @@
+{
+  "codes": [
+    "E0001",
+    "E0001"
+  ],
+  "lines": [
+    4,
+    8
+  ],
+  "fails": true,
+  "note": "Under a pardl 0.1 header sheet_metal and flange stay reserved words (E0001)."
+}

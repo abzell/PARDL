@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E2303"
+  ],
+  "lines": [
+    5
+  ],
+  "fails": true,
+  "note": "sheet_metal may appear once."
+}

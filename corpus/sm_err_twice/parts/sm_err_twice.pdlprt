@@ -1,0 +1,10 @@
+pardl 0.2
+
+part sm_err_twice "Two sheet_metal statements" {
+  sheet_metal thickness=1 mm bend_radius=1 mm
+  sheet_metal thickness=2 mm bend_radius=2 mm
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=100 mm h=60 mm
+  }
+  flange base from s.r
+}

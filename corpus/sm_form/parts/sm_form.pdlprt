@@ -1,0 +1,12 @@
+pardl 0.2
+
+part sm_form "Two dimples from a forming tool" {
+  sheet_metal thickness=1 mm bend_radius=1 mm
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=100 mm h=60 mm
+  }
+  flange base from s.r
+  form d1 tool="dimple.pdlprt" on=base.face_b at=(30 mm, 30 mm)
+  form d2 tool="dimple.pdlprt" on=base.face_b at=(70 mm, 30 mm) angle=30 deg
+  flat_pattern fp fixed=base.face_b
+}

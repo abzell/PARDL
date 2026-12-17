@@ -1,0 +1,92 @@
+{
+  "note": "Contour flange of four lines with the sheet on the right of the chain (flip) and a radius of 4 mm instead of the part's 2 mm: two bends turn toward the material, one away; the flat is the sum of the lines less their setbacks plus three BA.",
+  "volume_mm3": 4967.273144557226,
+  "area_mm2": 7044.182402380118,
+  "center_of_mass_mm": [
+    23.845786445158183,
+    10.274920599920165,
+    -15.000000000000005
+  ],
+  "bbox_min_mm": [
+    -1.5,
+    -1.5000000000000038,
+    -30.0
+  ],
+  "bbox_max_mm": [
+    59.99999999999999,
+    30.0,
+    0.0
+  ],
+  "topology": {
+    "solids": 1
+  },
+  "baseline": [
+    "area_mm2",
+    "center_of_mass_mm"
+  ],
+  "flat_pattern": {
+    "size_mm": [
+      109.18218846682916,
+      30.0
+    ],
+    "area_mm2": 3275.465654004875,
+    "outline_mm": 278.3643769336584,
+    "holes": 0,
+    "bends": [
+      {
+        "name": "ch.bend1",
+        "direction": "down",
+        "angle_deg": 90.0,
+        "radius_mm": 4.0,
+        "k_factor": 0.33,
+        "allowance_mm": 7.0607294889430605,
+        "line_mm": [
+          [
+            29.53036474447153,
+            0.0
+          ],
+          [
+            29.53036474447153,
+            30.0
+          ]
+        ]
+      },
+      {
+        "name": "ch.bend2",
+        "direction": "down",
+        "angle_deg": 90.0,
+        "radius_mm": 4.0,
+        "k_factor": 0.33,
+        "allowance_mm": 7.0607294889430605,
+        "line_mm": [
+          [
+            68.59109423341458,
+            0.0
+          ],
+          [
+            68.59109423341458,
+            30.0
+          ]
+        ]
+      },
+      {
+        "name": "ch.bend3",
+        "direction": "up",
+        "angle_deg": 90.0,
+        "radius_mm": 4.0,
+        "k_factor": 0.33,
+        "allowance_mm": 7.0607294889430605,
+        "line_mm": [
+          [
+            91.15182372235763,
+            0.0
+          ],
+          [
+            91.15182372235763,
+            30.0
+          ]
+        ]
+      }
+    ]
+  }
+}

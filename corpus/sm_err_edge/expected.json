@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E8002"
+  ],
+  "lines": [
+    9
+  ],
+  "fails": true,
+  "note": "edge= must name a straight side of a flat region; face_b is the sheet's face."
+}

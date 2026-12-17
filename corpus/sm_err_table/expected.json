@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E8007"
+  ],
+  "lines": [
+    9
+  ],
+  "fails": true,
+  "note": "The table's row for t = 1.5 mm, R = 2 mm ends at 120 deg."
+}

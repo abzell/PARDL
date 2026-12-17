@@ -1,0 +1,13 @@
+pardl 0.2
+
+part sm_err_line "A bend line across a corner" {
+  sheet_metal thickness=1 mm bend_radius=1 mm
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=100 mm h=60 mm
+  }
+  flange base from s.r
+  sketch k on base.face_b {
+    line l start=(0 mm, 0 mm) end=(100 mm, 60 mm)
+  }
+  bend b1 line=k.l angle=90 deg
+}

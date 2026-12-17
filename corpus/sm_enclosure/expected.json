@@ -1,0 +1,128 @@
+{
+  "note": "A tray of four 25 mm flanges: square and circular corner reliefs shorten the flanges at each corner and notch the base; a closed hem (R = 0, BA = pi K t) folds f1's tip back.",
+  "volume_mm3": 15571.164195300893,
+  "area_mm2": 30750.958918974287,
+  "center_of_mass_mm": [
+    49.71035274140173,
+    33.393829731036085,
+    7.478160831739138
+  ],
+  "bbox_min_mm": [
+    -2.0000000000000027,
+    -2.0000000000000027,
+    0.0
+  ],
+  "bbox_max_mm": [
+    102.0,
+    72.0,
+    26.0
+  ],
+  "topology": {
+    "solids": 1
+  },
+  "baseline": [
+    "area_mm2",
+    "center_of_mass_mm"
+  ],
+  "flat_pattern": {
+    "size_mm": [
+      150.5553093477052,
+      126.9690260418206
+    ],
+    "area_mm2": 15531.580127865662,
+    "outline_mm": 552.6880505764234,
+    "holes": 0,
+    "bends": [
+      {
+        "name": "f1",
+        "direction": "down",
+        "angle_deg": 90.0,
+        "radius_mm": 1.0,
+        "k_factor": 0.45,
+        "allowance_mm": 2.2776546738526,
+        "line_mm": [
+          [
+            27.7776546738526,
+            96.41648201077889
+          ],
+          [
+            122.2776546738526,
+            96.41648201077889
+          ]
+        ]
+      },
+      {
+        "name": "f2",
+        "direction": "down",
+        "angle_deg": 90.0,
+        "radius_mm": 1.0,
+        "k_factor": 0.45,
+        "allowance_mm": 2.2776546738526,
+        "line_mm": [
+          [
+            126.41648201077889,
+            29.277654673852595
+          ],
+          [
+            126.41648201077889,
+            92.2776546738526
+          ]
+        ]
+      },
+      {
+        "name": "f3",
+        "direction": "down",
+        "angle_deg": 90.0,
+        "radius_mm": 1.0,
+        "k_factor": 0.45,
+        "allowance_mm": 2.2776546738526,
+        "line_mm": [
+          [
+            28.2776546738526,
+            24.138827336926298
+          ],
+          [
+            121.2776546738526,
+            24.138827336926298
+          ]
+        ]
+      },
+      {
+        "name": "f4",
+        "direction": "down",
+        "angle_deg": 90.0,
+        "radius_mm": 1.0,
+        "k_factor": 0.45,
+        "allowance_mm": 2.2776546738526,
+        "line_mm": [
+          [
+            24.138827336926298,
+            28.277654673852595
+          ],
+          [
+            24.138827336926298,
+            92.7776546738526
+          ]
+        ]
+      },
+      {
+        "name": "h1",
+        "direction": "down",
+        "angle_deg": 180.0,
+        "radius_mm": 0.0,
+        "k_factor": 0.45,
+        "allowance_mm": 1.413716694115407,
+        "line_mm": [
+          [
+            27.7776546738526,
+            121.2621676947629
+          ],
+          [
+            122.2776546738526,
+            121.2621676947629
+          ]
+        ]
+      }
+    ]
+  }
+}

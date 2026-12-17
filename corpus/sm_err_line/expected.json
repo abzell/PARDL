@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E8005"
+  ],
+  "lines": [
+    12
+  ],
+  "fails": true,
+  "note": "The region's outline crosses the bend zone in sides that are not normal to the line."
+}

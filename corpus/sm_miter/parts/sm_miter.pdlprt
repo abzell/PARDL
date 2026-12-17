@@ -1,0 +1,11 @@
+pardl 0.2
+
+part sm_miter "A miter flange around three sides" {
+  sheet_metal thickness=1 mm bend_radius=1 mm k_factor=0.45
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=100 mm h=60 mm
+  }
+  flange base from s.r
+  miter_flange m1 edges=[base.side(s.r.bottom), base.side(s.r.right), base.side(s.r.top)] length=20 mm gap=1 mm
+  flat_pattern fp fixed=base.face_a
+}

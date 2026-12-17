@@ -1,0 +1,57 @@
+{
+  "note": "A forming tool (a part with the bodies form and cut) placed twice on face_b: each adds a boss of r 6 mm and cuts a hole of r 2 mm. Formed shapes are not unfolded; the flat pattern has a marker per form.",
+  "volume_mm3": 6578.053048260522,
+  "area_mm2": 12596.460153515902,
+  "center_of_mass_mm": [
+    50.00000000000001,
+    30.0,
+    0.683393409893143
+  ],
+  "bbox_min_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    100.0,
+    60.0,
+    4.0
+  ],
+  "topology": {
+    "solids": 1
+  },
+  "baseline": [
+    "area_mm2",
+    "center_of_mass_mm"
+  ],
+  "flat_pattern": {
+    "size_mm": [
+      100.0,
+      60.0
+    ],
+    "area_mm2": 6000.0,
+    "outline_mm": 320.0,
+    "holes": 0,
+    "bends": [],
+    "forms": [
+      {
+        "name": "d1",
+        "tool": "dimple.pdlprt",
+        "at_mm": [
+          30.0,
+          30.0
+        ],
+        "angle_deg": 0.0
+      },
+      {
+        "name": "d2",
+        "tool": "dimple.pdlprt",
+        "at_mm": [
+          70.0,
+          30.0
+        ],
+        "angle_deg": 29.999999999999996
+      }
+    ]
+  }
+}
