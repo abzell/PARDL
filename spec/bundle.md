@@ -39,7 +39,7 @@ length-prefixed pieces: a version label, the **canonical text** of the part (spe
 so changes in formatting or comments that do not change the canonical form do not change the hash), the
 resolved configuration name, the source hashes of the skeletons it uses (format 0.2), the bytes
 of each imported file and of its material library (format 0.2, spec/materials.md), and those of its
-bend table and the source hashes of its forming tools (format 0.2, spec/sheet-metal.md, draft). It is used by `bundle.lock`
+bend table and the source hashes of its forming tools (format 0.2, spec/sheet-metal.md). It is used by `bundle.lock`
 (spec/assembly.md) and by tools that cache derived results.
 
 Exactly: each piece is a label and a byte string, fed to SHA-256 as the label's length in bytes (an
@@ -54,8 +54,8 @@ encoding) and the byte string. The pieces, in order:
 | `uses:<alias>` | format 0.2 (spec/assembly.md § Skeleton): for each `uses`, in the order of the statements, the source hash of the skeleton under the configuration the part reads in this configuration, as written below (`sha256:` and 64 hexadecimal digits), UTF-8 |
 | `import:<path>` | the bytes of each imported file, in the order of the `import` statements (`<path>` as written) |
 | `material:<path>` | format 0.2 (spec/materials.md): the bytes of the material library that `material ... library=` names (`<path>` as written); absent without `library=` |
-| `bend_table:<path>` | format 0.2 (spec/sheet-metal.md, draft): the bytes of the bend table that `sheet_metal ... bend_table=` names (`<path>` as written); absent without it |
-| `form:<path>` | format 0.2 (spec/sheet-metal.md, draft): for each distinct forming tool, in the order its first `form` statement names it, the source hash of the tool part in its default configuration, as for `uses` (`<path>` as written) |
+| `bend_table:<path>` | format 0.2 (spec/sheet-metal.md): the bytes of the bend table that `sheet_metal ... bend_table=` names (`<path>` as written); absent without it |
+| `form:<path>` | format 0.2 (spec/sheet-metal.md): for each distinct forming tool, in the order its first `form` statement names it, the source hash of the tool part in its default configuration, as for `uses` (`<path>` as written) |
 
 A drawing's source hash adds the pieces `model` and `template:<path>` (spec/drawing.md § Source
 hash, draft).

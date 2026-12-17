@@ -40,6 +40,7 @@ part_item       = tolerance_decl
                 | helix_stmt                                    (* format 0.2 *)
                 | feature_stmt
                 | body_stmt                                     (* format 0.2 *)
+                | sheet_stmt                                    (* format 0.2 *)
                 | pmi_decl                                      (* format 0.2 *)
                 | tag_decl
                 | config_decl
@@ -175,6 +176,14 @@ helix_stmt      = "helix" , IDENT , { arg } , [ suppress_clause ] ;
 (* Statements on whole bodies (format 0.2, spec/bodies.md); their arguments are checked there. *)
 body_stmt       = body_kw , IDENT , { arg } ;
 body_kw         = "boolean" | "split" | "delete_body" | "move" ;
+
+(* Sheet metal (format 0.2, spec/sheet-metal.md); the arguments are checked there. Before format 0.2
+   sheet_metal, flange, bend and flat_pattern are reserved words; corner is soft (a statement only
+   when a name follows it). *)
+sheet_stmt      = "sheet_metal" , { arg }
+                | sheet_kw , IDENT , { arg } , [ suppress_clause ] ;
+sheet_kw        = "flange" | "edge_flange" | "miter_flange" | "bend" | "jog" | "hem" | "corner"
+                | "form" | "flat_pattern" ;
 
 suppress_clause = "suppress" , "if" , expr ;                    (* the only conditional *)
 

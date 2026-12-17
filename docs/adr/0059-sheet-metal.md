@@ -1,6 +1,6 @@
 # 0059. Sheet metal
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-17
 
 ## Context
@@ -49,7 +49,7 @@ a conformance case must give both without a CAD kernel's sheet-metal module.
 
 ## Consequences
 
-The format gains the chapter spec/sheet-metal.md (draft), the codes `E8001` to `E8011`, and the
+The format gains the chapter spec/sheet-metal.md, the codes `E8001` to `E8011`, and the
 part-level keywords `sheet_metal`, `flange`, `bend`, `flat_pattern` (leaving the reserved words),
 `edge_flange`, `miter_flange`, `hem`, `jog`, `corner` and `form`. Thirty-one `sm_*` cases come from
 `corpus/tools/gen_sheet_metal.py` and its sheet model `corpus/tools/smlib.py`. Flanges on curved

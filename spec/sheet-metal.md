@@ -1,6 +1,6 @@
 # Sheet metal
 
-Status: **draft** (format 0.2, #62, #63, #64). Decisions: ADR 0059.
+Status: **normative** (format 0.2, #62, #63, #64). Decisions: ADR 0059.
 
 A sheet-metal part is a plate of constant thickness, cut flat and folded. Its features are those a
 press brake and a punch make: flanges, bends, hems and jogs, reliefs and corners, holes and cut-outs

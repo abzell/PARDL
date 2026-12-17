@@ -6,7 +6,7 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
-- Sheet metal (format 0.2, draft; #62, #63, #64, ADR 0059). `spec/sheet-metal.md`: the statement
+- Sheet metal (format 0.2; #62, #63, #64, ADR 0059). `spec/sheet-metal.md`: the statement
   `sheet_metal` (thickness, bend radius, K factor, bend table, relief defaults) makes a part a
   sheet-metal part, kept as a flat blank cut into flat regions and bend zones, each with its fold.
   Base and contour flanges (`flange`), `edge_flange` (angle, direction, three positions, three length

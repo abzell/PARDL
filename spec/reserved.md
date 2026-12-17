@@ -23,7 +23,7 @@ sheet_metal flange bend flat_pattern weldment direct_edit`
   spec/drawing.md), as a top-level keyword; `view` and `section` are statements inside a drawing block
   (spec/drawing.md § Views, § Derived views) and stay on the list everywhere else; the other drawing
   statements are keywords inside a drawing block only and never reserved. `sheet_metal`, `flange`,
-  `bend` and `flat_pattern` leave the list in format 0.2 too (draft, spec/sheet-metal.md), as part-level
+  `bend` and `flat_pattern` leave the list in format 0.2 too (normative, spec/sheet-metal.md), as part-level
   keywords.
 - Keywords added in later minor versions that are not reserved words (`meta`, `connector`, ...)
   are gated by the header instead: see [versioning.md](versioning.md) § Keywords added in a minor
