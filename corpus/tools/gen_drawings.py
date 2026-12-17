@@ -413,8 +413,8 @@ def errors():
     err("drw_err_no_of", ["E9001"], "A drawing without `of=`.", of=None)
     err("drw_err_skeleton", ["E9001"], "A drawing's model is `part(...)` or `assembly(...)`, "
         "not `skeleton(...)`.", of='skeleton("../parts/plate.pdlprt")')
-    err("drw_err_argument", ["E9001"], "`units=` is not an argument of `drawing`.",
-        header=" units=mm")
+    err("drw_err_argument", ["E9001"], "`size=` is an argument of `sheet`, not of `drawing`.",
+        header=" size=a3")
     err("drw_err_file", ["E6002"], "The model file does not exist.",
         of='part("../parts/missing.pdlprt")')
     err("drw_err_kind", ["E6002"], "`part(...)` names an assembly.",

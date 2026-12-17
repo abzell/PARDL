@@ -1,5 +1,5 @@
 {
-  "note": "`units=` is not an argument of `drawing`.",
+  "note": "`size=` is an argument of `sheet`, not of `drawing`.",
   "codes": [
     "E9001"
   ],
