@@ -877,7 +877,7 @@ def invalid_cases():
             [("E2303", "thickness=2 mm")], "sheet_metal may appear once.")
     invalid("sm_err_reserved", part("sm_err_reserved", "sheet_metal under a 0.1 header",
                                     SM + RECT).replace("pardl 0.2", "pardl 0.1"),
-            [("E0001", "sheet_metal"), ("E0001", "flange base")],
+            [("E0001", "sheet_metal thickness"), ("E0001", "flange base")],
             "Under a pardl 0.1 header sheet_metal and flange stay reserved words (E0001).")
     invalid("sm_err_edge", part("sm_err_edge", "An edge flange on a face that is not a side", SM + RECT + """\
   edge_flange f1 edge=base.face_b length=20 mm
