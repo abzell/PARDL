@@ -6,5 +6,5 @@
     15
   ],
   "fails": true,
-  "note": "An end cap on the mitered end of a member's first segment (where it meets b)."
+  "note": "An end cap on the mitered end of a member's first segment, where it meets b: the path runs from a's free end at (500, 0), so the mitered end is a's end."
 }

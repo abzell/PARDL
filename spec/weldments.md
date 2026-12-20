@@ -38,8 +38,9 @@ part frame "Machine frame" {
 | `weld` | `weld <name> between=[<body>, <body>] type=... ...` | § Welds |
 
 `weldment` leaves the reserved words in format 0.2; with `member`, `trim`, `gusset`, `end_cap` and
-`weld` it is a part-level keyword of format 0.2 (spec/versioning.md). `member`, `trim` and `weld` are
-soft keywords: they start a statement where a statement starts and may still be declared as names.
+`weld` it is a part-level keyword of format 0.2 (spec/versioning.md). `member`, `trim`, `gusset`,
+`end_cap` and `weld` are soft keywords: they start a statement where a statement starts and may still
+be declared as names.
 `corner` is the soft keyword of spec/sheet-metal.md: in a weldment part it takes `members=`. Under a
 `pardl 0.1` header `weldment` stays reserved (`E0001`).
 

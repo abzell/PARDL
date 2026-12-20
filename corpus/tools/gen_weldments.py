@@ -1181,8 +1181,9 @@ def errors():
         "  gusset g1 between=[ma, mg] size=60 mm thickness=6 mm\n", "E8107", "gusset g1",
         "A gusset between segments at 45 deg.")
     err("wm_err_end_cap", f"{W}  member mab {SHS} path=[s.a, s.b]\n"
-        "  end_cap e1 member=mab.a end=start thickness=5 mm\n", "E8108", "end_cap e1",
-        "An end cap on the mitered end of a member's first segment (where it meets b).")
+        "  end_cap e1 member=mab.a end=end thickness=5 mm\n", "E8108", "end_cap e1",
+        "An end cap on the mitered end of a member's first segment, where it meets b: the path runs "
+        "from a's free end at (500, 0), so the mitered end is a's end.")
     err("wm_err_inset", f"{W}  member ma {SHS} path=s.a\n"
         "  end_cap e1 member=ma end=end thickness=5 mm inset=4 mm\n", "E8108", "end_cap e1",
         "An inset as large as the tube's wall.")

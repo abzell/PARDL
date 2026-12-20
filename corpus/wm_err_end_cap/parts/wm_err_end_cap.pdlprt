@@ -12,5 +12,5 @@ part wm_err_end_cap "Invalid" {
     line g start=(0 mm, 0 mm) end=(300 mm, 300 mm)
   }
   member mab profile="EN 10219 SHS 50x50x4" path=[s.a, s.b]
-  end_cap e1 member=mab.a end=start thickness=5 mm
+  end_cap e1 member=mab.a end=end thickness=5 mm
 }
