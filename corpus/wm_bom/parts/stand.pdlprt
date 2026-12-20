@@ -1,0 +1,15 @@
+pardl 0.2
+
+part stand "Stand" {
+  material "S235" density=7.85 g/cm^3
+  meta number="ST-1"
+  weldment
+  sketch outline on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=400 mm h=300 mm
+  }
+  curve3d c1 polyline points=[(0 mm, 0 mm, 0 mm), (0 mm, 0 mm, -500 mm)]
+  curve3d c2 polyline points=[(400 mm, 300 mm, 0 mm), (400 mm, 300 mm, -500 mm)]
+  member rails profile="EN 10219 SHS 40x40x3" path=outline.r align=top_left
+  member leg1 profile="EN 10219 SHS 40x40x3" path=c1 align=top_left
+  member leg2 profile="EN 10219 SHS 40x40x3" path=c2 align=top_left
+}

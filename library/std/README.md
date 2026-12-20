@@ -96,3 +96,94 @@ spec/library.md § Standard parts; the families, simplifications and sources are
 | M20 | 20 | 20.2 | 33.6 | 4 |
 | M24 | 24 | 24.5 | 40 | 5 |
 | M30 | 30 | 30.5 | 48.2 | 6 |
+
+## `profiles.toml`: structural profiles
+
+Weldment members (spec/weldments.md) take these by designation. Dimensions in the unit of the
+standard (mm, or in for ASTM); mass per length as the standard lists it, within 2 % of the
+section's area times 7850 kg/m^3.
+
+### `i`
+
+| designation | standard | h | b | tw | tf | r | mass per length |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| IPE 80 | EN 10365 | 80 mm | 46 mm | 3.8 mm | 5.2 mm | 5 mm | 6 kg/m |
+| IPE 100 | EN 10365 | 100 mm | 55 mm | 4.1 mm | 5.7 mm | 7 mm | 8.1 kg/m |
+| IPE 120 | EN 10365 | 120 mm | 64 mm | 4.4 mm | 6.3 mm | 7 mm | 10.4 kg/m |
+| IPE 140 | EN 10365 | 140 mm | 73 mm | 4.7 mm | 6.9 mm | 7 mm | 12.9 kg/m |
+| IPE 160 | EN 10365 | 160 mm | 82 mm | 5 mm | 7.4 mm | 9 mm | 15.8 kg/m |
+| IPE 180 | EN 10365 | 180 mm | 91 mm | 5.3 mm | 8 mm | 9 mm | 18.8 kg/m |
+| IPE 200 | EN 10365 | 200 mm | 100 mm | 5.6 mm | 8.5 mm | 12 mm | 22.4 kg/m |
+| HEA 100 | EN 10365 | 96 mm | 100 mm | 5 mm | 8 mm | 12 mm | 16.7 kg/m |
+| HEA 120 | EN 10365 | 114 mm | 120 mm | 5 mm | 8 mm | 12 mm | 19.9 kg/m |
+| HEA 140 | EN 10365 | 133 mm | 140 mm | 5.5 mm | 8.5 mm | 12 mm | 24.7 kg/m |
+| HEA 160 | EN 10365 | 152 mm | 160 mm | 6 mm | 9 mm | 15 mm | 30.4 kg/m |
+| HEA 180 | EN 10365 | 171 mm | 180 mm | 6 mm | 9.5 mm | 15 mm | 35.5 kg/m |
+| HEA 200 | EN 10365 | 190 mm | 200 mm | 6.5 mm | 10 mm | 18 mm | 42.3 kg/m |
+| HEB 100 | EN 10365 | 100 mm | 100 mm | 6 mm | 10 mm | 12 mm | 20.4 kg/m |
+| HEB 120 | EN 10365 | 120 mm | 120 mm | 6.5 mm | 11 mm | 12 mm | 26.7 kg/m |
+| HEB 140 | EN 10365 | 140 mm | 140 mm | 7 mm | 12 mm | 12 mm | 33.7 kg/m |
+| HEB 160 | EN 10365 | 160 mm | 160 mm | 8 mm | 13 mm | 15 mm | 42.6 kg/m |
+| HEB 180 | EN 10365 | 180 mm | 180 mm | 8.5 mm | 14 mm | 15 mm | 51.2 kg/m |
+| HEB 200 | EN 10365 | 200 mm | 200 mm | 9 mm | 15 mm | 18 mm | 61.3 kg/m |
+| W4x13 | ASTM A6 | 4.16 in | 4.06 in | 0.28 in | 0.345 in | 0.25 in | 13 lb/ft |
+| W6x9 | ASTM A6 | 5.9 in | 3.94 in | 0.17 in | 0.215 in | 0.25 in | 9 lb/ft |
+| W8x10 | ASTM A6 | 7.89 in | 3.94 in | 0.17 in | 0.205 in | 0.3 in | 10 lb/ft |
+| W8x31 | ASTM A6 | 8 in | 8 in | 0.285 in | 0.435 in | 0.394 in | 31 lb/ft |
+| W10x12 | ASTM A6 | 9.87 in | 3.96 in | 0.19 in | 0.21 in | 0.3 in | 12 lb/ft |
+
+### `channel`
+
+| designation | standard | h | b | tw | tf | r | mass per length |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| UPE 80 | EN 10365 | 80 mm | 50 mm | 4 mm | 7 mm | 10 mm | 7.9 kg/m |
+| UPE 100 | EN 10365 | 100 mm | 55 mm | 4.5 mm | 7.5 mm | 10 mm | 9.82 kg/m |
+| UPE 120 | EN 10365 | 120 mm | 60 mm | 5 mm | 8 mm | 12 mm | 12.1 kg/m |
+| UPE 140 | EN 10365 | 140 mm | 65 mm | 5 mm | 9 mm | 12 mm | 14.5 kg/m |
+| UPE 160 | EN 10365 | 160 mm | 70 mm | 5.5 mm | 9.5 mm | 12 mm | 17 kg/m |
+| UPE 180 | EN 10365 | 180 mm | 75 mm | 5.5 mm | 10.5 mm | 12 mm | 19.7 kg/m |
+| UPE 200 | EN 10365 | 200 mm | 80 mm | 6 mm | 11 mm | 13 mm | 22.8 kg/m |
+
+### `angle`
+
+| designation | standard | a | b | t | r1 | r2 | mass per length |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| L 40x40x4 | EN 10056-1 | 40 mm | 40 mm | 4 mm | 6 mm | 3 mm | 2.42 kg/m |
+| L 50x50x5 | EN 10056-1 | 50 mm | 50 mm | 5 mm | 7 mm | 3.5 mm | 3.77 kg/m |
+| L 60x60x6 | EN 10056-1 | 60 mm | 60 mm | 6 mm | 8 mm | 4 mm | 5.42 kg/m |
+| L 70x70x7 | EN 10056-1 | 70 mm | 70 mm | 7 mm | 9 mm | 4.5 mm | 7.38 kg/m |
+| L 80x80x8 | EN 10056-1 | 80 mm | 80 mm | 8 mm | 10 mm | 5 mm | 9.63 kg/m |
+| L 100x100x10 | EN 10056-1 | 100 mm | 100 mm | 10 mm | 12 mm | 6 mm | 15 kg/m |
+
+### `rect_tube`
+
+| designation | standard | h | b | t | ro | ri | mass per length |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| EN 10219 SHS 40x40x3 | EN 10219-2 | 40 mm | 40 mm | 3 mm | 6 mm | 3 mm | 3.3 kg/m |
+| EN 10219 SHS 50x50x4 | EN 10219-2 | 50 mm | 50 mm | 4 mm | 8 mm | 4 mm | 5.45 kg/m |
+| EN 10219 SHS 60x60x4 | EN 10219-2 | 60 mm | 60 mm | 4 mm | 8 mm | 4 mm | 6.71 kg/m |
+| EN 10219 SHS 80x80x5 | EN 10219-2 | 80 mm | 80 mm | 5 mm | 10 mm | 5 mm | 11.3 kg/m |
+| EN 10219 SHS 100x100x5 | EN 10219-2 | 100 mm | 100 mm | 5 mm | 10 mm | 5 mm | 14.4 kg/m |
+| EN 10219 SHS 100x100x8 | EN 10219-2 | 100 mm | 100 mm | 8 mm | 20 mm | 12 mm | 21.4 kg/m |
+| EN 10219 RHS 80x40x3 | EN 10219-2 | 80 mm | 40 mm | 3 mm | 6 mm | 3 mm | 5.19 kg/m |
+| EN 10219 RHS 100x50x4 | EN 10219-2 | 100 mm | 50 mm | 4 mm | 8 mm | 4 mm | 8.59 kg/m |
+| EN 10219 RHS 120x60x5 | EN 10219-2 | 120 mm | 60 mm | 5 mm | 10 mm | 5 mm | 12.8 kg/m |
+| EN 10210 SHS 50x50x4 | EN 10210-2 | 50 mm | 50 mm | 4 mm | 6 mm | 4 mm | 5.64 kg/m |
+| EN 10210 SHS 60x60x5 | EN 10210-2 | 60 mm | 60 mm | 5 mm | 7.5 mm | 5 mm | 8.42 kg/m |
+| EN 10210 SHS 80x80x5 | EN 10210-2 | 80 mm | 80 mm | 5 mm | 7.5 mm | 5 mm | 11.6 kg/m |
+| EN 10210 SHS 100x100x6 | EN 10210-2 | 100 mm | 100 mm | 6 mm | 9 mm | 6 mm | 17.4 kg/m |
+| HSS3x3x3/16 | ASTM A500 | 3 in | 3 in | 0.1875 in | 0.375 in | 0.1875 in | 6.87 lb/ft |
+| HSS4x4x1/4 | ASTM A500 | 4 in | 4 in | 0.25 in | 0.5 in | 0.25 in | 12.21 lb/ft |
+| HSS4x2x1/4 | ASTM A500 | 4 in | 2 in | 0.25 in | 0.5 in | 0.25 in | 8.81 lb/ft |
+| HSS6x6x1/4 | ASTM A500 | 6 in | 6 in | 0.25 in | 0.5 in | 0.25 in | 19.02 lb/ft |
+
+### `round_tube`
+
+| designation | standard | d | t | mass per length |
+| --- | --- | --- | --- | --- |
+| EN 10219 CHS 33.7x2.6 | EN 10219-2 | 33.7 mm | 2.6 mm | 1.99 kg/m |
+| EN 10219 CHS 48.3x3.2 | EN 10219-2 | 48.3 mm | 3.2 mm | 3.56 kg/m |
+| EN 10219 CHS 60.3x3.2 | EN 10219-2 | 60.3 mm | 3.2 mm | 4.51 kg/m |
+| EN 10219 CHS 76.1x3.2 | EN 10219-2 | 76.1 mm | 3.2 mm | 5.75 kg/m |
+| EN 10219 CHS 88.9x4 | EN 10219-2 | 88.9 mm | 4 mm | 8.38 kg/m |
+| EN 10219 CHS 114.3x4 | EN 10219-2 | 114.3 mm | 4 mm | 10.9 kg/m |

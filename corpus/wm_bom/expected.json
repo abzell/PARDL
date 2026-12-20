@@ -1,0 +1,307 @@
+{
+  "note": "An assembly of two weldment stands and two plates. In the indented BOM the stand's line has its cut list as children (two 400 mm rails, two 300 mm rails, two legs; per stand), each with the stand's file, the profile as description and the cut length; in the flat BOM the stand is dissolved into those lines, twice as many.",
+  "codes": [],
+  "fails": false,
+  "instances": {
+    "s1": {
+      "file": "parts/stand.pdlprt",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "s2": {
+      "file": "parts/stand.pdlprt",
+      "config": null,
+      "origin_mm": [
+        600.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "p1": {
+      "file": "parts/plate.pdlprt",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "p2": {
+      "file": "parts/plate.pdlprt",
+      "config": null,
+      "origin_mm": [
+        600.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "joints": {},
+  "active": [],
+  "bom": {
+    "default": {
+      "indented": {
+        "format": "0.2",
+        "assembly": "assemblies/wm_bom.pdlasm",
+        "config": null,
+        "structure": "indented",
+        "numbering": "first_appearance",
+        "columns": [
+          "item",
+          "number",
+          "description",
+          "quantity",
+          "mass",
+          "length"
+        ],
+        "lines": [
+          {
+            "item": 1,
+            "quantity": 2,
+            "kind": "made",
+            "file": "parts/stand.pdlprt",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "machined": [],
+            "number": "ST-1",
+            "revision": null,
+            "description": "Stand",
+            "material": "S235",
+            "mass_kg": 7.399751660959526,
+            "length_mm": null,
+            "vendor": null,
+            "vendor_number": null,
+            "lines": [
+              {
+                "item": 1,
+                "quantity": 2,
+                "kind": "made",
+                "file": "parts/stand.pdlprt",
+                "config": null,
+                "overrides": {},
+                "mirrored": false,
+                "machined": [],
+                "number": null,
+                "revision": null,
+                "description": "EN 10219 SHS 40x40x3",
+                "material": "S235",
+                "mass_kg": 1.1892458026542094,
+                "length_mm": 399.99999999999994,
+                "vendor": null,
+                "vendor_number": null
+              },
+              {
+                "item": 2,
+                "quantity": 2,
+                "kind": "made",
+                "file": "parts/stand.pdlprt",
+                "config": null,
+                "overrides": {},
+                "mirrored": false,
+                "machined": [],
+                "number": null,
+                "revision": null,
+                "description": "EN 10219 SHS 40x40x3",
+                "material": "S235",
+                "mass_kg": 0.8588997463613736,
+                "length_mm": 300.0,
+                "vendor": null,
+                "vendor_number": null
+              },
+              {
+                "item": 3,
+                "quantity": 2,
+                "kind": "made",
+                "file": "parts/stand.pdlprt",
+                "config": null,
+                "overrides": {},
+                "mirrored": false,
+                "machined": [],
+                "number": null,
+                "revision": null,
+                "description": "EN 10219 SHS 40x40x3",
+                "material": "S235",
+                "mass_kg": 1.65173028146418,
+                "length_mm": 500.0,
+                "vendor": null,
+                "vendor_number": null
+              }
+            ]
+          },
+          {
+            "item": 2,
+            "quantity": 2,
+            "kind": "made",
+            "file": "parts/plate.pdlprt",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "machined": [],
+            "number": "PL-1",
+            "revision": null,
+            "description": "Top plate",
+            "material": "S235",
+            "mass_kg": 4.71,
+            "length_mm": null,
+            "vendor": null,
+            "vendor_number": null
+          }
+        ]
+      },
+      "flat": {
+        "format": "0.2",
+        "assembly": "assemblies/wm_bom.pdlasm",
+        "config": null,
+        "structure": "flat",
+        "numbering": "first_appearance",
+        "columns": [
+          "item",
+          "number",
+          "description",
+          "quantity",
+          "mass",
+          "length"
+        ],
+        "lines": [
+          {
+            "item": 1,
+            "quantity": 4,
+            "kind": "made",
+            "file": "parts/stand.pdlprt",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "machined": [],
+            "number": null,
+            "revision": null,
+            "description": "EN 10219 SHS 40x40x3",
+            "material": "S235",
+            "mass_kg": 1.1892458026542094,
+            "length_mm": 399.99999999999994,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 2,
+            "quantity": 4,
+            "kind": "made",
+            "file": "parts/stand.pdlprt",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "machined": [],
+            "number": null,
+            "revision": null,
+            "description": "EN 10219 SHS 40x40x3",
+            "material": "S235",
+            "mass_kg": 0.8588997463613736,
+            "length_mm": 300.0,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 3,
+            "quantity": 4,
+            "kind": "made",
+            "file": "parts/stand.pdlprt",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "machined": [],
+            "number": null,
+            "revision": null,
+            "description": "EN 10219 SHS 40x40x3",
+            "material": "S235",
+            "mass_kg": 1.65173028146418,
+            "length_mm": 500.0,
+            "vendor": null,
+            "vendor_number": null
+          },
+          {
+            "item": 4,
+            "quantity": 2,
+            "kind": "made",
+            "file": "parts/plate.pdlprt",
+            "config": null,
+            "overrides": {},
+            "mirrored": false,
+            "machined": [],
+            "number": "PL-1",
+            "revision": null,
+            "description": "Top plate",
+            "material": "S235",
+            "mass_kg": 4.71,
+            "length_mm": null,
+            "vendor": null,
+            "vendor_number": null
+          }
+        ]
+      }
+    }
+  }
+}

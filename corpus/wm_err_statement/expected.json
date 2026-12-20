@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E8101"
+  ],
+  "lines": [
+    15
+  ],
+  "fails": true,
+  "note": "An extrude in a weldment part: only holes and cuts follow the members."
+}

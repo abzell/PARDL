@@ -1,0 +1,18 @@
+pardl 0.2
+
+part wm_butt "Butt and mitered corners with gaps" {
+  material "S235" density=7.85 g/cm^3
+  weldment
+  sketch s on plane.XY {
+    line a start=(0 mm, 0 mm) end=(500 mm, 0 mm)
+    line b start=(0 mm, 0 mm) end=(0 mm, 300 mm)
+    line c start=(600 mm, 0 mm) end=(900 mm, 0 mm)
+    line d start=(900 mm, 0 mm) end=(900 mm, 300 mm)
+  }
+  member ma profile="EN 10219 SHS 50x50x4" path=s.a
+  member mb profile="EN 10219 SHS 50x50x4" path=s.b
+  member mc profile="EN 10219 RHS 100x50x4" path=s.c align=bottom
+  member md profile="EN 10219 RHS 100x50x4" path=s.d align=bottom
+  corner c1 members=[ma, mb] type=butt through=mb gap=1 mm
+  corner c2 members=[mc, md] type=miter gap=2 mm
+}

@@ -83,6 +83,11 @@ and `library/std/README.md` the dimension tables.
 | `iso7089.pdlprt` | plain washer, ISO 7089 | M3 to M30 |
 | `din127b.pdlprt` | spring lock washer, DIN 127 B | M3 to M30 |
 
+The standard library also has the structural profiles of spec/weldments.md § Profiles
+(`profiles.toml`, draft): IPE, HEA, HEB and UPE (EN 10365), equal angles (EN 10056-1), square,
+rectangular and circular hollow sections (EN 10219-2, EN 10210-2), W shapes (ASTM A6) and HSS (ASTM
+A500), reached as `lib:std/profiles.toml`.
+
 The standard library also has the sheet templates of spec/drawing.md § Standard templates
 (`templates/iso_a3.pdldrw` and `templates/ansi_b.pdldrw`, draft).
 

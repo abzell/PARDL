@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E8102"
+  ],
+  "lines": [
+    14
+  ],
+  "fails": true,
+  "note": "A designation the standard profile library does not hold."
+}

@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E8109"
+  ],
+  "lines": [
+    14
+  ],
+  "fails": true,
+  "note": "A 20 mm segment of an SHS 50 mitered at 45 deg: the miter crosses the square start inside the section."
+}

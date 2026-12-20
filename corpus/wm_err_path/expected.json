@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E8103"
+  ],
+  "lines": [
+    14
+  ],
+  "fails": true,
+  "note": "Two lines that share no end point are no chain."
+}

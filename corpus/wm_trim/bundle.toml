@@ -1,0 +1,5 @@
+format = "0.1"
+name = "wm_trim"
+entry = "parts/wm_trim.pdlprt"
+units = "mm"
+license = "Apache-2.0"

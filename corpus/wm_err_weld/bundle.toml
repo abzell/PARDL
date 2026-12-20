@@ -1,0 +1,5 @@
+format = "0.1"
+name = "wm_err_weld"
+entry = "parts/wm_err_weld.pdlprt"
+units = "mm"
+license = "Apache-2.0"

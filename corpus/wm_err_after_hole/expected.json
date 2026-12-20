@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E8101"
+  ],
+  "lines": [
+    16
+  ],
+  "fails": true,
+  "note": "A member after a hole."
+}

@@ -37,7 +37,7 @@ Every diagnostic has:
 | E5xxx | Features and geometry |
 | E6xxx | Assemblies and connectors (spec/assembly.md: the codes listed here are normative, the others draft) |
 | E7xxx, I7xxx | Product and manufacturing information (spec/pmi.md) |
-| E8xxx | Sheet metal (spec/sheet-metal.md) |
+| E8xxx | Phase 5: sheet metal E80xx (spec/sheet-metal.md), weldments E81xx (spec/weldments.md) |
 | E9xxx, W9xxx | Drawings (spec/drawing.md), up to 9899 |
 | E99xx, W99xx, I99xx | Never used by the format: left to implementations for codes of their own |
 
@@ -176,6 +176,16 @@ Every diagnostic has:
 | E8009 | a corner whose flanges do not meet as its type requires (spec/sheet-metal.md) |
 | E8010 | a flat pattern whose pieces overlap; the message names two (spec/sheet-metal.md) |
 | E8011 | a forming tool part without a `form` body, or with a body other than `form` and `cut` (spec/sheet-metal.md) |
+| E8101 | a statement a weldment part does not take, a statement of spec/weldments.md after a hole or cut, or one without or before `weldment` (draft, spec/weldments.md) |
+| E8102 | a profile library that cannot be read or breaks its rules, or a designation it does not hold; the message names the file (draft, spec/weldments.md) |
+| E8103 | a member path that is not a chain of lines and arcs of one sketch or one polyline curve (draft, spec/weldments.md) |
+| E8104 | a weldment reference that is not the segment or plane its argument needs (draft, spec/weldments.md) |
+| E8105 | a weldment corner whose segments do not meet as its type requires, or an end of an arc that would not be normal to its path (draft, spec/weldments.md) |
+| E8106 | a trim whose end or target cannot be found: a tie, a segment parallel to its target (draft, spec/weldments.md) |
+| E8107 | a gusset whose segments are not straight, perpendicular and meeting (draft, spec/weldments.md) |
+| E8108 | an end cap on an end that is not square, or an inset that does not fit (draft, spec/weldments.md) |
+| E8109 | a weldment body whose end cuts meet inside its section (draft, spec/weldments.md) |
+| E8110 | a weld in a weldment part between two bodies without a common edge (draft, spec/weldments.md) |
 | E9001 | invalid argument of a drawing or template statement: unknown, missing, misplaced, repeated, of the wrong kind or outside its rule (spec/drawing.md) |
 | E9002 | a drawing without a sheet |
 | E9003 | a sheet's template is for another size or orientation; the message names both |

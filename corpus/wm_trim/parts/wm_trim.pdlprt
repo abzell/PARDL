@@ -1,0 +1,21 @@
+pardl 0.2
+
+part wm_trim "Posts trimmed to a rail and to planes, a hole in the rail" {
+  material "S235" density=7.85 g/cm^3
+  weldment
+  sketch s on plane.XY {
+    line l1 start=(0 mm, 0 mm) end=(1000 mm, 0 mm)
+  }
+  plane cut_top from=plane.XY offset=250 mm
+  curve3d c1 polyline points=[(100 mm, 0 mm, 300 mm), (100 mm, 0 mm, 0 mm)]
+  curve3d c2 polyline points=[(900 mm, 0 mm, 300 mm), (900 mm, 0 mm, 0 mm)]
+  curve3d c3 polyline points=[(500 mm, 0 mm, 300 mm), (500 mm, 0 mm, 100 mm)]
+  member rail profile="EN 10219 SHS 80x80x5" path=s.l1
+  member p1 profile="EN 10219 SHS 50x50x4" path=c1
+  member p2 profile="EN 10219 SHS 50x50x4" path=c2
+  member p3 profile="EN 10219 SHS 50x50x4" path=c3
+  trim t1 members=[p1, p2] to=rail
+  trim t2 members=[p3] to=plane.XY gap=40 mm
+  trim t3 members=[p1, p2, p3] to=cut_top
+  hole h1 on=rail.top(s.l1) at=(700 mm, 0 mm) d=12 mm end=through_all
+}

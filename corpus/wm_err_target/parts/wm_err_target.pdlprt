@@ -1,0 +1,17 @@
+pardl 0.2
+
+part wm_err_target "Invalid" {
+  weldment
+  sketch s on plane.XY {
+    line a start=(0 mm, 0 mm) end=(500 mm, 0 mm)
+    line b start=(0 mm, 0 mm) end=(0 mm, 300 mm)
+    line c start=(600 mm, 0 mm) end=(900 mm, 0 mm)
+    arc d center=(0 mm, -600 mm) start=(300 mm, -600 mm) end=(0 mm, -300 mm)
+    line e start=(0 mm, 500 mm) end=(20 mm, 500 mm)
+    line f start=(20 mm, 500 mm) end=(20 mm, 800 mm)
+    line g start=(0 mm, 0 mm) end=(300 mm, 300 mm)
+  }
+  member ma profile="EN 10219 SHS 50x50x4" path=s.a
+  member arc profile="EN 10219 SHS 50x50x4" path=s.d
+  trim t1 members=[ma] to=arc
+}

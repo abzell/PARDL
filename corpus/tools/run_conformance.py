@@ -244,6 +244,8 @@ def tolerance(path):
         return ("abs", 1e-6)
     if top == "welds":
         return ("rel", 1e-6)
+    if top == "cut_list":  # spec/weldments.md § Conformance
+        return {"mass_kg": ("rel", 1e-9), "angles_deg": ("abs", 1e-9)}.get(leaf, ("abs", 1e-6))
     if top == "material":
         return ("rel", 1e-9)
     if top == "bom":

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """The standard library `library/std/` and its corpus cases (spec/library.md; issue #46).
 
-Writes every family file of `library/std/` (one configuration per purchasable item) and its
-`README.md` with the dimension tables, then the cases:
+Writes every family file of `library/std/` (one configuration per purchasable item), the profile
+library `profiles.toml` (corpus/tools/profiles.py, spec/weldments.md § Profiles) and its `README.md`
+with the dimension tables, then the cases:
 
 - `lib_<family>`: an assembly placing three sizes of the family from `lib:std/...` (the standard
   library is not declared, so the tool's own copy is used). Volume, area, centre of mass and box of
@@ -16,13 +17,13 @@ Usage: python3 corpus/tools/gen_library.py   (needs build123d, like compare_refe
 import json
 import math
 import os
-import shutil
 import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from corpuslib import REF_HEAD, REF_TAIL, ROOT, write  # noqa: E402
 from gen_assemblies import bundle, lock_text  # noqa: E402
+import profiles  # noqa: E402
 
 LIB = os.path.join(ROOT, "..", "library", "std")
 PI = math.pi
@@ -429,13 +430,19 @@ def error_cases():
 
 
 def main():
-    shutil.rmtree(LIB, ignore_errors=True)
+    # the family files are this generator's; materials.toml belongs to gen_materials.py
+    if os.path.isdir(LIB):
+        for f in os.listdir(LIB):
+            if f.endswith(".pdlprt"):
+                os.remove(os.path.join(LIB, f))
+    profiles.check_all()
+    write(os.path.join(LIB, "profiles.toml"), profiles.toml_text())
     for f in FAMILIES:
         write(os.path.join(LIB, f"{f.stem}.pdlprt"), f.source())
         # every configuration is a distinct item with a distinct name and designation
         assert len({n for n, _, _ in f.items}) == len(f.items)
         assert f.default in {n for n, _, _ in f.items}
-    write(os.path.join(LIB, "README.md"), readme())
+    write(os.path.join(LIB, "README.md"), readme() + profiles.readme_text())
     print("wrote library/std")
     for f in FAMILIES:
         family_case(f)

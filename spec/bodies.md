@@ -24,7 +24,8 @@ move    m4 body=post translate=(0 mm, 40 mm, 0 mm) copy=post_copy
 
 ## Body names
 
-A body name is an identifier, or for the halves of a split `<split>.above` and `<split>.below`. Body
+A body name is an identifier, or for the halves of a split `<split>.above` and `<split>.below`, or
+for a weldment member's segment `<member>.<segment>` (format 0.2, spec/weldments.md, draft). Body
 names are their own name scope: they appear only as the values of `body=`, `new_body=`, `target=`,
 `tools=` and `copy=`, and a body may have the name of a feature without meaning it.
 

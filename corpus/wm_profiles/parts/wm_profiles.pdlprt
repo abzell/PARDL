@@ -1,0 +1,22 @@
+pardl 0.2
+
+part wm_profiles "One member of every shape" {
+  material "S235" density=7.85 g/cm^3
+  weldment
+  sketch s on plane.XY {
+    line l1 start=(0 mm, 0 mm) end=(500 mm, 0 mm)
+    line l2 start=(0 mm, 300 mm) end=(500 mm, 300 mm)
+    line l3 start=(0 mm, 600 mm) end=(0 mm, 1100 mm)
+    line l4 start=(300 mm, 600 mm) end=(600 mm, 900 mm)
+    line l5 start=(800 mm, 0 mm) end=(800 mm, 600 mm)
+    line l6 start=(1200 mm, 600 mm) end=(1200 mm, 0 mm)
+    line l7 start=(1500 mm, 0 mm) end=(1900 mm, 400 mm)
+  }
+  member ipe profile="IPE 100" path=s.l1
+  member upe profile="UPE 100" path=s.l2 align=bottom_left rotate=90 deg
+  member ang profile="L 50x50x5" path=s.l3 align=top_right mirror
+  member chs profile="EN 10219 CHS 48.3x3.2" path=s.l4
+  member w profile="W8x31" path=s.l5 align=center rotate=30 deg
+  member hss profile="HSS4x2x1/4" path=s.l6 align=left
+  member shs profile="EN 10210 SHS 50x50x4" path=s.l7 align=bottom rotate=-45 deg
+}

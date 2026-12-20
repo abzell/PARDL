@@ -1,0 +1,5 @@
+format = "0.1"
+name = "wm_cope"
+entry = "parts/wm_cope.pdlprt"
+units = "mm"
+license = "Apache-2.0"

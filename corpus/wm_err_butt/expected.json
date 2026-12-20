@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E8105"
+  ],
+  "lines": [
+    16
+  ],
+  "fails": true,
+  "note": "A butt corner of two segments at 45 deg."
+}

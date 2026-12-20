@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E8103"
+  ],
+  "lines": [
+    17
+  ],
+  "fails": true,
+  "note": "Elements of two sketches in one member."
+}

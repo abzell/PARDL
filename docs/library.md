@@ -69,6 +69,34 @@ EN 1999-1-1, the annexes of EN 1561 and EN 1563) or typical published values. Ev
 says which. They are for design and exchange; a part that needs certified values states them on its
 `material` statement, which replaces the library's.
 
+## Profiles
+
+Status: **draft** (spec/weldments.md, #65). `library/std/profiles.toml` is the standard profile
+library, written by `corpus/tools/gen_library.py` from the tables of `corpus/tools/profiles.py` (fix a
+value there, never in the file) and reached as `lib:std/profiles.toml`; `library/std/README.md` lists
+its sizes.
+
+| Family | Standard | Shape | Sizes |
+| --- | --- | --- | --- |
+| IPE | EN 10365 | `i` | 80 to 200 |
+| HEA, HEB | EN 10365 | `i` | 100 to 200 |
+| UPE | EN 10365 | `channel` | 80 to 200 |
+| L (equal legs) | EN 10056-1 | `angle` | 40x40x4 to 100x100x10 |
+| EN 10219 SHS, RHS | EN 10219-2 | `rect_tube` | 40x40x3 to 100x100x8; 80x40x3 to 120x60x5 |
+| EN 10219 CHS | EN 10219-2 | `round_tube` | 33.7x2.6 to 114.3x4 |
+| EN 10210 SHS | EN 10210-2 | `rect_tube` | 50x50x4 to 100x100x6 |
+| W | ASTM A6 | `i` | W4x13 to W10x12 |
+| HSS | ASTM A500 | `rect_tube` | HSS3x3x3/16 to HSS6x6x1/4 |
+
+Dimensions are the nominal values of the standards' tables: EN 10365:2017 (h, b, tw, tf, r), EN
+10056-1:2017 (a, t, r1, r2), EN 10219-2:2019 and EN 10210-2:2019 (the corner radii for calculation of
+their Table A.1 and B.1: 2t and t for cold formed sections up to t = 6 mm, 2.5t and 1.5t above;
+1.5t and t for hot finished ones), the AISC Steel Construction Manual's tables for ASTM A6 W shapes
+(d, bf, tw, tf; the root radius k_des − tf) and ASTM A500 HSS (nominal wall, ro = 2t, ri = t). Tapers,
+toe radii of I sections and channels, and the rounding of HSS corners beyond those radii are not
+modelled. Each listed mass per length is within 2 % of the section's area times 7850 kg/m³, checked by
+the generator.
+
 ## Not yet in the library
 
 Dowel and clevis pins (ISO 8734, ISO 2341 B), plain bushings (ISO 4379), O-rings (ISO 3601) and grease

@@ -1,0 +1,112 @@
+{
+  "note": "A round tube along a polyline with one 100 mm bend: three bodies (rail.s1, rail.b1, rail.s2) joined square where they are tangent; an SHS rolled along a 300 mm sketch arc with its left side on the arc, so its centroid runs at 275 mm (Pappus) while its cut length is the arc's.",
+  "volume_mm3": 598046.910777002,
+  "area_mm2": 340372.96509900544,
+  "center_of_mass_mm": [
+    226.52268870252038,
+    -212.85449239190578,
+    34.45865067662483
+  ],
+  "bbox_min_mm": [
+    -3.774758283725532e-15,
+    -600.0,
+    -25.000000000000032
+  ],
+  "bbox_max_mm": [
+    424.1500001,
+    24.1500001,
+    300.0
+  ],
+  "topology": {
+    "solids": 4
+  },
+  "baseline": [
+    "volume_mm3",
+    "area_mm2",
+    "center_of_mass_mm",
+    "bbox_min_mm",
+    "bbox_max_mm"
+  ],
+  "cut_list": [
+    {
+      "kind": "member",
+      "description": "EN 10219 CHS 48.3x3.2",
+      "profile": "EN 10219 CHS 48.3x3.2",
+      "quantity": 1,
+      "length_mm": 300.0,
+      "angles_deg": [
+        0.0,
+        0.0
+      ],
+      "radius_mm": null,
+      "thickness_mm": null,
+      "size_mm": null,
+      "chamfer_mm": null,
+      "inset_mm": null,
+      "mass_kg": 1.0677444049091138,
+      "bodies": [
+        "rail.s1"
+      ]
+    },
+    {
+      "kind": "member",
+      "description": "EN 10219 CHS 48.3x3.2",
+      "profile": "EN 10219 CHS 48.3x3.2",
+      "quantity": 1,
+      "length_mm": 157.07963267948966,
+      "angles_deg": [
+        0.0,
+        0.0
+      ],
+      "radius_mm": 100.0,
+      "thickness_mm": null,
+      "size_mm": null,
+      "chamfer_mm": null,
+      "inset_mm": null,
+      "mass_kg": 0.5590696630623464,
+      "bodies": [
+        "rail.b1"
+      ]
+    },
+    {
+      "kind": "member",
+      "description": "EN 10219 CHS 48.3x3.2",
+      "profile": "EN 10219 CHS 48.3x3.2",
+      "quantity": 1,
+      "length_mm": 200.0,
+      "angles_deg": [
+        0.0,
+        0.0
+      ],
+      "radius_mm": null,
+      "thickness_mm": null,
+      "size_mm": null,
+      "chamfer_mm": null,
+      "inset_mm": null,
+      "mass_kg": 0.7118296032727427,
+      "bodies": [
+        "rail.s2"
+      ]
+    },
+    {
+      "kind": "member",
+      "description": "EN 10219 SHS 50x50x4",
+      "profile": "EN 10219 SHS 50x50x4",
+      "quantity": 1,
+      "length_mm": 471.23889803846896,
+      "angles_deg": [
+        0.0,
+        0.0
+      ],
+      "radius_mm": 300.0,
+      "thickness_mm": null,
+      "size_mm": null,
+      "chamfer_mm": null,
+      "inset_mm": null,
+      "mass_kg": 2.3560245783552896,
+      "bodies": [
+        "bow.a"
+      ]
+    }
+  ]
+}

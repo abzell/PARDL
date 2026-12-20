@@ -1,0 +1,5 @@
+format = "0.1"
+name = "wm_profiles"
+entry = "parts/wm_profiles.pdlprt"
+units = "mm"
+license = "Apache-2.0"

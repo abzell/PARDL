@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E8102"
+  ],
+  "lines": [
+    4
+  ],
+  "fails": true,
+  "note": "A profile library that does not exist."
+}

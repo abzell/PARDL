@@ -24,6 +24,7 @@ numbering. The role may carry a generator in parentheses: `boss.side(profile.r1.
 | `mirror` | `<mirror>.<role of the copied face>` |
 | `split` (format 0.2, spec/bodies.md) | `cut`: the faces each half has on the plane |
 | `move` with `copy=` (format 0.2, spec/bodies.md) | `<move>.<ID of the original face>` |
+| `member` (format 0.2, spec/weldments.md, draft) | `<role>(<element>)` for each role of the section's shape (`rails.top(s.r.top)`), `start(<element>)`, `end(<element>)`; a cope's faces `<trim>.cope`; a gusset's `face_a`, `face_b`, `side1`, `side2`, `hypotenuse`, `chamfer`; an end cap's `inner`, `outer`, `side(<role>)` |
 
 In a part with several bodies (spec/bodies.md) each body keeps its own IDs, and a reference
 is resolved in one body.

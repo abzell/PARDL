@@ -1,0 +1,13 @@
+pardl 0.2
+
+assembly wm_bom "Two stands with plates" {
+  bom structure=indented columns=[item, number, description, quantity, mass, length]
+  instance s1 = part("../parts/stand.pdlprt")
+  instance s2 = part("../parts/stand.pdlprt") at=(600 mm, 0 mm, 0 mm)
+  instance p1 = part("../parts/plate.pdlprt")
+  instance p2 = part("../parts/plate.pdlprt") at=(600 mm, 0 mm, 0 mm)
+  ground s1
+  ground s2
+  ground p1
+  ground p2
+}

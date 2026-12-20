@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E8108"
+  ],
+  "lines": [
+    15
+  ],
+  "fails": true,
+  "note": "An end cap on the mitered end of a member's first segment (where it meets b)."
+}

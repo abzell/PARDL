@@ -28,7 +28,7 @@ a formatter formats such a file like a valid one.
    exponent is lowercase `e` without `+` or leading zeros (`1E-06` becomes `1e-6`), and a zero
    exponent is removed.
 5. **Arguments.** After the name of a reference-geometry, feature or sketch-entity statement or a PMI
-   item (and after the keywords `pmi` and `sheet_metal`),
+   item (and after the keywords `pmi`, `sheet_metal` and `weldment`),
    arguments are ordered: the `from` clause; known `key=value` arguments in the order of the
    per-keyword table below; unknown `key=value` arguments alphabetically; flags alphabetically; the
    flag `construction`; the clause `suppress if ...`; the solver `@hint(...)`. The same table orders
@@ -119,7 +119,12 @@ Formatting is idempotent: `format(format(x)) == format(x)` for every input that 
 | bend | line, angle, direction, keep, radius, k_factor (spec/sheet-metal.md) |
 | jog | line, offset, angle, position, direction, keep, radius, k_factor (spec/sheet-metal.md) |
 | hem | edge, type, length, gap, radius, angle, direction, k_factor (spec/sheet-metal.md) |
-| corner | flanges, type, gap, size (spec/sheet-metal.md) |
+| corner | flanges, members, type, through, gap, size (spec/sheet-metal.md; `members` and `through` draft, spec/weldments.md) |
+| weldment | profiles (draft, spec/weldments.md) |
+| member | profile, path, align, rotate, then the flag `mirror` (draft, spec/weldments.md) |
+| trim | members, to, type, gap (draft, spec/weldments.md) |
+| gusset | between, size, thickness, chamfer, offset (draft, spec/weldments.md) |
+| end_cap | member, end, thickness, inset (draft, spec/weldments.md) |
 | form | tool, on, at, angle (spec/sheet-metal.md) |
 | flat_pattern | fixed, orient, x_along, grain (spec/sheet-metal.md) |
 | query | type, normal, parallel_to, axis, radius, created_by, adjacent_to, nearest |

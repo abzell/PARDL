@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E8106"
+  ],
+  "lines": [
+    16
+  ],
+  "fails": true,
+  "note": "A trim to a segment parallel to it."
+}
