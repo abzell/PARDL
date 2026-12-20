@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E8208"
+  ],
+  "lines": [
+    11
+  ],
+  "fails": true,
+  "note": "The line at z = 40 lies above the 30 mm high face: it divides nothing."
+}

@@ -1,0 +1,9 @@
+pardl 0.2
+
+part srf_err_fillet_curved "A G2 fillet on a circular edge" {
+  sketch h on plane.XY {
+    circle c1 center=(0 mm, 0 mm) r=20 mm
+  }
+  extrude housing from h.c1 distance=50 mm
+  fillet f edges=[edge(housing.cap_end & housing.side(h.c1))] r=3 mm continuity=G2
+}

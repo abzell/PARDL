@@ -1,0 +1,73 @@
+{
+  "note": "A cylinder of radius 20 mm and height 50 mm (body main) and the offset of its side by 3 mm along the outward normal (sheet s1): exactly a cylinder of radius 23 mm, area 2 pi 23 x 50, its two circles free edges s1.edge(housing.cap_start) and s1.edge(housing.cap_end).",
+  "codes": [],
+  "volume_mm3": 62831.853071795864,
+  "area_mm2": 16022.122533307938,
+  "center_of_mass_mm": [
+    0.0,
+    0.0,
+    25.0
+  ],
+  "bbox_min_mm": [
+    -23.0,
+    -23.0,
+    0
+  ],
+  "bbox_max_mm": [
+    23.0,
+    23.0,
+    50.0
+  ],
+  "topology": {
+    "solids": 1
+  },
+  "bodies": {
+    "main": {
+      "volume_mm3": 62831.853071795864,
+      "center_of_mass_mm": [
+        0,
+        0,
+        25.0
+      ],
+      "bbox_min_mm": [
+        -20.0,
+        -20.0,
+        0
+      ],
+      "bbox_max_mm": [
+        20.0,
+        20.0,
+        50.0
+      ],
+      "topology": {
+        "solids": 1
+      }
+    },
+    "s1": {
+      "kind": "sheet",
+      "area_mm2": 7225.663103256524,
+      "center_of_mass_mm": [
+        0,
+        0,
+        25.0
+      ],
+      "bbox_min_mm": [
+        -23.0,
+        -23.0,
+        0
+      ],
+      "bbox_max_mm": [
+        23.0,
+        23.0,
+        50.0
+      ],
+      "topology": {
+        "faces": 1,
+        "free_edges": 2
+      }
+    }
+  },
+  "baseline": [
+    "area_mm2"
+  ]
+}

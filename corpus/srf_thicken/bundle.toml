@@ -1,0 +1,5 @@
+format = "0.1"
+name = "srf_thicken"
+entry = "parts/srf_thicken.pdlprt"
+units = "mm"
+license = "Apache-2.0"

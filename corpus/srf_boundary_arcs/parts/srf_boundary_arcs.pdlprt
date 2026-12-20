@@ -1,0 +1,19 @@
+pardl 0.2
+
+part srf_boundary_arcs "A boundary patch over four arcs" {
+  plane back from=plane.XZ offset=-80 mm
+  plane right from=plane.YZ offset=80 mm
+  sketch f on plane.XZ {
+    arc a start=(0 mm, 0 mm) end=(80 mm, 0 mm) through=(40 mm, 15 mm)
+  }
+  sketch b on back {
+    arc a start=(0 mm, 0 mm) end=(80 mm, 0 mm) through=(40 mm, 15 mm)
+  }
+  sketch l on plane.YZ {
+    arc a start=(0 mm, 0 mm) end=(80 mm, 0 mm) through=(40 mm, 10 mm)
+  }
+  sketch r on right {
+    arc a start=(0 mm, 0 mm) end=(80 mm, 0 mm) through=(40 mm, 10 mm)
+  }
+  surface s3 boundary u=[f.a, b.a] v=[l.a, r.a]
+}

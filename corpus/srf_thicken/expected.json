@@ -1,0 +1,71 @@
+{
+  "note": "A cylinder's side (ruled between two circles of radius 30 mm, 40 mm apart; normal outward) thickened by 4 mm on both sides: a ring from r = 28 to 32 mm. A planar fill of a 50 x 30 rectangle at z = 100 (normal +Z, the rectangle counterclockwise about it) thickened by 3 mm to its back: a block from z = 97 to 100. Both sheets end.",
+  "codes": [],
+  "volume_mm3": 34659.28947446201,
+  "area_mm2": 20067.609210954106,
+  "center_of_mass_mm": [
+    0.0,
+    0.0,
+    30.192072756144785
+  ],
+  "bbox_min_mm": [
+    -32,
+    -32,
+    0
+  ],
+  "bbox_max_mm": [
+    32,
+    32,
+    100
+  ],
+  "topology": {
+    "solids": 2
+  },
+  "bodies": {
+    "th1": {
+      "volume_mm3": 30159.289474462013,
+      "center_of_mass_mm": [
+        0,
+        0,
+        20.0
+      ],
+      "bbox_min_mm": [
+        -32,
+        -32,
+        0
+      ],
+      "bbox_max_mm": [
+        32,
+        32,
+        40.0
+      ],
+      "topology": {
+        "solids": 1
+      }
+    },
+    "th2": {
+      "volume_mm3": 4500.0,
+      "center_of_mass_mm": [
+        0,
+        0,
+        98.5
+      ],
+      "bbox_min_mm": [
+        -25,
+        -15,
+        97
+      ],
+      "bbox_max_mm": [
+        25,
+        15,
+        100
+      ],
+      "topology": {
+        "solids": 1
+      }
+    }
+  },
+  "baseline": [
+    "area_mm2"
+  ]
+}

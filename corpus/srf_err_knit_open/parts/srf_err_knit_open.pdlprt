@@ -1,0 +1,14 @@
+pardl 0.2
+
+part srf_err_knit_open "A solid knit with a free edge" {
+  plane top from=plane.XY offset=60 mm
+  sketch lo on plane.XY {
+    circle c center=(0 mm, 0 mm) r=30 mm
+  }
+  sketch hi on top {
+    circle c center=(0 mm, 0 mm) r=15 mm
+  }
+  surface side ruled from=[lo.c, hi.c]
+  surface cap_lo fill boundary=[lo.c]
+  knit k surfaces=[side, cap_lo] solid
+}

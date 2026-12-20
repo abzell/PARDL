@@ -71,6 +71,8 @@ keywords are **gated by the header**:
 | `edge_flange`, `miter_flange`, `hem`, `jog`, `corner` (soft), `form` | part | 0.2 | [sheet-metal.md](sheet-metal.md) | normative |
 | `weldment` | part | 0.2 | [weldments.md](weldments.md) | draft; under a `pardl 0.1` header a reserved word (spec/reserved.md) |
 | `member` (soft), `trim` (soft), `gusset` (soft), `end_cap` (soft), `weld` (soft) | part | 0.2 | [weldments.md](weldments.md) | draft |
+| `surface` | part | 0.2 | [surfaces.md](surfaces.md) | draft; under a `pardl 0.1` header a reserved word, as are `boundary` and `fill` (spec/reserved.md) |
+| `blend` (soft), `extend` (soft), `knit` (soft), `thicken` (soft), `split_line` (soft); `trim` (soft) with `surface=` | part | 0.2 | [surfaces.md](surfaces.md) | draft |
 | `drawing` | top level | 0.2 | [drawing.md](drawing.md) | under a `pardl 0.1` header a reserved word (spec/reserved.md) |
 | `template` | top level | 0.2 | [drawing.md](drawing.md) | |
 | `view` | drawing block | 0.2 | [drawing.md](drawing.md) § Views | a reserved word everywhere else (spec/reserved.md) |

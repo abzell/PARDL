@@ -1,0 +1,5 @@
+format = "0.1"
+name = "srf_err_boundary_g2"
+entry = "parts/srf_err_boundary_g2.pdlprt"
+units = "mm"
+license = "Apache-2.0"

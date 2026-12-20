@@ -1,0 +1,20 @@
+pardl 0.2
+
+part srf_boundary_g1 "A boundary patch tangent to a sheet along one side" {
+  plane far from=plane.XZ offset=-40 mm
+  plane right from=plane.YZ offset=60 mm
+  sketch sb on plane.XY {
+    rect r corner=(0 mm, -30 mm) w=60 mm h=30 mm
+  }
+  surface base fill boundary=[sb.r.bottom, sb.r.right, sb.r.top, sb.r.left]
+  sketch c2 on far {
+    line l start=(0 mm, 20 mm) end=(60 mm, 20 mm)
+  }
+  sketch c3 on plane.YZ {
+    arc a center=(0 mm, 50 mm) start=(0 mm, 0 mm) end=(40 mm, 20 mm)
+  }
+  sketch c4 on right {
+    arc a center=(0 mm, 50 mm) start=(0 mm, 0 mm) end=(40 mm, 20 mm)
+  }
+  surface s5 boundary u=[base.edge(sb.r.top), c2.l] v=[c3.a, c4.a] continuity=[G1, G0, G0, G0]
+}

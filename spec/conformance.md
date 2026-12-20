@@ -96,6 +96,7 @@ set in every one.
 | `dimensions` of a drawing, and in its `sweeps` | 1e-6 mm or 1e-6 deg |
 | `points` (sketches) | 1e-6 mm |
 | `welds` | 1e-6 relative |
+| `continuity` (spec/surfaces.md § Continuity, draft) | each measure at most its limit: `gap_mm` 1e-5 mm, `angle_deg` 1e-3 deg, `curvature_jump_per_mm` 1e-4 /mm |
 | `bom` | `mass_kg` 1e-9 relative; other numbers 1e-6 |
 | `material` (spec/materials.md) | 1e-9 relative |
 | `fasteners`, `routes` | 1e-6 mm |
@@ -120,7 +121,8 @@ set in every one.
 For Level 4 a tool lists the persistent names of the regenerated part's faces and edges as
 spec/naming.md writes them: a face by its semantic ID (`boss.side(s.r.top)`), with its ordinal where
 several faces carry it (`base.cap_end#2`); an edge as `edge(<face> & <face>)` with the two faces in
-byte order of their names, and its ordinal where several edges join the same faces. Aliases are not
+byte order of their names, and its ordinal where several edges join the same faces. A free edge of a sheet (format 0.2, spec/surfaces.md, draft)
+is listed by its own name, `<feature>.edge(<generator>)`. Aliases are not
 listed.
 
 ## Runner protocol

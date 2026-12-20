@@ -37,7 +37,7 @@ Every diagnostic has:
 | E5xxx | Features and geometry |
 | E6xxx | Assemblies and connectors (spec/assembly.md: the codes listed here are normative, the others draft) |
 | E7xxx, I7xxx | Product and manufacturing information (spec/pmi.md) |
-| E8xxx | Phase 5: sheet metal E80xx (spec/sheet-metal.md), weldments E81xx (spec/weldments.md) |
+| E8xxx | Phase 5: sheet metal E80xx (spec/sheet-metal.md), weldments E81xx (spec/weldments.md), surfaces E82xx (spec/surfaces.md) |
 | E9xxx, W9xxx | Drawings (spec/drawing.md), up to 9899 |
 | E99xx, W99xx, I99xx | Never used by the format: left to implementations for codes of their own |
 
@@ -186,6 +186,15 @@ Every diagnostic has:
 | E8108 | an end cap on an end that is not square, or an inset that does not fit (draft, spec/weldments.md) |
 | E8109 | a weldment body whose end cuts meet inside its section (draft, spec/weldments.md) |
 | E8110 | a weld in a weldment part between two bodies without a common edge (draft, spec/weldments.md) |
+| E8201 | curves that do not form what a surface construction needs: corners or joints that do not meet, an open and a closed curve in `ruled`, a fill loop that is neither planar nor of three or four curves (draft, spec/surfaces.md) |
+| E8202 | a body of the wrong kind: a solid where a sheet is wanted, a sheet in a solid or detail feature, a pattern, mirror or `boolean` (draft, spec/surfaces.md) |
+| E8203 | a degenerate surface: an offset or thickening that passes a centre of curvature, a patch or blend whose normal vanishes (draft, spec/surfaces.md) |
+| E8204 | a trim that cannot decide which pieces to keep, or a cutter that crosses nothing (draft, spec/surfaces.md) |
+| E8205 | an extension of an edge that is not a free edge of the sheet, or a natural extension of a face that is not a plane, cylinder, cone, sphere or torus (draft, spec/surfaces.md) |
+| E8206 | sheets that a knit does not join into one, or a `solid` knit with free edges; the message names them (draft, spec/surfaces.md) |
+| E8207 | a continuity a construction does not take, or a G1 side without a face to be tangent to (draft, spec/surfaces.md) |
+| E8208 | a split line whose tool does not divide the face (draft, spec/surfaces.md) |
+| E8209 | a blend edge that is not an edge of its face (draft, spec/surfaces.md) |
 | E9001 | invalid argument of a drawing or template statement: unknown, missing, misplaced, repeated, of the wrong kind or outside its rule (spec/drawing.md) |
 | E9002 | a drawing without a sheet |
 | E9003 | a sheet's template is for another size or orientation; the message names both |

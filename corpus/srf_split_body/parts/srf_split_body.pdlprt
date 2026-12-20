@@ -1,0 +1,31 @@
+pardl 0.2
+
+part srf_split_body "A solid split by a sheet, and an extrusion up to one" {
+  plane under from=plane.XY offset=-10 mm
+  plane over from=plane.XY offset=40 mm
+  plane pa from=plane.XZ offset=10 mm
+  plane pb from=plane.XZ offset=-50 mm
+  sketch b on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=60 mm h=40 mm
+  }
+  extrude block from b.r distance=30 mm
+  sketch ca on under {
+    circle c center=(0 mm, 0 mm) r=50 mm
+  }
+  sketch cb on over {
+    circle c center=(0 mm, 0 mm) r=50 mm
+  }
+  surface s ruled from=[ca.c, cb.c]
+  split halves body=main with=s
+  sketch la on pa {
+    line l start=(-40 mm, 50 mm) end=(70 mm, 50 mm)
+  }
+  sketch lb on pb {
+    line l start=(-40 mm, 70 mm) end=(70 mm, 70 mm)
+  }
+  surface ramp ruled from=[la.l, lb.l]
+  sketch q on plane.XY {
+    rect r corner=(-30 mm, 0 mm) w=20 mm h=20 mm
+  }
+  extrude post from q.r to=ramp new_body=post
+}

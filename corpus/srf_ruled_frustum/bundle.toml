@@ -1,0 +1,5 @@
+format = "0.1"
+name = "srf_ruled_frustum"
+entry = "parts/srf_ruled_frustum.pdlprt"
+units = "mm"
+license = "Apache-2.0"

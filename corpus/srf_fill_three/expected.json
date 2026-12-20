@@ -1,0 +1,49 @@
+{
+  "note": "Three arcs over the sides of an equilateral triangle of side 60 mm, each rising 8 mm in its vertical plane, chained end to end. The fill is the Coons patch of \u00a7 Fill with its side v = 1 collapsed into the third corner; area and centroid by quadrature, checked against the kernel's fit of the same formula.",
+  "codes": [],
+  "volume_mm3": 0,
+  "area_mm2": 1694.726487514889,
+  "center_of_mass_mm": [
+    29.999999999999087,
+    17.551219493751415,
+    8.874153786297258
+  ],
+  "bbox_min_mm": [
+    -3.552713678800501e-15,
+    -1.0658141036401503e-14,
+    0.0
+  ],
+  "bbox_max_mm": [
+    59.99999999999999,
+    51.961524227066334,
+    12.489447186988638
+  ],
+  "topology": {
+    "solids": 0
+  },
+  "bodies": {
+    "s4": {
+      "kind": "sheet",
+      "area_mm2": 1694.726487514889,
+      "center_of_mass_mm": [
+        29.999999999999087,
+        17.551219493751415,
+        8.874153786297258
+      ],
+      "bbox_min_mm": [
+        -3.552713678800501e-15,
+        -1.0658141036401503e-14,
+        0.0
+      ],
+      "bbox_max_mm": [
+        59.99999999999999,
+        51.961524227066334,
+        12.489447186988638
+      ],
+      "topology": {
+        "faces": 1,
+        "free_edges": 3
+      }
+    }
+  }
+}

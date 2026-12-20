@@ -1,0 +1,5 @@
+format = "0.1"
+name = "srf_split_draft"
+entry = "parts/srf_split_draft.pdlprt"
+units = "mm"
+license = "Apache-2.0"

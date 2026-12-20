@@ -1,0 +1,5 @@
+format = "0.1"
+name = "srf_offset_cylinder"
+entry = "parts/srf_offset_cylinder.pdlprt"
+units = "mm"
+license = "Apache-2.0"

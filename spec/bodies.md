@@ -24,6 +24,10 @@ move    m4 body=post translate=(0 mm, 40 mm, 0 mm) copy=post_copy
 
 ## Body names
 
+A body is **solid**, or a **sheet**: faces that enclose no volume, made by the statements of
+spec/surfaces.md (format 0.2, draft), which say what a sheet takes part in and how it counts in the
+part's result.
+
 A body name is an identifier, or for the halves of a split `<split>.above` and `<split>.below`, or
 for a weldment member's segment `<member>.<segment>` (format 0.2, spec/weldments.md, draft). Body
 names are their own name scope: they appear only as the values of `body=`, `new_body=`, `target=`,
@@ -84,7 +88,8 @@ Cuts a body in two by a plane: `<name>.above`, on the side the plane's normal po
 outward normal), and `<name>.below`. The split body ends. Each half may hold several solids. The
 faces each half has on the plane are `<name>.cut`; every other face keeps its ID, and a face cut in
 two is in both halves under the same ID. A plane that leaves either half without a solid is
-`E5004`.
+`E5004`. `split <name> body=<body> with=<sheet>` cuts by a sheet body instead of a plane
+(spec/surfaces.md § Sheets in other features, draft).
 
 ## `delete_body`
 

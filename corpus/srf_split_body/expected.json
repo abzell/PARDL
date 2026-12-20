@@ -1,0 +1,138 @@
+{
+  "note": "A 60 x 40 x 30 block split by a cylinder of radius 50 about the z axis (a ruled sheet with outward normal, reaching past the block): halves.above is the part outside the cylinder, halves.below the part inside; the sheet s stays. A ramp, ruled between two lines (y = -10, z = 50 and y = 50, z = 70, from x = -40 to 70: the plane z = 50 + (y + 10) / 3), ends a 20 x 20 post (x = -30 to -10) extruded from z = 0, a body of its own.",
+  "codes": [],
+  "volume_mm3": 94666.66666666667,
+  "area_mm2": 41601.830129013324,
+  "center_of_mass_mm": [
+    18.028169014084504,
+    17.652582159624412,
+    18.20031298904538
+  ],
+  "bbox_min_mm": [
+    -50,
+    -50,
+    -10
+  ],
+  "bbox_max_mm": [
+    70,
+    50,
+    70
+  ],
+  "topology": {
+    "solids": 3
+  },
+  "bodies": {
+    "halves.above": {
+      "volume_mm3": 19226.429324939534,
+      "center_of_mass_mm": [
+        50.97150299919675,
+        23.925399366969902,
+        15
+      ],
+      "bbox_min_mm": [
+        30,
+        0,
+        0
+      ],
+      "bbox_max_mm": [
+        60,
+        40,
+        30
+      ],
+      "topology": {
+        "solids": 1
+      }
+    },
+    "halves.below": {
+      "volume_mm3": 52773.570675060466,
+      "center_of_mass_mm": [
+        22.359677105525854,
+        18.569901324928253,
+        15
+      ],
+      "bbox_min_mm": [
+        0,
+        0,
+        0
+      ],
+      "bbox_max_mm": [
+        50,
+        40,
+        30
+      ],
+      "topology": {
+        "solids": 1
+      }
+    },
+    "s": {
+      "kind": "sheet",
+      "area_mm2": 15707.963267948966,
+      "center_of_mass_mm": [
+        0,
+        0,
+        15
+      ],
+      "bbox_min_mm": [
+        -50,
+        -50,
+        -10
+      ],
+      "bbox_max_mm": [
+        50,
+        50,
+        40
+      ],
+      "topology": {
+        "faces": 1,
+        "free_edges": 2
+      }
+    },
+    "ramp": {
+      "kind": "sheet",
+      "area_mm2": 6957.010852370435,
+      "center_of_mass_mm": [
+        15,
+        20,
+        60
+      ],
+      "bbox_min_mm": [
+        -40,
+        -10,
+        50
+      ],
+      "bbox_max_mm": [
+        70,
+        50,
+        70
+      ],
+      "topology": {
+        "faces": 1,
+        "free_edges": 4
+      }
+    },
+    "post": {
+      "volume_mm3": 22666.666666666668,
+      "center_of_mass_mm": [
+        -20,
+        10.196078431372547,
+        28.366013071895416
+      ],
+      "bbox_min_mm": [
+        -30,
+        0,
+        0
+      ],
+      "bbox_max_mm": [
+        -10,
+        20,
+        60.0
+      ],
+      "topology": {
+        "solids": 1
+      }
+    }
+  },
+  "baseline": [
+    "area_mm2"
+  ]
+}

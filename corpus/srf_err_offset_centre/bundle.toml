@@ -1,0 +1,5 @@
+format = "0.1"
+name = "srf_err_offset_centre"
+entry = "parts/srf_err_offset_centre.pdlprt"
+units = "mm"
+license = "Apache-2.0"

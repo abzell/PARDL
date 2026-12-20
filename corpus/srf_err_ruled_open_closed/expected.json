@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E8201"
+  ],
+  "lines": [
+    11
+  ],
+  "fails": true,
+  "note": "A closed curve and an open one cannot be ruled together."
+}

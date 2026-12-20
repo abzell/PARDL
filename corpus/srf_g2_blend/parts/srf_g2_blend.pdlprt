@@ -1,0 +1,9 @@
+pardl 0.2
+
+part srf_g2_blend "A curvature-continuous fillet on a block edge" {
+  sketch b on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=60 mm h=40 mm
+  }
+  extrude box from b.r distance=30 mm
+  fillet soft edges=[edge(box.cap_end & box.side(b.r.top))] r=8 mm continuity=G2 shape=0.5
+}

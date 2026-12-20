@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E0001"
+  ],
+  "lines": [
+    8
+  ],
+  "fails": true,
+  "note": "`surface` is a reserved word under a `pardl 0.1` header."
+}

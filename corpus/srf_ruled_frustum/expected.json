@@ -1,0 +1,49 @@
+{
+  "note": "Two circles of radii 30 mm (z = 0) and 15 mm (z = 60) on one axis, both starting on +X: the ruled surface is the frustum's side, area pi (r1 + r2) s with s the slant height, its centroid at h (r1 + 2 r2) / (3 (r1 + r2)). The part has only the sheet: volume 0, centre of mass the centroid of the area.",
+  "codes": [],
+  "volume_mm3": 0,
+  "area_mm2": 8743.354881805253,
+  "center_of_mass_mm": [
+    0.0,
+    0.0,
+    26.666666666666668
+  ],
+  "bbox_min_mm": [
+    -30.0,
+    -30.0,
+    0
+  ],
+  "bbox_max_mm": [
+    30.0,
+    30.0,
+    60.0
+  ],
+  "topology": {
+    "solids": 0
+  },
+  "bodies": {
+    "s2": {
+      "kind": "sheet",
+      "area_mm2": 8743.354881805253,
+      "center_of_mass_mm": [
+        0,
+        0,
+        26.666666666666668
+      ],
+      "bbox_min_mm": [
+        -30.0,
+        -30.0,
+        0
+      ],
+      "bbox_max_mm": [
+        30.0,
+        30.0,
+        60.0
+      ],
+      "topology": {
+        "faces": 1,
+        "free_edges": 2
+      }
+    }
+  }
+}

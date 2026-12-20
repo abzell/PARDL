@@ -1,0 +1,12 @@
+pardl 0.2
+
+part srf_err_split_line "A split line that misses its face" {
+  sketch b on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=60 mm h=40 mm
+  }
+  extrude box from b.r distance=30 mm
+  sketch w on plane.XZ {
+    line l start=(-10 mm, 40 mm) end=(70 mm, 40 mm)
+  }
+  split_line s face=box.side(b.r.bottom) with=w.l
+}

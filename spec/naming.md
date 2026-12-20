@@ -25,6 +25,10 @@ numbering. The role may carry a generator in parentheses: `boss.side(profile.r1.
 | `split` (format 0.2, spec/bodies.md) | `cut`: the faces each half has on the plane |
 | `move` with `copy=` (format 0.2, spec/bodies.md) | `<move>.<ID of the original face>` |
 | `member` (format 0.2, spec/weldments.md, draft) | `<role>(<element>)` for each role of the section's shape (`rails.top(s.r.top)`), `start(<element>)`, `end(<element>)`; a cope's faces `<trim>.cope`; a gusset's `face_a`, `face_b`, `side1`, `side2`, `hypotenuse`, `chamfer`; an end cap's `inner`, `outer`, `side(<role>)` |
+| `surface`, `blend` (format 0.2, spec/surfaces.md, draft) | an offset: `face(<ID of the source face>)`; `ruled`, `boundary`, `fill`, `blend`: `face` |
+| `trim`, `extend`, `knit` (format 0.2, spec/surfaces.md, draft) | faces keep their IDs; a linear extension's strip `face(<edge>)` |
+| `thicken` (format 0.2, spec/surfaces.md, draft) | `front(<face>)`, `back(<face>)`, `side(<free edge>)` |
+| `split_line` (format 0.2, spec/surfaces.md, draft) | `above`, `below`; the face's former ID names every piece, with ordinals |
 
 In a part with several bodies (spec/bodies.md) each body keeps its own IDs, and a reference
 is resolved in one body.
@@ -67,6 +71,12 @@ changes, such as the seam of a periodic surface, and where that vertex lies diff
 For example, where a later feature cuts a gap into the circle in which a bore meets a face, what
 remains is one arc, even if the kernel stores it as two edges at the bore's seam. A reference to such
 an edge selects all of its parts.
+
+**Free edges** (format 0.2, spec/surfaces.md, draft). An edge of a sheet that bounds only one face is
+named by the feature that made it: `<feature>.edge(<generator>)`, the generator being a curve as
+written (`s3.edge(c1)`), a neighbouring face's ID (`s1.edge(housing.cap_end)`), a cutter
+(`t1.edge(plane.XY)`), or `start` and `end`; spec/surfaces.md gives each construction's. Such a name
+stands wherever an edge reference is taken, and its ordinals follow the rule for edges above.
 
 ## Tags
 

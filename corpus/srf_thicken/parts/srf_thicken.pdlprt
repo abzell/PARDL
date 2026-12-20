@@ -1,0 +1,19 @@
+pardl 0.2
+
+part srf_thicken "Thickened sheets" {
+  plane top from=plane.XY offset=40 mm
+  plane high from=plane.XY offset=100 mm
+  sketch lo on plane.XY {
+    circle c center=(0 mm, 0 mm) r=30 mm
+  }
+  sketch hi on top {
+    circle c center=(0 mm, 0 mm) r=30 mm
+  }
+  sketch p on high {
+    rect r corner=(-25 mm, -15 mm) w=50 mm h=30 mm
+  }
+  surface wall ruled from=[lo.c, hi.c]
+  surface lid fill boundary=[p.r]
+  thicken th1 surface=wall thickness=4 mm side=both
+  thicken th2 surface=lid thickness=3 mm side=back
+}

@@ -1,0 +1,66 @@
+{
+  "note": "A 60 x 40 x 30 block whose top back edge (y = 40, z = 30) is rounded with continuity G2: the quartic Bezier curve through the circular round's contact points 8 mm from the edge (d = r / tan 45 deg), control points (32, 30), (36, 30), (40, 30), (40, 26), (40, 22) in (y, z) with rho 0.5. It leaves both faces with zero curvature. The volume loses the region between the corner and the curve times 60; gap, normal angle and curvature jump are 0 at both joins.",
+  "codes": [],
+  "volume_mm3": 71616.0,
+  "area_mm2": 10648.694427586533,
+  "center_of_mass_mm": [
+    30.0,
+    19.89957019447636,
+    14.926379845950894
+  ],
+  "bbox_min_mm": [
+    0,
+    0,
+    0
+  ],
+  "bbox_max_mm": [
+    60.0,
+    40.0,
+    30.0
+  ],
+  "topology": {
+    "solids": 1
+  },
+  "bodies": {
+    "main": {
+      "volume_mm3": 71616.0,
+      "center_of_mass_mm": [
+        30.0,
+        19.89957019447636,
+        14.926379845950894
+      ],
+      "bbox_min_mm": [
+        0,
+        0,
+        0
+      ],
+      "bbox_max_mm": [
+        60.0,
+        40.0,
+        30.0
+      ],
+      "topology": {
+        "solids": 1
+      }
+    }
+  },
+  "continuity": {
+    "soft": {
+      "edge(soft.face(box.cap_end & box.side(b.r.top)) & box.cap_end)": {
+        "continuity": "G2",
+        "gap_mm": 0.0,
+        "angle_deg": 0.0,
+        "curvature_jump_per_mm": 0.0
+      },
+      "edge(soft.face(box.cap_end & box.side(b.r.top)) & box.side(b.r.top))": {
+        "continuity": "G2",
+        "gap_mm": 0.0,
+        "angle_deg": 0.0,
+        "curvature_jump_per_mm": 0.0
+      }
+    }
+  },
+  "baseline": [
+    "area_mm2"
+  ]
+}

@@ -1,0 +1,5 @@
+format = "0.1"
+name = "srf_trim"
+entry = "parts/srf_trim.pdlprt"
+units = "mm"
+license = "Apache-2.0"
