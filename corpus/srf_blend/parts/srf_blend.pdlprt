@@ -10,5 +10,5 @@ part srf_blend "A curvature-continuous blend between two sheets" {
   }
   surface a fill boundary=[sa.r.bottom, sa.r.right, sa.r.top, sa.r.left]
   surface b fill boundary=[sb.r.bottom, sb.r.right, sb.r.top, sb.r.left]
-  blend b1 between=[a.face, b.face] edges=[a.edge(sa.r.top), b.edge(sb.r.bottom)] continuity=[G2, G2] tangent_magnitude=[1.0, 1.0]
+  blend b1 between=[a.face, b.face] edges=[a.edge(sa.r.top), b.edge(sb.r.bottom)] continuity=[G2, G2] tangent_magnitude=[1, 1]
 }

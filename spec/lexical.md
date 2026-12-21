@@ -25,7 +25,9 @@ Status: **normative** (format 0.1). Source requirements: 4.2. Grammar: [grammar.
   `E1006`.
 - A word that starts with an uppercase letter is an *upper name*. The only valid upper names are the
   axis and plane names `X Y Z XY YZ XZ`, written after a `.` (`plane.XZ`, `axis.Y`) or with a sign
-  as a direction (`+Y`, `-Z`). Any other upper name is `E1202`.
+  as a direction (`+Y`, `-Z`), and, from format 0.2, the continuity words `G0 G1 G2`, written as a
+  value or a list element (`continuity=G2`, `continuity=[G1, G0]`, spec/surfaces.md). Any other upper
+  name is `E1202`.
 - Keywords are **contextual**. The lexer produces identifiers; the parser gives a word its keyword
   meaning by position (the first word of a statement, or a clause word such as `from` or `on`).
   Hence `plane.XZ` is a reference although `plane` also starts a statement.

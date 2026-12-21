@@ -4,13 +4,13 @@ part srf_fill_three "A three-sided fill" {
   csys k2 origin=(60 mm, 0 mm, 0 mm) x=(-0.5, sqrt(3) / 2, 0) y=(0, 0, 1)
   csys k3 origin=(30 mm, 30 mm * sqrt(3), 0 mm) x=(-0.5, -sqrt(3) / 2, 0) y=(0, 0, 1)
   sketch a on plane.XZ {
-    arc a start=(0 mm, 0 mm) end=(60 mm, 0 mm) through=(30 mm, 8 mm)
+    arc a start=(60 mm, 0 mm) end=(0 mm, 0 mm) through=(30 mm, 8 mm)
   }
   sketch b on k2 {
-    arc a start=(0 mm, 0 mm) end=(60 mm, 0 mm) through=(30 mm, 8 mm)
+    arc a start=(60 mm, 0 mm) end=(0 mm, 0 mm) through=(30 mm, 8 mm)
   }
   sketch c on k3 {
-    arc a start=(0 mm, 0 mm) end=(60 mm, 0 mm) through=(30 mm, 8 mm)
+    arc a start=(60 mm, 0 mm) end=(0 mm, 0 mm) through=(30 mm, 8 mm)
   }
   surface s4 fill boundary=[a.a, b.a, c.a]
 }

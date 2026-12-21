@@ -46,6 +46,9 @@ spec/weldments.md: with `surface=` it is the trim of this chapter, with `members
 `pardl 0.1` header `surface`, `boundary` and `fill` stay reserved (`E0001`) and the other statements
 are `E0103`; `continuity=` and `shape=` on `fillet` are `E5001`.
 
+The continuity words `G0`, `G1` and `G2` are upper names (spec/lexical.md); a continuity is written
+as one of them, and `continuity=` with one word where a list is taken stands for every side.
+
 Lengths are positive unless a section says otherwise (`distance=` of an offset may be negative); a
 value out of its range is `E5001` and the message names the range. Every argument a statement does
 not take is `E5001`. ε is 1e-9 mm, the modeling tolerance τ (spec/units.md) where a section says so.

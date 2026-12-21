@@ -354,10 +354,10 @@ valid(
     "srf_boundary_arcs", "A boundary patch over four arcs",
     "  plane back from=plane.XZ offset=-80 mm\n"
     "  plane right from=plane.YZ offset=80 mm\n"
-    "  sketch f on plane.XZ {\n    arc a start=(0 mm, 0 mm) end=(80 mm, 0 mm) through=(40 mm, 15 mm)\n  }\n"
-    "  sketch b on back {\n    arc a start=(0 mm, 0 mm) end=(80 mm, 0 mm) through=(40 mm, 15 mm)\n  }\n"
-    "  sketch l on plane.YZ {\n    arc a start=(0 mm, 0 mm) end=(80 mm, 0 mm) through=(40 mm, 10 mm)\n  }\n"
-    "  sketch r on right {\n    arc a start=(0 mm, 0 mm) end=(80 mm, 0 mm) through=(40 mm, 10 mm)\n  }\n"
+    "  sketch f on plane.XZ {\n    arc a start=(80 mm, 0 mm) end=(0 mm, 0 mm) through=(40 mm, 15 mm)\n  }\n"
+    "  sketch b on back {\n    arc a start=(80 mm, 0 mm) end=(0 mm, 0 mm) through=(40 mm, 15 mm)\n  }\n"
+    "  sketch l on plane.YZ {\n    arc a start=(80 mm, 0 mm) end=(0 mm, 0 mm) through=(40 mm, 10 mm)\n  }\n"
+    "  sketch r on right {\n    arc a start=(80 mm, 0 mm) end=(0 mm, 0 mm) through=(40 mm, 10 mm)\n  }\n"
     "  surface s3 boundary u=[f.a, b.a] v=[l.a, r.a]\n",
     "Four arcs over the square 80 x 80: rising 15 mm along x (planes y = 0 and y = 80) and 10 mm along y "
     "(x = 0 and x = 80). The bilinear Coons patch of § Boundary separates into x(u), y(v) and "
@@ -389,9 +389,9 @@ valid(
     "srf_fill_three", "A three-sided fill",
     "  csys k2 origin=(60 mm, 0 mm, 0 mm) x=(-0.5, sqrt(3) / 2, 0) y=(0, 0, 1)\n"
     "  csys k3 origin=(30 mm, 30 mm * sqrt(3), 0 mm) x=(-0.5, -sqrt(3) / 2, 0) y=(0, 0, 1)\n"
-    "  sketch a on plane.XZ {\n    arc a start=(0 mm, 0 mm) end=(60 mm, 0 mm) through=(30 mm, 8 mm)\n  }\n"
-    "  sketch b on k2 {\n    arc a start=(0 mm, 0 mm) end=(60 mm, 0 mm) through=(30 mm, 8 mm)\n  }\n"
-    "  sketch c on k3 {\n    arc a start=(0 mm, 0 mm) end=(60 mm, 0 mm) through=(30 mm, 8 mm)\n  }\n"
+    "  sketch a on plane.XZ {\n    arc a start=(60 mm, 0 mm) end=(0 mm, 0 mm) through=(30 mm, 8 mm)\n  }\n"
+    "  sketch b on k2 {\n    arc a start=(60 mm, 0 mm) end=(0 mm, 0 mm) through=(30 mm, 8 mm)\n  }\n"
+    "  sketch c on k3 {\n    arc a start=(60 mm, 0 mm) end=(0 mm, 0 mm) through=(30 mm, 8 mm)\n  }\n"
     "  surface s4 fill boundary=[a.a, b.a, c.a]\n",
     "Three arcs over the sides of an equilateral triangle of side 60 mm, each rising 8 mm in its "
     "vertical plane, chained end to end. The fill is the Coons patch of § Fill with its side v = 1 "
@@ -482,6 +482,10 @@ valid(
 
 Rc = 25.0
 cyl_cut = 2 * PI * Rc * 25
+# side_of tests each piece at its centroid of area: g's rectangle runs x = -30 to 70, so the piece
+# outside the cylinder has its centroid outside it too, and only the disc is on (0, 0, 60)'s side
+g_out_x = (6000 * 20) / (6000 - PI * 400)
+assert g_out_x > 20 + 1
 valid(
     "srf_trim", "Trimmed sheets",
     "  plane top from=plane.XY offset=40 mm\n"
@@ -495,7 +499,7 @@ valid(
     "  sketch ca on low {\n    circle c center=(0 mm, 0 mm) r=20 mm\n  }\n"
     "  sketch cb on high {\n    circle c center=(0 mm, 0 mm) r=20 mm\n  }\n"
     "  sketch p on deck {\n    rect r corner=(-50 mm, -30 mm) w=100 mm h=60 mm\n  }\n"
-    "  sketch q on deck2 {\n    rect r corner=(-50 mm, -30 mm) w=100 mm h=60 mm\n  }\n"
+    "  sketch q on deck2 {\n    rect r corner=(-30 mm, -30 mm) w=100 mm h=60 mm\n  }\n"
     "  surface s1 ruled from=[lo.c, hi.c]\n"
     "  trim t1 surface=s1 with=[cut] keep=side(-Z)\n"
     "  surface s2 ruled from=[ca.c, cb.c]\n"
@@ -505,8 +509,9 @@ valid(
     "  trim t3 surface=g with=[s2] keep=side_of((0 mm, 0 mm, 60 mm))\n",
     "t1: a cylinder's side (r = 25 mm, z = 0 to 40) cut by the plane z = 25, the piece toward -Z kept. "
     "t2 and t3: rectangles 100 x 60 at z = 50 and z = 60 cut by the cylinder s2 (r = 20, z = 30 to 70, "
-    "normal outward), which stays; t2 keeps the piece nearest (40, 20, 50), the rectangle less the "
-    "disc, t3 the piece on the side of s2 where (0, 0, 60) lies, the disc. s1, f and g end.",
+    "normal outward), which stays; g's rectangle runs x = -30 to 70. t2 keeps the piece nearest (40, 20, 50), "
+    "the rectangle less the disc; t3 the pieces whose centroid of area is on the side of s2 where "
+    "(0, 0, 60) lies: the disc, since the other piece's centroid is at x = 25.3, outside. s1, f and g end.",
     {"t1": sheet(cyl_cut, [0, 0, 12.5], [-Rc, -Rc, 0], [Rc, Rc, 25], 1, 2),
      "s2": sheet(2 * PI * 20 * 40, [0, 0, 50], [-20, -20, 30], [20, 20, 70], 1, 2),
      "t2": sheet(6000 - PI * 400, [0, 0, 50], [-50, -30, 50], [50, 30, 50], 1, 5),
@@ -669,7 +674,7 @@ valid(
     "  surface a fill boundary=[sa.r.bottom, sa.r.right, sa.r.top, sa.r.left]\n"
     "  surface b fill boundary=[sb.r.bottom, sb.r.right, sb.r.top, sb.r.left]\n"
     "  blend b1 between=[a.face, b.face] edges=[a.edge(sa.r.top), b.edge(sb.r.bottom)] "
-    "continuity=[G2, G2] tangent_magnitude=[1.0, 1.0]\n",
+    "continuity=[G2, G2] tangent_magnitude=[1, 1]\n",
     "Two planar sheets, y = 0 to 20 at z = 0 and y = 40 to 60 at z = 30, joined by the quintic blend of "
     "§ Blends from a's side y = 20 (read with a on its left seen from +Z: toward -X) to b's side y = 40 "
     "(from its end nearer, x = 60). Both sides G2 on planes: the derivatives are m (0, 1, 0) with m the "
@@ -832,8 +837,8 @@ invalid("srf_err_trim_nothing", "A trim whose cutter crosses nothing",
 invalid("srf_err_extend_natural", "A natural extension of a fitted patch",
         "  plane far from=plane.XZ offset=-40 mm\n"
         "  plane right from=plane.YZ offset=40 mm\n"
-        "  sketch f on plane.XZ {\n    arc a start=(0 mm, 0 mm) end=(40 mm, 0 mm) through=(20 mm, 5 mm)\n  }\n"
-        "  sketch b on far {\n    arc a start=(0 mm, 0 mm) end=(40 mm, 0 mm) through=(20 mm, 5 mm)\n  }\n"
+        "  sketch f on plane.XZ {\n    arc a start=(40 mm, 0 mm) end=(0 mm, 0 mm) through=(20 mm, 5 mm)\n  }\n"
+        "  sketch b on far {\n    arc a start=(40 mm, 0 mm) end=(0 mm, 0 mm) through=(20 mm, 5 mm)\n  }\n"
         "  sketch l on plane.YZ {\n    line l start=(0 mm, 0 mm) end=(40 mm, 0 mm)\n  }\n"
         "  sketch r on right {\n    line l start=(0 mm, 0 mm) end=(40 mm, 0 mm)\n  }\n"
         "  surface s boundary u=[f.a, b.a] v=[l.l, r.l]\n"
