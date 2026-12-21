@@ -44,7 +44,11 @@ e1 = Cylinder(23, 55, align=(Align.CENTER, Align.CENTER, Align.MIN)).faces().fil
 a = Pos(20, 10, -20) * Rectangle(40, 20)
 b = Pos(20, 22.5, -20) * Rectangle(40, 5)
 e2 = sew(a.faces()[0], b.faces()[0])
-bodies = {'main': (main, 'solid'), 'e1': (Shell([e1]), 'sheet'), 'e2': (e2, 'sheet')}
+L = Pos(0, 0, -40) * Polygon((0, 0), (60, 0), (60, 30), (30, 30), (30, 60), (0, 60), align=None)
+sc = Pos(0, 0, -40) * Polygon((30, 30), (60, 30), (60, 40), (40, 40), align=None)
+sd = Pos(0, 0, -40) * Polygon((30, 30), (40, 40), (40, 60), (30, 60), align=None)
+e3 = sew(L.faces()[0], sc.faces()[0], sd.faces()[0])
+bodies = {'main': (main, 'solid'), 'e1': (Shell([e1]), 'sheet'), 'e2': (e2, 'sheet'), 'e3': (e3, 'sheet')}
 
 
 from OCP.BRepGProp import BRepGProp

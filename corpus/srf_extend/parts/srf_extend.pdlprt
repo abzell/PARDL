@@ -13,4 +13,15 @@ part srf_extend "Extended sheets" {
   }
   surface p fill boundary=[k.r.bottom, k.r.right, k.r.top, k.r.left]
   extend e2 surface=p edges=[p.edge(k.r.top)] distance=5 mm type=linear
+  plane low_p from=plane.XY offset=-40 mm
+  sketch l on low_p {
+    line a start=(0 mm, 0 mm) end=(60 mm, 0 mm)
+    line b start=(60 mm, 0 mm) end=(60 mm, 30 mm)
+    line c start=(60 mm, 30 mm) end=(30 mm, 30 mm)
+    line d start=(30 mm, 30 mm) end=(30 mm, 60 mm)
+    line e start=(30 mm, 60 mm) end=(0 mm, 60 mm)
+    line f start=(0 mm, 60 mm) end=(0 mm, 0 mm)
+  }
+  surface q fill boundary=[l.a, l.b, l.c, l.d, l.e, l.f]
+  extend e3 surface=q edges=[q.edge(l.c), q.edge(l.d)] distance=10 mm type=linear
 }

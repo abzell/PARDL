@@ -295,8 +295,10 @@ the face's outward conormal there (§ Boundary).
   otherwise; `type=linear` takes any face). The face keeps its ID, the edge its name, and the new
   edges at the ends of the extension are named as for `linear`.
 
-Edges of one face that meet at a corner are extended each on its own; where extensions overlap at a
-convex corner they are cut by the plane through the corner that bisects the angle between their k̂.
+Edges of one face that meet at a corner are extended each on its own. Where two extensions overlap
+(at a corner where the face's angle exceeds 180°), the plane through the corner that bisects the
+angle between their k̂ cuts both, and each keeps the side its own edge leaves the corner on; the ends
+cut there join and are no free edges.
 
 ## Knit
 

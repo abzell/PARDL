@@ -525,6 +525,15 @@ valid(
 
 # --- 8. extensions ------------------------------------------------------------------------------------
 
+# e3: the L (2700 mm^2, centroid (25, 25)) and two strips, each the rectangle 30 x 10 (centroid
+# (45, 35) for the strip along y = 30) less the triangle (30, 30), (30, 40), (40, 40) beyond x = y
+strip_a = 300 - 50
+strip_x = (300 * 45 - 50 * (100 / 3)) / strip_a
+strip_y = (300 * 35 - 50 * (110 / 3)) / strip_a
+L_area = 2700 + 2 * strip_a
+L_cx = (2700 * 25 + strip_a * (strip_x + strip_y)) / L_area  # the other strip is its mirror in x = y
+assert close(L_area, 3200, 1e-12)
+
 valid(
     "srf_extend", "Extended sheets",
     "  sketch h on plane.XY {\n    circle c1 center=(0 mm, 0 mm) r=20 mm\n  }\n"
@@ -534,20 +543,34 @@ valid(
     "  plane side_p from=plane.XY offset=-20 mm\n"
     "  sketch k on side_p {\n    rect r corner=(0 mm, 0 mm) w=40 mm h=20 mm\n  }\n"
     "  surface p fill boundary=[k.r.bottom, k.r.right, k.r.top, k.r.left]\n"
-    "  extend e2 surface=p edges=[p.edge(k.r.top)] distance=5 mm type=linear\n",
+    "  extend e2 surface=p edges=[p.edge(k.r.top)] distance=5 mm type=linear\n"
+    "  plane low_p from=plane.XY offset=-40 mm\n"
+    "  sketch l on low_p {\n    line a start=(0 mm, 0 mm) end=(60 mm, 0 mm)\n    line b start=(60 mm, 0 mm) end=(60 mm, 30 mm)\n"
+    "    line c start=(60 mm, 30 mm) end=(30 mm, 30 mm)\n    line d start=(30 mm, 30 mm) end=(30 mm, 60 mm)\n"
+    "    line e start=(30 mm, 60 mm) end=(0 mm, 60 mm)\n    line f start=(0 mm, 60 mm) end=(0 mm, 0 mm)\n  }\n"
+    "  surface q fill boundary=[l.a, l.b, l.c, l.d, l.e, l.f]\n"
+    "  extend e3 surface=q edges=[q.edge(l.c), q.edge(l.d)] distance=10 mm type=linear\n",
     "e1: the offset of a cylinder's side (radius 23 mm, z = 0 to 50) continued along its own surface "
     "past its top edge by 5 mm: radius 23 mm, z = 0 to 55. e2: a planar 40 x 20 fill at z = -20 "
     "extended linearly across its top side (y = 20) by 5 mm: a strip 40 x 5 added in its plane, a "
-    "face of its own, e2.face(p.edge(k.r.top)).",
+    "face of its own, e2.face(p.edge(k.r.top)). e3: an L-shaped fill at z = -40 (the square 60 x 60 "
+    "less its corner x, y > 30) extended linearly by 10 mm across the two sides that meet at the inner "
+    "corner (30, 30); the strips overlap there and the plane x = y through the corner cuts both: each "
+    "strip is 30 x 10 less a triangle of 50 mm^2.",
     {"main": solid(PI * R * R * Hc, [0, 0, Hc / 2], [-R, -R, 0], [R, R, Hc]),
      "e1": sheet(2 * PI * 23 * 55, [0, 0, 27.5], [-23, -23, 0], [23, 23, 55], 1, 2),
-     "e2": sheet(40 * 25.0, [20, 12.5, -20], [0, 0, -20], [40, 25, -20], 2, 6)},
+     "e2": sheet(40 * 25.0, [20, 12.5, -20], [0, 0, -20], [40, 25, -20], 2, 6),
+     "e3": sheet(L_area, [L_cx, L_cx, -40], [0, 0, -40], [60, 60, -40], 3, 8)},
     "main = Cylinder(20, 50, align=(Align.CENTER, Align.CENTER, Align.MIN))\n"
     "e1 = Cylinder(23, 55, align=(Align.CENTER, Align.CENTER, Align.MIN)).faces().filter_by(GeomType.CYLINDER)[0]\n"
     "a = Pos(20, 10, -20) * Rectangle(40, 20)\n"
     "b = Pos(20, 22.5, -20) * Rectangle(40, 5)\n"
     "e2 = sew(a.faces()[0], b.faces()[0])\n"
-    "bodies = {'main': (main, 'solid'), 'e1': (Shell([e1]), 'sheet'), 'e2': (e2, 'sheet')}\n",
+    "L = Pos(0, 0, -40) * Polygon((0, 0), (60, 0), (60, 30), (30, 30), (30, 60), (0, 60), align=None)\n"
+    "sc = Pos(0, 0, -40) * Polygon((30, 30), (60, 30), (60, 40), (40, 40), align=None)\n"
+    "sd = Pos(0, 0, -40) * Polygon((30, 30), (40, 40), (40, 60), (30, 60), align=None)\n"
+    "e3 = sew(L.faces()[0], sc.faces()[0], sd.faces()[0])\n"
+    "bodies = {'main': (main, 'solid'), 'e1': (Shell([e1]), 'sheet'), 'e2': (e2, 'sheet'), 'e3': (e3, 'sheet')}\n",
 )
 
 # --- 9. a solid split by a sheet; an extrusion up to a sheet ------------------------------------------

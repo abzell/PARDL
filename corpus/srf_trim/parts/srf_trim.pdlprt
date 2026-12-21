@@ -23,7 +23,7 @@ part srf_trim "Trimmed sheets" {
     rect r corner=(-50 mm, -30 mm) w=100 mm h=60 mm
   }
   sketch q on deck2 {
-    rect r corner=(-50 mm, -30 mm) w=100 mm h=60 mm
+    rect r corner=(-30 mm, -30 mm) w=100 mm h=60 mm
   }
   surface s1 ruled from=[lo.c, hi.c]
   trim t1 surface=s1 with=[cut] keep=side(-Z)
