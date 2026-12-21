@@ -6,6 +6,8 @@ Format 0.1 rounds edges with a constant radius or one that varies from one end o
 other (spec/features.md § Fillet geometry). This chapter adds a way to choose which end is the start,
 a radius given at several points along the edge, a blend between two sets of faces that need not
 share an edge, and a full round that replaces a face by a round tangent to its two neighbours.
+Conic and curvature-continuous (G2) cross-sections, `shape=` and `continuity=`, are in
+spec/surfaces.md § Conic and curvature-continuous fillets.
 
 ```
 fillet taper edges=[edge(boss.cap_end & boss.side(s.r.bottom))] r=(2 mm, 5 mm) start_at=boss.side(s.r.right)
@@ -98,7 +100,7 @@ or a full round makes elsewhere (a cap where its extent ends inside the body) is
 
 | Statement | Order |
 | --- | --- |
-| `fillet` | edges, faces, to, side_a, middle, side_b, r, start_at, body, then the flag `full_round` |
+| `fillet` | edges, faces, to, side_a, middle, side_b, r, continuity, shape, start_at, body, then the flag `full_round` |
 
 ## Versions
 

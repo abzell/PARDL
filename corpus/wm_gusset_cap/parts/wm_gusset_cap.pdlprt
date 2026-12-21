@@ -1,0 +1,17 @@
+pardl 0.2
+
+part wm_gusset_cap "A gusset and end caps" {
+  material "S235" density=7.85 g/cm^3
+  weldment
+  curve3d ch polyline points=[(0 mm, 0 mm, 0 mm), (500 mm, 0 mm, 0 mm)]
+  curve3d cv polyline points=[(0 mm, 0 mm, 0 mm), (0 mm, 0 mm, 400 mm)]
+  curve3d ci polyline points=[(200 mm, 300 mm, 0 mm), (200 mm, 600 mm, 0 mm)]
+  member h profile="EN 10219 SHS 50x50x4" path=ch
+  member v profile="EN 10219 SHS 50x50x4" path=cv
+  member beam profile="IPE 100" path=ci
+  corner c1 members=[h, v] type=butt
+  gusset g1 between=[h, v] size=100 mm thickness=6 mm chamfer=15 mm
+  end_cap e1 member=v end=end thickness=5 mm inset=2 mm
+  end_cap e2 member=h end=end thickness=5 mm
+  end_cap e3 member=beam end=start thickness=10 mm
+}

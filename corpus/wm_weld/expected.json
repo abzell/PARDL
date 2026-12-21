@@ -1,0 +1,111 @@
+{
+  "note": "Two SHS 50 posts trimmed onto an SHS 100 rail. w1 is an all-around 3 mm fillet weld with a bead: its common edges are the post's outer loop (convex corners, radius 8) and inner loop (concave, radius 4) on the rail's face; the bead's volume is 1/2 s^2 along each line and 1/2 s^2 (pi/2) rho on each corner (Pappus, rho = r + s/3 outside, r - s/3 inside). w2 is intermittent (10 mm every 30 mm on each edge at least 10 mm long) without a bead. The bead is a body (w1), not in the cut list.",
+  "volume_mm3": 1450333.1851042549,
+  "area_mm2": 624256.4794757795,
+  "center_of_mass_mm": [
+    276.047005801555,
+    2.652652390838277e-15,
+    41.97271196896463
+  ],
+  "bbox_min_mm": [
+    0.0,
+    -50.0,
+    -50.0
+  ],
+  "bbox_max_mm": [
+    600.0,
+    50.0,
+    300.0
+  ],
+  "topology": {
+    "solids": 5
+  },
+  "baseline": [
+    "volume_mm3",
+    "area_mm2",
+    "center_of_mass_mm",
+    "bbox_min_mm",
+    "bbox_max_mm"
+  ],
+  "cut_list": [
+    {
+      "kind": "member",
+      "description": "EN 10219 SHS 100x100x5",
+      "profile": "EN 10219 SHS 100x100x5",
+      "quantity": 1,
+      "length_mm": 600.0,
+      "angles_deg": [
+        0.0,
+        0.0
+      ],
+      "radius_mm": null,
+      "thickness_mm": null,
+      "size_mm": null,
+      "chamfer_mm": null,
+      "inset_mm": null,
+      "mass_kg": 8.6457676048806,
+      "bodies": [
+        "t.l1"
+      ]
+    },
+    {
+      "kind": "member",
+      "description": "EN 10219 SHS 50x50x4",
+      "profile": "EN 10219 SHS 50x50x4",
+      "quantity": 2,
+      "length_mm": 250.0,
+      "angles_deg": [
+        0.0,
+        0.0
+      ],
+      "radius_mm": null,
+      "thickness_mm": null,
+      "size_mm": null,
+      "chamfer_mm": null,
+      "inset_mm": null,
+      "mass_kg": 1.363538027968156,
+      "bodies": [
+        "b1.c1",
+        "b2.c2"
+      ]
+    }
+  ],
+  "welds": [
+    {
+      "name": "w1",
+      "type": "fillet",
+      "size_mm": 3.0,
+      "throat_mm": 2.1213203435596424,
+      "length_mm": 347.398223686155,
+      "path_mm": 347.398223686155,
+      "pitch_mm": null,
+      "side": "arrow",
+      "all_around": true,
+      "field": false,
+      "bead": true,
+      "bead_volume_mm3": 1563.2920065876976,
+      "between": [
+        "b1.c1",
+        "t.l1"
+      ]
+    },
+    {
+      "name": "w2",
+      "type": "fillet",
+      "size_mm": 3.0,
+      "throat_mm": 2.1213203435596424,
+      "length_mm": 120.0,
+      "path_mm": 347.398223686155,
+      "pitch_mm": 30.0,
+      "side": "both",
+      "all_around": false,
+      "field": true,
+      "bead": false,
+      "bead_volume_mm3": null,
+      "between": [
+        "b2.c2",
+        "t.l1"
+      ]
+    }
+  ]
+}

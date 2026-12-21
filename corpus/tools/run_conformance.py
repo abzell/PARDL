@@ -221,6 +221,9 @@ def ask(tool, case, level, timeout):
 
 # --- comparing -------------------------------------------------------------------------------------
 
+CONTINUITY_LIMITS = {"gap_mm": 1e-5, "angle_deg": 1e-3, "curvature_jump_per_mm": 1e-4}
+
+
 def tolerance(path):
     """(kind, amount) for a number at `path` (a list of keys and indices from the top)."""
     top = path[0]
@@ -230,6 +233,8 @@ def tolerance(path):
         return ("abs", 1e-6)
     if leaf in EXACT:
         return ("abs", 0.0)
+    if top == "continuity":  # spec/surfaces.md § Continuity: each measure at most its limit
+        return ("limit", CONTINUITY_LIMITS.get(leaf, 0.0))
     if top == "views":
         if leaf in ("eye", "up", "right", "scale", "hatch_angle_deg"):
             return ("abs", 1e-9)
@@ -244,6 +249,8 @@ def tolerance(path):
         return ("abs", 1e-6)
     if top == "welds":
         return ("rel", 1e-6)
+    if top == "cut_list":  # spec/weldments.md § Conformance
+        return {"mass_kg": ("rel", 1e-9), "angles_deg": ("abs", 1e-9)}.get(leaf, ("abs", 1e-6))
     if top == "material":
         return ("rel", 1e-9)
     if top == "bom":
@@ -295,6 +302,10 @@ def compare(path, exp, got, out):
             out.append(f"{where(path)}: expected {exp}, got {json.dumps(got)}")
             return
         kind, tol = tolerance(path)
+        if kind == "limit":
+            if not 0 <= got <= tol:
+                out.append(f"{where(path)}: {got} is not between 0 and the limit {tol:g}")
+            return
         bound = allowed(kind, tol, exp)
         if kind == "rel_abs":
             kind, tol = "abs", bound

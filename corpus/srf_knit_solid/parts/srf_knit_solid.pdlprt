@@ -1,0 +1,15 @@
+pardl 0.2
+
+part srf_knit_solid "A frustum knit from three sheets" {
+  plane top from=plane.XY offset=60 mm
+  sketch lo on plane.XY {
+    circle c center=(0 mm, 0 mm) r=30 mm
+  }
+  sketch hi on top {
+    circle c center=(0 mm, 0 mm) r=15 mm
+  }
+  surface side ruled from=[lo.c, hi.c]
+  surface cap_lo fill boundary=[lo.c]
+  surface cap_hi fill boundary=[hi.c]
+  knit k1 surfaces=[side, cap_lo, cap_hi] tolerance=0.01 mm solid
+}

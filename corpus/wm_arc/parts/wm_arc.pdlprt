@@ -1,0 +1,12 @@
+pardl 0.2
+
+part wm_arc "Members along a bent curve and a sketch arc" {
+  material "S235" density=7.85 g/cm^3
+  weldment
+  sketch s on plane.XY {
+    arc a center=(0 mm, -600 mm) start=(300 mm, -600 mm) end=(0 mm, -300 mm)
+  }
+  curve3d hoop polyline points=[(0 mm, 0 mm, 0 mm), (400 mm, 0 mm, 0 mm), (400 mm, 0 mm, 300 mm)] bend=100 mm
+  member rail profile="EN 10219 CHS 48.3x3.2" path=hoop
+  member bow profile="EN 10219 SHS 50x50x4" path=s.a align=left
+}

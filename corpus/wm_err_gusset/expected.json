@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E8107"
+  ],
+  "lines": [
+    16
+  ],
+  "fails": true,
+  "note": "A gusset between segments at 45 deg."
+}

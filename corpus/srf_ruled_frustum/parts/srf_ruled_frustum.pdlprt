@@ -1,0 +1,12 @@
+pardl 0.2
+
+part srf_ruled_frustum "A ruled surface between two circles" {
+  plane top from=plane.XY offset=60 mm
+  sketch lo on plane.XY {
+    circle c center=(0 mm, 0 mm) r=30 mm
+  }
+  sketch hi on top {
+    circle c center=(0 mm, 0 mm) r=15 mm
+  }
+  surface s2 ruled from=[lo.c, hi.c]
+}

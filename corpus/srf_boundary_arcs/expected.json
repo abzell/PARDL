@@ -1,0 +1,49 @@
+{
+  "note": "Four arcs over the square 80 x 80: rising 15 mm along x (planes y = 0 and y = 80) and 10 mm along y (x = 0 and x = 80), each sketched on a frame whose y axis points down, so that the arc drawn counterclockwise from x = 0 (or y = 0) rises. The bilinear Coons patch of \u00a7 Boundary separates into x(u), y(v) and z = z1(u) + z3(v), highest (25 mm) at the centre; area and centroid by Gauss-Legendre quadrature, checked against the kernel's fit of the same formula.",
+  "codes": [],
+  "volume_mm3": 0,
+  "area_mm2": 7228.210599764289,
+  "center_of_mass_mm": [
+    40.00000000000046,
+    39.99999999999814,
+    16.591234145000474
+  ],
+  "bbox_min_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    80.00000000000001,
+    80.00000000000003,
+    25.000000000000004
+  ],
+  "topology": {
+    "solids": 0
+  },
+  "bodies": {
+    "s3": {
+      "kind": "sheet",
+      "area_mm2": 7228.210599764289,
+      "center_of_mass_mm": [
+        40.00000000000046,
+        39.99999999999814,
+        16.591234145000474
+      ],
+      "bbox_min_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        80.00000000000001,
+        80.00000000000003,
+        25.000000000000004
+      ],
+      "topology": {
+        "faces": 1,
+        "free_edges": 4
+      }
+    }
+  }
+}

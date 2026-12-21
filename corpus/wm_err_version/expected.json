@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E0001"
+  ],
+  "lines": [
+    4
+  ],
+  "fails": true,
+  "note": "`weldment` is a reserved word under a pardl 0.1 header."
+}

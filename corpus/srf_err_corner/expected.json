@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E8201"
+  ],
+  "lines": [
+    18
+  ],
+  "fails": true,
+  "note": "The side C4 ends 10 mm short of C2's end: the corner P11 is not met."
+}

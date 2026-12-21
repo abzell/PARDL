@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E8202"
+  ],
+  "lines": [
+    8
+  ],
+  "fails": true,
+  "note": "Detail features do not act on sheets."
+}

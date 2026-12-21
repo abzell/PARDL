@@ -11,7 +11,7 @@ drawing views: the total visible and hidden length of each view on the sheet, to
 the total area of a section's or a breakout's cut faces, to 1e-6 relative.
 
 Usage: python3 corpus/tools/compare_reference.py [corpus_dir]
-Needs `pip install build123d`. Run in CI only; build123d is never part of the product.
+Needs `pip install build123d==0.14.0`. Run in CI only; build123d is never part of the product.
 """
 import json
 import os
@@ -123,8 +123,10 @@ def main():
                 b = gb.get(n)
                 if b is None:
                     continue
-                if not close_rel(b["volume_mm3"], eb["volume_mm3"]):
-                    problems.append(f"bodies.{n}.volume_mm3: build123d {b['volume_mm3']} vs expected {eb['volume_mm3']}")
+                # a sheet body (spec/surfaces.md) has an area where a solid has a volume
+                key = "area_mm2" if eb.get("kind") == "sheet" else "volume_mm3"
+                if not close_rel(b[key], eb[key]):
+                    problems.append(f"bodies.{n}.{key}: build123d {b[key]} vs expected {eb[key]}")
                 for key in ("center_of_mass_mm", "bbox_min_mm", "bbox_max_mm"):
                     if not all(close_abs(x, y) for x, y in zip(b[key], eb[key])):
                         problems.append(f"bodies.{n}.{key}: build123d {b[key]} vs expected {eb[key]}")

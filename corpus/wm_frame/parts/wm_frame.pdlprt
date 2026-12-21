@@ -1,0 +1,10 @@
+pardl 0.2
+
+part wm_frame "SHS frame with mitered corners" {
+  material "S235" density=7.85 g/cm^3
+  weldment
+  sketch outline on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=600 mm h=400 mm
+  }
+  member rails profile="EN 10219 SHS 50x50x4" path=outline.r align=top_left
+}

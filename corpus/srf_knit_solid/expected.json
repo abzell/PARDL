@@ -1,0 +1,50 @@
+{
+  "note": "The ruled frustum side and two planar fills of its circles, knit along the circles into a closed sheet and made a solid: the frustum, volume pi h (r1^2 + r1 r2 + r2^2) / 3. The caps' normals are turned to agree with the side's (outward).",
+  "codes": [],
+  "volume_mm3": 98960.16858807848,
+  "area_mm2": 12277.646617093767,
+  "center_of_mass_mm": [
+    0.0,
+    0.0,
+    23.57142857142857
+  ],
+  "bbox_min_mm": [
+    -30.0,
+    -30.0,
+    0
+  ],
+  "bbox_max_mm": [
+    30.0,
+    30.0,
+    60.0
+  ],
+  "topology": {
+    "solids": 1
+  },
+  "bodies": {
+    "k1": {
+      "volume_mm3": 98960.16858807848,
+      "center_of_mass_mm": [
+        0,
+        0,
+        23.571428571428573
+      ],
+      "bbox_min_mm": [
+        -30.0,
+        -30.0,
+        0
+      ],
+      "bbox_max_mm": [
+        30.0,
+        30.0,
+        60.0
+      ],
+      "topology": {
+        "solids": 1
+      }
+    }
+  },
+  "baseline": [
+    "area_mm2"
+  ]
+}

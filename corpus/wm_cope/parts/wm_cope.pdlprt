@@ -1,0 +1,13 @@
+pardl 0.2
+
+part wm_cope "A round tube coped onto another" {
+  material "S235" density=7.85 g/cm^3
+  weldment
+  sketch s on plane.XY {
+    line l1 start=(0 mm, 0 mm) end=(400 mm, 0 mm)
+  }
+  curve3d c1 polyline points=[(200 mm, 0 mm, 300 mm), (200 mm, 0 mm, 0 mm)]
+  member main profile="EN 10219 CHS 60.3x3.2" path=s.l1
+  member branch profile="EN 10219 CHS 48.3x3.2" path=c1
+  trim t1 members=[branch] to=main type=cope
+}

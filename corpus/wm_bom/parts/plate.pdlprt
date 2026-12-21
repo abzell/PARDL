@@ -1,0 +1,10 @@
+pardl 0.2
+
+part plate "Top plate" {
+  material "S235" density=7.85 g/cm^3
+  meta number="PL-1"
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=400 mm h=300 mm
+  }
+  extrude body from s.r distance=5 mm
+}

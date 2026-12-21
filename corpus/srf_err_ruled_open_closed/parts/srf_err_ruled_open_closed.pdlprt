@@ -1,0 +1,12 @@
+pardl 0.2
+
+part srf_err_ruled_open_closed "A ruled surface between a circle and a line" {
+  plane top from=plane.XY offset=20 mm
+  sketch lo on plane.XY {
+    circle c center=(0 mm, 0 mm) r=20 mm
+  }
+  sketch hi on top {
+    line l start=(0 mm, 0 mm) end=(20 mm, 0 mm)
+  }
+  surface s ruled from=[lo.c, hi.l]
+}

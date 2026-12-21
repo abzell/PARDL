@@ -1,0 +1,5 @@
+format = "0.1"
+name = "wm_err_after_hole"
+entry = "parts/wm_err_after_hole.pdlprt"
+units = "mm"
+license = "Apache-2.0"

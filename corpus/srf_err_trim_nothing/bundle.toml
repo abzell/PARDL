@@ -1,0 +1,5 @@
+format = "0.1"
+name = "srf_err_trim_nothing"
+entry = "parts/srf_err_trim_nothing.pdlprt"
+units = "mm"
+license = "Apache-2.0"

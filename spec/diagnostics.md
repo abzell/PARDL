@@ -37,7 +37,7 @@ Every diagnostic has:
 | E5xxx | Features and geometry |
 | E6xxx | Assemblies and connectors (spec/assembly.md: the codes listed here are normative, the others draft) |
 | E7xxx, I7xxx | Product and manufacturing information (spec/pmi.md) |
-| E8xxx | Sheet metal (spec/sheet-metal.md) |
+| E8xxx | Phase 5: sheet metal E80xx (spec/sheet-metal.md), weldments E81xx (spec/weldments.md), surfaces E82xx (spec/surfaces.md) |
 | E9xxx, W9xxx | Drawings (spec/drawing.md), up to 9899 |
 | E99xx, W99xx, I99xx | Never used by the format: left to implementations for codes of their own |
 
@@ -176,6 +176,25 @@ Every diagnostic has:
 | E8009 | a corner whose flanges do not meet as its type requires (spec/sheet-metal.md) |
 | E8010 | a flat pattern whose pieces overlap; the message names two (spec/sheet-metal.md) |
 | E8011 | a forming tool part without a `form` body, or with a body other than `form` and `cut` (spec/sheet-metal.md) |
+| E8101 | a statement a weldment part does not take, a statement of spec/weldments.md after a hole or cut, or one without or before `weldment` (spec/weldments.md) |
+| E8102 | a profile library that cannot be read or breaks its rules, or a designation it does not hold; the message names the file (spec/weldments.md) |
+| E8103 | a member path that is not a chain of lines and arcs of one sketch or one polyline curve (spec/weldments.md) |
+| E8104 | a weldment reference that is not the segment or plane its argument needs (spec/weldments.md) |
+| E8105 | a weldment corner whose segments do not meet as its type requires, or an end of an arc that would not be normal to its path (spec/weldments.md) |
+| E8106 | a trim whose end or target cannot be found: a tie, a segment parallel to its target (spec/weldments.md) |
+| E8107 | a gusset whose segments are not straight, perpendicular and meeting (spec/weldments.md) |
+| E8108 | an end cap on an end that is not square, or an inset that does not fit (spec/weldments.md) |
+| E8109 | a weldment body whose end cuts meet inside its section (spec/weldments.md) |
+| E8110 | a weld in a weldment part between two bodies without a common edge (spec/weldments.md) |
+| E8201 | curves that do not form what a surface construction needs: corners or joints that do not meet, an open and a closed curve in `ruled`, a fill loop that is neither planar nor of three or four curves (spec/surfaces.md) |
+| E8202 | a body of the wrong kind: a solid where a sheet is wanted, a sheet in a solid or detail feature, a pattern, mirror or `boolean` (spec/surfaces.md) |
+| E8203 | a degenerate surface: an offset or thickening that passes a centre of curvature, a patch or blend whose normal vanishes (spec/surfaces.md) |
+| E8204 | a trim that cannot decide which pieces to keep, or a cutter that crosses nothing (spec/surfaces.md) |
+| E8205 | an extension of an edge that is not a free edge of the sheet, or a natural extension of a face that is not a plane, cylinder, cone, sphere or torus (spec/surfaces.md) |
+| E8206 | sheets that a knit does not join into one, or a `solid` knit with free edges; the message names them (spec/surfaces.md) |
+| E8207 | a continuity a construction does not take, or a G1 side without a face to be tangent to (spec/surfaces.md) |
+| E8208 | a split line whose tool does not divide the face (spec/surfaces.md) |
+| E8209 | a blend edge that is not an edge of its face (spec/surfaces.md) |
 | E9001 | invalid argument of a drawing or template statement: unknown, missing, misplaced, repeated, of the wrong kind or outside its rule (spec/drawing.md) |
 | E9002 | a drawing without a sheet |
 | E9003 | a sheet's template is for another size or orientation; the message names both |

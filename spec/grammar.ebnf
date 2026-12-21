@@ -41,6 +41,8 @@ part_item       = tolerance_decl
                 | feature_stmt
                 | body_stmt                                     (* format 0.2 *)
                 | sheet_stmt                                    (* format 0.2 *)
+                | weldment_stmt                                 (* format 0.2 *)
+                | surface_stmt                                  (* format 0.2 *)
                 | pmi_decl                                      (* format 0.2 *)
                 | tag_decl
                 | config_decl
@@ -185,6 +187,21 @@ sheet_stmt      = "sheet_metal" , { arg }
 sheet_kw        = "flange" | "edge_flange" | "miter_flange" | "bend" | "jog" | "hem" | "corner"
                 | "form" | "flat_pattern" ;
 
+(* Weldments (format 0.2, spec/weldments.md); the arguments are checked there. Before format 0.2
+   weldment is a reserved word; member, trim, gusset, end_cap and weld are soft (statements only when
+   a name follows them). *)
+weldment_stmt   = "weldment" , { arg }
+                | weldment_kw , IDENT , { arg } , [ suppress_clause ] ;
+weldment_kw     = "member" | "trim" | "gusset" | "end_cap" | "weld" ;
+
+(* Surfaces (format 0.2, spec/surfaces.md); the arguments are checked there, `trim` with `surface=`
+   included (weldment_kw). Before format 0.2 surface, boundary and fill are reserved words; blend,
+   extend, knit, thicken and split_line are soft. *)
+surface_stmt    = "surface" , IDENT , surface_kind , { arg } , [ suppress_clause ]
+                | surface_kw , IDENT , { arg } , [ suppress_clause ] ;
+surface_kind    = "offset" | "ruled" | "boundary" | "fill" ;
+surface_kw      = "blend" | "extend" | "knit" | "thicken" | "split_line" ;
+
 suppress_clause = "suppress" , "if" , expr ;                    (* the only conditional *)
 
 arg             = named_arg | from_clause | flag ;
@@ -195,7 +212,11 @@ call_arg        = IDENT , "=" , expr | flag ;                   (* a comma separ
 flag            = IDENT ;                                       (* symmetric, through_all, ... *)
 value_list      = value , { "," , value } ;                     (* only in statement arguments *)
 
-value           = expr | direction | vector | list | query | STRING ;
+value           = expr | direction | vector | list | query | STRING
+                | CONTINUITY                                     (* format 0.2, spec/surfaces.md *)
+                | keep_call ;                                    (* format 0.2, spec/surfaces.md § Trim *)
+keep_call       = "side" , "(" , direction , ")"
+                | ( "side_of" | "contains" ) , "(" , vector , ")" ;
 vector          = "(" , expr , "," , expr , { "," , expr } , ")" ;
 list            = "[" , [ value , { "," , value } ] , "]" ;
 direction       = ( "+" | "-" ) , AXIS_NAME ;                   (* +Y, -Z *)
@@ -279,6 +300,7 @@ RESERVED_KW     = "assembly" | "instance" | "mate" | "skeleton" | "bom" | "pmi" 
 
 IDENT           = ( "a".."z" | "_" ) , { "a".."z" | "0".."9" | "_" } ;   (* not a keyword *)
 AXIS_NAME       = "X" | "Y" | "Z" | "XY" | "YZ" | "XZ" ;           (* lexed as UPPER, checked by the parser *)
+CONTINUITY      = "G0" | "G1" | "G2" ;          (* format 0.2; lexed as UPPER, checked by the parser *)
 HASH            = "#" ;   (* only when directly after a token and directly before a digit; else a comment *)
 INT             = digit , { digit } ;
 NUMBER          = INT , [ "." , INT ] , [ ( "e" | "E" ) , [ "+" | "-" ] , INT ] ;

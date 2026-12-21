@@ -1,0 +1,14 @@
+pardl 0.2
+
+part srf_blend "A curvature-continuous blend between two sheets" {
+  plane up from=plane.XY offset=30 mm
+  sketch sa on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=60 mm h=20 mm
+  }
+  sketch sb on up {
+    rect r corner=(0 mm, 40 mm) w=60 mm h=20 mm
+  }
+  surface a fill boundary=[sa.r.bottom, sa.r.right, sa.r.top, sa.r.left]
+  surface b fill boundary=[sb.r.bottom, sb.r.right, sb.r.top, sb.r.left]
+  blend b1 between=[a.face, b.face] edges=[a.edge(sa.r.top), b.edge(sb.r.bottom)] continuity=[G2, G2] tangent_magnitude=[1, 1]
+}

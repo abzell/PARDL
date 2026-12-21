@@ -1,0 +1,10 @@
+pardl 0.2
+
+part srf_err_trim_nothing "A trim whose cutter crosses nothing" {
+  sketch k on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=40 mm h=20 mm
+  }
+  surface p fill boundary=[k.r.bottom, k.r.right, k.r.top, k.r.left]
+  plane cut from=plane.XY offset=-5 mm
+  trim t surface=p with=[cut] keep=side(+Z)
+}

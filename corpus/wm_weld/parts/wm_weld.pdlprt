@@ -1,0 +1,17 @@
+pardl 0.2
+
+part wm_weld "Welds between members, one with a bead" {
+  material "S235" density=7.85 g/cm^3
+  weldment
+  sketch s on plane.XY {
+    line l1 start=(0 mm, 0 mm) end=(600 mm, 0 mm)
+  }
+  curve3d c1 polyline points=[(300 mm, 0 mm, 300 mm), (300 mm, 0 mm, 0 mm)]
+  curve3d c2 polyline points=[(100 mm, 0 mm, 300 mm), (100 mm, 0 mm, 0 mm)]
+  member t profile="EN 10219 SHS 100x100x5" path=s.l1
+  member b1 profile="EN 10219 SHS 50x50x4" path=c1
+  member b2 profile="EN 10219 SHS 50x50x4" path=c2
+  trim t1 members=[b1, b2] to=t
+  weld w1 between=[b1, t] type=fillet size=3 mm all_around bead
+  weld w2 between=[b2, t] type=fillet size=3 mm length=10 mm pitch=30 mm side=both field
+}

@@ -1,0 +1,5 @@
+format = "0.1"
+name = "wm_butt"
+entry = "parts/wm_butt.pdlprt"
+units = "mm"
+license = "Apache-2.0"

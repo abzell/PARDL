@@ -1,0 +1,81 @@
+{
+  "note": "A planar sheet (y = -30 to 0 at z = 0) and a patch from its edge y = 0 to a line 40 mm away and 20 mm up between two arcs of radius 50 mm that leave the sheet's plane along +Y, its side C1 tangent to the sheet (G1: the cross derivative along +Y, the sheet's outward conormal, of length the distance to the opposite side), the others G0. The cubically blended Coons patch with Gregory's twists; area and centroid by quadrature. Its join with the sheet: gap and normal angle 0.",
+  "codes": [],
+  "volume_mm3": 0,
+  "area_mm2": 4581.885654003834,
+  "center_of_mass_mm": [
+    30.000000000001574,
+    7.2022748911543015,
+    4.167341601715346
+  ],
+  "bbox_min_mm": [
+    0,
+    -30,
+    -3.1554436208840472e-30
+  ],
+  "bbox_max_mm": [
+    60.00000000000001,
+    40.000000000000014,
+    20.000000000000004
+  ],
+  "topology": {
+    "solids": 0
+  },
+  "bodies": {
+    "base": {
+      "kind": "sheet",
+      "area_mm2": 1800.0,
+      "center_of_mass_mm": [
+        30,
+        -15,
+        0
+      ],
+      "bbox_min_mm": [
+        0,
+        -30,
+        0
+      ],
+      "bbox_max_mm": [
+        60,
+        0,
+        0
+      ],
+      "topology": {
+        "faces": 1,
+        "free_edges": 4
+      }
+    },
+    "s5": {
+      "kind": "sheet",
+      "area_mm2": 2781.885654003834,
+      "center_of_mass_mm": [
+        30.00000000000259,
+        21.56810432291378,
+        6.8637913541670645
+      ],
+      "bbox_min_mm": [
+        0.0,
+        0.0,
+        -3.1554436208840472e-30
+      ],
+      "bbox_max_mm": [
+        60.00000000000001,
+        40.000000000000014,
+        20.000000000000004
+      ],
+      "topology": {
+        "faces": 1,
+        "free_edges": 4
+      }
+    }
+  },
+  "continuity": {
+    "s5": {
+      "s5.edge(base.edge(sb.r.top))": {
+        "continuity": "G1",
+        "gap_mm": 0.0,
+        "angle_deg": 0.0
+      }
+    }
+  }
+}

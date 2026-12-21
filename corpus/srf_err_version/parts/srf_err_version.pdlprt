@@ -1,0 +1,9 @@
+pardl 0.1
+
+part srf_err_version "A surface under format 0.1" {
+  sketch h on plane.XY {
+    circle c1 center=(0 mm, 0 mm) r=20 mm
+  }
+  extrude housing from h.c1 distance=50 mm
+  surface s1 offset of=[housing.side(h.c1)] distance=3 mm
+}

@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E8207"
+  ],
+  "lines": [
+    8
+  ],
+  "fails": true,
+  "note": "A G2 fillet's cross-section is defined on a straight edge between planar faces."
+}

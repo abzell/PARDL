@@ -1,0 +1,27 @@
+pardl 0.2
+
+part srf_extend "Extended sheets" {
+  sketch h on plane.XY {
+    circle c1 center=(0 mm, 0 mm) r=20 mm
+  }
+  extrude housing from h.c1 distance=50 mm
+  surface s1 offset of=[housing.side(h.c1)] distance=3 mm
+  extend e1 surface=s1 edges=[s1.edge(housing.cap_end)] distance=5 mm type=natural
+  plane side_p from=plane.XY offset=-20 mm
+  sketch k on side_p {
+    rect r corner=(0 mm, 0 mm) w=40 mm h=20 mm
+  }
+  surface p fill boundary=[k.r.bottom, k.r.right, k.r.top, k.r.left]
+  extend e2 surface=p edges=[p.edge(k.r.top)] distance=5 mm type=linear
+  plane low_p from=plane.XY offset=-40 mm
+  sketch l on low_p {
+    line a start=(0 mm, 0 mm) end=(60 mm, 0 mm)
+    line b start=(60 mm, 0 mm) end=(60 mm, 30 mm)
+    line c start=(60 mm, 30 mm) end=(30 mm, 30 mm)
+    line d start=(30 mm, 30 mm) end=(30 mm, 60 mm)
+    line e start=(30 mm, 60 mm) end=(0 mm, 60 mm)
+    line f start=(0 mm, 60 mm) end=(0 mm, 0 mm)
+  }
+  surface q fill boundary=[l.a, l.b, l.c, l.d, l.e, l.f]
+  extend e3 surface=q edges=[q.edge(l.c), q.edge(l.d)] distance=10 mm type=linear
+}

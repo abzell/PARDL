@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E8205"
+  ],
+  "lines": [
+    19
+  ],
+  "fails": true,
+  "note": "A boundary patch is no plane, cylinder, cone, sphere or torus: only a linear extension."
+}

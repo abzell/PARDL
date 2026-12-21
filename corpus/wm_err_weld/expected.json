@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E8110"
+  ],
+  "lines": [
+    16
+  ],
+  "fails": true,
+  "note": "A weld between two members that do not touch."
+}

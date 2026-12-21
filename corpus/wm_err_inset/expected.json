@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E8108"
+  ],
+  "lines": [
+    15
+  ],
+  "fails": true,
+  "note": "An inset as large as the tube's wall."
+}

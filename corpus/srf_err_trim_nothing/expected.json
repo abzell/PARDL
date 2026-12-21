@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E8204"
+  ],
+  "lines": [
+    9
+  ],
+  "fails": true,
+  "note": "The plane z = -5 does not cross the sheet at z = 0: nothing to cut."
+}

@@ -1,0 +1,35 @@
+pardl 0.2
+
+part srf_trim "Trimmed sheets" {
+  plane top from=plane.XY offset=40 mm
+  plane cut from=plane.XY offset=25 mm
+  plane deck from=plane.XY offset=50 mm
+  plane deck2 from=plane.XY offset=60 mm
+  plane low from=plane.XY offset=30 mm
+  plane high from=plane.XY offset=70 mm
+  sketch lo on plane.XY {
+    circle c center=(0 mm, 0 mm) r=25 mm
+  }
+  sketch hi on top {
+    circle c center=(0 mm, 0 mm) r=25 mm
+  }
+  sketch ca on low {
+    circle c center=(0 mm, 0 mm) r=20 mm
+  }
+  sketch cb on high {
+    circle c center=(0 mm, 0 mm) r=20 mm
+  }
+  sketch p on deck {
+    rect r corner=(-50 mm, -30 mm) w=100 mm h=60 mm
+  }
+  sketch q on deck2 {
+    rect r corner=(-30 mm, -30 mm) w=100 mm h=60 mm
+  }
+  surface s1 ruled from=[lo.c, hi.c]
+  trim t1 surface=s1 with=[cut] keep=side(-Z)
+  surface s2 ruled from=[ca.c, cb.c]
+  surface f fill boundary=[p.r]
+  surface g fill boundary=[q.r]
+  trim t2 surface=f with=[s2] keep=contains((40 mm, 20 mm, 50 mm))
+  trim t3 surface=g with=[s2] keep=side_of((0 mm, 0 mm, 60 mm))
+}

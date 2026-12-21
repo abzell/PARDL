@@ -1,0 +1,111 @@
+{
+  "note": "Two planar sheets, y = 0 to 20 at z = 0 and y = 40 to 60 at z = 30, joined by the quintic blend of \u00a7 Blends from a's side y = 20 (read with a on its left seen from +Z: toward -X) to b's side y = 40 (from its end nearer, x = 60). Both sides G2 on planes: the derivatives are m (0, 1, 0) with m the distance between the edges, the second derivatives 0. Every section x = const is the same curve; area and centroid by quadrature. Gap, normal angle and curvature jump are 0 at both joins.",
+  "codes": [],
+  "volume_mm3": 0,
+  "area_mm2": 4886.494309036163,
+  "center_of_mass_mm": [
+    30.00000000000009,
+    29.999999999997875,
+    14.999999999995756
+  ],
+  "bbox_min_mm": [
+    0,
+    0,
+    0
+  ],
+  "bbox_max_mm": [
+    60.00000000000001,
+    60,
+    30.000000000000053
+  ],
+  "topology": {
+    "solids": 0
+  },
+  "bodies": {
+    "a": {
+      "kind": "sheet",
+      "area_mm2": 1200.0,
+      "center_of_mass_mm": [
+        30,
+        10,
+        0
+      ],
+      "bbox_min_mm": [
+        0,
+        0,
+        0
+      ],
+      "bbox_max_mm": [
+        60,
+        20,
+        0
+      ],
+      "topology": {
+        "faces": 1,
+        "free_edges": 4
+      }
+    },
+    "b": {
+      "kind": "sheet",
+      "area_mm2": 1200.0,
+      "center_of_mass_mm": [
+        30,
+        50,
+        30
+      ],
+      "bbox_min_mm": [
+        0,
+        40,
+        30
+      ],
+      "bbox_max_mm": [
+        60,
+        60,
+        30
+      ],
+      "topology": {
+        "faces": 1,
+        "free_edges": 4
+      }
+    },
+    "b1": {
+      "kind": "sheet",
+      "area_mm2": 2486.4943090361635,
+      "center_of_mass_mm": [
+        30.000000000000163,
+        29.99999999999581,
+        14.999999999991655
+      ],
+      "bbox_min_mm": [
+        0.0,
+        20.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        60.00000000000001,
+        40.0,
+        30.000000000000053
+      ],
+      "topology": {
+        "faces": 1,
+        "free_edges": 4
+      }
+    }
+  },
+  "continuity": {
+    "b1": {
+      "b1.edge(a.edge(sa.r.top))": {
+        "continuity": "G2",
+        "gap_mm": 0.0,
+        "angle_deg": 0.0,
+        "curvature_jump_per_mm": 0.0
+      },
+      "b1.edge(b.edge(sb.r.bottom))": {
+        "continuity": "G2",
+        "gap_mm": 0.0,
+        "angle_deg": 0.0,
+        "curvature_jump_per_mm": 0.0
+      }
+    }
+  }
+}

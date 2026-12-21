@@ -1,0 +1,5 @@
+format = "0.1"
+name = "srf_err_ruled_open_closed"
+entry = "parts/srf_err_ruled_open_closed.pdlprt"
+units = "mm"
+license = "Apache-2.0"

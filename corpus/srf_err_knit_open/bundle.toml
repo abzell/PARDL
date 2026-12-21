@@ -1,0 +1,5 @@
+format = "0.1"
+name = "srf_err_knit_open"
+entry = "parts/srf_err_knit_open.pdlprt"
+units = "mm"
+license = "Apache-2.0"

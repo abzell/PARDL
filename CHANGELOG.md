@@ -6,6 +6,35 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
+- Surfaces and curvature-continuous blends (format 0.2; #66, #67, ADR 0061, ADR 0062).
+  `spec/surfaces.md`: sheet bodies (faces without a closed volume, with an area and free edges) made by
+  `surface ... offset|ruled|boundary|fill` and `blend`, each defined by a formula (offsets along the
+  normal, ruled surfaces by normalized arc length, Coons patches with G0 and G1 sides and Gregory
+  twists, fills of a planar loop or of three and four sides, quintic Hermite blends with G0 to G2 joins
+  and `tangent_magnitude=`) that implementations approximate within the T2 limits. `trim` with
+  `surface=` and text-stable keep rules (`side(d)`, `side_of(p)`, `contains(p)`), `extend` (natural or
+  linear), `knit` (into a sheet or a solid), `thicken` (front, back, both) and `split_line`; `to=` a
+  sheet in end conditions and `split ... with=` a sheet. `fillet ... continuity=G1|G2 shape=` gives the
+  conic and quartic cross-sections. Continuity is stated as numbers (gap, normal angle, curvature jump
+  at 101 points; limits 1e-5 mm, 1e-3 deg, 1e-4 /mm) in a part's `continuity` result. Free edges and
+  the faces of every construction have persistent names. `surface`, `boundary` and `fill` leave the
+  reserved words in format 0.2; `blend`, `extend`, `knit`, `thicken` and `split_line` are soft
+  keywords; codes `E8201` to `E8209`. Twenty-six `srf_*` cases from `tools/gen_surfaces.py` (with
+  `tools/surflib.py`); `run_conformance.py` checks `continuity` measures against their limits and
+  `compare_reference.py` compares a sheet body's area.
+
+- Weldments (format 0.2; #65, ADR 0060). `spec/weldments.md`: the statement `weldment` makes a
+  part a weldment part. `member` sweeps a profile from a profile library (`lib:std/profiles.toml` by
+  default) along lines, arcs and polyline curves, one body per segment, placed by `align=`, `rotate=`
+  and `mirror`; consecutive segments are mitered. `corner` (miter or butt, `gap=`), `trim` (to a plane
+  or a member, cutting or extending; `type=cope`), `gusset` and `end_cap` add end treatments and
+  plates; `weld` joins bodies as assembly welds do. The part's cut list groups its pieces (profile, cut
+  length, end angles, mass) and is the children of the part's line in a BOM. The standard library gains
+  `profiles.toml` (EN 10365 IPE, HEA, HEB, UPE; EN 10056-1 angles; EN 10219-2 and EN 10210-2 hollow
+  sections; ASTM A6 W shapes and A500 HSS) with each profile's mass per length. `weldment` leaves the
+  reserved words in format 0.2; codes `E8101` to `E8110`; source-hash piece `profiles:<path>`.
+  Twenty-six `wm_*` cases from `tools/gen_weldments.py`.
+
 - Sheet metal (format 0.2; #62, #63, #64, ADR 0059). `spec/sheet-metal.md`: the statement
   `sheet_metal` (thickness, bend radius, K factor, bend table, relief defaults) makes a part a
   sheet-metal part, kept as a flat blank cut into flat regions and bend zones, each with its fold.

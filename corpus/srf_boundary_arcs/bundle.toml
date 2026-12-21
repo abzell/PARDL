@@ -1,0 +1,5 @@
+format = "0.1"
+name = "srf_boundary_arcs"
+entry = "parts/srf_boundary_arcs.pdlprt"
+units = "mm"
+license = "Apache-2.0"

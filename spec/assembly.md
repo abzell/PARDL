@@ -1356,7 +1356,9 @@ or an assembly of kind `purchased`, has none.
   its member stands).
 
 Instances added by fastener stacks, routes and weldments, and their lines, are defined with those
-statements (§ Fastener stacks, § Routed parts, § Welds).
+statements (§ Fastener stacks, § Routed parts, § Welds). The line of a weldment part (spec/weldments.md,
+draft) has its cut list's lines as children, and a flat BOM dissolves it into them
+(spec/weldments.md § The cut list).
 
 ### Item numbers
 
@@ -1394,9 +1396,9 @@ Each line has these fields, from its file under the line's configuration and ove
 | `description` | the string after the part's or assembly's name, or `null` |
 | `material` | a part's material name, or `null` (and for assemblies) |
 | `mass_kg` | the mass of one: `meta mass` if set; for a part, its density times its volume (as cut, for a machined line), `null` without a material; for an assembly, the sum of the masses of its part instances that are not suppressed and not skeletons (excluded and phantom ones included, a part without a mass counting zero), each sub-assembly's `meta mass` taking the place of its contents |
-| `length_mm` | for a route (§ Routed parts), the centreline length in mm; `null` on every other line |
+| `length_mm` | for a route (§ Routed parts), the centreline length in mm; for a weldment member's cut-list line (spec/weldments.md), its cut length; `null` on every other line |
 | `vendor`, `vendor_number` | `meta vendor` and `meta vendor_number`, or `null` |
-| `lines` | the children, in an indented BOM, for a `made` assembly and a weldment (§ Welds) only |
+| `lines` | the children, in an indented BOM, for a `made` assembly, a weldment (§ Welds) and a weldment part (spec/weldments.md) only |
 
 `W6503` is reported once per mirrored line without a mirrored number (spec/features.md § Part
 metadata), when the BOM is made.

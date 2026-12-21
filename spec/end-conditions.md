@@ -30,7 +30,7 @@ t when t > ε, and a hit at t ≤ ε does not count.
 ## `to=` a face
 
 `to=` takes a plane (as before) or a face of the body the feature acts on (spec/bodies.md), of any
-surface type. T(**p**) is the least t at which the ray from **p** meets the face. For a plane, which is
+surface type, or a sheet body, whose faces together are the target (spec/surfaces.md). T(**p**) is the least t at which the ray from **p** meets the face. For a plane, which is
 unbounded, it is where the ray meets the plane.
 
 - **Direction.** **d** is **n** when the ray of some point of the profile along **n** meets the

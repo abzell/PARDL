@@ -1,0 +1,19 @@
+pardl 0.2
+
+part srf_err_corner "A boundary whose corners do not meet" {
+  plane right from=plane.YZ offset=40 mm
+  plane far from=plane.XZ offset=-40 mm
+  sketch f on plane.XZ {
+    line l start=(0 mm, 0 mm) end=(40 mm, 0 mm)
+  }
+  sketch b on far {
+    line l start=(0 mm, 0 mm) end=(40 mm, 0 mm)
+  }
+  sketch l on plane.YZ {
+    line l start=(0 mm, 0 mm) end=(40 mm, 0 mm)
+  }
+  sketch r on right {
+    line l start=(0 mm, 0 mm) end=(30 mm, 0 mm)
+  }
+  surface s boundary u=[f.l, b.l] v=[l.l, r.l]
+}

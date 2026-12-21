@@ -1,0 +1,50 @@
+{
+  "note": "A 60 x 40 x 30 block whose front face (y = 0) is split at z = 10 by a sketch line projected along the sketch's normal (-Y): the cutting surface's normal is n x T = +Z, so sl1.above is the upper piece and sl1.below the lower. The draft turns the lower piece about z = 10 by 5 deg so that the body is narrower along +Z: at z = 0 the face stands 10 tan 5 deg in front of y = 0. The volume grows by that wedge, 60 x 10 x 10 tan 5 deg / 2.",
+  "codes": [],
+  "volume_mm3": 72262.46599057777,
+  "area_mm2": 10863.533966994157,
+  "center_of_mass_mm": [
+    30.0,
+    19.9262983569547,
+    14.957625259788305
+  ],
+  "bbox_min_mm": [
+    0,
+    -0.87488663525924,
+    0
+  ],
+  "bbox_max_mm": [
+    60,
+    40,
+    30
+  ],
+  "topology": {
+    "solids": 1
+  },
+  "bodies": {
+    "main": {
+      "volume_mm3": 72262.46599057777,
+      "center_of_mass_mm": [
+        30,
+        19.9262983569547,
+        14.957625259788305
+      ],
+      "bbox_min_mm": [
+        0,
+        -0.87488663525924,
+        0
+      ],
+      "bbox_max_mm": [
+        60,
+        40,
+        30
+      ],
+      "topology": {
+        "solids": 1
+      }
+    }
+  },
+  "baseline": [
+    "area_mm2"
+  ]
+}

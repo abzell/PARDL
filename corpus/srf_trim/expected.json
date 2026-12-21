@@ -1,0 +1,118 @@
+{
+  "note": "t1: a cylinder's side (r = 25 mm, z = 0 to 40) cut by the plane z = 25, the piece toward -Z kept. t2 and t3: rectangles 100 x 60 at z = 50 and z = 60 cut by the cylinder s2 (r = 20, z = 30 to 70, normal outward), which stays; g's rectangle runs x = -30 to 70. t2 keeps the piece nearest (40, 20, 50), the rectangle less the disc; t3 the pieces whose centroid of area is on the side of s2 where (0, 0, 60) lies: the disc, since the other piece's centroid is at x = 25.3, outside. s1, f and g end.",
+  "codes": [],
+  "volume_mm3": 0,
+  "area_mm2": 14953.53906273091,
+  "center_of_mass_mm": [
+    0.0,
+    0.0,
+    40.99238083656275
+  ],
+  "bbox_min_mm": [
+    -50,
+    -30,
+    0
+  ],
+  "bbox_max_mm": [
+    50,
+    30,
+    70
+  ],
+  "topology": {
+    "solids": 0
+  },
+  "bodies": {
+    "t1": {
+      "kind": "sheet",
+      "area_mm2": 3926.9908169872415,
+      "center_of_mass_mm": [
+        0,
+        0,
+        12.5
+      ],
+      "bbox_min_mm": [
+        -25.0,
+        -25.0,
+        0
+      ],
+      "bbox_max_mm": [
+        25.0,
+        25.0,
+        25
+      ],
+      "topology": {
+        "faces": 1,
+        "free_edges": 2
+      }
+    },
+    "s2": {
+      "kind": "sheet",
+      "area_mm2": 5026.548245743669,
+      "center_of_mass_mm": [
+        0,
+        0,
+        50
+      ],
+      "bbox_min_mm": [
+        -20,
+        -20,
+        30
+      ],
+      "bbox_max_mm": [
+        20,
+        20,
+        70
+      ],
+      "topology": {
+        "faces": 1,
+        "free_edges": 2
+      }
+    },
+    "t2": {
+      "kind": "sheet",
+      "area_mm2": 4743.3629385640825,
+      "center_of_mass_mm": [
+        0,
+        0,
+        50
+      ],
+      "bbox_min_mm": [
+        -50,
+        -30,
+        50
+      ],
+      "bbox_max_mm": [
+        50,
+        30,
+        50
+      ],
+      "topology": {
+        "faces": 1,
+        "free_edges": 5
+      }
+    },
+    "t3": {
+      "kind": "sheet",
+      "area_mm2": 1256.6370614359173,
+      "center_of_mass_mm": [
+        0,
+        0,
+        60
+      ],
+      "bbox_min_mm": [
+        -20,
+        -20,
+        60
+      ],
+      "bbox_max_mm": [
+        20,
+        20,
+        60
+      ],
+      "topology": {
+        "faces": 1,
+        "free_edges": 1
+      }
+    }
+  }
+}
