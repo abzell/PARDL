@@ -42,7 +42,7 @@ def sew(*faces):
 S3 = 3 ** 0.5
 P0, P1, P2 = np.array([0, 0, 0.0]), np.array([60, 0, 0.0]), np.array([30, 30 * S3, 0.0])
 b = lambda a, c: SL.arc3(a, (a + c) / 2 + np.array([0, 0, 8.0]), c)
-bodies = {'s4': (Shell([fit(SL.fill_patch([b(P0, P1), b(P1, P2), b(P2, P0)]))]), 'sheet')}
+bodies = {'s4': (Shell([fit(SL.fill_patch([b(P1, P0), b(P0, P2), b(P2, P1)]))]), 'sheet')}
 
 
 from OCP.BRepGProp import BRepGProp

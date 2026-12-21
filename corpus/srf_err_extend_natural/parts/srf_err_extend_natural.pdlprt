@@ -15,6 +15,6 @@ part srf_err_extend_natural "A natural extension of a fitted patch" {
   sketch r on right {
     line l start=(0 mm, 0 mm) end=(40 mm, 0 mm)
   }
-  surface s boundary u=[f.a, b.a] v=[l.l, r.l]
+  surface s boundary u=[f.a, b.a] v=[r.l, l.l]
   extend e surface=s edges=[s.edge(b.a)] distance=5 mm type=natural
 }

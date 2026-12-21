@@ -381,7 +381,8 @@ def bulge(a, b, h):
     return SL.arc3(a, (a + b) / 2 + h * Z, b)
 
 
-t1, t2, t3 = bulge(P0, P1, 8), bulge(P1, P2, 8), bulge(P2, P0, 8)
+# each sketch arc runs counterclockwise from its start, so the loop runs P1, P0, P2: a.a, c.a, b.a
+t1, t2, t3 = bulge(P1, P0, 8), bulge(P0, P2, 8), bulge(P2, P1, 8)
 tri = SL.fill_patch([t1, t2, t3])
 a, c = sheet_props(tri)
 lo, hi = sheet_box(tri)
@@ -392,16 +393,16 @@ valid(
     "  sketch a on plane.XZ {\n    arc a start=(60 mm, 0 mm) end=(0 mm, 0 mm) through=(30 mm, 8 mm)\n  }\n"
     "  sketch b on k2 {\n    arc a start=(60 mm, 0 mm) end=(0 mm, 0 mm) through=(30 mm, 8 mm)\n  }\n"
     "  sketch c on k3 {\n    arc a start=(60 mm, 0 mm) end=(0 mm, 0 mm) through=(30 mm, 8 mm)\n  }\n"
-    "  surface s4 fill boundary=[a.a, b.a, c.a]\n",
+    "  surface s4 fill boundary=[a.a, c.a, b.a]\n",
     "Three arcs over the sides of an equilateral triangle of side 60 mm, each rising 8 mm in its "
-    "vertical plane, chained end to end. The fill is the Coons patch of § Fill with its side v = 1 "
+    "vertical plane, chained end to end (a.a from (60, 0) to the origin, c.a on to the apex, b.a back). The fill is the Coons patch of § Fill with its side v = 1 "
     "collapsed into the third corner; area and centroid by quadrature, checked against the kernel's "
     "fit of the same formula.",
     {"s4": sheet(a, c, lo, hi, 1, 3)},
     "S3 = 3 ** 0.5\n"
     "P0, P1, P2 = np.array([0, 0, 0.0]), np.array([60, 0, 0.0]), np.array([30, 30 * S3, 0.0])\n"
     "b = lambda a, c: SL.arc3(a, (a + c) / 2 + np.array([0, 0, 8.0]), c)\n"
-    "bodies = {'s4': (Shell([fit(SL.fill_patch([b(P0, P1), b(P1, P2), b(P2, P0)]))]), 'sheet')}\n",
+    "bodies = {'s4': (Shell([fit(SL.fill_patch([b(P1, P0), b(P0, P2), b(P2, P1)]))]), 'sheet')}\n",
 )
 
 # --- 5. knit to a solid, and thicken ------------------------------------------------------------------
@@ -864,7 +865,7 @@ invalid("srf_err_extend_natural", "A natural extension of a fitted patch",
         "  sketch b on far {\n    arc a start=(40 mm, 0 mm) end=(0 mm, 0 mm) through=(20 mm, 5 mm)\n  }\n"
         "  sketch l on plane.YZ {\n    line l start=(0 mm, 0 mm) end=(40 mm, 0 mm)\n  }\n"
         "  sketch r on right {\n    line l start=(0 mm, 0 mm) end=(40 mm, 0 mm)\n  }\n"
-        "  surface s boundary u=[f.a, b.a] v=[l.l, r.l]\n"
+        "  surface s boundary u=[f.a, b.a] v=[r.l, l.l]\n"
         "  extend e surface=s edges=[s.edge(b.a)] distance=5 mm type=natural\n", "E8205", "extend e",
         "A boundary patch is no plane, cylinder, cone, sphere or torus: only a linear extension.")
 invalid("srf_err_knit_open", "A solid knit with a free edge",

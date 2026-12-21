@@ -12,5 +12,5 @@ part srf_fill_three "A three-sided fill" {
   sketch c on k3 {
     arc a start=(60 mm, 0 mm) end=(0 mm, 0 mm) through=(30 mm, 8 mm)
   }
-  surface s4 fill boundary=[a.a, b.a, c.a]
+  surface s4 fill boundary=[a.a, c.a, b.a]
 }
