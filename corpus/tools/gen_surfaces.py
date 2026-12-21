@@ -352,15 +352,18 @@ lo, hi = sheet_box(coons)
 assert close(hi[2], 25.0, 1e-9), hi
 valid(
     "srf_boundary_arcs", "A boundary patch over four arcs",
-    "  plane back from=plane.XZ offset=-80 mm\n"
-    "  plane right from=plane.YZ offset=80 mm\n"
-    "  sketch f on plane.XZ {\n    arc a start=(80 mm, 0 mm) end=(0 mm, 0 mm) through=(40 mm, 15 mm)\n  }\n"
-    "  sketch b on back {\n    arc a start=(80 mm, 0 mm) end=(0 mm, 0 mm) through=(40 mm, 15 mm)\n  }\n"
-    "  sketch l on plane.YZ {\n    arc a start=(80 mm, 0 mm) end=(0 mm, 0 mm) through=(40 mm, 10 mm)\n  }\n"
-    "  sketch r on right {\n    arc a start=(80 mm, 0 mm) end=(0 mm, 0 mm) through=(40 mm, 10 mm)\n  }\n"
+    "  csys front origin=(0 mm, 0 mm, 0 mm) x=(1, 0, 0) y=(0, 0, -1)\n"
+    "  csys back origin=(0 mm, 80 mm, 0 mm) x=(1, 0, 0) y=(0, 0, -1)\n"
+    "  csys left origin=(0 mm, 0 mm, 0 mm) x=(0, 1, 0) y=(0, 0, -1)\n"
+    "  csys right origin=(80 mm, 0 mm, 0 mm) x=(0, 1, 0) y=(0, 0, -1)\n"
+    "  sketch f on front {\n    arc a start=(0 mm, 0 mm) end=(80 mm, 0 mm) through=(40 mm, -15 mm)\n  }\n"
+    "  sketch b on back {\n    arc a start=(0 mm, 0 mm) end=(80 mm, 0 mm) through=(40 mm, -15 mm)\n  }\n"
+    "  sketch l on left {\n    arc a start=(0 mm, 0 mm) end=(80 mm, 0 mm) through=(40 mm, -10 mm)\n  }\n"
+    "  sketch r on right {\n    arc a start=(0 mm, 0 mm) end=(80 mm, 0 mm) through=(40 mm, -10 mm)\n  }\n"
     "  surface s3 boundary u=[f.a, b.a] v=[l.a, r.a]\n",
     "Four arcs over the square 80 x 80: rising 15 mm along x (planes y = 0 and y = 80) and 10 mm along y "
-    "(x = 0 and x = 80). The bilinear Coons patch of § Boundary separates into x(u), y(v) and "
+    "(x = 0 and x = 80), each sketched on a frame whose y axis points down, so that the arc drawn "
+    "counterclockwise from x = 0 (or y = 0) rises. The bilinear Coons patch of § Boundary separates into x(u), y(v) and "
     "z = z1(u) + z3(v), highest (25 mm) at the centre; area and centroid by Gauss-Legendre quadrature, "
     "checked against the kernel's fit of the same formula.",
     {"s3": sheet(a, c, lo, hi, 1, 4)},
