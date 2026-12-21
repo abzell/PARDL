@@ -7,7 +7,7 @@ other (spec/features.md § Fillet geometry). This chapter adds a way to choose w
 a radius given at several points along the edge, a blend between two sets of faces that need not
 share an edge, and a full round that replaces a face by a round tangent to its two neighbours.
 Conic and curvature-continuous (G2) cross-sections, `shape=` and `continuity=`, are in
-spec/surfaces.md § Conic and curvature-continuous fillets (draft).
+spec/surfaces.md § Conic and curvature-continuous fillets.
 
 ```
 fillet taper edges=[edge(boss.cap_end & boss.side(s.r.bottom))] r=(2 mm, 5 mm) start_at=boss.side(s.r.right)

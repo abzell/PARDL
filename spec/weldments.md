@@ -1,6 +1,6 @@
 # Weldments
 
-Status: **draft** (format 0.2, #65). Decisions: ADR 0060.
+Status: **normative** (format 0.2, #65). Decisions: ADR 0060.
 
 A weldment part is a frame of structural members, cut to length and welded: rolled sections and
 hollow sections swept along the lines and arcs of a layout, their ends mitered, butted, trimmed or

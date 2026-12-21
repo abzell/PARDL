@@ -1,6 +1,6 @@
 # 0061. Surfaces: sheet bodies, defined constructions, T1 and T2
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-20
 
 ## Context

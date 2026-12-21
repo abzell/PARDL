@@ -71,7 +71,7 @@ says which. They are for design and exchange; a part that needs certified values
 
 ## Profiles
 
-Status: **draft** (spec/weldments.md, #65). `library/std/profiles.toml` is the standard profile
+Status: **normative** (spec/weldments.md, #65). `library/std/profiles.toml` is the standard profile
 library, written by `corpus/tools/gen_library.py` from the tables of `corpus/tools/profiles.py` (fix a
 value there, never in the file) and reached as `lib:std/profiles.toml`; `library/std/README.md` lists
 its sizes.

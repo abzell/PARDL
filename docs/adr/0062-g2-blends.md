@@ -1,6 +1,6 @@
 # 0062. G2 blends and conic fillets
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-20
 
 ## Context

@@ -46,7 +46,8 @@ sub-assemblies, configurations, patterns and mirrors, skeletons, BOMs and mass p
 normative; the rest of `spec/assembly.md` is a draft. PMI (Phase 3: tolerances, datums, feature control
 frames, finish, treatments and notes) is normative; its tolerance classes, general tolerances and fits are drafts. Drawings
 (Phase 4: sheets, templates, views, sections, dimensions, annotations, parts lists and balloons) are
-normative. Later phases are drafts or planned.
+normative. Sheet metal, weldments and surfacing (Phase 5) are normative. Later phases are drafts or
+planned.
 
 Licensed under Apache-2.0 ([`LICENSE`](LICENSE), [`NOTICE`](NOTICE)). Contributions: see
 [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`DEVELOPMENT.md`](DEVELOPMENT.md); governance and the use of

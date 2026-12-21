@@ -84,7 +84,7 @@ and `library/std/README.md` the dimension tables.
 | `din127b.pdlprt` | spring lock washer, DIN 127 B | M3 to M30 |
 
 The standard library also has the structural profiles of spec/weldments.md § Profiles
-(`profiles.toml`, draft): IPE, HEA, HEB and UPE (EN 10365), equal angles (EN 10056-1), square,
+(`profiles.toml`): IPE, HEA, HEB and UPE (EN 10365), equal angles (EN 10056-1), square,
 rectangular and circular hollow sections (EN 10219-2, EN 10210-2), W shapes (ASTM A6) and HSS (ASTM
 A500), reached as `lib:std/profiles.toml`.
 

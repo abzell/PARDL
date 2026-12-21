@@ -6,7 +6,7 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
-- Surfaces and curvature-continuous blends (format 0.2, draft; #66, #67, ADR 0061, ADR 0062).
+- Surfaces and curvature-continuous blends (format 0.2; #66, #67, ADR 0061, ADR 0062).
   `spec/surfaces.md`: sheet bodies (faces without a closed volume, with an area and free edges) made by
   `surface ... offset|ruled|boundary|fill` and `blend`, each defined by a formula (offsets along the
   normal, ruled surfaces by normalized arc length, Coons patches with G0 and G1 sides and Gregory
@@ -23,7 +23,7 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   `tools/surflib.py`); `run_conformance.py` checks `continuity` measures against their limits and
   `compare_reference.py` compares a sheet body's area.
 
-- Weldments (format 0.2, draft; #65, ADR 0060). `spec/weldments.md`: the statement `weldment` makes a
+- Weldments (format 0.2; #65, ADR 0060). `spec/weldments.md`: the statement `weldment` makes a
   part a weldment part. `member` sweeps a profile from a profile library (`lib:std/profiles.toml` by
   default) along lines, arcs and polyline curves, one body per segment, placed by `align=`, `rotate=`
   and `mirror`; consecutive segments are mitered. `corner` (miter or butt, `gap=`), `trim` (to a plane

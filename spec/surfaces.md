@@ -1,6 +1,6 @@
 # Surfaces
 
-Status: **draft** (format 0.2, #66, #67). Decisions: ADR 0061, ADR 0062.
+Status: **normative** (format 0.2, #66, #67). Decisions: ADR 0061, ADR 0062.
 
 A surface is a **sheet body**: faces joined at their edges that enclose no volume. Surfaces are made
 from curves and faces, trimmed, extended and knit together, and turned into solids by knitting a

@@ -1,6 +1,6 @@
 # 0060. Weldments
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-20
 
 ## Context

@@ -119,12 +119,12 @@ Formatting is idempotent: `format(format(x)) == format(x)` for every input that 
 | bend | line, angle, direction, keep, radius, k_factor (spec/sheet-metal.md) |
 | jog | line, offset, angle, position, direction, keep, radius, k_factor (spec/sheet-metal.md) |
 | hem | edge, type, length, gap, radius, angle, direction, k_factor (spec/sheet-metal.md) |
-| corner | flanges, members, type, through, gap, size (spec/sheet-metal.md; `members` and `through` draft, spec/weldments.md) |
-| weldment | profiles (draft, spec/weldments.md) |
-| member | profile, path, align, rotate, then the flag `mirror` (draft, spec/weldments.md) |
-| trim | members, to, type, gap (draft, spec/weldments.md) |
-| gusset | between, size, thickness, chamfer, offset (draft, spec/weldments.md) |
-| end_cap | member, end, thickness, inset (draft, spec/weldments.md) |
+| corner | flanges, members, type, through, gap, size (spec/sheet-metal.md; `members` and `through`, spec/weldments.md) |
+| weldment | profiles (spec/weldments.md) |
+| member | profile, path, align, rotate, then the flag `mirror` (spec/weldments.md) |
+| trim | members, to, type, gap (spec/weldments.md) |
+| gusset | between, size, thickness, chamfer, offset (spec/weldments.md) |
+| end_cap | member, end, thickness, inset (spec/weldments.md) |
 | form | tool, on, at, angle (spec/sheet-metal.md) |
 | flat_pattern | fixed, orient, x_along, grain (spec/sheet-metal.md) |
 | query | type, normal, parallel_to, axis, radius, created_by, adjacent_to, nearest |
