@@ -11,7 +11,7 @@ drawing views: the total visible and hidden length of each view on the sheet, to
 the total area of a section's or a breakout's cut faces, to 1e-6 relative.
 
 Usage: python3 corpus/tools/compare_reference.py [corpus_dir]
-Needs `pip install build123d`. Run in CI only; build123d is never part of the product.
+Needs `pip install build123d==0.14.0`. Run in CI only; build123d is never part of the product.
 """
 import json
 import os

@@ -25,6 +25,7 @@ jobs:
       - name: Conformance runner self-test
         run: python3 corpus/tools/run_conformance.py --self-test corpus
       - name: Cross-check expected values against build123d
+        # pinned: build123d 0.15 no longer installs the OCP module the reference models import
         run: |
-          pip install build123d
+          pip install build123d==0.14.0
           python3 corpus/tools/compare_reference.py corpus

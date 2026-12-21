@@ -803,7 +803,7 @@ migration to format 0.2 must produce, or a file `refused`: the migration must re
 (the file says why). They have no `expected.json` and no `parts/`.
 
 `python3 corpus/tools/compare_reference.py corpus` cross-checks every `expected.json` against its
-build123d model at T2 (needs `pip install build123d`).
+build123d model at T2 (needs `pip install build123d==0.14.0`).
 
 ## The 1048 cases
 

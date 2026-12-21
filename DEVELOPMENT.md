@@ -44,7 +44,7 @@ issue body lists what the spec must decide and which cases the corpus needs.
 5. **Check locally:**
    - `python3 -m py_compile corpus/tools/*.py`
    - `python3 corpus/tools/<generator>.py` (it asserts its own checks)
-   - `python3 corpus/tools/compare_reference.py corpus` (needs `pip install build123d`)
+   - `python3 corpus/tools/compare_reference.py corpus` (needs `pip install build123d==0.14.0`)
    - `python3 corpus/tools/run_conformance.py --self-test corpus` if the runner or the expected keys
      changed (a new key needs a row in spec/conformance.md § Comparing and, if its value depends on an
      input, a line in the runner's `want_of`)
