@@ -1,0 +1,25 @@
+pardl 0.2
+
+part con_leaning_sides "Connectors on every side of a ruled loft and of a drafted extrusion" {
+  plane upper from=plane.XY offset=30 mm
+  sketch lo on plane.XY {
+    rect r center=(0 mm, 0 mm) w=60 mm h=40 mm
+  }
+  sketch hi on upper {
+    rect r center=(0 mm, 0 mm) w=30 mm h=24 mm
+  }
+  loft frustum sections=[lo.r, hi.r] ruled
+  sketch foot on upper {
+    rect r center=(0 mm, 0 mm) w=16 mm h=12 mm
+  }
+  extrude tower from foot.r distance=10 mm draft=5 deg
+
+  connector loft_bottom origin=frustum.side(lo.r.bottom) z=frustum.side(lo.r.bottom)
+  connector loft_right origin=frustum.side(lo.r.right) z=frustum.side(lo.r.right)
+  connector loft_top origin=frustum.side(lo.r.top) z=frustum.side(lo.r.top)
+  connector loft_left origin=frustum.side(lo.r.left) z=frustum.side(lo.r.left)
+  connector tower_bottom origin=tower.side(foot.r.bottom) z=tower.side(foot.r.bottom)
+  connector tower_right origin=tower.side(foot.r.right) z=tower.side(foot.r.right)
+  connector tower_top origin=tower.side(foot.r.top) z=tower.side(foot.r.top)
+  connector tower_left origin=tower.side(foot.r.left) z=tower.side(foot.r.left)
+}

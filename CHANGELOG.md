@@ -6,6 +6,10 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
+- Conformance case `con_leaning_sides` (`tools/gen_connectors.py`): a connector on every side of a ruled
+  loft and of a drafted extrusion, each side referred to by the name of its segment (spec/naming.md).
+  No rule changes; the names were not tested before.
+
 - Surfaces and curvature-continuous blends (format 0.2; #66, #67, ADR 0061, ADR 0062).
   `spec/surfaces.md`: sheet bodies (faces without a closed volume, with an area and free edges) made by
   `surface ... offset|ruled|boundary|fill` and `blend`, each defined by a formula (offsets along the
