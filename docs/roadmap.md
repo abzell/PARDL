@@ -13,11 +13,34 @@ GitHub issues in this repository, one epic per phase. Items that need the mainta
 | 5 — Surfacing, sheet metal, weldments | `spec/sheet-metal.md`, `spec/weldments.md`, `spec/surfaces.md` | normative: sheet-metal model, features and flat patterns (#62 to #64), weldments (#65), surfacing (#66) and G2 blends (#67) | #7 |
 | Governance and evaluations | conformance levels, governance, direct editing | planned | #70 |
 
+## Next: exact geometry rules (#115)
+
+The next body of work closes the places where a file's shape or its face names still depend on the
+implementation. A rule fixed here must keep every valid file's meaning (spec/versioning.md), so each
+decision takes, where implementations agree today, what they agree on. In this order:
+
+| Step | Issue | Work | Conformance |
+| --- | --- | --- | --- |
+| 1 | #8, #109 | Compare the written rules (spec/features.md § Guided loft, § Fillet geometry; spec/fillets.md) with each issue's acceptance, then close them | #109: a variable fillet on a curved edge, where arc length and curve parameter differ; the existing cases have straight edges only |
+| 2 | #142 | spec/naming.md: one rule for every nesting of patterns and mirrors, outermost level first. Proposed: instance 1 and the original of a mirror add nothing, so names that are unambiguous today stay (`grid.i2.wall`, `grid.i2.i2.wall`, `my.wall`); the copy of a mirrored copy adds `m2`, as connectors do (`my.m2.wall`) | `nam_*`: pattern of a pattern, mirror of a mirror, mirror of a pattern, pattern of a mirror; every copy's wall named |
+| 3 | #112 | spec/kernel.md and spec/features.md: how offset and drafted faces join. Proposed: neighbouring faces are extended until they intersect (sharp edges), no face is added, and faces that do not meet are an error with a code | an `outward` shell, an inward shell with a concave edge, a shell of a drafted block, a draft of two faces that meet; closed-form values |
+| 4 | #111 | spec/features.md: the profile's orientation in a sweep with `guide=`. The frame without a guide is defined (spec/curves.md). Decide which point of the guide belongs to a point of the path, what turns the profile, and the errors for a guide that is too short or meets the path | guided sweeps along a line and an arc, and each error; no case uses `guide=` today |
+| 5 | #113 | spec/kernel.md § Implementation-defined results: each result that stays open (smooth lofts #108, fillet corner patches #110), what is guaranteed for it and what is not; a mark in `expected.json` so that a runner skips such values; an information diagnostic for files that use one | a smooth loft of three sections and a block with every edge rounded, tested for the guaranteed properties only |
+| 6 | #114 | Expected values computed from the definitions in place of the reference model's: 97 cases list `area_mm2`, `center_of_mass_mm` or more under `baseline` | `baseline` is empty, or names only values that step 5 lists |
+| 7 | #147, #15, #17, #18, #54, #76 | Correct the case count, and compare these older issues with the chapters written since; close what is done and say in the issue what is left of the rest | |
+
+**Gate:** every operation in spec/kernel.md is fully defined or listed as implementation-defined with its
+guarantees, and no expected value of the corpus rests on one kernel. #108 and #110 stay open for a full
+definition of those two surfaces; the list of step 5 covers them until then. #115 closes with them.
+
+Decisions to record as ADRs: nested names (step 2), joins (step 3), guided sweeps (step 4) and
+implementation-defined results (step 5).
+
 ## Phase 1 (parts)
 
 | Issue | Construct |
 | --- | --- |
-| #8 | Guided loft rules |
+| #8 | Guided loft rules (specified; to be checked and closed) |
 | #9 | Part metadata (specified; conformance cases left) |
 | #13 | Format 0.2 and migration rules (specified; conformance cases left) |
 | #10 | Material properties and library |
