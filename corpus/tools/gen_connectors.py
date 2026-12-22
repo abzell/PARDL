@@ -243,6 +243,59 @@ emit_connectors(
     revolution, [],
 )
 
+# 3b. every side of a ruled loft and of a drafted extrusion has the name of its segment -------------
+
+
+def leaning_sides(lo, hi, z0, height):
+    """The centroid and outward normal of each side between two rectangles centred on the z axis, by
+    rectangle role. `lo` and `hi` are the half sizes (x, y) at z0 and z0 + height."""
+    out = {}
+    for role, axis, sign in (("bottom", 1, -1), ("right", 0, 1), ("top", 1, 1), ("left", 0, -1)):
+        a, b = lo[1 - axis], hi[1 - axis]
+        t = (a + 2 * b) / (3 * (a + b))  # a trapezoid's centroid, as a fraction of its height
+        o, n = [0.0, 0.0, z0 + t * height], [0.0, 0.0, lo[axis] - hi[axis]]
+        o[axis] = sign * (lo[axis] + t * (hi[axis] - lo[axis]))
+        n[axis] = sign * height
+        out[role] = (o, unit(n))
+    return out
+
+
+lean = 10 * math.tan(math.radians(5))
+loft_sides = leaning_sides((30, 20), (15, 12), 0, 30)
+tower_sides = leaning_sides((8, 6), (8 - lean, 6 - lean), 30, 10)
+side_names = {f"loft_{r}": frame(*v) for r, v in loft_sides.items()}
+side_names.update({f"tower_{r}": frame(*v) for r, v in tower_sides.items()})
+side_names["origin"] = IDENTITY
+side_volume = 0.0
+for (ax, ay), (bx, by), h in (((30, 20), (15, 12), 30), ((8, 6), (8 - lean, 6 - lean), 10)):
+    # Simpson's rule is exact: the section's area is quadratic in z
+    side_volume += h / 6 * 4 * (ax * ay + (ax + bx) * (ay + by) + bx * by)
+emit_connectors(
+    "con_leaning_sides", "Connectors on every side of a ruled loft and of a drafted extrusion",
+    "  plane upper from=plane.XY offset=30 mm\n"
+    "  sketch lo on plane.XY {\n    rect r center=(0 mm, 0 mm) w=60 mm h=40 mm\n  }\n"
+    "  sketch hi on upper {\n    rect r center=(0 mm, 0 mm) w=30 mm h=24 mm\n  }\n"
+    "  loft frustum sections=[lo.r, hi.r] ruled\n"
+    "  sketch foot on upper {\n    rect r center=(0 mm, 0 mm) w=16 mm h=12 mm\n  }\n"
+    "  extrude tower from foot.r distance=10 mm draft=5 deg\n\n"
+    + "".join(f"  connector loft_{r} origin=frustum.side(lo.r.{r}) z=frustum.side(lo.r.{r})\n" for r in loft_sides)
+    + "".join(f"  connector tower_{r} origin=tower.side(foot.r.{r}) z=tower.side(foot.r.{r})\n" for r in tower_sides),
+    "The sides of a loft are named after the segments of its first section, and the sides of an "
+    "extrusion after the segments of its profile, drafted or not (spec/naming.md). Each connector sits "
+    "at the centroid of a trapezoid, along its outward normal.",
+    side_volume, [-30, -20, 0], [30, 20, 40],
+    "shape = loft([Rectangle(60, 40), Pos(0, 0, 30) * Rectangle(30, 24)], ruled=True)\n"
+    "shape = shape + extrude(Pos(0, 0, 30) * Rectangle(16, 12), amount=10, taper=5)\n",
+    "".join(
+        # build123d stores a ruled side as a B-spline surface: take the face by its centroid alone
+        f"connectors['{part}_{r}'] = _frame(*face_frame(min(shape.faces(), "
+        f"key=lambda f: (f.center(CenterOf.MASS) - Vector(*{o})).length)))\n"
+        for part, sides in (("loft", loft_sides), ("tower", tower_sides))
+        for r, (o, _) in sides.items()
+    ),
+    side_names, [],
+)
+
 # 4. a split face of revolution, mirrored holes, holes on a datum plane --------------------------------
 
 split = {
