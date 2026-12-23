@@ -176,7 +176,8 @@ LOOK = (
 
 def look_tail(tail):
     """The end of a reference model, `tail`, that measures the published faces as well."""
-    return tail.replace("print(json.dumps({", "out = ({")[:-len("}))\n")] + LOOK
+    seen = LOOK if tail == REF_TAIL else LOOK.replace("(f.center(CenterOf.MASS), f.normal_at(), f.area)", "(centre(f), f.normal_at(), area(f))")
+    return tail.replace("print(json.dumps({", "out = ({")[:-len("}))\n")] + seen
 
 
 LOOK_TAIL = look_tail(REF_TAIL)
@@ -193,10 +194,14 @@ SPLIT_TAIL = (
     "    d.SetSurfaceCriterion(GeomAbs_C3)\n"
     "    d.Perform()\n"
     "    return d\n"
-    "\n\ndef area(f):\n"
+    "\n\ndef measured(f):\n"
     "    g = GProp_GProps()\n"
     "    BRepGProp.SurfaceProperties_s(split(f).Result(), g, 1e-12)\n"
-    "    return g.Mass()\n"
+    "    return g\n"
+    "\n\ndef area(f):\n"
+    "    return measured(f).Mass()\n"
+    "\n\ndef centre(f):\n"
+    "    return Vector(measured(f).CentreOfMass())\n"
     "\n\n_d = split(shape)\n"
 ) + REF_TAIL.replace("Properties_s(shape.wrapped", "Properties_s(_d.Result()")
 

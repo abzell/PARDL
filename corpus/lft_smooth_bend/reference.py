@@ -58,10 +58,18 @@ def split(s):
     return d
 
 
-def area(f):
+def measured(f):
     g = GProp_GProps()
     BRepGProp.SurfaceProperties_s(split(f).Result(), g, 1e-12)
-    return g.Mass()
+    return g
+
+
+def area(f):
+    return measured(f).Mass()
+
+
+def centre(f):
+    return Vector(measured(f).CentreOfMass())
 
 
 _d = split(shape)

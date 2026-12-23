@@ -59,10 +59,18 @@ def split(s):
     return d
 
 
-def area(f):
+def measured(f):
     g = GProp_GProps()
     BRepGProp.SurfaceProperties_s(split(f).Result(), g, 1e-12)
-    return g.Mass()
+    return g
+
+
+def area(f):
+    return measured(f).Mass()
+
+
+def centre(f):
+    return Vector(measured(f).CentreOfMass())
 
 
 _d = split(shape)
@@ -85,7 +93,7 @@ from OCP.BRepAdaptor import BRepAdaptor_Surface
 flat, bores = [], []
 for f in shape.faces():
     if f.geom_type == GeomType.PLANE:
-        flat.append((f.center(CenterOf.MASS), f.normal_at(), f.area))
+        flat.append((centre(f), f.normal_at(), area(f)))
     elif f.geom_type == GeomType.CYLINDER:
         ax, b = f.axis_of_rotation, f.bounding_box()
         bores.append((ax.position.X, ax.position.Y, f.radius, b.min.Z, b.max.Z, abs(ax.direction.Z)))
