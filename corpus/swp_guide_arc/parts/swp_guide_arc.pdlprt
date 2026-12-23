@@ -1,0 +1,15 @@
+pardl 0.2
+
+part swp_guide_arc "A guide above a bend" {
+  sketch s on plane.YZ {
+    rect r corner=(-4 mm, -3 mm) w=8 mm h=5 mm
+  }
+  sketch p on plane.XY {
+    arc a center=(0 mm, 40 mm) start=(0 mm, 0 mm) end=(40 mm, 40 mm)
+  }
+  plane gp from=plane.XY offset=15 mm
+  sketch g on gp {
+    line l start=(0 mm, 0 mm) end=(40 mm, 40 mm)
+  }
+  sweep w from s.r path=p guide=g
+}

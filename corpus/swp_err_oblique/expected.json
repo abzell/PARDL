@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5002"
+  ],
+  "lines": [
+    10
+  ],
+  "fails": true,
+  "note": "The profile's plane is not normal to the path at its start."
+}

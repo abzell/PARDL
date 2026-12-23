@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5002"
+  ],
+  "lines": [
+    14
+  ],
+  "fails": true,
+  "note": "The path is 60 long and the guide ends at z = 45."
+}

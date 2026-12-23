@@ -20,6 +20,11 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   `outward` shell are `outer(<face>)`; the rim keeps the opened face's ID, and `rim(...)` is dropped
   from the naming table, since no face is made from an edge. Cases `shl_*`, `drf_*` and `ext_draft_*`
   (`tools/gen_joins.py`).
+- Sweeps along a sketch (#111, ADR 0065; `spec/features.md` § Sweep geometry): a `guide=` turns the
+  profile towards the point where the guide crosses the profile's plane, and does nothing else; it may be
+  longer than the path, and the profile may have holes. A guide that gives no direction is `E5002`, and so is
+  a path or a guide with a corner. Where a chain starts is defined, and a sweep that would cut through itself
+  is `E5004` for a sketch as for a path in space. Cases `swp_*` (`tools/gen_sweeps.py`).
 - Conformance case `fil_variable_curved` (#109): a variable fillet along a curved edge, where the arc
   length and the curve's parameter differ. No rule changes.
 - `corpus/tools/check_counts.py` compares the table of cases in `corpus/README.md` with the case

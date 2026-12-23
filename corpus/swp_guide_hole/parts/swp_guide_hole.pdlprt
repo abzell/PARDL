@@ -1,0 +1,16 @@
+pardl 0.2
+
+part swp_guide_hole "A turning profile with a hole" {
+  sketch s on plane.XY {
+    rect r corner=(-8 mm, -5 mm) w=16 mm h=10 mm
+    circle h center=(4 mm, 0 mm) r=2 mm
+  }
+  sketch p on plane.XZ {
+    line l start=(0 mm, 0 mm) end=(0 mm, 60 mm)
+  }
+  plane gp from=plane.YZ offset=20 mm
+  sketch g on gp {
+    line l start=(0 mm, 0 mm) end=(20 mm, 60 mm)
+  }
+  sweep w from s path=p guide=g
+}

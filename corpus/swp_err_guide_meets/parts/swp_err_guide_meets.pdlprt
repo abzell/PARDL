@@ -1,0 +1,14 @@
+pardl 0.2
+
+part swp_err_guide_meets "A guide that meets the path" {
+  sketch s on plane.XY {
+    rect r corner=(3 mm, -2 mm) w=6 mm h=4 mm
+  }
+  sketch p on plane.XZ {
+    line l start=(0 mm, 0 mm) end=(0 mm, 60 mm)
+  }
+  sketch g on plane.XZ {
+    line l start=(15 mm, 0 mm) end=(-15 mm, 60 mm)
+  }
+  sweep w from s.r path=p guide=g
+}

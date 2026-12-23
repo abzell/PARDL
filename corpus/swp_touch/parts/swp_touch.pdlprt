@@ -1,0 +1,11 @@
+pardl 0.2
+
+part swp_touch "A bend about the profile's edge" {
+  sketch s on plane.YZ {
+    rect r corner=(-6 mm, -2 mm) w=12 mm h=4 mm
+  }
+  sketch p on plane.XY {
+    arc a center=(0 mm, 6 mm) start=(0 mm, 0 mm) end=(6 mm, 6 mm)
+  }
+  sweep w from s.r path=p
+}

@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5004"
+  ],
+  "lines": [
+    10
+  ],
+  "fails": true,
+  "note": "The profile reaches 6 towards the centre of a bend of radius 5."
+}

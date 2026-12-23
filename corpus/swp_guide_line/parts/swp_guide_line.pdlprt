@@ -1,0 +1,17 @@
+pardl 0.2
+
+part swp_guide_line "A blade turned by a guide" {
+  param y = 20 mm range(-10 mm, 60 mm)
+
+  sketch s on plane.XY {
+    rect r corner=(3 mm, -2 mm) w=6 mm h=4 mm
+  }
+  sketch p on plane.XZ {
+    line l start=(0 mm, 0 mm) end=(0 mm, 60 mm)
+  }
+  plane gp from=plane.YZ offset=20 mm
+  sketch g on gp {
+    line l start=(-10 mm, 0 mm) end=(y, 60 mm)
+  }
+  sweep w from s.r path=p guide=g
+}

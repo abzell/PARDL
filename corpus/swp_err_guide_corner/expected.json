@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5002"
+  ],
+  "lines": [
+    15
+  ],
+  "fails": true,
+  "note": "The section would turn at two rates at once at the corner."
+}

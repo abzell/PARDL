@@ -1,0 +1,16 @@
+pardl 0.2
+
+part swp_err_guide_back "A guide that runs back" {
+  sketch s on plane.XY {
+    rect r corner=(3 mm, -2 mm) w=6 mm h=4 mm
+  }
+  sketch p on plane.XZ {
+    line l start=(0 mm, 0 mm) end=(0 mm, 60 mm)
+  }
+  plane gp from=plane.YZ offset=20 mm
+  sketch g on gp {
+    line l start=(0 mm, 0 mm) end=(0 mm, 20 mm)
+    arc a center=(10 mm, 20 mm) start=(20 mm, 20 mm) end=(0 mm, 20 mm)
+  }
+  sweep w from s.r path=p guide=g
+}

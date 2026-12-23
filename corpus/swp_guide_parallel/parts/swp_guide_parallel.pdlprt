@@ -1,0 +1,13 @@
+pardl 0.2
+
+part swp_guide_parallel "A guide parallel to the path" {
+  sketch s on plane.YZ {
+    rect r corner=(-6 mm, -4 mm) w=12 mm h=8 mm
+    circle h center=(2 mm, 1 mm) r=2 mm
+  }
+  sketch p on plane.XY {
+    arc a center=(0 mm, 40 mm) start=(0 mm, 0 mm) end=(40 mm, 40 mm)
+    arc b center=(0 mm, 40 mm) start=(0 mm, 20 mm) end=(20 mm, 40 mm)
+  }
+  sweep w from s path=p.a guide=p.b
+}

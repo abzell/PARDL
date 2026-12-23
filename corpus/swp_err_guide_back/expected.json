@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5002"
+  ],
+  "lines": [
+    15
+  ],
+  "fails": true,
+  "note": "The guide turns down again at z = 30, where its tangent lies in the section's plane."
+}

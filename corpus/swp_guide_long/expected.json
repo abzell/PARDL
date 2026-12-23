@@ -1,0 +1,25 @@
+{
+  "note": "The line of swp_guide_line extended past both ends of the path and drawn from the top: the same solid. Only where the guide crosses the section's plane counts.",
+  "codes": [],
+  "volume_mm3": 1439.999999999997,
+  "area_mm2": 1254.3905484973404,
+  "center_of_mass_mm": [
+    4.345111642358961,
+    3.497111141516243,
+    30.000000000000068
+  ],
+  "bbox_min_mm": [
+    -0.9486832980505138,
+    -2.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    9.219544393486059,
+    9.1706052144883,
+    60.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 6
+  }
+}

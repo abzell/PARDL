@@ -212,11 +212,52 @@ sides inward (§ Draft geometry) and cannot be combined with `symmetric` or `dis
 `to_next`, `to_body=`, `offset=` and `reverse` (format 0.2): [end-conditions.md](end-conditions.md).
 
 **Sweep.** The profile must lie at the start of the path, in a plane perpendicular to the path there
-(the kernel does not move it). A guide controls the orientation of the profile along the path; without
-one the profile is carried by the rotation-minimizing frame. Paths in space, `align=start` and the
-frame along a helix: [curves.md](curves.md).
+(the kernel does not move it). A guide turns the profile about the path; without one the profile is
+carried by the rotation-minimizing frame (§ Sweep geometry). Paths in space, `align=start` and the frame
+along a helix: [curves.md](curves.md).
 
 **Loft.** Sections must be single closed profiles. A smooth loft interpolates; `ruled` uses straight sides.
+
+**Sweep geometry.** The path of a sketch is a chain `C(s)`, `s` its arc length from its start and `T(s)`
+its unit tangent.
+
+- **Start.** An open chain starts at the start of the first of its elements, in file order, whose start
+  no other element shares (where every start is shared, at the end of the first whose end is not). The
+  elements after it are read in the direction that continues the chain. A closed chain starts at the
+  start of its first element. The start lies in the profile's plane (within ε), and the plane is normal to
+  `T(0)` (within 1e-9 rad); `E5002` otherwise.
+- **Joints.** Consecutive elements of a path, and of a guide, continue each other smoothly: their
+  tangents at the joint agree within 1e-6 rad. A path or guide with a corner is `E5002`, with the corner
+  in the message; an arc rounds it.
+- **Without a guide** the profile is carried by the rotation-minimizing frame (spec/curves.md § The
+  frame along the path). The path is plane, so the profile keeps its place relative to the normal of the
+  path's sketch.
+- **With a guide**, `guide=<sketch or entity>` holding a chain, open or closed, drawn in either
+  direction, the point `G(s)` of the guide that belongs to `C(s)` is where the guide crosses the plane
+  through `C(s)` normal to `T(s)`. `G(0)` is the crossing nearest to `C(0)`; from there `G(s)` follows the
+  guide without a jump. The unit vector `U(s)` from `C(s)` towards `G(s)` is normal to `T(s)`, and with
+  `V = T × U` it is the frame of the profile: a point of the profile at the start,
+  `C(0) + x U(0) + y V(0)`, is at `C(s) + x U(s) + y V(s)`. The guide turns the profile and does nothing
+  else: only its direction from the path counts, and the profile keeps its size and its place on the
+  path. The guide may be longer than the path at both ends.
+- **A guide that gives no direction** is `E5002`, with the point of the path in the message: the guide
+  does not cross the plane at the start, or it ends before the path does; it meets the path
+  (`G(s) = C(s)` within ε); it runs back, so that the crossing vanishes (the guide's tangent comes to lie
+  in the plane); or the path is closed and `G` does not return to `G(0)`. A guide of a path in space is
+  `E5003`.
+- **The solid** is the set of the profile's positions, holes included. Where it would cut through itself
+  it is `E5004`: a point of the profile lies beyond the path's centre of curvature, or the profile at one
+  place of the path crosses the profile at another. A profile that only touches is allowed.
+- **Faces.** Where the direction from the path to the guide keeps its angle to the frame of an unguided
+  sweep (within 1e-9 rad), as for a guide parallel to the path in the path's own sketch, the solid is that of
+  the sweep without the guide. Otherwise the side of a profile segment is one face along each stretch
+  of the path between joints, counting the joints of the path and the places where `G(s)` passes a joint of
+  the guide; pieces on one surface are one face as everywhere (spec/naming.md). The names are those of
+  a sweep without a guide.
+
+A section of area `A` sweeps the volume `A ∫ (1 - κ(s) n(s)) ds`, with κ the path's curvature and `n(s)` the
+distance of the section's centroid from the path towards the centre of curvature; along a line, or with
+the centroid on the path, that is `A L`, however the guide turns the section.
 
 **Guided loft.** With `guides=[g]` a loft follows one guide, a `line` or an `arc` of a sketch, from
 its first section to its last:

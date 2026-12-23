@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5002"
+  ],
+  "lines": [
+    14
+  ],
+  "fails": true,
+  "note": "The guide ends after three quarters of the path."
+}

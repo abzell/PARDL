@@ -1,0 +1,11 @@
+pardl 0.2
+
+part swp_err_tight "A bend tighter than the profile" {
+  sketch s on plane.YZ {
+    rect r corner=(-6 mm, -2 mm) w=12 mm h=4 mm
+  }
+  sketch p on plane.XY {
+    arc a center=(0 mm, 5 mm) start=(0 mm, 0 mm) end=(5 mm, 5 mm)
+  }
+  sweep w from s.r path=p
+}
