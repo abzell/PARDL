@@ -216,7 +216,35 @@ sides inward (§ Draft geometry) and cannot be combined with `symmetric` or `dis
 carried by the rotation-minimizing frame (§ Sweep geometry). Paths in space, `align=start` and the frame
 along a helix: [curves.md](curves.md).
 
-**Loft.** Sections must be single closed profiles. A smooth loft interpolates; `ruled` uses straight sides.
+**Loft geometry.** A loft joins two or more sections `S_1 ... S_n` in the order of `sections=`. The rules
+here are those of a loft without a guide; § Guided loft below has its own.
+
+- **Sections.** Each is one closed profile without holes (`E5005` otherwise). All have the same number of
+  segments (`E5003` otherwise, with the counts in the message); a circle, an ellipse and a closed spline
+  have one. A circle that is lofted to a square is drawn as four arcs.
+- **Direction.** The normal `n_k` of a section points to the side of its plane on which the centroid of
+  the next section lies, the normal of the last section away from the section before it. Seen along these
+  normals the loft only goes forward: the centroid of a section also lies on the side of `n_k` of the
+  section before it. It is `E5002` where a centroid lies in the plane of the section before or after
+  it (within ε), and where the loft turns back. Every section is read counterclockwise about its `n_k`.
+- **Corresponding vertices.** Of two consecutive sections with m > 1 segments, vertex i of the first belongs
+  to vertex i + j of the second, with j the shift that makes the sum of the squared distances of
+  the m pairs least. It is `E5003` if two shifts make the same least sum (within 1e-9 of it), as for a
+  square and the same square turned by 45 deg. Where a section's loop starts, in which direction it is drawn and which
+  way its sketch is turned so do not matter.
+- **Corresponding points.** A segment belongs to the segment between the corresponding vertices, and
+  a point of it to the point at the same fraction of the length. Two sections of one segment have no
+  vertices: the point at the fraction f of the length of the first loop belongs to the one at f + j of the second,
+  with j in [0, 1) the shift that makes the mean of the squared distances least. For two circles in parallel
+  planes these are the points at the same angle. Two loops with more than one such shift are `E5003`.
+- **`ruled`, and every loft of two sections.** Each side is the surface of the straight lines between
+  corresponding points of two consecutive sections. A loft of two sections is the same with and without `ruled`.
+- **A smooth loft of three or more sections** passes through every section. Between the sections its
+  surface is implementation-defined (spec/kernel.md § Implementation-defined results).
+- **Faces.** `cap_start` is the first section, `cap_end` the last. A side has the name of the segment of the
+  first section it starts from; a ruled loft of more than two sections has one for each pair of
+  sections, told apart by ordinals, less those that lie on one surface (spec/naming.md § One face, several
+  kernel faces). A smooth loft has one side face per segment of the first section.
 
 **Sweep geometry.** The path of a sketch is a chain `C(s)`, `s` its arc length from its start and `T(s)`
 its unit tangent.
@@ -328,6 +356,26 @@ compared in that order. Format 0.2 adds `start_at=` to choose the start, a radiu
 points, blends between faces that need not share an edge, and full rounds:
 [fillets.md](fillets.md).
 
+**Where rounded edges end and meet.** The same holds for `fillet edges=` with a circular section and for
+`chamfer`; "round" stands for the new face of either. Other sections have the rules of spec/surfaces.md.
+
+- **Smooth continuation.** Where another edge continues a rounded edge at its end (the two tangents
+  agree there within 0.01 rad, and so do the normals of the faces on each side), it is rounded too, with the
+  same radius or distances, and so on along the chain. Naming one edge of a chain is enough. Each edge of the chain has its
+  own face, `face(<generator of the edge>)`.
+- **An end where no other rounded edge arrives.** The round is extended or trimmed to the surfaces of the
+  other faces at that corner. No face is added.
+- **Two rounds at a corner of three edges**, both at convex edges or both at concave ones: the two rounds
+  are extended or trimmed to where their surfaces meet, and to the surfaces of the faces at the
+  corner. They meet in an edge, a mitre; no face is added.
+- **Any other corner** where rounded edges meet (all three edges of it, a convex one with a concave one, or a corner
+  of more than three edges) is closed by a **corner patch**, which is implementation-defined
+  (spec/kernel.md § Implementation-defined results). Its faces are `<feature>.extra`.
+- **Room.** A round touches each of its two faces along a line, and takes the strip of the face between that
+  line and the edge. Where the strip is not whole, because the line leaves the face or a hole, a slot or
+  another edge reaches into the strip, the result is implementation-defined too, and a tool may refuse it (`E5004`). A
+  hole that is made after the round has no such limit.
+
 **Chamfer distances.** `d` is measured on the adjacent face whose name sorts first, so the choice
 never depends on kernel numbering; `d2` on the other face.
 
@@ -366,6 +414,10 @@ drafted gets the angle, not the sum. With the unit vector **p** along `pull`:
   to the angle cannot lean: `E5002`, also when it is a smooth neighbour.
 - Every other face keeps its surface. All faces are extended or trimmed to where their surfaces meet,
   as for a shell: edges stay sharp and no face is added.
+
+How a face of a shell or a draft is extended is defined for a plane, cylinder, cone, sphere and torus, which
+go on past the face's edges. For any other surface it is implementation-defined (spec/kernel.md
+§ Implementation-defined results).
 
 It is `E5010` where a face or an edge vanishes, or two drafted faces cross. The message gives the limit of
 the angle.

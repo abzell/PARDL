@@ -1,0 +1,5 @@
+format = "0.1"
+name = "imp_loft_smooth"
+entry = "parts/imp_loft_smooth.pdlprt"
+units = "mm"
+license = "Apache-2.0"

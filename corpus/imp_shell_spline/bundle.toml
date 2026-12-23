@@ -1,0 +1,5 @@
+format = "0.1"
+name = "imp_shell_spline"
+entry = "parts/imp_shell_spline.pdlprt"
+units = "mm"
+license = "Apache-2.0"

@@ -24,39 +24,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
-from corpuslib import PI, PY, REF_HEAD, REF_TAIL, ROOT, write  # noqa: E402
-
-
-# The reference model measures the published faces itself: `look` gives for each name its kind and a
-# point (and the normal or the radius) that tells it apart, and the model reports the nearest face it has.
-assert REF_TAIL.count("print(json.dumps({") == 1 and REF_TAIL.endswith("}))\n")
-TAIL = REF_TAIL.replace("print(json.dumps({", "out = ({")[:-len("}))\n")] + (
-    "})\n"
-    "flat, bores = [], []\n"
-    "for f in shape.faces():\n"
-    "    if f.geom_type == GeomType.PLANE:\n"
-    "        flat.append((f.center(CenterOf.MASS), f.normal_at(), f.area))\n"
-    "    elif f.geom_type == GeomType.CYLINDER:\n"
-    "        ax, b = f.axis_of_rotation, f.bounding_box()\n"
-    "        bores.append((ax.position.X, ax.position.Y, f.radius, b.min.Z, b.max.Z, abs(ax.direction.Z)))\n"
-    "for name, (kind, p, q) in look.items():\n"
-    "    if kind == 'plane':\n"
-    "        c, n, a = min(flat, key=lambda x: (x[0] - Vector(*p)).length + (x[1] - Vector(*q)).length)\n"
-    "        got = {'type': kind, 'normal': list(n), 'point_mm': list(c), 'area_mm2': a}\n"
-    "    else:\n"
-    "        x, y, r, lo, hi, dz = min(bores, key=lambda b: abs(b[0] - p[0]) + abs(b[1] - p[1]) + abs(b[2] - q))\n"
-    "        got = {'type': kind, 'axis': [0.0, 0.0, dz], 'axis_point_mm': [x, y, 0.0], 'radius_mm': r,\n"
-    "               'span_mm': [lo, hi]}\n"
-    "    out.setdefault('published', {})[name] = [got]\n"
-    "print(json.dumps(out))\n"
-)
-
-
-def look(published):
-    """What the reference model needs to find the published faces."""
-    return "look = " + repr({k: ("plane", f["point_mm"], f["normal"]) if f["type"] == "plane"
-                             else ("cylinder", f["axis_point_mm"], f["radius_mm"])
-                             for k, f in published.items()}) + "\n"
+from corpuslib import LOOK_TAIL as TAIL, PI, PY, REF_HEAD, ROOT, look, write  # noqa: E402
 
 
 # --- planar bodies ----------------------------------------------------------------------------------

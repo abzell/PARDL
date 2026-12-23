@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5002"
+  ],
+  "lines": [
+    11
+  ],
+  "fails": true,
+  "note": "The centre of the second section lies in the plane of the first, so there is no way to leave it."
+}

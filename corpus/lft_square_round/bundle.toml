@@ -1,0 +1,5 @@
+format = "0.1"
+name = "lft_square_round"
+entry = "parts/lft_square_round.pdlprt"
+units = "mm"
+license = "Apache-2.0"

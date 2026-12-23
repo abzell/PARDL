@@ -2,6 +2,7 @@
 import json
 import math
 import os
+import shutil
 import subprocess
 import sys
 
@@ -98,3 +99,71 @@ def emit(name, title, body, note, volume, lo, hi, ref, sweeps=None, solids=1, cl
     print("wrote", name)
 
 
+def clean(v):
+    """A vector for expected.json, without the noise around zero."""
+    return [0.0 if abs(x) < 1e-12 else float(x) for x in v]
+
+
+def write_case(name, title, body, expected, reference=None, tail=REF_TAIL):
+    """Writes a one-part case of format 0.2 (over the one that is there)."""
+    d = os.path.join(ROOT, name)
+    shutil.rmtree(d, ignore_errors=True)
+    write(os.path.join(d, "bundle.toml"), f'format = "0.1"\nname = "{name}"\nentry = "parts/{name}.pdlprt"\nunits = "mm"\nlicense = "Apache-2.0"\n')
+    write(os.path.join(d, "parts", f"{name}.pdlprt"), f'pardl 0.2\n\npart {name} "{title}" {{\n{body}}}\n')
+    write(os.path.join(d, "expected.json"), json.dumps(expected, indent=2) + "\n")
+    if reference:
+        write(os.path.join(d, "reference.py"), REF_HEAD + reference + "\n" + tail)
+    print("wrote", name)
+
+
+def write_error(name, title, body, code, line, note):
+    """An invalid case: `code` on the one line of the file that contains `line`."""
+    text = f'pardl 0.2\n\npart {name} "{title}" {{\n{body}}}\n'
+    lines = [i + 1 for i, x in enumerate(text.split("\n")) if line in x]
+    assert len(lines) == 1, (name, lines)
+    write_case(name, title, body, {"codes": [code], "lines": lines, "fails": True, "note": note})
+
+
+def sketch(name, plane, *items):
+    return f"  sketch {name} on {plane} {{\n" + "".join(f"    {i}\n" for i in items) + "  }\n"
+
+
+def line(n, a, b):
+    return f"line {n} start=({a[0]} mm, {a[1]} mm) end=({b[0]} mm, {b[1]} mm)"
+
+
+def chain(name, points):
+    """The lines of a closed polygon, `name`0 from the first point."""
+    return [line(f"{name}{i}", p, points[(i + 1) % len(points)]) for i, p in enumerate(points)]
+
+
+# The reference model measures the published faces itself: `look` gives for each name its kind and a
+# point (and the normal or the radius) that tells it apart, and the model reports the nearest face it has.
+assert REF_TAIL.count("print(json.dumps({") == 1 and REF_TAIL.endswith("}))\n")
+LOOK_TAIL = REF_TAIL.replace("print(json.dumps({", "out = ({")[:-len("}))\n")] + (
+    "})\n"
+    "flat, bores = [], []\n"
+    "for f in shape.faces():\n"
+    "    if f.geom_type == GeomType.PLANE:\n"
+    "        flat.append((f.center(CenterOf.MASS), f.normal_at(), f.area))\n"
+    "    elif f.geom_type == GeomType.CYLINDER:\n"
+    "        ax, b = f.axis_of_rotation, f.bounding_box()\n"
+    "        bores.append((ax.position.X, ax.position.Y, f.radius, b.min.Z, b.max.Z, abs(ax.direction.Z)))\n"
+    "for name, (kind, p, q) in look.items():\n"
+    "    if kind == 'plane':\n"
+    "        c, n, a = min(flat, key=lambda x: (x[0] - Vector(*p)).length + (x[1] - Vector(*q)).length)\n"
+    "        got = {'type': kind, 'normal': list(n), 'point_mm': list(c), 'area_mm2': a}\n"
+    "    else:\n"
+    "        x, y, r, lo, hi, dz = min(bores, key=lambda b: abs(b[0] - p[0]) + abs(b[1] - p[1]) + abs(b[2] - q))\n"
+    "        got = {'type': kind, 'axis': [0.0, 0.0, dz], 'axis_point_mm': [x, y, 0.0], 'radius_mm': r,\n"
+    "               'span_mm': [lo, hi]}\n"
+    "    out.setdefault('published', {})[name] = [got]\n"
+    "print(json.dumps(out))\n"
+)
+
+
+def look(published):
+    """What the reference model needs to find the published faces."""
+    return "look = " + repr({k: ("plane", f["point_mm"], f["normal"]) if f["type"] == "plane"
+                             else ("cylinder", f["axis_point_mm"], f["radius_mm"])
+                             for k, f in published.items()}) + "\n"

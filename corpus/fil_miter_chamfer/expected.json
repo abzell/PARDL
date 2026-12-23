@@ -1,0 +1,43 @@
+{
+  "note": "The sides meet at 116.6 deg and the edge between them stays sharp: the two faces meet in a mitre over the bisector, and no face is added. The other ends are cut by the next sides, one of them at a slant.",
+  "codes": [],
+  "volume_mm3": 28176.877717417527,
+  "area_mm2": 5878.81528146126,
+  "center_of_mass_mm": [
+    23.85658255224766,
+    15.884085197639044,
+    9.896860557230161
+  ],
+  "bbox_min_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    55.0,
+    30.0,
+    20.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 8
+  },
+  "sweeps": [
+    {
+      "set": {
+        "t": "5 mm"
+      },
+      "volume_mm3": 27616.90533708336,
+      "bbox_min_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        55.0,
+        30.0,
+        20.0
+      ]
+    }
+  ]
+}

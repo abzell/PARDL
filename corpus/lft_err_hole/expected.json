@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5005"
+  ],
+  "lines": [
+    12
+  ],
+  "fails": true,
+  "note": "A section is one closed profile without holes."
+}

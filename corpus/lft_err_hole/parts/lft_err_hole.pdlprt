@@ -1,0 +1,13 @@
+pardl 0.2
+
+part lft_err_hole "A section with a hole" {
+  plane up from=plane.XY offset=20 mm
+  sketch a on plane.XY {
+    circle c center=(0 mm, 0 mm) r=10 mm
+    circle d center=(0 mm, 0 mm) r=4 mm
+  }
+  sketch b on up {
+    circle c center=(0 mm, 0 mm) r=8 mm
+  }
+  loft l sections=[a, b.c]
+}

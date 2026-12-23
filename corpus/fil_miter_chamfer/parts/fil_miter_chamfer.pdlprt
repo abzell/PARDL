@@ -1,0 +1,16 @@
+pardl 0.2
+
+part fil_miter_chamfer "Two edges of a chamfer at a corner" {
+  param t = 3 mm range(1 mm, 5 mm)
+  sketch s on plane.XY {
+    line l0 start=(0 mm, 0 mm) end=(40 mm, 0 mm)
+    line l1 start=(40 mm, 0 mm) end=(55 mm, 30 mm)
+    line l2 start=(55 mm, 30 mm) end=(0 mm, 30 mm)
+    line l3 start=(0 mm, 30 mm) end=(0 mm, 0 mm)
+  }
+  extrude b from s distance=20 mm
+  chamfer f edges=[edge(b.cap_end & b.side(s.l0)), edge(b.cap_end & b.side(s.l1))] d=t
+
+  tag front = f.face(b.cap_end & b.side(s.l0))
+  tag right = f.face(b.cap_end & b.side(s.l1))
+}

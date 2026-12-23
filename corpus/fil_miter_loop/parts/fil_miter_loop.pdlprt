@@ -1,0 +1,14 @@
+pardl 0.2
+
+part fil_miter_loop "Every top edge of an L" {
+  sketch s on plane.XY {
+    line l0 start=(0 mm, 0 mm) end=(40 mm, 0 mm)
+    line l1 start=(40 mm, 0 mm) end=(40 mm, 12 mm)
+    line l2 start=(40 mm, 12 mm) end=(12 mm, 12 mm)
+    line l3 start=(12 mm, 12 mm) end=(12 mm, 30 mm)
+    line l4 start=(12 mm, 30 mm) end=(0 mm, 30 mm)
+    line l5 start=(0 mm, 30 mm) end=(0 mm, 0 mm)
+  }
+  extrude b from s distance=20 mm
+  fillet f edges=[b.cap_end] r=3 mm
+}

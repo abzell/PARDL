@@ -1,0 +1,12 @@
+pardl 0.2
+
+part lft_circles "A circle lofted to one off its axis" {
+  plane up from=plane.XY offset=20 mm
+  sketch a on plane.XY {
+    circle c center=(0 mm, 0 mm) r=10 mm
+  }
+  sketch b on up {
+    circle c center=(5 mm, 0 mm) r=6 mm
+  }
+  loft l sections=[a.c, b.c]
+}

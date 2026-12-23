@@ -1,0 +1,25 @@
+{
+  "note": "Each corner belongs to the one 30 deg further, not to the one 60 deg back. The sides are hyperbolic paraboloids.",
+  "codes": [],
+  "volume_mm3": 4891.350022458775,
+  "area_mm2": 1772.3107485929906,
+  "center_of_mass_mm": [
+    0.0,
+    0.0,
+    10.0
+  ],
+  "bbox_min_mm": [
+    -10.928203230275509,
+    -10.928203230275509,
+    0.0
+  ],
+  "bbox_max_mm": [
+    10.928203230275509,
+    10.928203230275509,
+    20.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 6
+  }
+}

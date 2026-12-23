@@ -1,0 +1,105 @@
+{
+  "note": "The middle section is drawn from another corner. What spec/kernel.md \u00a7 Implementation-defined results guarantees is compared: a solid of six faces, twelve edges and eight vertices, the names of the faces, and I5011.",
+  "codes": [],
+  "info": [
+    "I4201",
+    "I4201",
+    "I4201",
+    "I5011"
+  ],
+  "volume_mm3": 37729.41866514422,
+  "area_mm2": 6190.900369021942,
+  "center_of_mass_mm": [
+    3.562635351019859e-17,
+    -1.2052858670376915e-16,
+    19.197636149361177
+  ],
+  "bbox_min_mm": [
+    -15.01551044198799,
+    -20.044910385575452,
+    -1e-07
+  ],
+  "bbox_max_mm": [
+    15.01551044198799,
+    20.044910385575452,
+    40.0000001
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 6,
+    "edges": 12,
+    "vertices": 8
+  },
+  "implementation_defined": [
+    "volume_mm3",
+    "area_mm2",
+    "center_of_mass_mm",
+    "bbox_min_mm",
+    "bbox_max_mm"
+  ],
+  "baseline": [
+    "volume_mm3",
+    "area_mm2",
+    "center_of_mass_mm",
+    "bbox_min_mm",
+    "bbox_max_mm"
+  ],
+  "published": {
+    "bottom": [
+      {
+        "type": "plane",
+        "normal": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "point_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "area_mm2": 600.0
+      }
+    ],
+    "top": [
+      {
+        "type": "plane",
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "point_mm": [
+          0.0,
+          0.0,
+          40.0
+        ],
+        "area_mm2": 384.0
+      }
+    ]
+  },
+  "sweeps": [
+    {
+      "set": {
+        "h": "36 mm"
+      },
+      "volume_mm3": 34781.539155139064,
+      "area_mm2": 5908.698660503687,
+      "center_of_mass_mm": [
+        6.078837642216369e-17,
+        -1.3074388366142043e-16,
+        19.110070640942972
+      ],
+      "bbox_min_mm": [
+        -15.018668103648379,
+        -18.087857785983203,
+        -1e-07
+      ],
+      "bbox_max_mm": [
+        15.018668103648379,
+        18.087857785983203,
+        40.0000001
+      ]
+    }
+  ]
+}

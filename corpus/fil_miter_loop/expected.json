@@ -1,0 +1,25 @@
+{
+  "note": "Six mitres: five at corners that point out and one at the corner that points in, where the rounds are longer than their edges.",
+  "codes": [],
+  "volume_mm3": 13659.955682586882,
+  "area_mm2": 4006.637121724624,
+  "center_of_mass_mm": [
+    15.643721879344982,
+    10.643721879345051,
+    9.822597504838168
+  ],
+  "bbox_min_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    40.0,
+    30.0,
+    20.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 14
+  }
+}

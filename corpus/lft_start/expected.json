@@ -1,0 +1,43 @@
+{
+  "note": "The second section is drawn clockwise from its upper right corner; each corner still belongs to the nearest one of the first. Two sections give straight sides without `ruled`: 20/6 (600 + 4 x 18 x 23 + 256).",
+  "codes": [],
+  "volume_mm3": 8373.333333333332,
+  "area_mm2": 2543.414880758137,
+  "center_of_mass_mm": [
+    0.0,
+    0.0,
+    8.63057324840764
+  ],
+  "bbox_min_mm": [
+    -10.0,
+    -15.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    10.0,
+    15.0,
+    20.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 6
+  },
+  "sweeps": [
+    {
+      "set": {
+        "w": "12 mm"
+      },
+      "volume_mm3": 7546.666666666666,
+      "bbox_min_mm": [
+        -10.0,
+        -15.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        10.0,
+        15.0,
+        20.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "note": "One segment each: the points at the fractions f and f + j of the two lengths belong together, with the j that brings them nearest on average.",
+  "codes": [],
+  "volume_mm3": 4467.0386003038275,
+  "area_mm2": 1541.247214459,
+  "center_of_mass_mm": [
+    0.0,
+    0.0,
+    8.710647691472925
+  ],
+  "bbox_min_mm": [
+    -10.0,
+    -10.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    10.0,
+    10.0,
+    20.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 3
+  }
+}

@@ -25,6 +25,15 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   longer than the path, and the profile may have holes. A guide that gives no direction is `E5002`, and so is
   a path or a guide with a corner. Where a chain starts is defined, and a sweep that would cut through itself
   is `E5004` for a sketch as for a path in space. Cases `swp_*` (`tools/gen_sweeps.py`).
+- Implementation-defined results (#113, ADR 0066; `spec/kernel.md` § Implementation-defined results): a closed
+  list of the four results that may differ between implementations (smooth lofts of three or more sections, corner
+  patches, a round without room on its face, the extension of a free-form face), with what is guaranteed for
+  each. A tool reports `I5011` (new) for one, and `implementation_defined` in `expected.json` marks the values a
+  runner does not compare. Around them, `spec/features.md` § Loft geometry defines the direction of the sections, which
+  points belong together (`E5003` for a tie or different numbers of segments, `E5002` for a loft that
+  turns back) and that two sections are joined by straight lines; § Fillet geometry defines how a round follows a smooth
+  chain and that two rounds meet in a mitre. Cases `lft_*` without a guide (`tools/gen_lofts.py`), `fil_chain*`,
+  `fil_miter*` and `imp_*` (`tools/gen_corners.py`).
 - Conformance case `fil_variable_curved` (#109): a variable fillet along a curved edge, where the arc
   length and the curve's parameter differ. No rule changes.
 - `corpus/tools/check_counts.py` compares the table of cases in `corpus/README.md` with the case

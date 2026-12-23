@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5003"
+  ],
+  "lines": [
+    14
+  ],
+  "fails": true,
+  "note": "Each corner is as near to the one before as to the one after."
+}

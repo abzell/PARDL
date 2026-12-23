@@ -1,0 +1,25 @@
+{
+  "note": "A side of the rectangle belongs to a quarter of the circle, a point of one to the point of the other at the same fraction of the length.",
+  "codes": [],
+  "volume_mm3": 6554.614869175762,
+  "area_mm2": 2164.780640833137,
+  "center_of_mass_mm": [
+    0.0,
+    0.0,
+    7.52386842863688
+  ],
+  "bbox_min_mm": [
+    -10.0,
+    -15.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    10.0,
+    15.0,
+    20.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 6
+  }
+}

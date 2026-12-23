@@ -1,0 +1,16 @@
+pardl 0.2
+
+part lft_err_back "A loft that turns back" {
+  plane up from=plane.XY offset=20 mm
+  plane high from=plane.XY offset=40 mm
+  sketch a on plane.XY {
+    rect r center=(0 mm, 0 mm) w=16 mm h=16 mm
+  }
+  sketch b on high {
+    rect r center=(0 mm, 0 mm) w=16 mm h=16 mm
+  }
+  sketch c on up {
+    rect r center=(0 mm, 0 mm) w=10 mm h=10 mm
+  }
+  loft l sections=[a.r, b.r, c.r] ruled
+}
