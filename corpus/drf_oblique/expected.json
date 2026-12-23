@@ -1,0 +1,125 @@
+{
+  "note": "The neutral plane is z = -x tan(20 deg), so the side y = 0 turns about a sloping line through the origin. Its normal still makes the angle a with the horizontal: n . z = sin(a).",
+  "codes": [],
+  "volume_mm3": 22789.984752470773,
+  "area_mm2": 5021.961039638475,
+  "center_of_mass_mm": [
+    19.850884552164,
+    15.749401471805,
+    9.897577168545
+  ],
+  "bbox_min_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    40.0,
+    30.0,
+    20.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 6
+  },
+  "published": {
+    "w1": [
+      {
+        "type": "plane",
+        "normal": [
+          0.031722096106,
+          -0.995689502367,
+          0.087155742748
+        ],
+        "point_mm": [
+          20.0,
+          1.512519059412,
+          10.0
+        ],
+        "area_mm2": 803.4633267678589
+      }
+    ],
+    "w2": [
+      {
+        "type": "plane",
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "point_mm": [
+          40.0,
+          16.07026853919,
+          9.8952338304
+        ],
+        "area_mm2": 557.005848377278
+      }
+    ],
+    "w3": [
+      {
+        "type": "plane",
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "point_mm": [
+          20.0,
+          30.0,
+          10.0
+        ],
+        "area_mm2": 800.0
+      }
+    ],
+    "w4": [
+      {
+        "type": "plane",
+        "normal": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "point_mm": [
+          0.0,
+          15.433280649411,
+          9.899817971746
+        ],
+        "area_mm2": 582.4933892462607
+      }
+    ]
+  },
+  "sweeps": [
+    {
+      "set": {
+        "a": "-10 deg"
+      },
+      "volume_mm3": 26442.49545403745,
+      "bbox_min_mm": [
+        0.0,
+        -6.106238635094,
+        0.0
+      ],
+      "bbox_max_mm": [
+        40.0,
+        30.0,
+        20.0
+      ]
+    },
+    {
+      "set": {
+        "a": "20 deg"
+      },
+      "volume_mm3": 18923.910383799295,
+      "bbox_min_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        40.0,
+        30.0,
+        20.0
+      ]
+    }
+  ]
+}

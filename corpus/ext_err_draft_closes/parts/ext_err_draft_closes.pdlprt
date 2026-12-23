@@ -1,0 +1,8 @@
+pardl 0.2
+
+part ext_err_draft_closes "A drafted extrusion that closes" {
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=40 mm h=30 mm
+  }
+  extrude b from s.r distance=20 mm draft=40 deg
+}

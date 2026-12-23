@@ -1,0 +1,18 @@
+pardl 0.2
+
+part shl_shaft "A shell of a stepped shaft" {
+  param t = 2 mm range(1 mm, 4 mm)
+
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) d=40 mm
+  }
+  sketch u on plane.XY {
+    circle c center=(0 mm, 0 mm) d=20 mm
+  }
+  extrude b from s.c distance=10 mm
+  extrude top from u.c distance=30 mm
+  shell t1 faces=[top.cap_end] thickness=t
+
+  publish low = t1.inner(b.side(s.c))
+  publish high = t1.inner(top.side(u.c))
+}

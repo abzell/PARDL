@@ -1,0 +1,5 @@
+format = "0.1"
+name = "shl_err_arm"
+entry = "parts/shl_err_arm.pdlprt"
+units = "mm"
+license = "Apache-2.0"

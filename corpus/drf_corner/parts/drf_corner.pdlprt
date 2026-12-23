@@ -1,0 +1,16 @@
+pardl 0.2
+
+part drf_corner "Two drafted faces that meet" {
+  param a = 5 deg range(-10 deg, 20 deg)
+
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=40 mm h=30 mm
+  }
+  extrude b from s.r distance=20 mm
+  draft d faces=[b.side(s.r.bottom), b.side(s.r.left)] angle=a pull=+Z neutral=b.cap_start
+
+  publish w1 = b.side(s.r.bottom)
+  publish w2 = b.side(s.r.right)
+  publish w3 = b.side(s.r.top)
+  publish w4 = b.side(s.r.left)
+}

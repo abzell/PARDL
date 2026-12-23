@@ -208,7 +208,7 @@ All solid features take `op=add|subtract|intersect` (default `add`). The first s
 negative value goes the other way. `symmetric` centers the distance on the plane. `distance2` adds a
 second distance on the other side. `through_all` reaches past the whole current body (twice its
 bounding box diagonal). `to=<plane>` stops at a plane parallel to the profile. A `draft` tapers the
-sides inward and cannot be combined with `symmetric` or `distance2`. Format 0.2 adds `to=` any face,
+sides inward (§ Draft geometry) and cannot be combined with `symmetric` or `distance2`. Format 0.2 adds `to=` any face,
 `to_next`, `to_body=`, `offset=` and `reverse` (format 0.2): [end-conditions.md](end-conditions.md).
 
 **Sweep.** The profile must lie at the start of the path, in a plane perpendicular to the path there
@@ -290,8 +290,48 @@ points, blends between faces that need not share an edge, and full rounds:
 **Chamfer distances.** `d` is measured on the adjacent face whose name sorts first, so the choice
 never depends on kernel numbering; `d2` on the other face.
 
-**Draft.** A positive angle makes the faces lean so that the body is narrower along `pull`. The
-faces turn about their intersection with the neutral plane.
+**Shell geometry.** The faces in `faces=` are **opened**; the others **stay**. Each face that stays gets
+a **wall**: its surface moved by the thickness along its normal, into the material, or away from it
+with `outward`.
+
+- Along an edge between two faces that stay, the two walls are extended (or trimmed) to where their
+  surfaces meet. The walls so have sharp edges wherever the body has them, at convex and at concave
+  edges, inward and `outward`; they are not rounded, and no face is added between them.
+- Along an edge between a face that stays and an opened one, the wall ends on the opened face's
+  surface, extended if need be.
+- The walls and the opened faces' surfaces bound a solid. An inward shell is the body less that solid; an
+  `outward` shell is that solid less the body. Without `faces=` nothing is opened, and the shell
+  has a closed cavity: the moved solid inward, the body itself with `outward`.
+- What is left of an opened face is its **rim**, on the same surface.
+
+So a shell has every face that stayed, one wall for each, and one rim for each opened face. It is
+`E5010` where this gives no solid with walls of the full thickness: a wall vanishes or turns over (a
+shell inside a convex round with a radius that is not larger than the thickness, or in an arm that is not wider than
+twice the thickness), or a point of a wall is closer than the thickness to a face that stayed. The
+message gives the limit of the thickness.
+
+**Draft geometry.** `angle=` is measured from the pull direction, not from where the face was: a leaning face that is
+drafted gets the angle, not the sum. With the unit vector **p** along `pull`:
+
+- A plane turns about the line in which it meets the neutral plane, until its outward normal **n** has
+  `n · p = sin(angle)`; of the two planes through the line that do, it is the one whose normal is nearer
+  to the face's own. A cylinder or cone whose axis is parallel to **p** and normal to the neutral plane
+  becomes the cone about that axis, through the circle in which it meets the neutral plane, with
+  the same condition on **n**. A positive angle so makes the body narrower along `pull` and a hole
+  wider; 0 makes the faces parallel to `pull`. The angle lies between −90 deg and 90 deg (`E5001`).
+- A face that joins a drafted face smoothly (their normals agree along the whole edge) is drafted
+  with it, and so are its smooth neighbours in turn.
+- Any other kind of face, a plane parallel to the neutral plane and a plane that no turn about its line brings
+  to the angle cannot lean: `E5002`, also when it is a smooth neighbour.
+- Every other face keeps its surface. All faces are extended or trimmed to where their surfaces meet,
+  as for a shell: edges stay sharp and no face is added.
+
+It is `E5010` where a face or an edge vanishes, or two drafted faces cross. The message gives the limit of
+the angle.
+
+The sides of an extrusion with `draft=` lean in the same way: the pull direction is the direction of the extrusion
+and the neutral plane is the profile's plane, so the outer sides close in and the sides of holes open up.
+The profile has lines, arcs and circles only (`E5003` for any other segment).
 
 **Rib.** The rib region is the polygon of the centerline and its projection along `direction` onto the
 `to` plane (or moved by `reach`); it is extruded symmetrically by `thickness` about the sketch plane

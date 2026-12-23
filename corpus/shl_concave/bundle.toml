@@ -1,0 +1,5 @@
+format = "0.1"
+name = "shl_concave"
+entry = "parts/shl_concave.pdlprt"
+units = "mm"
+license = "Apache-2.0"

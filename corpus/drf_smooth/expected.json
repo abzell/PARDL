@@ -1,0 +1,59 @@
+{
+  "note": "Only the side y = 0 is named. The round joins it smoothly and becomes a cone about its own axis, 3 mm in radius at the bottom, and the side x = 0 joins the round smoothly and leans too. The other two sides stay upright.",
+  "codes": [],
+  "volume_mm3": 22775.091711235185,
+  "area_mm2": 4995.222077545069,
+  "center_of_mass_mm": [
+    20.447119162039,
+    15.442623378593,
+    9.827550723067
+  ],
+  "bbox_min_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    40.0,
+    30.0,
+    20.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 7
+  },
+  "sweeps": [
+    {
+      "set": {
+        "a": "-10 deg"
+      },
+      "volume_mm3": 26449.658552295412,
+      "bbox_min_mm": [
+        -3.526539614169,
+        -3.526539614169,
+        0.0
+      ],
+      "bbox_max_mm": [
+        40.0,
+        30.0,
+        20.0
+      ]
+    },
+    {
+      "set": {
+        "a": "7 deg"
+      },
+      "volume_mm3": 22305.582769426594,
+      "bbox_min_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        40.0,
+        30.0,
+        20.0
+      ]
+    }
+  ]
+}

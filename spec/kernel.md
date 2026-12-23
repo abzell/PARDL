@@ -22,7 +22,7 @@ format never encodes behaviour specific to one.
 
 | Operation | Inputs | Result | Failure |
 | --- | --- | --- | --- |
-| `extrude` | profile, unit direction, signed distance, draft | The profile swept along the direction by the distance (a negative distance sweeps the other way). A positive draft (radians) tapers the sides inward along the sweep; the distance is measured **along the direction**, not along the slanted sides. A draft needs the direction to be normal to the profile. | degenerate or open loops |
+| `extrude` | profile, unit direction, signed distance, draft | The profile swept along the direction by the distance (a negative distance sweeps the other way). A positive draft (radians) tapers the sides inward along the sweep; the distance is measured **along the direction**, not along the slanted sides. A draft needs the direction to be normal to the profile; its sides join as in spec/features.md § Draft geometry. | degenerate or open loops; drafted sides that cross |
 | `extrude to` | profile, unit direction, a target face (or plane), offset | The profile swept along the direction, each point up to where its ray first meets the target, less the offset (spec/end-conditions.md); the end cap is a patch of the target's surface. | the target does not lie across the whole profile |
 | `revolve` | profile, axis point and direction, angle | The profile turned about the axis; an angle of 2 pi or more is a full turn. | profile crosses the axis |
 | `sweep` | profile, path, optional guide | The profile moved along the path. With a guide, the guide controls the orientation of the profile (auxiliary spine); a guided profile has no holes. | path not a chain; result not a solid |
@@ -30,8 +30,8 @@ format never encodes behaviour specific to one.
 | `boolean` | union / subtract / intersect, two shapes, modeling tolerance | The combined shape. Faces on the same surface are merged afterwards, so a union of two blocks with a common top has one top face. Disjoint results stay separate solids. | the operation fails |
 | `fillet` | shape, edges with start and end radius | The edges rounded; faces next to them are trimmed and each edge gets a new face (corner patches where several meet). | radius too large for the geometry |
 | `chamfer` | shape, edges with a reference face and two distances | The edges beveled: `d1` on the reference face, `d2` on the other. | distances too large |
-| `shell` | shape, faces to open, thickness, outward flag | The solid hollowed with constant walls, inward unless `outward`. | thickness too large |
-| `draft` | shape, faces, pull direction, angle, neutral plane | The faces tilted about their intersection with the neutral plane; a positive angle narrows the body along the pull direction. | a face cannot be drafted |
+| `shell` | shape, faces to open, thickness, outward flag | The solid hollowed with constant walls, inward unless `outward`; the walls are extended until they meet, with sharp edges and no added faces (spec/features.md § Shell geometry). | walls that do not meet or cross |
+| `draft` | shape, faces, pull direction, angle, neutral plane | The faces tilted about their intersection with the neutral plane; a positive angle narrows the body along the pull direction. The faces are extended until they meet (spec/features.md § Draft geometry). | a face cannot be drafted; drafted faces that cross |
 | `transform` | shape, translate / rotate / mirror | A copy moved or reflected; a rotation is right-handed about its axis. | |
 | `split` | shape, plane | The parts of the shape on each side of the plane (above: where the normal points), each an intersection with a half-space; the faces on the plane are new. | a side holds no solid |
 | `distance` | two shapes | The smallest distance between a point of one and a point of the other (zero where they touch or overlap), and a pair of points at that distance. | |

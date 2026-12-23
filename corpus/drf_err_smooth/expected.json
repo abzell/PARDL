@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5002"
+  ],
+  "lines": [
+    9
+  ],
+  "fails": true,
+  "note": "The round at the top joins the side smoothly, and its axis is not parallel to the pull direction."
+}

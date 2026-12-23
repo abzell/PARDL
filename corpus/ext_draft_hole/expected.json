@@ -1,0 +1,59 @@
+{
+  "note": "The sides lean about the profile's plane: the outer ones close in along the extrusion and the hole opens up, as a draft of all of them would.",
+  "codes": [],
+  "volume_mm3": 19447.334884939195,
+  "area_mm2": 5356.868588917792,
+  "center_of_mass_mm": [
+    20.0,
+    15.0,
+    9.490400069723
+  ],
+  "bbox_min_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    40.0,
+    30.0,
+    20.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 7
+  },
+  "sweeps": [
+    {
+      "set": {
+        "a": "-10 deg"
+      },
+      "volume_mm3": 28545.424675569677,
+      "bbox_min_mm": [
+        -3.526539614169,
+        -3.526539614169,
+        0.0
+      ],
+      "bbox_max_mm": [
+        43.526539614169,
+        33.526539614169,
+        20.0
+      ]
+    },
+    {
+      "set": {
+        "a": "10 deg"
+      },
+      "volume_mm3": 16455.323567002106,
+      "bbox_min_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        40.0,
+        30.0,
+        20.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5010"
+  ],
+  "lines": [
+    9
+  ],
+  "fails": true,
+  "note": "The wall of the 1 mm chamfer vanishes for a thickness over 1 / (2 - sqrt(2)) = 1.707 mm."
+}

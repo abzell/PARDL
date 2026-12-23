@@ -1,0 +1,11 @@
+pardl 0.2
+
+part ext_draft_hole "A drafted extrusion with a hole in its profile" {
+  param a = 5 deg range(-10 deg, 10 deg)
+
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=40 mm h=30 mm
+    circle c center=(20 mm, 15 mm) d=10 mm
+  }
+  extrude b from s distance=20 mm draft=a
+}

@@ -1,0 +1,5 @@
+format = "0.1"
+name = "shl_err_slot"
+entry = "parts/shl_err_slot.pdlprt"
+units = "mm"
+license = "Apache-2.0"

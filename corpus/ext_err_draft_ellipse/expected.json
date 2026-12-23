@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5003"
+  ],
+  "lines": [
+    7
+  ],
+  "fails": true,
+  "note": "The profile of a drafted extrusion has lines, arcs and circles only."
+}

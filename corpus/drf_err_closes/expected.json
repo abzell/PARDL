@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5010"
+  ],
+  "lines": [
+    8
+  ],
+  "fails": true,
+  "note": "The sides 30 apart meet at 15 / tan(40 deg) = 17.9, below the top at 20."
+}

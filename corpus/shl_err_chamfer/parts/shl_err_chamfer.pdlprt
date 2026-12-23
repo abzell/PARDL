@@ -1,0 +1,10 @@
+pardl 0.2
+
+part shl_err_chamfer "Walls that cut off a chamfer's wall" {
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=40 mm h=30 mm
+  }
+  extrude b from s.r distance=20 mm
+  chamfer f edges=[edge(b.side(s.r.bottom) & b.side(s.r.left))] d=1 mm
+  shell t1 faces=[b.cap_end] thickness=3 mm
+}

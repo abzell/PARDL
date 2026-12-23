@@ -13,6 +13,13 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   their own. An ordinal on the ID of a nested copy is `E3001`. Cases `nam_nested_*` and
   `nam_err_nested_*` (`tools/gen_nested_names.py`), and `asm_feature_nested` for a pattern of a pattern
   among assembly features.
+- The joins of shells and drafts (#112, ADR 0064; `spec/features.md` § Shell geometry, § Draft geometry):
+  walls and drafted faces are extended until they meet, with sharp edges and no added faces; a wall
+  that vanishes or crosses another is `E5010` (new), with the limit of the thickness or angle. A draft's
+  angle is measured from the pull direction, and smooth neighbours lean along. The walls of an
+  `outward` shell are `outer(<face>)`; the rim keeps the opened face's ID, and `rim(...)` is dropped
+  from the naming table, since no face is made from an edge. Cases `shl_*`, `drf_*` and `ext_draft_*`
+  (`tools/gen_joins.py`).
 - Conformance case `fil_variable_curved` (#109): a variable fillet along a curved edge, where the arc
   length and the curve's parameter differ. No rule changes.
 - `corpus/tools/check_counts.py` compares the table of cases in `corpus/README.md` with the case

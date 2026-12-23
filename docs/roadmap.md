@@ -23,7 +23,7 @@ decision takes, where implementations agree today, what they agree on. In this o
 | --- | --- | --- | --- |
 | 1 (done) | #8, #109 | The written rules (spec/features.md § Guided loft, § Fillet geometry; spec/fillets.md) meet each issue's acceptance | `fil_variable_curved`: a variable fillet on a curved edge, where arc length and curve parameter differ |
 | 2 (done) | #142 | spec/naming.md § Nested patterns and mirrors, ADR 0063: one label per level, outermost first; a mirror's own label and the originals at the end are left out (`grid.i2.wall`, `my.m2.wall`), an original between two copies is written (`c.i2.i1.i3.wall`) | `nam_nested_*`: patterns and mirrors three levels deep and mixed, every copy's wall named; `asm_feature_nested` |
-| 3 | #112 | spec/kernel.md and spec/features.md: how offset and drafted faces join. Proposed: neighbouring faces are extended until they intersect (sharp edges), no face is added, and faces that do not meet are an error with a code | an `outward` shell, an inward shell with a concave edge, a shell of a drafted block, a draft of two faces that meet; closed-form values |
+| 3 (done) | #112 | spec/features.md § Shell geometry, § Draft geometry, ADR 0064: neighbouring faces are extended until they intersect (sharp edges), no face is added, and faces that do not meet are `E5010` with the limit; the angle of a draft is measured from the pull direction, and smooth neighbours lean along | `shl_*`, `drf_*`, `ext_draft_*`: expected values from the moved planes themselves, every wall published |
 | 4 | #111 | spec/features.md: the profile's orientation in a sweep with `guide=`. The frame without a guide is defined (spec/curves.md). Decide which point of the guide belongs to a point of the path, what turns the profile, and the errors for a guide that is too short or meets the path | guided sweeps along a line and an arc, and each error; no case uses `guide=` today |
 | 5 | #113 | spec/kernel.md § Implementation-defined results: each result that stays open (smooth lofts #108, fillet corner patches #110), what is guaranteed for it and what is not; a mark in `expected.json` so that a runner skips such values; an information diagnostic for files that use one | a smooth loft of three sections and a block with every edge rounded, tested for the guaranteed properties only |
 | 6 | #114 | Expected values computed from the definitions in place of the reference model's: 97 cases list `area_mm2`, `center_of_mass_mm` or more under `baseline` | `baseline` is empty, or names only values that step 5 lists |
@@ -33,7 +33,7 @@ decision takes, where implementations agree today, what they agree on. In this o
 guarantees, and no expected value of the corpus rests on one kernel. #108 and #110 stay open for a full
 definition of those two surfaces; the list of step 5 covers them until then. #115 closes with them.
 
-Decisions to record as ADRs: joins (step 3), guided sweeps (step 4) and
+Decisions to record as ADRs: guided sweeps (step 4) and
 implementation-defined results (step 5).
 
 ## Phase 1 (parts)

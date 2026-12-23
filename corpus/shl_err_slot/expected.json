@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5010"
+  ],
+  "lines": [
+    15
+  ],
+  "fails": true,
+  "note": "The slot is 2 wide: the walls outside its two sides cross."
+}

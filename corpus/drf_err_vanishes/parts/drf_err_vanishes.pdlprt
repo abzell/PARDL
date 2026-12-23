@@ -1,0 +1,14 @@
+pardl 0.2
+
+part drf_err_vanishes "A draft past a neighbouring step" {
+  sketch s on plane.XY {
+    line l1 start=(0 mm, 0 mm) end=(40 mm, 0 mm)
+    line l2 start=(40 mm, 0 mm) end=(40 mm, 12 mm)
+    line l3 start=(40 mm, 12 mm) end=(39 mm, 12 mm)
+    line l4 start=(39 mm, 12 mm) end=(39 mm, 30 mm)
+    line l5 start=(39 mm, 30 mm) end=(0 mm, 30 mm)
+    line l6 start=(0 mm, 30 mm) end=(0 mm, 0 mm)
+  }
+  extrude b from s distance=20 mm
+  draft d faces=[b.side(s.l2)] angle=5 deg pull=+Z neutral=b.cap_start
+}

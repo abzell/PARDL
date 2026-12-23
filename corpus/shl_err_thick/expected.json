@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5010"
+  ],
+  "lines": [
+    8
+  ],
+  "fails": true,
+  "note": "The block is 20 high: two walls of 12 cross."
+}

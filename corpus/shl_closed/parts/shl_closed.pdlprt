@@ -1,0 +1,18 @@
+pardl 0.2
+
+part shl_closed "A closed cavity" {
+  param t = 2 mm range(1 mm, 4 mm)
+
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=40 mm h=30 mm
+  }
+  extrude b from s.r distance=20 mm
+  shell t1 thickness=t
+
+  publish w1 = t1.inner(b.side(s.r.bottom))
+  publish w2 = t1.inner(b.side(s.r.right))
+  publish w3 = t1.inner(b.side(s.r.top))
+  publish w4 = t1.inner(b.side(s.r.left))
+  publish w5 = t1.inner(b.cap_start)
+  publish w6 = t1.inner(b.cap_end)
+}

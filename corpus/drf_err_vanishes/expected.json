@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5010"
+  ],
+  "lines": [
+    13
+  ],
+  "fails": true,
+  "note": "The step between x = 39 and x = 40 is 1 wide; the side leans past it at z = 1 / tan(5 deg) = 11.4."
+}

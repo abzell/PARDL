@@ -19,7 +19,8 @@ numbering. The role may carry a generator in parentheses: `boss.side(profile.r1.
 | `groove`, `keyway` (format 0.2, spec/grooves.md) | `floor`, `flank_near`, `flank_far`, `corner_near`, `corner_far`, `break_near`, `break_far` (a radial groove); `floor`, `flank_near`, `corner_near`, `runout` (an undercut); `floor`, `flank_inner`, `flank_outer`, `corner_inner`, `corner_outer`, `break_inner`, `break_outer` (a face groove); `floor`, `side_a`, `side_b`, `end_near`, `end_far` (a keyway) |
 | `rib` | `cap_start`, `cap_end`, `side(top0)`, `side(top1)`, ... (the centerline segments), `side(foot)`, `side(end0)`, `side(end1)`; a web (format 0.2, spec/ribs.md): `side(offset_a<k>)`, `side(offset_b<k>)`, `side(join<k>)`, `side(end0)`, `side(end1)` |
 | `fillet`, `chamfer` | `face(<generator of the edge>)`: the face made from an edge, for example `round.face(boss.cap_end & boss.side(s.r.bottom))`; a face blend or a full round (format 0.2, spec/fillets.md): `face(<a> & <b>)` with the first face of each set, or the two sides |
-| `shell` | `inner(<face>)`: the inner wall facing a face that stayed; `rim(<generator of the edge>)`: the rim around an opened face |
+| `shell` | `inner(<face>)`, with `outward` `outer(<face>)`: the wall of a face that stayed (spec/features.md § Shell geometry). The faces that stayed keep their IDs, and so does what is left of an opened face, the rim |
+| `draft` | none: every face keeps its ID |
 | `linear_pattern`, `circular_pattern`, `point_pattern`, `curve_pattern` (format 0.2, spec/patterns.md) | `<pattern>.i<k>.<role of the copied face>`: instance `k` (1 is the original and keeps its own names); of a pattern or a mirror: § Nested patterns and mirrors |
 | `mirror` | `<mirror>.<role of the copied face>`; of a pattern or a mirror: § Nested patterns and mirrors |
 | `split` (format 0.2, spec/bodies.md) | `cut`: the faces each half has on the plane |
