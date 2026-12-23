@@ -21,9 +21,9 @@ part plate "Mounting plate" {
     size bolt_d on=bolts class="H11"
     size thick on=[base.cap_start, base.cap_end]
     note burrs text="Remove all burrs and sharp edges"
-    note top text="Machined after welding" on=base.cap_end
-    note holes text="Drilled together with the frame" on=bolts
-    note datum text="Inspection origin" on=seat
+    note top on=base.cap_end text="Machined after welding"
+    note holes on=bolts text="Drilled together with the frame"
+    note datum on=seat text="Inspection origin"
   }
 }
 ```
@@ -136,9 +136,9 @@ the item.
 
 ```
 note burrs  text="Remove all burrs and sharp edges"
-note hard   text=hardness on=pin.wall
-note pocket text="Leave as cast" on=[cast.side(s.r.left), cast.side(s.r.right)]
-note chips  text="Ports free of chips" on=ports flag=1
+note hard   on=pin.wall text=hardness
+note pocket on=[cast.side(s.r.left), cast.side(s.r.right)] text="Leave as cast"
+note chips  on=ports text="Ports free of chips" flag=1
 ```
 
 A note is text attached to the whole part, to faces, to features of size or to frames (every form of
@@ -554,7 +554,7 @@ A finish reports `ra_um`, `rz_um` and `rmax_um` (in micrometres, `null` where no
 
 ```
 treatment hard   on=rod.side(s.c) process=induction_hardening hardness=[55, 60] scale=hrc depth=1.5 mm
-treatment chrome on=rod.side(s.c) process=hard_chrome thickness=25 um hardness=[850] scale=hv
+treatment chrome on=rod.side(s.c) process=hard_chrome hardness=[850] scale=hv thickness=25 um
 treatment relief process=stress_relieving text="2 h at 600 °C"
 ```
 

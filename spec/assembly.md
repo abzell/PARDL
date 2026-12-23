@@ -805,11 +805,7 @@ a pattern by name (`suppress bolts.i4`), which suppresses every instance of that
 Status: **normative** (format 0.2, #39, and #40 for pattern copies).
 
 ```
-config default long {
-  stroke = 1200 mm
-  rod.config = long
-  suppress guard, bolts.i4, guard_mate
-}
+config default long { stroke = 1200 mm; rod.config = long; suppress guard, bolts.i4, guard_mate }
 instance guard = part("parts/guard.pdlprt") suppress if not with_guard
 ```
 
@@ -1691,12 +1687,12 @@ a reserved word, spec/reserved.md.)
 | W6017 | an assembly feature's tool does not meet an instance it affects (normative) |
 | E6701 | an exploded view's `radial=` step moves an instance whose origin lies on the line (normative) |
 
-## Grammar (draft, to be merged into grammar.ebnf when implemented)
+## Grammar
 
 `meta`, `connector` and `publish` are already in [grammar.ebnf](grammar.ebnf), and so are `assembly_decl`
 with `instance`, `ground`, `mate`, `param`, `tag`, `config`, `meta`, `pattern` and `mirror_instance`,
 `skeleton(...)`, `bom`, `explode`, `fastener`, `route`, `weld`, `check`, the assembly features and the part
-statement `uses` (normative). Every statement of this file is now in the grammar.
+statement `uses`. Every statement of this file is now in the grammar.
 
 `assembly`, `instance`, `mate`, `skeleton` and `bom` leave the reserved list (spec/reserved.md) in format
 0.2. The new contextual keywords are `meta`, `connector`, `publish`, `uses`, `ground`, `pattern`,

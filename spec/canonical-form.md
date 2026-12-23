@@ -65,6 +65,7 @@ Formatting is idempotent: `format(format(x)) == format(x)` for every input that 
 | plane | from, offset, angle, about, through |
 | axis | through, from, direction |
 | csys | origin, x, y |
+| surface, blend, extend, knit, thicken, split_line, and trim with `surface=` | spec/surfaces.md § Canonical form |
 | curve3d | the kind (`polyline`, `spline`), then points, bend, through, start_tangent, end_tangent (spec/curves.md) |
 | helix | axis, radius, start, pitch, turns, height, hand, taper (spec/curves.md) |
 | thread | on, spec, form, d, pitch, tpi, taper, gauge, starts, length, from, class, hand, label, then the flag `modeled` (draft, spec/threads.md) |
@@ -109,7 +110,7 @@ Formatting is idempotent: `format(format(x)) == format(x)` for every input that 
 | mirror | of, plane |
 | combine | with, at, op, body, new_body |
 | boolean | op, target, tools |
-| split | body, plane |
+| split | body, then plane or with |
 | delete_body | body |
 | move | body, translate, rotate, axis, from, to, copy |
 | sheet_metal | thickness, bend_radius, k_factor, bend_table, relief, relief_w, relief_d, corner_relief_size (spec/sheet-metal.md) |
@@ -130,4 +131,4 @@ Formatting is idempotent: `format(format(x)) == format(x)` for every input that 
 | query | type, normal, parallel_to, axis, radius, created_by, adjacent_to, nearest |
 
 The statements of drawings and templates are ordered by the table in spec/drawing.md § Canonical
-form (draft).
+form.

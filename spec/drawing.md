@@ -19,7 +19,7 @@ pardl 0.2
 
 drawing rod_clevis_dwg "Rod clevis" of=part("../parts/rod_clevis.pdlprt") config=standard {
   sheet s1 size=a3 scale=1 template="lib:std/templates/iso_a3.pdldrw"
-  title_block drawn_by="R. Miller" date="2026-11-25" tolerances="ISO 2768-m"
+  title_block date="2026-11-25" drawn_by="R. Miller" tolerances="ISO 2768-m"
   revision_table {
     rev "A" date="2026-11-25" text="Initial release"
   }
@@ -213,7 +213,7 @@ heading row holds their names, `REV`, `DATE`, `DESCRIPTION`, `BY`. Its lettering
 ## Title block
 
 ```
-title_block owner="Acme" drawn_by="R. Miller" date="2026-11-25" number=model.meta.number
+title_block date="2026-11-25" drawn_by="R. Miller" number=model.meta.number owner="Acme"
 ```
 
 `title_block` gives the values of the templates' fields by name: each `<field>=<value>` fills the
@@ -272,7 +272,7 @@ view front on=s1 orient=front at=(120 mm, 150 mm)
 view top   on=s1 projected_from=front direction=down
 view right on=s1 projected_from=front direction=left gap=25 mm
 view iso   on=s1 orient=iso at=(330 mm, 220 mm) scale=1 / 2 hidden=none
-view boss on=s2 orient=normal_to(boss.cap_end) up=+X at=(100 mm, 100 mm) tangent_edges=thin
+view boss on=s2 orient=normal_to(boss.cap_end) at=(100 mm, 100 mm) up=+X tangent_edges=thin
 ```
 
 A **view** shows the model on a sheet in an orthographic projection: the model's edges and the
