@@ -1,0 +1,39 @@
+pardl 0.2
+
+part nam_nested_mixed "Mirrors of patterns and patterns of mirrors" {
+  param u = 8 mm range(-15 mm, 15 mm)
+
+  sketch s on plane.XY {
+    rect r corner=(-60 mm, -30 mm) w=210 mm h=60 mm
+  }
+  extrude plate from s.r distance=8 mm
+  plane mid from=plane.YZ offset=65 mm
+  hole h on=plate.cap_end at=[(u, 10 mm), (u, 20 mm)] d=4 mm end=through_all
+  linear_pattern row of=h dir=+X count=4 spacing=14 mm skip=[3]
+  mirror both of=row plane=plane.YZ
+  hole k on=plate.cap_end at=(u, -10 mm) d=4 mm end=through_all
+  mirror pair of=k plane=plane.YZ
+  linear_pattern line of=pair dir=-Y count=2 spacing=12 mm
+  mirror last of=line plane=mid
+
+  publish w1 = h.p1.wall
+  publish w2 = h.p2.wall
+  publish w3 = row.i2.p1.wall
+  publish w4 = row.i2.p2.wall
+  publish w5 = row.i4.p1.wall
+  publish w6 = row.i4.p2.wall
+  publish w7 = both.p1.wall
+  publish w8 = both.p2.wall
+  publish w9 = both.i2.p1.wall
+  publish w10 = both.i2.p2.wall
+  publish w11 = both.i4.p1.wall
+  publish w12 = both.i4.p2.wall
+  publish w13 = k.wall
+  publish w14 = pair.wall
+  publish w15 = line.i2.wall
+  publish w16 = line.i2.m2.wall
+  publish w17 = last.wall
+  publish w18 = last.i1.m2.wall
+  publish w19 = last.i2.wall
+  publish w20 = last.i2.m2.wall
+}

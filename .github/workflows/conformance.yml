@@ -16,6 +16,8 @@ jobs:
           python-version: "3.12"
       - name: Corpus tools compile
         run: python3 -m py_compile corpus/tools/*.py
+      - name: The table of cases counts every case
+        run: python3 corpus/tools/check_counts.py
       - name: Diagnostic, canonical-form and material cases are reproducible
         run: |
           python3 corpus/tools/gen_diagnostics.py

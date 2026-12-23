@@ -1,0 +1,35 @@
+{
+  "note": "A pattern of a pattern repeats every instance of the first, its original included: the 2 x 3 grid has six vents, three of them at y = 10.",
+  "codes": [],
+  "fails": false,
+  "dof": 0,
+  "instances": {
+    "a": {
+      "file": "parts/block.pdlprt",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "volumes_mm3": {
+    "a": 30492.0355262769
+  }
+}

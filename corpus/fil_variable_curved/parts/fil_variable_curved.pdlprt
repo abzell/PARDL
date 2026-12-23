@@ -1,0 +1,12 @@
+pardl 0.2
+
+part fil_variable_curved "A variable-radius fillet on a curved edge" {
+  sketch s on plane.XY {
+    spline c points=[(0 mm, 0 mm), (40 mm, 0 mm), (60 mm, 20 mm)]
+    line a start=(60 mm, 20 mm) end=(30 mm, 50 mm)
+    line b start=(30 mm, 50 mm) end=(0 mm, 50 mm)
+    line d start=(0 mm, 50 mm) end=(0 mm, 0 mm)
+  }
+  extrude boss from s distance=20 mm
+  fillet taper edges=[edge(boss.cap_end & boss.side(s.c))] r=(2 mm, 6 mm)
+}

@@ -1,0 +1,240 @@
+{
+  "note": "Eight holes from one, by three mirrors. A mirror's own copy adds no label for that mirror (c.wall is the copy of the first hole); inside it m2 is a mirrored copy and m1 an original with a copy inside. The sweeps put the first hole in each quadrant, so every copy changes its place in the order of positions, and the names stay with the copies.",
+  "codes": [],
+  "volume_mm3": 85143.36293856408,
+  "area_mm2": 26131.150383789754,
+  "center_of_mass_mm": [
+    60.0,
+    0.0,
+    4.0
+  ],
+  "bbox_min_mm": [
+    -30.0,
+    -30.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    150.0,
+    30.0,
+    8.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 14
+  },
+  "published": {
+    "w1": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          20.0,
+          12.0,
+          0.0
+        ],
+        "radius_mm": 2.5,
+        "span_mm": [
+          0.0,
+          8.0
+        ]
+      }
+    ],
+    "w2": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          -20.0,
+          12.0,
+          0.0
+        ],
+        "radius_mm": 2.5,
+        "span_mm": [
+          0.0,
+          8.0
+        ]
+      }
+    ],
+    "w3": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          20.0,
+          -12.0,
+          0.0
+        ],
+        "radius_mm": 2.5,
+        "span_mm": [
+          0.0,
+          8.0
+        ]
+      }
+    ],
+    "w4": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          -20.0,
+          -12.0,
+          0.0
+        ],
+        "radius_mm": 2.5,
+        "span_mm": [
+          0.0,
+          8.0
+        ]
+      }
+    ],
+    "w5": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          100.0,
+          12.0,
+          0.0
+        ],
+        "radius_mm": 2.5,
+        "span_mm": [
+          0.0,
+          8.0
+        ]
+      }
+    ],
+    "w6": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          140.0,
+          12.0,
+          0.0
+        ],
+        "radius_mm": 2.5,
+        "span_mm": [
+          0.0,
+          8.0
+        ]
+      }
+    ],
+    "w7": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          100.0,
+          -12.0,
+          0.0
+        ],
+        "radius_mm": 2.5,
+        "span_mm": [
+          0.0,
+          8.0
+        ]
+      }
+    ],
+    "w8": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          140.0,
+          -12.0,
+          0.0
+        ],
+        "radius_mm": 2.5,
+        "span_mm": [
+          0.0,
+          8.0
+        ]
+      }
+    ]
+  },
+  "sweeps": [
+    {
+      "set": {
+        "u": "-20 mm",
+        "v": "12 mm"
+      },
+      "volume_mm3": 85143.36293856408,
+      "bbox_min_mm": [
+        -30.0,
+        -30.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        150.0,
+        30.0,
+        8.0
+      ]
+    },
+    {
+      "set": {
+        "u": "20 mm",
+        "v": "-12 mm"
+      },
+      "volume_mm3": 85143.36293856408,
+      "bbox_min_mm": [
+        -30.0,
+        -30.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        150.0,
+        30.0,
+        8.0
+      ]
+    },
+    {
+      "set": {
+        "u": "-20 mm",
+        "v": "-12 mm"
+      },
+      "volume_mm3": 85143.36293856408,
+      "bbox_min_mm": [
+        -30.0,
+        -30.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        150.0,
+        30.0,
+        8.0
+      ]
+    }
+  ]
+}

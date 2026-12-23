@@ -21,6 +21,7 @@ import os
 import shutil
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 
@@ -117,7 +118,21 @@ class Mass:
         return [x / self.v for x in self.m]
 
 
-def valid(name, title, body, note, m, lo, hi, faces, ref, version="0.2", rtol=1e-9):
+JOBS = []
+
+
+def valid(*args, **kwargs):
+    """Queues a valid case; `finish` checks the queued cases side by side and writes them."""
+    JOBS.append((args, kwargs))
+
+
+def finish():
+    with ThreadPoolExecutor(os.cpu_count()) as pool:
+        for job in [pool.submit(write_valid, *a, **k) for a, k in JOBS]:
+            job.result()
+
+
+def write_valid(name, title, body, note, m, lo, hi, faces, ref, version="0.2", rtol=1e-9):
     vol, area, com = m.v, m.a, m.com()
     got = run_reference(ref)
     if abs(got["volume_mm3"] - vol) > rtol * vol:
@@ -253,6 +268,118 @@ valid(
     m, (0, 0, 0), (50, 30, 12), 7,
     VAR_FILLET + BLOCK_REF + f"shape = var_fillet(shape, {EDGE_X}, (0, 0, 12), {law_code(ST)})\n",
     # the kernel's interpolation through the stations rounds the kink at t = 0.5 to about 1e-8
+    rtol=1e-8,
+)
+
+# 3b. a curved edge: the law is linear in the arc length, not in the curve's parameter
+def moments(r):
+    """The corner region (the square of side r less the quarter disk) in (u, w), the distances from the
+    corner along the two faces: its area and the integrals of u, u^2 and u w, in closed form."""
+    # the disk's quarter about (r, r): u = r - a, w = r - b with a, b >= 0 and a^2 + b^2 <= r^2
+    q, qa, qaa, qab = PI * r**2 / 4, r**3 / 3, PI * r**4 / 16, r**4 / 8
+    return (r * r - q, r**3 / 2 - (r * q - qa), r**4 / 3 - (r * r * q - 2 * r * qa + qaa),
+            r**4 / 4 - (r * r * q - 2 * r * qa + qab))
+
+
+def curved_case(P, H, r0, r1, far):
+    """The prism of height H over the region bounded by the quadratic Bezier curve P (its interior on
+    the left) and the points `far`, its top edge along the curve rounded with the radius going from r0
+    to r1 linearly in the arc length. The end faces are normal to the curve, so the planes normal to
+    the edge sweep exactly the round. In (s, u, w), u along the inward normal, the volume element is
+    1 - kappa u."""
+    P = [np.array(p, float) for p in P]
+    d1, d2 = 2 * (P[1] - P[0]), 2 * (P[2] - 2 * P[1] + P[0])
+
+    def C(t):
+        return P[0] + t * d1 + t * t * d2 / 2
+
+    def speed(t):
+        return float(np.linalg.norm(d1 + t * d2))
+    L = gl(speed, 0, 1)
+
+    # the prism: Green's theorem over the curve and the polygon
+    a = np.zeros(3)
+    ring = [P[2]] + [np.array(p, float) for p in far] + [P[0]]
+    for p, q in zip(ring, ring[1:]):
+        c = p[0] * q[1] - q[0] * p[1]
+        a += [c / 2, (p[0] + q[0]) * c / 6, (p[1] + q[1]) * c / 6]
+
+    def green(t, i):
+        (x, y), (dx, dy) = C(t), d1 + t * d2
+        c = x * dy - y * dx
+        return [c / 2, x * c / 3, y * c / 3][i]
+    a += [gl(lambda t, i=i: green(t, i), 0, 1) for i in range(3)]
+    m = Mass()
+    m.addm(a[0] * H, (a[1] * H, a[2] * H, a[0] * H * H / 2))
+    m.a = 2 * a[0] + H * (L + sum(float(np.linalg.norm(q - p)) for p, q in zip(ring, ring[1:])))
+
+    rp = (r1 - r0) / L
+
+    def at(t):
+        d = d1 + t * d2
+        v = float(np.linalg.norm(d))
+        return (C(t), np.array([-d[1], d[0]]) / v, float(d[0] * d2[1] - d[1] * d2[0]) / v**3,
+                r0 + rp * gl(speed, 0, t), v)
+
+    def lost(t):
+        c, n, k, r, v = at(t)
+        m0, mu, muu, muw = moments(r)
+        w0, w1 = m0 - k * mu, mu - k * muu
+        xy = c * w0 + n * w1
+        return np.array([w0, xy[0], xy[1], H * w0 - (mu - k * muw), 2 * r - k * r * r / 2]) * v
+
+    def round_area(t):
+        _, _, k, r, v = at(t)
+
+        def dA(th):
+            u, w = r * (1 - math.sin(th)), r * (1 - math.cos(th))
+            ps = np.array([1 - k * u, rp * u / r, rp * w / r])
+            pt = np.array([0, -r * math.cos(th), r * math.sin(th)])
+            return float(np.linalg.norm(np.cross(ps, pt)))
+        return gl(dA, 0, PI / 2) * v
+    cut = [gl(lambda t, i=i: lost(t)[i], 0, 1) for i in range(5)]
+    m.addm(-cut[0], [-x for x in cut[1:4]])
+    m.a += gl(round_area, 0, 1) - cut[4] - K * (r0 * r0 + r1 * r1)
+    return m
+
+
+# the closed forms of `moments` against a quadrature over the region
+for r in (1.0, 2.5):
+    for got_m, f in zip(moments(r), (lambda u, w: 1, lambda u, w: u, lambda u, w: u * u, lambda u, w: u * w)):
+        # polar about the disk's centre: the region lies between the circle and the square's sides
+        num = 0.0
+        for lo_a, hi_a in ((0, PI / 4), (PI / 4, PI / 2)):
+            num += gl(lambda th: gl(lambda q: f(r - q * math.cos(th), r - q * math.sin(th)) * q,
+                                    r, r / max(math.cos(th), math.sin(th))), lo_a, hi_a)
+        assert abs(num - got_m) < 1e-12 * max(1, r**4), (r, num, got_m)
+
+BEZ = [(0, 0), (40, 0), (60, 20)]
+m = curved_case(BEZ, 20.0, 2.0, 6.0, [(30, 50), (0, 50)])
+valid(
+    "fil_variable_curved", "A variable-radius fillet on a curved edge",
+    "  sketch s on plane.XY {\n    spline c points=[(0 mm, 0 mm), (40 mm, 0 mm), (60 mm, 20 mm)]\n"
+    "    line a start=(60 mm, 20 mm) end=(30 mm, 50 mm)\n    line b start=(30 mm, 50 mm) end=(0 mm, 50 mm)\n"
+    "    line d start=(0 mm, 50 mm) end=(0 mm, 0 mm)\n  }\n"
+    "  extrude boss from s distance=20 mm\n"
+    "  fillet taper edges=[edge(boss.cap_end & boss.side(s.c))] r=(2 mm, 6 mm)\n",
+    "The rounded edge is a quadratic Bezier curve, along which the arc length and the parameter differ "
+    "(the speed falls from 80 to 57). The radius goes from 2 mm at (0, 0, 20), the end that sorts first, "
+    "to 6 mm at (60, 20, 20), linearly in the arc length. Both end faces are normal to the edge. In each "
+    "normal plane the section is the corner square less the quarter disk; volumes and moments integrate "
+    "it with the weight 1 - kappa u, u the distance from the edge towards the centre of curvature.",
+    m, (0, 0, 0), (60, 50, 20), 7,
+    VAR_FILLET
+    + "sec = make_face([Bezier((0, 0), (40, 0), (60, 20)), Line((60, 20), (30, 50)), Line((30, 50), (0, 50)), Line((0, 50), (0, 0))])\n"
+    "shape = extrude(sec, amount=20)\n"
+    "shape = shape if isinstance(shape, Solid) else shape.solids()[0]\n"
+    "edge = [e for e in shape.edges() if e.geom_type in (GeomType.BEZIER, GeomType.BSPLINE) and abs(e.center().Z - 20) < 1e-6][0]\n"
+    # the kernel's stations are at fractions of the curve's parameter: the law converts them to
+    # fractions of the length, of which the speed |(80 - 40 t, 40 t)| is the derivative
+    "import numpy as np\n"
+    "ts = np.linspace(0, 1, 20001)\n"
+    "speed = np.hypot(80 - 40 * ts, 40 * ts)\n"
+    "run = np.concatenate([[0], np.cumsum((speed[1:] + speed[:-1]) / 2)])\n"
+    "shape = var_fillet(shape, edge, (0, 0, 20), lambda t: float(2 + 4 * np.interp(t, ts, run / run[-1])), n=201)\n",
     rtol=1e-8,
 )
 
@@ -432,3 +559,5 @@ diag("fil_err_round_apart", "A side that does not meet the middle",
 diag("fil_err_version", "start_at= under format 0.1",
      BLOCK + f"  fillet f {EX} r=(2 mm, 5 mm) start_at=boss.side(s.r.right)\n",
      "E5001", "fillet f", "start_at= is format 0.2.", version="0.1")
+
+finish()

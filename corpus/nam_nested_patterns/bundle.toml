@@ -1,0 +1,5 @@
+format = "0.1"
+name = "nam_nested_patterns"
+entry = "parts/nam_nested_patterns.pdlprt"
+units = "mm"
+license = "Apache-2.0"

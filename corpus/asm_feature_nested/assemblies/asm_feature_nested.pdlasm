@@ -1,0 +1,11 @@
+pardl 0.2
+
+assembly asm_feature_nested "A grid of vents drilled by a pattern of a pattern" {
+  instance a = part("../parts/block.pdlprt")
+
+  ground a
+
+  hole vent on=a.top at=(-12 mm, -10 mm) d=4 mm affects=[a]
+  linear_pattern row of=vent dir=+X count=3 spacing=12 mm
+  linear_pattern grid of=row dir=+Y count=2 spacing=20 mm
+}

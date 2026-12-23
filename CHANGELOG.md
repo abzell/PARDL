@@ -6,6 +6,17 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
+- Names of nested copies (#142, ADR 0063; `spec/naming.md` § Nested patterns and mirrors): a copy made by
+  patterns and mirrors of one another is named by its label at every level, outermost first
+  (`c.i2.i1.i3.wall`, `my.m2.wall`); a mirror's own label and the originals at the end are left out.
+  IDs that had one meaning keep it; copies that shared an ID, told apart by an ordinal, have IDs of
+  their own. An ordinal on the ID of a nested copy is `E3001`. Cases `nam_nested_*` and
+  `nam_err_nested_*` (`tools/gen_nested_names.py`), and `asm_feature_nested` for a pattern of a pattern
+  among assembly features.
+- Conformance case `fil_variable_curved` (#109): a variable fillet along a curved edge, where the arc
+  length and the curve's parameter differ. No rule changes.
+- `corpus/tools/check_counts.py` compares the table of cases in `corpus/README.md` with the case
+  directories, in CI (#147). The table left out the migration cases and one PMI case.
 - Conformance case `con_leaning_sides` (`tools/gen_connectors.py`): a connector on every side of a ruled
   loft and of a drafted extrusion, each side referred to by the name of its segment (spec/naming.md).
   No rule changes; the names were not tested before.

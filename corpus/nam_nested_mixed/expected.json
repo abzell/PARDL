@@ -1,0 +1,477 @@
+{
+  "note": "A mirror of a pattern of a hole with two positions (both.i4.p2.wall: the mirrored copy of the fourth instance's second hole; instance 3 is skipped), and a mirror of a pattern of a mirror (last.i1.m2.wall: the copy of the mirrored hole in the pattern's original). In the last sweep u is negative, which swaps each hole with its mirror image along x.",
+  "codes": [],
+  "volume_mm3": 98789.38070170254,
+  "area_mm2": 31027.9644737231,
+  "center_of_mass_mm": [
+    45.38669912085999,
+    -0.05291672180189427,
+    4.0
+  ],
+  "bbox_min_mm": [
+    -60.0,
+    -30.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    150.0,
+    30.0,
+    8.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 26
+  },
+  "published": {
+    "w1": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          8.0,
+          10.0,
+          0.0
+        ],
+        "radius_mm": 2.0,
+        "span_mm": [
+          0.0,
+          8.0
+        ]
+      }
+    ],
+    "w2": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          8.0,
+          20.0,
+          0.0
+        ],
+        "radius_mm": 2.0,
+        "span_mm": [
+          0.0,
+          8.0
+        ]
+      }
+    ],
+    "w3": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          22.0,
+          10.0,
+          0.0
+        ],
+        "radius_mm": 2.0,
+        "span_mm": [
+          0.0,
+          8.0
+        ]
+      }
+    ],
+    "w4": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          22.0,
+          20.0,
+          0.0
+        ],
+        "radius_mm": 2.0,
+        "span_mm": [
+          0.0,
+          8.0
+        ]
+      }
+    ],
+    "w5": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          50.0,
+          10.0,
+          0.0
+        ],
+        "radius_mm": 2.0,
+        "span_mm": [
+          0.0,
+          8.0
+        ]
+      }
+    ],
+    "w6": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          50.0,
+          20.0,
+          0.0
+        ],
+        "radius_mm": 2.0,
+        "span_mm": [
+          0.0,
+          8.0
+        ]
+      }
+    ],
+    "w7": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          -8.0,
+          10.0,
+          0.0
+        ],
+        "radius_mm": 2.0,
+        "span_mm": [
+          0.0,
+          8.0
+        ]
+      }
+    ],
+    "w8": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          -8.0,
+          20.0,
+          0.0
+        ],
+        "radius_mm": 2.0,
+        "span_mm": [
+          0.0,
+          8.0
+        ]
+      }
+    ],
+    "w9": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          -22.0,
+          10.0,
+          0.0
+        ],
+        "radius_mm": 2.0,
+        "span_mm": [
+          0.0,
+          8.0
+        ]
+      }
+    ],
+    "w10": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          -22.0,
+          20.0,
+          0.0
+        ],
+        "radius_mm": 2.0,
+        "span_mm": [
+          0.0,
+          8.0
+        ]
+      }
+    ],
+    "w11": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          -50.0,
+          10.0,
+          0.0
+        ],
+        "radius_mm": 2.0,
+        "span_mm": [
+          0.0,
+          8.0
+        ]
+      }
+    ],
+    "w12": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          -50.0,
+          20.0,
+          0.0
+        ],
+        "radius_mm": 2.0,
+        "span_mm": [
+          0.0,
+          8.0
+        ]
+      }
+    ],
+    "w13": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          8.0,
+          -10.0,
+          0.0
+        ],
+        "radius_mm": 2.0,
+        "span_mm": [
+          0.0,
+          8.0
+        ]
+      }
+    ],
+    "w14": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          -8.0,
+          -10.0,
+          0.0
+        ],
+        "radius_mm": 2.0,
+        "span_mm": [
+          0.0,
+          8.0
+        ]
+      }
+    ],
+    "w15": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          8.0,
+          -22.0,
+          0.0
+        ],
+        "radius_mm": 2.0,
+        "span_mm": [
+          0.0,
+          8.0
+        ]
+      }
+    ],
+    "w16": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          -8.0,
+          -22.0,
+          0.0
+        ],
+        "radius_mm": 2.0,
+        "span_mm": [
+          0.0,
+          8.0
+        ]
+      }
+    ],
+    "w17": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          122.0,
+          -10.0,
+          0.0
+        ],
+        "radius_mm": 2.0,
+        "span_mm": [
+          0.0,
+          8.0
+        ]
+      }
+    ],
+    "w18": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          138.0,
+          -10.0,
+          0.0
+        ],
+        "radius_mm": 2.0,
+        "span_mm": [
+          0.0,
+          8.0
+        ]
+      }
+    ],
+    "w19": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          122.0,
+          -22.0,
+          0.0
+        ],
+        "radius_mm": 2.0,
+        "span_mm": [
+          0.0,
+          8.0
+        ]
+      }
+    ],
+    "w20": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          138.0,
+          -22.0,
+          0.0
+        ],
+        "radius_mm": 2.0,
+        "span_mm": [
+          0.0,
+          8.0
+        ]
+      }
+    ]
+  },
+  "sweeps": [
+    {
+      "set": {
+        "u": "10 mm"
+      },
+      "volume_mm3": 98789.38070170254,
+      "bbox_min_mm": [
+        -60.0,
+        -30.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        150.0,
+        30.0,
+        8.0
+      ]
+    },
+    {
+      "set": {
+        "u": "4 mm"
+      },
+      "volume_mm3": 98789.38070170254,
+      "bbox_min_mm": [
+        -60.0,
+        -30.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        150.0,
+        30.0,
+        8.0
+      ]
+    },
+    {
+      "set": {
+        "u": "-10 mm"
+      },
+      "volume_mm3": 98789.38070170254,
+      "bbox_min_mm": [
+        -60.0,
+        -30.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        150.0,
+        30.0,
+        8.0
+      ]
+    }
+  ]
+}

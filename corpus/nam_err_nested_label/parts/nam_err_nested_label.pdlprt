@@ -1,0 +1,16 @@
+pardl 0.2
+
+part nam_err_nested_label "An original between two copies left out" {
+  param p = 12 mm range(8 mm, 60 mm)
+
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=180 mm h=40 mm
+  }
+  extrude plate from s.r distance=8 mm
+  hole h on=plate.cap_end at=(10 mm, 10 mm) d=4 mm end=through_all
+  linear_pattern cols of=h dir=+X count=3 spacing=p
+  linear_pattern rows of=cols dir=+Y count=2 spacing=15 mm
+  linear_pattern banks of=rows dir=+X count=2 spacing=50 mm
+
+  publish w = banks.i2.i3.wall
+}

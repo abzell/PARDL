@@ -1,0 +1,5 @@
+format = "0.1"
+name = "nam_err_nested_ordinal"
+entry = "parts/nam_err_nested_ordinal.pdlprt"
+units = "mm"
+license = "Apache-2.0"

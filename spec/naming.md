@@ -20,8 +20,8 @@ numbering. The role may carry a generator in parentheses: `boss.side(profile.r1.
 | `rib` | `cap_start`, `cap_end`, `side(top0)`, `side(top1)`, ... (the centerline segments), `side(foot)`, `side(end0)`, `side(end1)`; a web (format 0.2, spec/ribs.md): `side(offset_a<k>)`, `side(offset_b<k>)`, `side(join<k>)`, `side(end0)`, `side(end1)` |
 | `fillet`, `chamfer` | `face(<generator of the edge>)`: the face made from an edge, for example `round.face(boss.cap_end & boss.side(s.r.bottom))`; a face blend or a full round (format 0.2, spec/fillets.md): `face(<a> & <b>)` with the first face of each set, or the two sides |
 | `shell` | `inner(<face>)`: the inner wall facing a face that stayed; `rim(<generator of the edge>)`: the rim around an opened face |
-| `linear_pattern`, `circular_pattern`, `point_pattern`, `curve_pattern` (format 0.2, spec/patterns.md) | `<pattern>.i<k>.<role of the copied face>`: instance `k` (1 is the original and keeps its own names). A pattern of a pattern prefixes both: `rows.i2.i3.wall` |
-| `mirror` | `<mirror>.<role of the copied face>` |
+| `linear_pattern`, `circular_pattern`, `point_pattern`, `curve_pattern` (format 0.2, spec/patterns.md) | `<pattern>.i<k>.<role of the copied face>`: instance `k` (1 is the original and keeps its own names); of a pattern or a mirror: § Nested patterns and mirrors |
+| `mirror` | `<mirror>.<role of the copied face>`; of a pattern or a mirror: § Nested patterns and mirrors |
 | `split` (format 0.2, spec/bodies.md) | `cut`: the faces each half has on the plane |
 | `move` with `copy=` (format 0.2, spec/bodies.md) | `<move>.<ID of the original face>` |
 | `member` (format 0.2, spec/weldments.md) | `<role>(<element>)` for each role of the section's shape (`rails.top(s.r.top)`), `start(<element>)`, `end(<element>)`; a cope's faces `<trim>.cope`; a gusset's `face_a`, `face_b`, `side1`, `side2`, `hypotenuse`, `chamfer`; an end cap's `inner`, `outer`, `side(<role>)` |
@@ -41,6 +41,38 @@ profiles use `rect.bottom` ... `rect.left` and `circle`.
 
 A face that no rule names (for example a corner patch where fillets meet) is called
 `<feature>.extra`. Its name is stable but cannot be told apart from similar faces except by ordinal.
+
+### Nested patterns and mirrors
+
+A pattern or mirror may repeat another pattern or mirror, to any depth. Each of its copies then goes
+back through every level to one face of the feature that was first repeated. The copy has a **label** at
+each level: `i<k>` in a pattern, `k` the instance; in a mirror `m1` for the original and `m2` for the
+mirrored copy. The labels are those of connectors (spec/features.md § Connectors).
+
+The ID of the copied face is `<feature>.<labels>.<role>`: `<feature>` is the outermost pattern or
+mirror in which the face is a copy, `<labels>` its labels from that level inwards, joined by `.`, and
+`<role>` the role of the face that was first repeated. Two kinds of label are not written:
+
+- the first, where `<feature>` is a mirror: it is always `m2`;
+- every `i1` and `m1` after which no other label than `i1` and `m1` follows.
+
+An `i1` or `m1` with a copy's label after it is written. With `hole h`, and `a`, `b` and `c` each
+repeating the one before:
+
+| `a`, `b`, `c` | Copies | ID of the hole's wall |
+| --- | --- | --- |
+| patterns | the original of `a` and `b`, instance 2 of `c` | `c.i2.wall` |
+| | instance 3 of `a`, the original of `b`, instance 2 of `c` | `c.i2.i1.i3.wall` |
+| | instance 3 of `a`, instance 2 of `b`, instance 2 of `c` | `c.i2.i2.i3.wall` |
+| | instance 3 of `a`, instance 2 of `b`, the original of `c` | `b.i2.i3.wall` |
+| mirrors | `h` itself, in the copy that `c` makes | `c.wall` |
+| | the copy that `a` made, in the copy that `c` makes | `c.m1.m2.wall` |
+| | the copy that `b` made of `h`, in the copy that `c` makes | `c.m2.wall` |
+| | the copy that `b` made of `a`'s copy, in the copy that `c` makes | `c.m2.m2.wall` |
+
+So every copy has an ID of its own. Copies are told apart by their labels, never by an ordinal: an
+ordinal on the ID of a nested copy that later features have not split is `E3001`, and the message gives
+the IDs of the other copies with that role. The labels do not depend on where the copies lie.
 
 ### What later features do to IDs
 
@@ -130,3 +162,7 @@ Order: tag, then semantic ID, then (if written as `query(...)`) query. On failur
 `corpus/nam_*` parts declare **sweeps**: sets of parameter values (in ranges that keep the topology)
 for which the part must build, resolve every reference, keep exactly the same set of names and match
 a closed-form volume and bounding box.
+
+`corpus/nam_nested_*` (tools/gen_nested_names.py) publish the wall of every copy of nested patterns and
+mirrors under its ID, at its position in closed form, with sweeps in which the copies change their
+order in space.

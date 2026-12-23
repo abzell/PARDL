@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E3001"
+  ],
+  "lines": [
+    16
+  ],
+  "fails": true,
+  "note": "b.wall is one face, the copy of h.wall; the copy of a.wall is b.m2.wall. An ordinal cannot choose between them."
+}
