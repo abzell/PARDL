@@ -403,10 +403,15 @@ def pin_clevis():
     a.check("asm_pin_clevis", poses)
     dof, per = a.freedom(poses)
     assert dof == 0 and not per, (dof, per)
+    # with a bore of 30 mm the chamfer at its mouth needs the ears flat up to 3.5 mm from their ends
+    nose = "bottom))] r=4 mm"
+    clevis = hyd("rod_clevis.pdlprt")
+    assert clevis.count(nose) == 1
+    clevis = clevis.replace(nose, "bottom))] r=3 mm")
     files = {"clevis": "parts/rod_clevis.pdlprt", "pin": "parts/grease_pin.pdlprt", "eye": "parts/rod_eye.pdlprt"}
     expected = {
         "note": "The rod clevis, a grease pin and a rod eye from the hydraulic parts (with overrides that make "
-                "them fit). The pin is fastened in the clevis's bore, turned 90 deg; the eye turns on the pin "
+                "them fit, and the ears' ends rounded by 3 mm, so that the bore's chamfer has room). The pin is fastened in the clevis's bore, turned 90 deg; the eye turns on the pin "
                 "(concentric, its mid-plane on the pin's) and is set by an angle about the bore axis, from a "
                 "parameter. Fully constrained: the start poses do not matter.",
         "codes": [],
@@ -415,7 +420,7 @@ def pin_clevis():
         "instances": instances_json(a, poses, files),
     }
     bundle("asm_pin_clevis",
-           {"parts/rod_clevis.pdlprt": hyd("rod_clevis.pdlprt"), "parts/grease_pin.pdlprt": hyd("grease_pin.pdlprt"),
+           {"parts/rod_clevis.pdlprt": clevis, "parts/grease_pin.pdlprt": hyd("grease_pin.pdlprt"),
             "parts/rod_eye.pdlprt": hyd("rod_eye.pdlprt"), "assemblies/asm_pin_clevis.pdlasm": PIN_CLEVIS},
            "assemblies/asm_pin_clevis.pdlasm", expected)
 

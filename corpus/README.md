@@ -107,8 +107,26 @@ together: the sum of their volumes, the box around all of them, one solid per pa
 | `connectors` | `{ "path.connector": frame }`: every connector of every part instance (including the implicit `origin`), in the top assembly's frame. Origins at T2 (1e-5 mm), axis components to 1e-9. |
 | `references` | `{ tag: frame }`: what each `tag` of the top assembly resolves to, in its frame. |
 
-The expected placements are computed in closed form and cross-checked against build123d, which places
-the same parts with its own rotations and translations. The `asm_err_*` cases are invalid bundles
+`asm_pin_clevis`, `asm_plate_stack`, `asm_cylinder_basic` and `asm_four_bar` have the volume, area, centre
+of mass, box and number of solids of all part instances together as well, in the default configuration.
+
+The expected placements are computed in closed form. The assembly cases with a `reference.py` (issue
+#54) are cross-checked against build123d: the model builds the parts, measures the connectors' frames on
+their faces, places each instance by bringing those frames together, and reports what it measures on
+the placed solids. `tools/compare_reference.py` compares everything the model gives, in the default
+configuration, the others and every step of a sweep:
+
+| Compared | Cases |
+| --- | --- |
+| all part instances together, with connectors | `asm_placement` |
+| all part instances together, instances and joints | `asm_pin_clevis`, `asm_plate_stack`, `asm_cylinder_basic`, `asm_four_bar` |
+| instances and volumes, with assembly features, a hose's length and the beads and lengths of welds | `asm_cut_relief`, `asm_feature_nested`, `asm_match_drill`, `asm_warn_feature_miss`, `asm_hose_route`, `asm_weld_tube`, `asm_welded_bracket` |
+| instances, volumes and references of parts built on a skeleton | `asm_skeleton_frame`, `asm_skeleton_mismatch` |
+| interference and clearance checks, also along a sweep | `asm_clash` |
+| mass properties | `asm_mass_blocks`, `asm_mass_slider` |
+
+The other assembly cases rest on their generators' own second computations, described with each group below.
+The models are in `tools/asm_models.py`. The `asm_err_*` cases are invalid bundles
 that must fail with exactly the listed code (`codes`, `fails`).
 
 The `asm_lock*` cases cover `bundle.lock` and `rev=` (spec/assembly.md § Version lock, normative; issue

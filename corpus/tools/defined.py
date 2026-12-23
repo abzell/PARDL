@@ -7,9 +7,11 @@ lofts, sweeps or placements, are written out below from the part's definition.
 """
 import ast
 import math
+from concurrent.futures import ProcessPoolExecutor
 
+import numpy as np
 import solids as S
-from corpuslib import settle
+from corpuslib import clean, settle
 from solids import Align, Box, Cone, Convex, Cylinder, Pos, Prism, Rot, Torus, turn
 
 LOW = (Align.MIN,) * 3
@@ -101,27 +103,28 @@ def end_cap():
     return s
 
 
-def grease_pin():
-    s = Cylinder(20, 120, MID) - Pos(0, 0, 120) * bevel(20, 2) - Rot(180, 0, 0) * bevel(20, 2) - Cylinder(4, 60, MID)
-    return s - Pos(0, 0, 60) * (Cylinder(21.5, 8) - Cylinder(18.5, 8)) - Pos(0, 11, 60) * Rot(90, 0, 0) * Cylinder(3, 22)
+def grease_pin(r=20, h=120):
+    s = Cylinder(r, h, MID) - Pos(0, 0, h) * bevel(r, 2) - Rot(180, 0, 0) * bevel(r, 2) - Cylinder(4, h / 2, MID)
+    s = s - Pos(0, 0, h / 2) * (Cylinder(r + 1.5, 8) - Cylinder(r - 1.5, 8))
+    return s - Pos(0, (r + 2) / 2, h / 2) * Rot(90, 0, 0) * Cylinder(3, r + 2)
 
 
-def rod_clevis():
+def rod_clevis(bore=10, nose=4):
     s = Box(70, 58, 40, (Align.MIN, Align.CENTER, Align.CENTER)) - Pos(30, 0, 0) * Box(45, 26, 100, (Align.MIN, Align.CENTER, Align.CENTER))
     for side in (1, -1):
         r = 4  # the slot's floor
         s = s + (Pos(30 + r / 2, side * (13 - r / 2), 0) * Box(r, r, 40) - Pos(30 + r, side * (13 - r), 0) * Cylinder(r, 40))
         # and the outer edges of the ears
-        s = s - (Pos(70 - r / 2, side * (29 - r / 2), 0) * Box(r, r, 40) - Pos(70 - r, side * (29 - r), 0) * Cylinder(r, 40))
-        s = s - Pos(50, side * 29, 0) * Rot(-90 * side, 0, 0) * sink(10, 1.5)
-    return s - Pos(50, 0, 0) * Rot(90, 0, 0) * Cylinder(10, 100) - Pos(14, 0, 0) * Rot(0, 90, 0) * Cylinder(11, 28)
+        s = s - (Pos(70 - nose / 2, side * (29 - nose / 2), 0) * Box(nose, nose, 40) - Pos(70 - nose, side * (29 - nose), 0) * Cylinder(nose, 40))
+        s = s - Pos(50, side * 29, 0) * Rot(-90 * side, 0, 0) * sink(bore, 1.5)
+    return s - Pos(50, 0, 0) * Rot(90, 0, 0) * Cylinder(bore, 100) - Pos(14, 0, 0) * Rot(0, 90, 0) * Cylinder(11, 28)
 
 
-def rod_eye():
+def rod_eye(bore=16):
     s = Rot(90, 0, 0) * Cylinder(25, 20) + Pos(25, 0, 0) * Rot(0, 90, 0) * Cylinder(9, 50)
-    s = s - Rot(90, 0, 0) * Cylinder(16, 100) - Pos(38, 0, 0) * Rot(0, 90, 0) * Cylinder(10.75 / 2, 24)
+    s = s - Rot(90, 0, 0) * Cylinder(bore, 100) - Pos(38, 0, 0) * Rot(0, 90, 0) * Cylinder(10.75 / 2, 24)
     for side in (1, -1):
-        s = s - Pos(0, side * 10, 0) * Rot(-90 * side, 0, 0) * sink(16, 1.5)
+        s = s - Pos(0, side * 10, 0) * Rot(-90 * side, 0, 0) * sink(bore, 1.5)
     return s
 
 
@@ -194,8 +197,40 @@ def described(code):
     return list(names["bodies"].values()) if "bodies" in names else [names["shape"]]
 
 
+def part_measures(solid, m, o):
+    """Volume, area, centre and box of a solid placed by the matrix m and the origin o."""
+    volume, area, centre = S.measure(solid)  # in its own frame
+    return volume, area, m @ centre + o, *S.extent([S.Place(m, o) * solid])
+
+
+def together(instances, solids):
+    """The volume, area, centre of mass and box of an assembly's part instances together: `solids`, by
+    instance, where `instances` (as in expected.json) puts them."""
+    places = [(np.array([instances[k][a] for a in "xyz"]).T, np.array(instances[k]["origin_mm"])) for k in solids]
+    with ProcessPoolExecutor() as pool:
+        measures = list(pool.map(part_measures, solids.values(), *zip(*places)))
+    volume = sum(m[0] for m in measures)
+    return {"volume_mm3": float(volume), "area_mm2": float(sum(m[1] for m in measures)),
+            "center_of_mass_mm": clean(sum(m[0] * m[2] for m in measures) / volume),
+            "bbox_min_mm": clean(np.min([m[3] for m in measures], axis=0)),
+            "bbox_max_mm": clean(np.max([m[4] for m in measures], axis=0)), "topology": {"solids": len(measures)}}
+
+
+# the assemblies whose part instances are also measured together (`together`): their solids, by instance
+ASSEMBLED = {
+    "asm_pin_clevis": lambda: {"clevis": rod_clevis(15, 3), "pin": grease_pin(15, 100), "eye": rod_eye(15)},
+    "asm_plate_stack": lambda: {**{k: Box(40, 30, 10, MID) for k in ("base", "mid", "top", "cap.plate")}, "cap.knob": Cylinder(4, 30, MID)},
+    "asm_cylinder_basic": lambda: {"barrel": Cylinder(20, 200, MID), "rod": Cylinder(8, 250, MID), "eye": Box(30, 20, 40, MID)},
+    "asm_four_bar": lambda: {k: Box(n, 10, 5, (Align.MIN, Align.CENTER, Align.MIN))
+                             for k, n in (("frame", 100), ("crank", 40), ("coupler", 120), ("rocker", 80))},
+}
+
+
 def settled(name, expected, code):
-    """`expected` with the values listed under its `baseline` computed from the definition."""
+    """`expected` with the values listed under its `baseline` computed from the definition, and for the
+    assemblies of ASSEMBLED the measures of all part instances together."""
+    if name in ASSEMBLED:
+        return {**expected, **together(expected["instances"], ASSEMBLED[name]())}
     if "baseline" not in expected or "implementation_defined" in expected:
         return expected
     keys = expected.pop("baseline")

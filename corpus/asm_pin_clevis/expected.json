@@ -1,5 +1,5 @@
 {
-  "note": "The rod clevis, a grease pin and a rod eye from the hydraulic parts (with overrides that make them fit). The pin is fastened in the clevis's bore, turned 90 deg; the eye turns on the pin (concentric, its mid-plane on the pin's) and is set by an angle about the bore axis, from a parameter. Fully constrained: the start poses do not matter.",
+  "note": "The rod clevis, a grease pin and a rod eye from the hydraulic parts (with overrides that make them fit, and the ears' ends rounded by 3 mm, so that the bore's chamfer has room). The pin is fastened in the clevis's bore, turned 90 deg; the eye turns on the pin (concentric, its mid-plane on the pin's) and is set by an angle about the bore axis, from a parameter. Fully constrained: the start poses do not matter.",
   "codes": [],
   "fails": false,
   "dof": 0,
@@ -76,5 +76,25 @@
         0.866025403784438
       ]
     }
+  },
+  "volume_mm3": 183050.50126734705,
+  "area_mm2": 43082.03225165805,
+  "center_of_mass_mm": [
+    39.47634626784627,
+    0.342879133466326,
+    0.43257385550984023
+  ],
+  "bbox_min_mm": [
+    0.0,
+    -50.00000000000001,
+    -25.00000000000003
+  ],
+  "bbox_max_mm": [
+    97.80127018922191,
+    50.0,
+    32.79422863405995
+  ],
+  "topology": {
+    "solids": 3
   }
 }

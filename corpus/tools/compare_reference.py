@@ -8,7 +8,9 @@ connector frames: origins to 1e-5 mm, axis components to 1e-9; published entitie
 the nominal of every PMI size, where the reference measures them (`pmi_nominals`), to 1e-5 mm;
 topology: every count in expected.json exactly, counted by the rule of corpus/README.md § Topology;
 drawing views: the total visible and hidden length of each view on the sheet, to 1e-4 mm, and
-the total area of a section's or a breakout's cut faces, to 1e-6 relative.
+the total area of a section's or a breakout's cut faces, to 1e-6 relative;
+assemblies: the placement of every instance, the joints' coordinates, volumes, mass properties, checks,
+welds and routes, also of each configuration and step of a sweep, where the reference gives them.
 
 Usage: python3 corpus/tools/compare_reference.py [corpus_dir]
 Needs `pip install build123d==0.14.0`. Run in CI only; build123d is never part of the product.
@@ -17,6 +19,7 @@ import json
 import os
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 REL = 1e-6
 ABS = 1e-5
@@ -62,18 +65,73 @@ def same_entity(a, b):
     return True
 
 
+# the keys of assemblies (corpus/README.md § Assemblies ff.), compared as trees
+ASSEMBLY = ("instances", "references", "joints", "configs", "sweep", "volumes_mm3", "volumes_configs", "mass_properties",
+            "checks", "welds", "routes")
+# what names the things of a case: the reference must give every one of them
+NAMED = ("instances", "references", "joints", "configs", "volumes_mm3", "volumes_configs", "mass_properties", "checks", "routes")
+
+
+def same_value(g, e, path):
+    """Two numbers or vectors at `path` agree, each kind of value at its tolerance."""
+    if isinstance(e, (bool, str, type(None))) or isinstance(e, list) and any(isinstance(v, str) for v in e):
+        return g == e
+    a, b = [x if isinstance(x, list) else [x] for x in (g, e)]
+    if len(a) != len(b):
+        return False
+    key = path[-1]
+    if key in ("x", "y", "z"):
+        return all(abs(p - q) <= AXIS for p, q in zip(a, b))
+    if key.endswith("angle"):  # any whole turns apart
+        return abs((g - e + 180) % 360 - 180) <= 1e-6
+    if key in ("inertia_kg_mm2", "principal_moments_kg_mm2"):
+        a, b = [sum((r if isinstance(r, list) else [r] for r in m), []) for m in (a, b)]
+        return len(a) == len(b) and all(abs(p - q) <= REL * max(map(abs, b)) for p, q in zip(a, b))
+    if key.endswith("_mm3") or key == "mass_kg" or "volumes_mm3" in path or "volumes_configs" in path:
+        return abs(g - e) <= REL * abs(e)
+    if key == "points_mm":
+        return all(len(p) == len(q) and all(map(close_abs, p, q)) for p, q in zip(a, b))
+    return all(map(close_abs, a, b))
+
+
+def compare_tree(g, e, path, problems):
+    """Everything the reference gives is in expected.json with the same value; it may leave out files and
+    names of configurations, but no instance, joint, configuration, check or route."""
+    where = ".".join(map(str, path))
+    if isinstance(g, dict) and isinstance(e, dict):
+        missing = set(e) - set(g) if len(path) == 1 and path[0] in NAMED or path[-1] in NAMED[:3] else set()
+        for k in sorted(missing):
+            problems.append(f"{where}.{k}: not in the build123d model")
+        for k, v in g.items():
+            if k not in e:
+                problems.append(f"{where}.{k}: not in expected.json")
+            else:
+                compare_tree(v, e[k], path + [k], problems)
+    elif isinstance(g, list) and isinstance(e, list) and any(isinstance(v, dict) for v in g + e):
+        if len(g) != len(e):
+            problems.append(f"{where}: build123d gives {len(g)} entries, expected {len(e)}")
+            return
+        for i, (v, w) in enumerate(zip(g, e)):
+            compare_tree(v, w, path + [i], problems)
+    elif not same_value(g, e, path):
+        problems.append(f"{where}: build123d {g} vs expected {e}")
+
+
+def run(ref):
+    return subprocess.run([sys.executable, ref], capture_output=True, text=True)
+
+
 def main():
     root = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "..")
     failures = 0
     checked = 0
-    for name in sorted(os.listdir(root)):
-        ref = os.path.join(root, name, "reference.py")
-        exp_path = os.path.join(root, name, "expected.json")
-        if not (os.path.isfile(ref) and os.path.isfile(exp_path)):
-            continue
-        with open(exp_path) as f:
+    names = [n for n in sorted(os.listdir(root))
+             if all(os.path.isfile(os.path.join(root, n, f)) for f in ("reference.py", "expected.json"))]
+    pool = ThreadPoolExecutor(os.cpu_count() or 1)
+    outputs = pool.map(run, [os.path.join(root, n, "reference.py") for n in names])
+    for name, out in zip(names, outputs):
+        with open(os.path.join(root, name, "expected.json")) as f:
             exp = json.load(f)
-        out = subprocess.run([sys.executable, ref], capture_output=True, text=True)
         if out.returncode != 0:
             print(f"FAIL {name}: reference.py failed\n{out.stderr}")
             failures += 1
@@ -169,13 +227,17 @@ def main():
             have = got.get("topology", {}).get(key)
             if have != want:
                 problems.append(f"topology {key}: build123d {have} vs expected {want}")
+        # assemblies; a case that lists the instances' connectors gives their placements by these
+        for key in ASSEMBLY:
+            if key in got:
+                compare_tree(got[key], exp.get(key), [key], problems)
         checked += 1
         if problems:
             failures += 1
             print(f"FAIL {name}:\n  " + "\n  ".join(problems))
         else:
             print(f"ok   {name}")
-    print(f"{checked} part(s) cross-checked, {failures} failure(s)")
+    print(f"{checked} case(s) cross-checked, {failures} failure(s)")
     return 1 if failures or checked == 0 else 0
 
 

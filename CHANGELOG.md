@@ -6,6 +6,11 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
+- Independent build123d models of 16 more assembly cases (#54; `corpus/tools/asm_models.py`). `compare_reference.py`
+  compares placements, joints, volumes, mass properties, checks, welds and routes with them, in every configuration
+  and step of a sweep. `asm_pin_clevis`, `asm_plate_stack`, `asm_cylinder_basic` and `asm_four_bar` list the volume, area,
+  centre of mass and box of all part instances together. The clevis of `asm_pin_clevis` has its ears' ends rounded by 3 mm
+  instead of 4 mm: with its bore of 30 mm the chamfer had no room, which made the shape implementation-defined.
 - The surface of a smooth loft and the ball at a corner (#108, #110, ADR 0067; `spec/features.md` § Loft geometry,
   § Fillet geometry): the sides of a smooth loft of three or more sections are the cubic splines with natural ends
   through corresponding points, over the distances of the sections' centroids; a side that lies in a plane is a `plane`.
