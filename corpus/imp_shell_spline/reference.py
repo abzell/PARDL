@@ -8,12 +8,19 @@ p = Wire([Edge.make_line((40, 0), (40, 20)), Edge.make_bezier((40, 20), (20, 28)
 b = extrude(Face(p), amount=15)
 shape = offset(b, amount=2, openings=[b.faces().sort_by(Axis.Z)[-1]], kind=Kind.INTERSECTION)
 
+from OCP.GeomAbs import GeomAbs_C3
+from OCP.ShapeUpgrade import ShapeUpgrade_ShapeDivideContinuity
+_d = ShapeUpgrade_ShapeDivideContinuity(shape.wrapped)
+_d.SetBoundaryCriterion(GeomAbs_C3)
+_d.SetPCurveCriterion(GeomAbs_C3)
+_d.SetSurfaceCriterion(GeomAbs_C3)
+_d.Perform()
 from OCP.BRepGProp import BRepGProp
 from OCP.GProp import GProp_GProps
 # integrate to a relative precision of 1e-12 (the default quadrature is only good to about 1e-6)
 _v, _a = GProp_GProps(), GProp_GProps()
-BRepGProp.VolumeProperties_s(shape.wrapped, _v, 1e-12, False)
-BRepGProp.SurfaceProperties_s(shape.wrapped, _a, 1e-12)
+BRepGProp.VolumeProperties_s(_d.Result(), _v, 1e-12, False)
+BRepGProp.SurfaceProperties_s(_d.Result(), _a, 1e-12)
 bb = shape.bounding_box()
 c = _v.CentreOfMass()
 print(json.dumps({

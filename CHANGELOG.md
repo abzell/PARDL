@@ -33,7 +33,8 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   took from the build123d model are integrated over the parts' defined surfaces, without a CAD kernel
   (`corpus/tools/solids.py`, `defined.py`, `profiles3d.py`; closed forms for `srf_*`), and the model only
   checks them. No value changed by more than 4e-7, within T2. `baseline` is left on the open values of
-  `imp_*` alone.
+  `imp_*` alone; those of `imp_shell_spline`, given for information, were 1e-3 off by the model's integration
+  and are corrected.
 - Implementation-defined results (#113, ADR 0066; `spec/kernel.md` § Implementation-defined results): a closed
   list of the four results that may differ between implementations (smooth lofts of three or more sections, corner
   patches, a round without room on its face, the extension of a free-form face), with what is guaranteed for

@@ -19,7 +19,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
-from corpuslib import PI, chain, clean, line, run_reference, sketch, write_case  # noqa: E402
+from corpuslib import PI, REF_TAIL, chain, clean, line, run_reference, sketch, write_case  # noqa: E402
 
 GX, GW = np.polynomial.legendre.leggauss(24)
 UX, UW = (GX + 1) / 2, GW / 2
@@ -192,8 +192,20 @@ valid("fil_miter_loop", "Every top edge of an L",
 
 
 # --- implementation-defined results
-def open_case(name, title, body, note, code, marked, topology, box=None, open_counts=()):
-    got = run_reference(code)
+# the integration is wrong on a surface of several spans (1e-3 of the volume); on its pieces it is right
+SPLIT_TAIL = (
+    "from OCP.GeomAbs import GeomAbs_C3\n"
+    "from OCP.ShapeUpgrade import ShapeUpgrade_ShapeDivideContinuity\n"
+    "_d = ShapeUpgrade_ShapeDivideContinuity(shape.wrapped)\n"
+    "_d.SetBoundaryCriterion(GeomAbs_C3)\n"
+    "_d.SetPCurveCriterion(GeomAbs_C3)\n"
+    "_d.SetSurfaceCriterion(GeomAbs_C3)\n"
+    "_d.Perform()\n"
+) + REF_TAIL.replace("Properties_s(shape.wrapped", "Properties_s(_d.Result()")
+
+
+def open_case(name, title, body, note, code, marked, topology, box=None, open_counts=(), tail=REF_TAIL):
+    got = run_reference(code, tail)
     values = {k: got[k] for k in ("volume_mm3", "area_mm2", "center_of_mass_mm", "bbox_min_mm", "bbox_max_mm")}
     if box:
         assert np.allclose([*box[0], *box[1]], values["bbox_min_mm"] + values["bbox_max_mm"], atol=1e-5), (name, got)
@@ -202,7 +214,7 @@ def open_case(name, title, body, note, code, marked, topology, box=None, open_co
     assert all(got["topology"][k] == v for k, v in topology.items()), (name, got)
     write_case(name, title, body,
                {"note": note, "codes": [], "info": ["I4201", "I5011"], **values, "topology": counts,
-                "implementation_defined": marked + [f"topology.{k}" for k in open_counts], "baseline": marked}, code)
+                "implementation_defined": marked + [f"topology.{k}" for k in open_counts], "baseline": marked}, code, tail)
 
 
 MARKED = ["volume_mm3", "area_mm2", "center_of_mass_mm"]
@@ -235,4 +247,4 @@ open_case("imp_shell_spline", "An outward shell with a spline side",
           "          Edge.make_line((0, 20), (0, 0)), Edge.make_line((0, 0), (40, 0))])\n"
           "b = extrude(Face(p), amount=15)\n"
           "shape = offset(b, amount=2, openings=[b.faces().sort_by(Axis.Z)[-1]], kind=Kind.INTERSECTION)\n",
-          MARKED, {"solids": 1, "faces": 11}, ([-2, -2, -2], [42, 26, 15]))
+          MARKED, {"solids": 1, "faces": 11}, ([-2, -2, -2], [42, 26, 15]), tail=SPLIT_TAIL)

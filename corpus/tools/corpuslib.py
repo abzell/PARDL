@@ -46,8 +46,8 @@ REF_TAIL = (
 )
 
 
-def run_reference(code):
-    out = subprocess.run([PY, "-c", REF_HEAD + code + "\n" + REF_TAIL], capture_output=True, text=True)
+def run_reference(code, tail=REF_TAIL):
+    out = subprocess.run([PY, "-c", REF_HEAD + code + "\n" + tail], capture_output=True, text=True)
     if out.returncode != 0:
         sys.exit(f"build123d failed:\n{out.stderr}")
     return json.loads(out.stdout.strip().splitlines()[-1])
