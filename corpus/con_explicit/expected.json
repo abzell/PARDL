@@ -1,11 +1,11 @@
 {
   "note": "Frames from a face centroid and normal (top, and front with x by the default rule), from points and directions (an explicit direction keeps its sign; x is normalized and projected), from a csys rotated and offset, and a frame that is flipped, then rotated, then offset in its own axes. Every part also has the implicit connector origin.",
   "volume_mm3": 24000,
-  "area_mm2": 5200.0,
+  "area_mm2": 5199.999999999946,
   "center_of_mass_mm": [
-    20.0,
-    15.0,
-    10.0
+    20.00000000000022,
+    14.999999999999885,
+    9.999999999999963
   ],
   "bbox_min_mm": [
     0,
@@ -176,9 +176,5 @@
       ]
     }
   },
-  "absent": [],
-  "baseline": [
-    "area_mm2",
-    "center_of_mass_mm"
-  ]
+  "absent": []
 }

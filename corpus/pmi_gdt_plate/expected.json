@@ -1,11 +1,11 @@
 {
   "note": "The plate of pmi_datums with a chamfer, in ASME. Datums A (the bottom), B (the pin hole) and C (the slot's centre plane). Form: flatness of the bottom and, in the free state, of both pieces of the top; straightness of a side and, with dia, mmc and statistical, of the pin's axis. Orientation: parallelism of the top, perpendicularity of the pin's axis (dia, mmc) and of a side (tangent plane), angularity of the chamfer at 45 deg. Location: position of the four bolt holes with B at its maximum material boundary, as a composite frame, with a projected zone, and of the slot's centre plane at mmc. Profile of a surface over two faces with an unequal zone, and of a line. Every frame reports its datum reference frame.",
   "volume_mm3": 112897.25696262045,
-  "area_mm2": 20538.56714193026,
+  "area_mm2": 20538.56714188949,
   "center_of_mass_mm": [
-    49.649066953829795,
-    30.000000000000004,
-    9.82222774458865
+    49.64906695400943,
+    29.9999999997819,
+    9.822227744624497
   ],
   "bbox_min_mm": [
     0,
@@ -753,10 +753,6 @@
       }
     ]
   },
-  "baseline": [
-    "area_mm2",
-    "center_of_mass_mm"
-  ],
   "sweeps": [
     {
       "set": {

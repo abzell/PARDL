@@ -1,11 +1,11 @@
 {
   "note": "A 4 mm rib: the region between the centerline and the plate, 40 mm long and 20 mm high.",
   "volume_mm3": 13600.0,
-  "area_mm2": 6698.885438199984,
+  "area_mm2": 6698.885438199995,
   "center_of_mass_mm": [
-    30.7843137254902,
-    20.0,
-    3.57843137254902
+    30.784313725490097,
+    20.000000000000053,
+    3.578431372549046
   ],
   "bbox_min_mm": [
     0,
@@ -19,9 +19,5 @@
   ],
   "topology": {
     "solids": 1
-  },
-  "baseline": [
-    "area_mm2",
-    "center_of_mass_mm"
-  ]
+  }
 }

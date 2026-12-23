@@ -64,8 +64,5 @@
         "solids": 1
       }
     }
-  },
-  "baseline": [
-    "area_mm2"
-  ]
+  }
 }

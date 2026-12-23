@@ -27,6 +27,7 @@ import tomllib
 
 sys.path.insert(0, os.path.dirname(__file__))
 from corpuslib import PI, PY, REF_HEAD, REF_TAIL, ROOT, write  # noqa: E402
+from defined import settled  # noqa: E402
 
 with open(os.path.join(ROOT, "..", "spec", "tables", "tolerances.toml"), "rb") as f:
     TABLE = tomllib.load(f)
@@ -401,7 +402,7 @@ def bundle(name, files, entry, expected, reference=None):
           f'format = "0.1"\nname = "{name}"\nentry = "{entry}"\nunits = "mm"\nlicense = "Apache-2.0"\n')
     for path, text in files.items():
         write(os.path.join(d, path), text)
-    write(os.path.join(d, "expected.json"), json.dumps(expected, indent=2) + "\n")
+    write(os.path.join(d, "expected.json"), json.dumps(settled(name, expected, reference), indent=2) + "\n")
     if reference:
         write(os.path.join(d, "reference.py"), reference)
     print("wrote", name)

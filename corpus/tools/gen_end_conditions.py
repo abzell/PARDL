@@ -5,8 +5,8 @@ Valid cases give the part's volume, area, centre of mass, box and solid count (a
 part of several bodies). Volumes, centres of mass and boxes are closed form: a rectangle extruded up
 to a cylinder whose axis is parallel to one side of the rectangle ends at z = c -/+ sqrt(R^2 - u^2),
 which integrates exactly. They are asserted against an independent build123d model, in which each
-extrusion is a block with the cylinder taken away (the area comes from that model and is listed under
-`baseline`). Invalid cases give the code and its line.
+extrusion is a block with the cylinder taken away (the area is integrated from the definition,
+defined.py). Invalid cases give the code and its line.
 
 Usage: B123_PYTHON=/path/to/python-with-build123d python3 corpus/tools/gen_end_conditions.py
 """
@@ -19,6 +19,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from corpuslib import PI, PY, REF_HEAD, ROOT, write  # noqa: E402
+from defined import settled  # noqa: E402
 
 BODY_TAIL = (
     "from OCP.BRepGProp import BRepGProp\n"
@@ -141,7 +142,7 @@ def valid(name, title, body, note, bodies, ref):
     d = fresh(name)
     bundle(d, name)
     write(os.path.join(d, "parts", f"{name}.pdlprt"), source(name, title, body))
-    write(os.path.join(d, "expected.json"), json.dumps(expected, indent=2) + "\n")
+    write(os.path.join(d, "expected.json"), json.dumps(settled(name, expected, ref), indent=2) + "\n")
     write(os.path.join(d, "reference.py"), REF_HEAD + ref + "\n" + BODY_TAIL)
     print("wrote", name)
 

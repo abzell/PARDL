@@ -1,11 +1,11 @@
 {
   "note": "Holes cut from a named face; the through hole passes all the way, the blind hole stops at its floor.",
   "volume_mm3": 23355.973506014096,
-  "area_mm2": 7045.044226980005,
+  "area_mm2": 7045.044226980027,
   "center_of_mass_mm": [
-    30.23202832140766,
-    19.999999999999996,
-    4.984867718169065
+    30.232028321407146,
+    20.000000000000405,
+    4.984867718169051
   ],
   "bbox_min_mm": [
     0,
@@ -19,9 +19,5 @@
   ],
   "topology": {
     "solids": 1
-  },
-  "baseline": [
-    "area_mm2",
-    "center_of_mass_mm"
-  ]
+  }
 }

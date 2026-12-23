@@ -1,11 +1,11 @@
 {
   "note": "nam_flange_pattern with connectors: one per bolt-circle instance (the chamfered .i3 included, its origin on the hole's entry plane), and two on the bore wall, which the chamfer shortens. Every swept radius, thickness and bolt circle moves them with the geometry.",
   "volume_mm3": 73602.80348462849,
-  "area_mm2": 19575.321284132115,
+  "area_mm2": 19575.321284132133,
   "center_of_mass_mm": [
-    0.005041936103458363,
-    -0.008732889499717978,
-    4.993937672066073
+    0.005041936103492183,
+    -0.008732889499713377,
+    4.993937672066074
   ],
   "bbox_min_mm": [
     -50,
@@ -223,10 +223,6 @@
   "absent": [
     "bolt_seat",
     "bolt_seat.i7"
-  ],
-  "baseline": [
-    "area_mm2",
-    "center_of_mass_mm"
   ],
   "published": {
     "bore_surface": [

@@ -1,11 +1,11 @@
 {
   "note": "A piston rod in ISO. A part default finish with exceptions: the rod ground (Ra, Rz and Rmax, lay and method), both ends faced, the tapped hole as a feature of size. The rod induction hardened (a hardness range in HRC and a case depth) and hard chromed (a minimum in HV and a thickness); the part stress relieved. Flagged notes 1 and 2 and a plain note. The threads: the stud's M20x1.5 6g, 25 mm, and the M8 tapped hole, 16 mm of thread in 20 (tap drill 6.75). The sweep of the length keeps every name.",
   "volume_mm3": 106883.85430905448,
-  "area_mm2": 18998.781572584274,
+  "area_mm2": 18998.781572584277,
   "center_of_mass_mm": [
-    -9.019738201915077e-16,
-    -9.102689868254796e-16,
-    110.74308126130927
+    0.0,
+    0.0,
+    110.74308126130926
   ],
   "bbox_min_mm": [
     -12.5,
@@ -197,10 +197,6 @@
       }
     ]
   },
-  "baseline": [
-    "area_mm2",
-    "center_of_mass_mm"
-  ],
   "sweeps": [
     {
       "set": {

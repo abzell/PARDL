@@ -26,8 +26,8 @@ decision takes, where implementations agree today, what they agree on. In this o
 | 3 (done) | #112 | spec/features.md § Shell geometry, § Draft geometry, ADR 0064: neighbouring faces are extended until they intersect (sharp edges), no face is added, and faces that do not meet are `E5010` with the limit; the angle of a draft is measured from the pull direction, and smooth neighbours lean along | `shl_*`, `drf_*`, `ext_draft_*`: expected values from the moved planes themselves, every wall published |
 | 4 (done) | #111 | spec/features.md § Sweep geometry, ADR 0065: the point of the guide that belongs to a point of the path is where the guide crosses the profile's plane; the guide turns the profile and does not scale it; errors for a guide that gives no direction, for corners and for a solid that would cut through itself | `swp_*`: guided sweeps along a line, an arc and a circle, chains, and each error |
 | 5 (done) | #113 | spec/kernel.md § Implementation-defined results, ADR 0066: smooth lofts (#108), corner patches (#110), rounds without room and the extension of free-form faces, with what is guaranteed for each; `implementation_defined` in `expected.json`; the information `I5011`. Defined around them: the points of loft sections that belong together, chains and mitres of rounds | `imp_*` for the guaranteed properties; `lft_*`, `fil_chain*` and `fil_miter*` for what is defined |
-| 6 | #114 | Expected values computed from the definitions in place of the reference model's: 97 cases list `area_mm2`, `center_of_mass_mm` or more under `baseline` | `baseline` is empty, or names only values that step 5 lists |
-| 7 | #15, #17, #18, #54, #76 | Compare these older issues with the chapters written since; close what is done and say in the issue what is left of the rest (#147, the case count, is done) | `tools/check_counts.py` |
+| 6 (done) | #114 | Expected values computed from the definitions in place of the reference model's (`corpus/tools/solids.py`, `defined.py`, `profiles3d.py`): none differed by more than 4e-7 | `baseline` names only values that step 5 lists as open (five `imp_*` cases) |
+| 7 (done) | #15, #17, #18, #54, #76 | These older issues compared with the chapters written since: all are done. What needs the text of a standard has issues of its own (#131 for the hole tables, #138 for the thread table), and `spec/holes.md` and `spec/threads.md` stay drafts until those are closed | `tools/check_counts.py` (#147); every construct of #15, #17 and #18 has cases (`hlx_*`, `hole_*`, `thr_*`) |
 
 **Gate:** every operation in spec/kernel.md is fully defined or listed as implementation-defined with its
 guarantees, and no expected value of the corpus rests on one kernel. #108 and #110 stay open for a full
@@ -40,7 +40,7 @@ implementation-defined results (step 5).
 
 | Issue | Construct |
 | --- | --- |
-| #8 | Guided loft rules (specified; to be checked and closed) |
+| #8 | Guided loft rules |
 | #9 | Part metadata (specified; conformance cases left) |
 | #13 | Format 0.2 and migration rules (specified; conformance cases left) |
 | #10 | Material properties and library |

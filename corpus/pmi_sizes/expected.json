@@ -1,11 +1,11 @@
 {
   "note": "A plate l by 60 by 20 with a boss, a bore, a press-fit hole, two bolt holes, a slot w wide across the top (which splits the top face) and a chamfer on one bottom edge. Sizes of every form: classes on holes (H7; R7 with the envelope, by the special rule of ISO 286), on a boss drawn at the middle of 16 g6 with nominal=, and on the slot's width (P9); the thickness by the general tolerance (ISO 2768-1 m, both pieces of the top face); the length by limits that follow l; the width by deviations; the two bolt holes as one size of count 2. Angles of 90 deg and 135 deg (the chamfer). The sweep changes the slot to 8 mm and to 12 mm, where P9 takes the next size range.",
   "volume_mm3": 109515.27067786704,
-  "area_mm2": 21079.942095960127,
+  "area_mm2": 21079.942095918923,
   "center_of_mass_mm": [
-    53.360806290804256,
-    29.684450223465756,
-    10.091731052792882
+    53.360806291003826,
+    29.684450223240013,
+    10.091731052830687
   ],
   "bbox_min_mm": [
     0,
@@ -234,10 +234,6 @@
       }
     ]
   },
-  "baseline": [
-    "area_mm2",
-    "center_of_mass_mm"
-  ],
   "sweeps": [
     {
       "set": {

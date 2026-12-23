@@ -1,11 +1,11 @@
 {
   "note": "Published faces with their analytic parameters: a plane (outward normal, centroid, area), a cylinder (oriented axis, the axis point nearest the origin, radius, extent along the axis), a countersink cone (apex, half angle, extent from the apex) and a set of two planes in the order written.",
   "volume_mm3": 50337.344934270805,
-  "area_mm2": 9853.010857446445,
+  "area_mm2": 9853.010857446441,
   "center_of_mass_mm": [
-    28.89907394834419,
-    20.0,
-    11.028139486590995
+    28.89907394834414,
+    19.9999999999999,
+    11.028139486591053
   ],
   "bbox_min_mm": [
     0,
@@ -45,10 +45,6 @@
     }
   },
   "absent": [],
-  "baseline": [
-    "area_mm2",
-    "center_of_mass_mm"
-  ],
   "published": {
     "top": [
       {

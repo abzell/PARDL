@@ -1,11 +1,11 @@
 {
   "note": "With flip the sheet lies below the sketch plane (face_a on the plane, face_b at z = -2); a flange down bends toward face_a's side, which is now +Z.",
   "volume_mm3": 8102.654824574367,
-  "area_mm2": 8667.787565803084,
+  "area_mm2": 8667.787565803086,
   "center_of_mass_mm": [
-    46.95899216055516,
-    19.99999999999999,
-    3.159618465963866
+    46.95899216055513,
+    19.999999999999996,
+    3.159618465963939
   ],
   "bbox_min_mm": [
     0.0,
@@ -20,10 +20,6 @@
   "topology": {
     "solids": 1
   },
-  "baseline": [
-    "area_mm2",
-    "center_of_mass_mm"
-  ],
   "flat_pattern": {
     "size_mm": [
       100.90619418874881,

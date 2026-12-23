@@ -1,10 +1,10 @@
 {
   "note": "Contour flange of two legs, 40 and 60 mm to face_a's virtual sharp: the flat is (40 - sb) + (60 - sb) + BA = 96.094690 mm, sb = (R + t) tan 45 deg, BA = pi/2 (R + K t).",
   "volume_mm3": 9628.31853071796,
-  "area_mm2": 10213.451271946677,
+  "area_mm2": 10213.451271946675,
   "center_of_mass_mm": [
-    19.085186965304324,
-    -25.000000000000014,
+    19.085186965304338,
+    -25.000000000000018,
     8.90687808537444
   ],
   "bbox_min_mm": [
@@ -20,10 +20,6 @@
   "topology": {
     "solids": 1
   },
-  "baseline": [
-    "area_mm2",
-    "center_of_mass_mm"
-  ],
   "flat_pattern": {
     "size_mm": [
       96.0946897479642,

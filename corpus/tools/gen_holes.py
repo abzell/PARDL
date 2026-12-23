@@ -2,7 +2,7 @@
 """Corpus cases for hole extras (spec/holes.md, draft): hole_* cases.
 
 Valid cases have closed-form volumes and boxes, asserted against an independent build123d model; the
-area and centre of mass come from that model (listed under `baseline`). The diameters are read here
+area and centre of mass are integrated from the definition (defined.py). The diameters are read here
 from spec/tables/holes.toml, and the values the cases use are asserted against the table, so a change
 to the table shows here. Invalid cases give the code and its line.
 

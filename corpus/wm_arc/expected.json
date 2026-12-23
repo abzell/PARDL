@@ -1,32 +1,25 @@
 {
   "note": "A round tube along a polyline with one 100 mm bend: three bodies (rail.s1, rail.b1, rail.s2) joined square where they are tangent; an SHS rolled along a 300 mm sketch arc with its left side on the arc, so its centroid runs at 275 mm (Pappus) while its cut length is the arc's.",
-  "volume_mm3": 598046.910777002,
-  "area_mm2": 340372.96509900544,
+  "volume_mm3": 598046.910777009,
+  "area_mm2": 340372.9650990069,
   "center_of_mass_mm": [
     226.52268870252038,
-    -212.85449239190578,
-    34.45865067662483
+    -212.85449239190703,
+    34.45865067662452
   ],
   "bbox_min_mm": [
-    -3.774758283725532e-15,
+    0.0,
     -600.0,
-    -25.000000000000032
+    -25.0
   ],
   "bbox_max_mm": [
-    424.1500001,
-    24.1500001,
+    424.15000000000003,
+    24.150000000000077,
     300.0
   ],
   "topology": {
     "solids": 4
   },
-  "baseline": [
-    "volume_mm3",
-    "area_mm2",
-    "center_of_mass_mm",
-    "bbox_min_mm",
-    "bbox_max_mm"
-  ],
   "cut_list": [
     {
       "kind": "member",

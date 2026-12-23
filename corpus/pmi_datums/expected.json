@@ -1,11 +1,11 @@
 {
   "note": "A plate l by 60 by 20 with a pin hole, four bolt holes and a slot w wide across the top, which splits the top face. Datum features of every type: A the bottom (a plane, its direction into the material), B the pin hole (an axis), C the slot's walls (the centre plane), D the bolt holes (a pattern, clocked towards the first hole), E a side. Datums F and G from targets of every shape on the two pieces of the top and on a side, positioned in each face's hole frame. Six frames: A|B leaves rotation free, A|B|C, A|D clocked by the pattern, the 3-2-1 frame F|G|E, B alone, and B|C. The configuration bare suppresses the pattern, its datum feature and the frame A|D (I7001); the sweep moves C and D.",
   "volume_mm3": 113167.25696262045,
-  "area_mm2": 20653.008700703103,
+  "area_mm2": 20653.008700703358,
   "center_of_mass_mm": [
-    49.76681083381855,
-    30.000000000000004,
-    9.80117924032186
+    49.76681083381891,
+    29.999999999999424,
+    9.801179240321957
   ],
   "bbox_min_mm": [
     0,
@@ -845,10 +845,6 @@
       ]
     }
   },
-  "baseline": [
-    "area_mm2",
-    "center_of_mass_mm"
-  ],
   "sweeps": [
     {
       "set": {

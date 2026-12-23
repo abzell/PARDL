@@ -1,11 +1,11 @@
 {
   "note": "Three posts on a rail: two trimmed to the rail (they stop on its top face, z = 40 mm), one extended down to a plane 40 mm above plane.XY (gap=), all three cut at a datum plane at z = 250 mm; a 12 mm through hole in the rail goes through its top and bottom walls, so its mass is the profile's less two discs.",
-  "volume_mm3": 1872210.2375084506,
-  "area_mm2": 800073.2798885542,
+  "volume_mm3": 1872210.2375085133,
+  "area_mm2": 800073.2798885575,
   "center_of_mass_mm": [
-    499.87918308183225,
-    -1.0135452246561451e-14,
-    33.900923195423246
+    499.87918308182736,
+    0.0,
+    33.90092319542306
   ],
   "bbox_min_mm": [
     0.0,
@@ -14,19 +14,12 @@
   ],
   "bbox_max_mm": [
     1000.0,
-    40.0,
+    40.000000000000014,
     250.0
   ],
   "topology": {
     "solids": 4
   },
-  "baseline": [
-    "volume_mm3",
-    "area_mm2",
-    "center_of_mass_mm",
-    "bbox_min_mm",
-    "bbox_max_mm"
-  ],
   "cut_list": [
     {
       "kind": "member",

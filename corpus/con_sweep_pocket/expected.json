@@ -1,11 +1,11 @@
 {
   "note": "nam_pocket_tags with connectors: one from a hole drilled on a tagged face, one on the tagged pocket floor itself (its centroid, which the centred drain hole does not move). Every swept plate size and pocket depth keeps them on the floor.",
   "volume_mm3": 67645.7079934123,
-  "area_mm2": 14633.072410165043,
+  "area_mm2": 14633.072410251183,
   "center_of_mass_mm": [
-    40.00561750347911,
-    24.999999999999996,
-    8.953550283182148
+    40.0056175037347,
+    24.999999999680913,
+    8.953550283239185
   ],
   "bbox_min_mm": [
     0,
@@ -89,10 +89,6 @@
     }
   },
   "absent": [],
-  "baseline": [
-    "area_mm2",
-    "center_of_mass_mm"
-  ],
   "sweeps": [
     {
       "set": {

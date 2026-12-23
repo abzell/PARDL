@@ -56,7 +56,8 @@ def run_reference(code):
 def emit(name, title, body, note, volume, lo, hi, ref, sweeps=None, solids=1, closed_volume=None, source=None,
          builds=None):
     """Writes a corpus part. With `volume` None the values come from the independent build123d model
-    (listed under "baseline"), otherwise volume and box are closed-form and checked against it."""
+    (listed under "baseline"), otherwise volume and box are closed-form and checked against it. What
+    "baseline" lists is then computed from the definition (defined.py)."""
     got = run_reference(ref)
     if volume is not None:
         if abs(got["volume_mm3"] - volume) > 1e-6 * max(1.0, volume):
@@ -94,7 +95,8 @@ def emit(name, title, body, note, volume, lo, hi, ref, sweeps=None, solids=1, cl
     d = os.path.join(ROOT, name)
     write(os.path.join(d, "bundle.toml"), f'format = "0.1"\nname = "{name}"\nentry = "parts/{name}.pdlprt"\nunits = "mm"\nlicense = "Apache-2.0"\n')
     write(os.path.join(d, "parts", f"{name}.pdlprt"), source if source is not None else part_source(name, title, body))
-    write(os.path.join(d, "expected.json"), json.dumps(expected, indent=2) + "\n")
+    from defined import settled  # it uses this module
+    write(os.path.join(d, "expected.json"), json.dumps(settled(name, expected, ref), indent=2) + "\n")
     write(os.path.join(d, "reference.py"), REF_HEAD + ref + "\n" + REF_TAIL)
     print("wrote", name)
 
@@ -167,3 +169,16 @@ def look(published):
     return "look = " + repr({k: ("plane", f["point_mm"], f["normal"]) if f["type"] == "plane"
                              else ("cylinder", f["axis_point_mm"], f["radius_mm"])
                              for k, f in published.items()}) + "\n"
+
+
+def settle(name, expected, volume=None, area=None, centre=None, lo=None, hi=None):
+    """Puts values computed from the definition in place of the reference model's, which they must agree with."""
+    for key, value, tol in (("volume_mm3", volume, None), ("area_mm2", area, None), ("center_of_mass_mm", centre, 1e-5),
+                            ("bbox_min_mm", lo, 1e-5), ("bbox_max_mm", hi, 1e-5)):
+        if value is None:
+            continue
+        have, value = expected[key], (float(value) if tol is None else clean(value))
+        off = abs(have - value) / max(1.0, value) if tol is None else max(abs(a - b) for a, b in zip(have, value))
+        assert off < (tol or 1e-6), (name, key, value, have)
+        expected[key] = value
+    return expected

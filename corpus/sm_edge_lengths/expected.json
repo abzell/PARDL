@@ -1,11 +1,11 @@
 {
   "note": "f1 is 20 mm to its outer virtual sharp with K = 0.3; f2 bends 120 deg down, 20 mm to its inner virtual sharp (flat 20 - R tan 60 deg); f3 bends 45 deg, 15 mm from its tangent line.",
   "volume_mm3": 9172.832311369522,
-  "area_mm2": 18743.270828686906,
+  "area_mm2": 18743.27082868669,
   "center_of_mass_mm": [
-    45.002536996701934,
-    29.56348998281415,
-    1.098225401566286
+    45.00253699669024,
+    29.563489982817305,
+    1.0982254015581603
   ],
   "bbox_min_mm": [
     0.0,
@@ -20,10 +20,6 @@
   "topology": {
     "solids": 1
   },
-  "baseline": [
-    "area_mm2",
-    "center_of_mass_mm"
-  ],
   "flat_pattern": {
     "size_mm": [
       96.50796447372309,

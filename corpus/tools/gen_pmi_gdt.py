@@ -20,6 +20,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from corpuslib import PI, PY, REF_HEAD, REF_TAIL, ROOT, write  # noqa: E402
+from defined import settled  # noqa: E402
 import gen_pmi_datums as D  # noqa: E402
 
 FORM = {"straightness", "flatness", "circularity", "cylindricity"}
@@ -210,7 +211,7 @@ def bundle(name, text, expected, reference=None):
     write(os.path.join(d, "bundle.toml"),
           f'format = "0.1"\nname = "{name}"\nentry = "parts/{name}.pdlprt"\nunits = "mm"\nlicense = "Apache-2.0"\n')
     write(os.path.join(d, "parts", f"{name}.pdlprt"), text)
-    write(os.path.join(d, "expected.json"), json.dumps(expected, indent=2) + "\n")
+    write(os.path.join(d, "expected.json"), json.dumps(settled(name, expected, reference), indent=2) + "\n")
     if reference:
         write(os.path.join(d, "reference.py"), reference)
     print("wrote", name)

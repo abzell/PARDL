@@ -1,11 +1,11 @@
 {
   "note": "A rectangle turned 30 deg with one flange; orient=min_area turns the flat pattern so that it is aligned with the axes, and the bends report their angle to the grain.",
   "volume_mm3": 5628.495559215387,
-  "area_mm2": 11557.703507409327,
+  "area_mm2": 11557.703507411163,
   "center_of_mass_mm": [
-    25.96611072540301,
-    35.025376948639796,
-    3.203400315779123
+    25.966110725410914,
+    35.025376948629116,
+    3.20340031578128
   ],
   "bbox_min_mm": [
     -24.999999999999996,
@@ -20,10 +20,6 @@
   "topology": {
     "solids": 1
   },
-  "baseline": [
-    "area_mm2",
-    "center_of_mass_mm"
-  ],
   "flat_pattern": {
     "size_mm": [
       80.0,

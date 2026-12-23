@@ -3,8 +3,8 @@
 
 Valid cases give the part's total volume, area, centre of mass, box and solid count, and `bodies`:
 per body its volume, centre of mass, box and solid count. Volumes, boxes and centres of mass are
-closed-form and asserted against an independent build123d model of every body (the area comes from
-that model and is listed under `baseline`). Invalid cases give the code and its line.
+closed-form and asserted against an independent build123d model of every body (the area is
+integrated from the definition, defined.py). Invalid cases give the code and its line.
 
 Usage: B123_PYTHON=/path/to/python-with-build123d python3 corpus/tools/gen_bodies.py
 """
@@ -17,6 +17,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from corpuslib import PI, PY, REF_HEAD, ROOT, write  # noqa: E402
+from defined import settled  # noqa: E402
 
 BODY_TAIL = (
     "from OCP.BRepGProp import BRepGProp\n"
@@ -118,7 +119,7 @@ def valid(name, title, body, note, bodies, ref):
     d = fresh(name)
     bundle(d, name)
     write(os.path.join(d, "parts", f"{name}.pdlprt"), source(name, title, body))
-    write(os.path.join(d, "expected.json"), json.dumps(expected, indent=2) + "\n")
+    write(os.path.join(d, "expected.json"), json.dumps(settled(name, expected, ref), indent=2) + "\n")
     write(os.path.join(d, "reference.py"), REF_HEAD + ref + "\n" + BODY_TAIL)
     print("wrote", name)
 

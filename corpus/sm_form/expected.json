@@ -1,11 +1,11 @@
 {
   "note": "A forming tool (a part with the bodies form and cut) placed twice on face_b: each adds a boss of r 6 mm and cuts a hole of r 2 mm. Formed shapes are not unfolded; the flat pattern has a marker per form.",
   "volume_mm3": 6578.053048260522,
-  "area_mm2": 12596.460153515902,
+  "area_mm2": 12596.460153515904,
   "center_of_mass_mm": [
-    50.00000000000001,
-    30.0,
-    0.683393409893143
+    49.999999999999986,
+    29.999999999999986,
+    0.6833934098931429
   ],
   "bbox_min_mm": [
     0.0,
@@ -20,10 +20,6 @@
   "topology": {
     "solids": 1
   },
-  "baseline": [
-    "area_mm2",
-    "center_of_mass_mm"
-  ],
   "flat_pattern": {
     "size_mm": [
       100.0,

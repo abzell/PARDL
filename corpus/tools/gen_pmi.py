@@ -21,6 +21,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from corpuslib import PI, PY, REF_HEAD, REF_TAIL, ROOT, write  # noqa: E402
+from defined import settled  # noqa: E402
 
 
 def source(name, title, body, version="0.2"):
@@ -206,7 +207,7 @@ def valid():
     shutil.rmtree(d, ignore_errors=True)
     bundle(d, name)
     write(os.path.join(d, "parts", f"{name}.pdlprt"), source(name, title, PLATE + "\n" + NOTES + CONFIG))
-    write(os.path.join(d, "expected.json"), json.dumps(expected, indent=2) + "\n")
+    write(os.path.join(d, "expected.json"), json.dumps(settled(name, expected, code), indent=2) + "\n")
     write(os.path.join(d, "reference.py"), code)
     print("wrote", name)
 

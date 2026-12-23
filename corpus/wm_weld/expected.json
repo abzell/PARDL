@@ -1,11 +1,11 @@
 {
   "note": "Two SHS 50 posts trimmed onto an SHS 100 rail. w1 is an all-around 3 mm fillet weld with a bead: its common edges are the post's outer loop (convex corners, radius 8) and inner loop (concave, radius 4) on the rail's face; the bead's volume is 1/2 s^2 along each line and 1/2 s^2 (pi/2) rho on each corner (Pappus, rho = r + s/3 outside, r - s/3 inside). w2 is intermittent (10 mm every 30 mm on each edge at least 10 mm long) without a bead. The bead is a body (w1), not in the cut list.",
-  "volume_mm3": 1450333.1851042549,
-  "area_mm2": 624256.4794757795,
+  "volume_mm3": 1450333.1851042765,
+  "area_mm2": 624256.4794757821,
   "center_of_mass_mm": [
-    276.047005801555,
-    2.652652390838277e-15,
-    41.97271196896463
+    276.0470058015555,
+    0.0,
+    41.97271196896489
   ],
   "bbox_min_mm": [
     0.0,
@@ -20,13 +20,6 @@
   "topology": {
     "solids": 5
   },
-  "baseline": [
-    "volume_mm3",
-    "area_mm2",
-    "center_of_mass_mm",
-    "bbox_min_mm",
-    "bbox_max_mm"
-  ],
   "cut_list": [
     {
       "kind": "member",

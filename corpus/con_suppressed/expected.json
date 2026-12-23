@@ -1,11 +1,11 @@
 {
   "note": "A connector and a published face that refer to a suppressed feature are suppressed with it in that configuration (information I6014 for each), while the others stay. Without the configuration the part has all three.",
   "volume_mm3": 46429.203673205106,
-  "area_mm2": 9271.238898038471,
+  "area_mm2": 9271.238898038477,
   "center_of_mass_mm": [
-    29.49251886662184,
-    19.999999999999996,
-    10.000000000000002
+    29.49251886662194,
+    19.99999999999993,
+    10.0
   ],
   "bbox_min_mm": [
     0,
@@ -89,10 +89,6 @@
     }
   },
   "absent": [],
-  "baseline": [
-    "area_mm2",
-    "center_of_mass_mm"
-  ],
   "published": {
     "bore": [
       {
