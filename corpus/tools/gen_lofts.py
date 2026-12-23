@@ -468,7 +468,7 @@ def write_smooth(job):
         return {"volume_mm3": float(v), "area_mm2": float(a), "center_of_mass_mm": clean(m), "bbox_min_mm": lo, "bbox_max_mm": hi}, code, sides
 
     values, code, sides = check(sections, centres)
-    expected = {"note": note, "codes": [], **values, "topology": {"solids": 1, "faces": faces}}
+    expected = {"note": note, "codes": [], "info": ["I4201"] * len(sections), **values, "topology": {"solids": 1, "faces": faces}}
     if published:
         expected["published"] = {k: [v if isinstance(v, dict) else {"type": "bspline", "area_mm2": float(sides[v])}] for k, v in published.items()}
     if sweeps:

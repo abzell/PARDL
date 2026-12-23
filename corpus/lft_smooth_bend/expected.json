@@ -1,6 +1,11 @@
 {
   "note": "The sections stand at 0, 45 and 90 deg of a quarter circle. The parameters of the splines are the distances of the sections' centroids, the same for the outer edges, which are longer, and the inner ones.",
   "codes": [],
+  "info": [
+    "I4201",
+    "I4201",
+    "I4201"
+  ],
   "volume_mm3": 13727.02269536793,
   "area_mm2": 4339.975925113674,
   "center_of_mass_mm": [

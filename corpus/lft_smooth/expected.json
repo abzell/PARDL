@@ -1,6 +1,11 @@
 {
   "note": "The middle section is drawn from another corner. The width at the height z is the natural cubic spline through 20, 30 and 16, the depth the one through 30, 40 and 24; both are a little larger somewhere than at the middle section. No I5011.",
   "codes": [],
+  "info": [
+    "I4201",
+    "I4201",
+    "I4201"
+  ],
   "volume_mm3": 36500.85714285715,
   "area_mm2": 6086.327497159624,
   "center_of_mass_mm": [

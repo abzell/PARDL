@@ -133,11 +133,13 @@ def queued(f):
 
 
 @queued
-def valid(name, title, body, note, values, box, faces, code, sweeps=(), published=None):
+def valid(name, title, body, note, values, box, faces, code, sweeps=(), published=None, info=None):
     check(name, values, box, faces, code)
     expected = {"note": note, "codes": [], "volume_mm3": float(values[0]), "area_mm2": float(values[1]),
                 "center_of_mass_mm": clean(values[2]), "bbox_min_mm": clean(box[0]), "bbox_max_mm": clean(box[1]),
                 "topology": {"solids": 1, "faces": faces}}
+    if info:  # that a defined corner has no I5011
+        expected["info"] = info
     for text, vals, ref in sweeps:
         check(name, vals, box, faces, ref)
         expected.setdefault("sweeps", []).append({"set": text, "volume_mm3": float(vals[0]), "bbox_min_mm": clean(box[0]),
@@ -314,7 +316,7 @@ valid("fil_corners", "A block with every edge under a fillet",
       "Three equal rounds meet at each corner in an eighth of a ball. The volume is that of the block of the balls' centres grown "
       "by r: with a, b, c its sides, abc + 2r(ab + bc + ca) + pi r^2 (a + b + c) + 4/3 pi r^3. No I5011.",
       rounded_block(3), BOX, 26, "b = Pos(20, 15, 10) * Box(40, 30, 20)\nshape = fillet(b.edges(), 3)\n",
-      [({"t": "5 mm"}, rounded_block(5), "b = Pos(20, 15, 10) * Box(40, 30, 20)\nshape = fillet(b.edges(), 5)\n")])
+      [({"t": "5 mm"}, rounded_block(5), "b = Pos(20, 15, 10) * Box(40, 30, 20)\nshape = fillet(b.edges(), 5)\n")], info=["I4201"])
 
 KITE = [(0, 0), (40, 0), (58, 24), (0, 67.5)]
 
@@ -334,7 +336,7 @@ valid("fil_corner_slant", "Three rounds at a corner that is not square",
       "The sides meet at 126.9 deg. A ball of radius 3 that touches the top and both sides closes the corner; each round ends in the "
       "plane through its centre normal to the edge.",
       vals, ([0, 0, 0], [58, 67.5, 20]), 10, code, [({"t": "6 mm"}, wide, wide_code)],
-      {"ball": {"type": "sphere", "centre_mm": clean(balls[0]), "radius_mm": 3.0}})
+      {"ball": {"type": "sphere", "centre_mm": clean(balls[0]), "radius_mm": 3.0}}, ["I4201"])
 
 
 def pocket(r):
@@ -350,17 +352,17 @@ def pocket(r):
 
 
 MOVED = [(x + 10, y + 10) for x, y in KITE]
-FLOOR = "p.cap_end"
+FLOOR = "p.cap_start"
 vals, code, ball = pocket(3)
 wide, wide_code, _ = pocket(6)
 valid("fil_corner_concave", "Three rounds at the inner corner of a pocket",
       "  param t = 3 mm range(1 mm, 8 mm)\n" + sketch("s", "plane.XY", "rect r corner=(0 mm, 0 mm) w=80 mm h=90 mm") + "  extrude b from s.r distance=30 mm\n"
-      "  plane rim from=plane.XY offset=30 mm\n" + sketch("o", "rim", *chain("l", MOVED)) + "  extrude p from o distance=20 mm op=subtract reverse\n"
+      "  plane low from=plane.XY offset=10 mm\n" + sketch("o", "low", *chain("l", MOVED)) + "  extrude p from o distance=20 mm op=subtract\n"
       "  fillet f edges=[" + ", ".join([edge(FLOOR, "p.side(o.l0)"), edge(FLOOR, "p.side(o.l1)"), edge("p.side(o.l0)", "p.side(o.l1)")]) + "] r=t\n"
       "\n  publish ball = f.extra\n",
       "All three edges are concave: the ball lies in the pocket and the material fills up to it.",
       vals, ([0, 0, 0], [80, 90, 30]), 15, code, [({"t": "6 mm"}, wide, wide_code)],
-      {"ball": {"type": "sphere", "centre_mm": clean(ball), "radius_mm": 3.0}})
+      {"ball": {"type": "sphere", "centre_mm": clean(ball), "radius_mm": 3.0}}, ["I4201"] * 2)
 
 
 # --- implementation-defined results

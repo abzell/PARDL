@@ -22,6 +22,10 @@
     "solids": 1,
     "faces": 15
   },
+  "info": [
+    "I4201",
+    "I4201"
+  ],
   "sweeps": [
     {
       "set": {
