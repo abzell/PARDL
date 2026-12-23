@@ -1,16 +1,16 @@
 {
   "note": "A butt corner of two SHS (h runs through), a chamfered gusset in its inner corner on both faces, end caps on both tubes (one inset 2 mm, its corners rounded 6 mm) and on an IPE 100 (its outline). The gusset's volume is t (size^2 - c^2) / 2; a cap's is its outline's area times its thickness.",
-  "volume_mm3": 997312.4065538313,
-  "area_mm2": 466130.33592375985,
+  "volume_mm3": 997312.406553844,
+  "area_mm2": 466130.3359237628,
   "center_of_mass_mm": [
-    158.93651839401704,
-    142.79258278808945,
-    61.45777379780757
+    158.93651839401727,
+    142.79258278808828,
+    61.45777379780811
   ],
   "bbox_min_mm": [
     -25.0,
     -25.0,
-    -50.0
+    -50.000000000000014
   ],
   "bbox_max_mm": [
     505.0,
@@ -20,13 +20,6 @@
   "topology": {
     "solids": 7
   },
-  "baseline": [
-    "volume_mm3",
-    "area_mm2",
-    "center_of_mass_mm",
-    "bbox_min_mm",
-    "bbox_max_mm"
-  ],
   "cut_list": [
     {
       "kind": "member",

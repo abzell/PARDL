@@ -1,0 +1,24 @@
+pardl 0.2
+
+part drf_concave "A draft around a concave edge" {
+  param a = 5 deg range(-10 deg, 20 deg)
+
+  sketch s on plane.XY {
+    line l1 start=(0 mm, 0 mm) end=(40 mm, 0 mm)
+    line l2 start=(40 mm, 0 mm) end=(40 mm, 12 mm)
+    line l3 start=(40 mm, 12 mm) end=(12 mm, 12 mm)
+    line l4 start=(12 mm, 12 mm) end=(12 mm, 30 mm)
+    line l5 start=(12 mm, 30 mm) end=(0 mm, 30 mm)
+    line l6 start=(0 mm, 30 mm) end=(0 mm, 0 mm)
+  }
+  extrude b from s distance=20 mm
+  plane mid from=plane.XY offset=10 mm
+  draft d faces=[b.side(s.l1), b.side(s.l2), b.side(s.l3), b.side(s.l4), b.side(s.l5), b.side(s.l6)] angle=a pull=+Z neutral=mid
+
+  publish w1 = b.side(s.l1)
+  publish w2 = b.side(s.l2)
+  publish w3 = b.side(s.l3)
+  publish w4 = b.side(s.l4)
+  publish w5 = b.side(s.l5)
+  publish w6 = b.side(s.l6)
+}

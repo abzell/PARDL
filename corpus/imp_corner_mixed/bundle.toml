@@ -1,0 +1,5 @@
+format = "0.1"
+name = "imp_corner_mixed"
+entry = "parts/imp_corner_mixed.pdlprt"
+units = "mm"
+license = "Apache-2.0"

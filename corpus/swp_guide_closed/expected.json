@@ -1,0 +1,25 @@
+{
+  "note": "The path is a circle of radius 30, the guide a circle of the same radius 12 above it and 5 off its axis. Each plane through the axis crosses the guide twice, and the crossing nearer to the path at the start is followed all the way round. The section comes back to where it started, and there are no caps.",
+  "codes": [],
+  "volume_mm3": 4523.893421169303,
+  "area_mm2": 3770.3081202731264,
+  "center_of_mass_mm": [
+    0.007400318421129497,
+    0.0,
+    0.017278783999981628
+  ],
+  "bbox_min_mm": [
+    -33.532544378698226,
+    -33.56130352728105,
+    -3.5384615384615383
+  ],
+  "bbox_max_mm": [
+    33.0,
+    33.56130352728105,
+    3.5384615384615383
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 4
+  }
+}

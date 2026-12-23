@@ -1,0 +1,21 @@
+pardl 0.2
+
+part shl_rounded_outward "A shell of rounded corners, outward" {
+  param t = 2 mm range(1 mm, 2.5 mm)
+
+  sketch s on plane.XY {
+    line l1 start=(0 mm, 0 mm) end=(40 mm, 0 mm)
+    line l2 start=(40 mm, 0 mm) end=(40 mm, 12 mm)
+    line l3 start=(40 mm, 12 mm) end=(12 mm, 12 mm)
+    line l4 start=(12 mm, 12 mm) end=(12 mm, 30 mm)
+    line l5 start=(12 mm, 30 mm) end=(0 mm, 30 mm)
+    line l6 start=(0 mm, 30 mm) end=(0 mm, 0 mm)
+  }
+  extrude b from s distance=20 mm
+  fillet f1 edges=[edge(b.side(s.l1) & b.side(s.l2))] r=4 mm
+  fillet f2 edges=[edge(b.side(s.l3) & b.side(s.l4))] r=3 mm
+  shell t1 faces=[b.cap_end] thickness=t outward
+
+  publish convex = t1.outer(f1.face(b.side(s.l1) & b.side(s.l2)))
+  publish concave = t1.outer(f2.face(b.side(s.l3) & b.side(s.l4)))
+}

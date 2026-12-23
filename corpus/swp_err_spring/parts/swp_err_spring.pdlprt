@@ -1,0 +1,9 @@
+pardl 0.2
+
+part swp_err_spring "A spring thicker than its pitch" {
+  helix q axis=axis.Z radius=10 mm pitch=3 mm turns=3
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=2 mm
+  }
+  sweep w from s.c path=q align=start
+}

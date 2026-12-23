@@ -1,11 +1,11 @@
 {
   "note": "Tolerance classes of ISO 286 across the table, on 14 holes and 13 bosses of a plate: every letter that the table covers, the rules for holes (delta for K, M, N to grade 8 and for P, R, S to grade 7; N9 is 0 above 3 mm), and sizes at the ends of ranges (3, 18, 30, 120, 250 and 500 mm belong to the range they end). ASME, so every size has the envelope.",
   "volume_mm3": 55375369.41052002,
-  "area_mm2": 3841925.1456102645,
+  "area_mm2": 3841925.14561034,
   "center_of_mass_mm": [
-    823.331585711858,
-    666.4212220876697,
-    16.056844574950663
+    823.3315857118664,
+    666.4212220876526,
+    16.056844574950965
   ],
   "bbox_min_mm": [
     0,
@@ -595,9 +595,5 @@
         "envelope": true
       }
     ]
-  },
-  "baseline": [
-    "area_mm2",
-    "center_of_mass_mm"
-  ]
+  }
 }

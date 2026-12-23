@@ -1,11 +1,11 @@
 {
   "note": "A plate l by 50 by 12 with two holes (d 6600 um, positions written top first), a pin hole and a pattern of it, then a channel 100000 uin deep across the top, which splits the top face into base.cap_end#1 (left) and #2. Notes on the whole part; on the split face without an ordinal (both pieces); on a tag of one piece (reported by its name); on two sides; on a query of the two holes (position order: p2 first); on the hole as two features of size (positions in the order written); on the pattern (the original keeps its name); on two connectors. The configuration bare suppresses the pattern and the note on it (I7001); the sweep of l keeps every name.",
   "volume_mm3": 56702.54176507929,
-  "area_mm2": 14566.104359997746,
+  "area_mm2": 14566.104359997385,
   "center_of_mass_mm": [
-    49.940960651366666,
-    25.0,
-    5.89405942285819
+    49.94096065136558,
+    25.000000000001002,
+    5.8940594228580885
   ],
   "bbox_min_mm": [
     0,
@@ -227,10 +227,6 @@
       ]
     }
   },
-  "baseline": [
-    "area_mm2",
-    "center_of_mass_mm"
-  ],
   "sweeps": [
     {
       "set": {

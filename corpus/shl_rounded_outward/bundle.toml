@@ -1,0 +1,5 @@
+format = "0.1"
+name = "shl_rounded_outward"
+entry = "parts/shl_rounded_outward.pdlprt"
+units = "mm"
+license = "Apache-2.0"

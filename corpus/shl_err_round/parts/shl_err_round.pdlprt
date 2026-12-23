@@ -1,0 +1,10 @@
+pardl 0.2
+
+part shl_err_round "Walls thicker than a round" {
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=40 mm h=30 mm
+  }
+  extrude b from s.r distance=20 mm
+  fillet f edges=[edge(b.side(s.r.bottom) & b.side(s.r.left))] r=3 mm
+  shell t1 faces=[b.cap_end] thickness=4 mm
+}

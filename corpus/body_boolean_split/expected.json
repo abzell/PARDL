@@ -2,7 +2,7 @@
   "note": "A block (main), a post and a cutter started as bodies of their own; the post is united with main and kept, the cutter subtracted and consumed, and main split at x = 30 into halves.above (x > 30, the side the plane's normal +X points to) and halves.below. Bodies in order: the halves where main stood, then post; the part's volume is the sum, the post counted in its own body and in main.",
   "codes": [],
   "volume_mm3": 26926.990816987243,
-  "area_mm2": 9527.875959474384,
+  "area_mm2": 9527.875959136236,
   "center_of_mass_mm": [
     29.07156354120979,
     19.442938124725877,
@@ -85,8 +85,5 @@
         "solids": 1
       }
     }
-  },
-  "baseline": [
-    "area_mm2"
-  ]
+  }
 }

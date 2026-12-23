@@ -1,11 +1,11 @@
 {
   "note": "A groove splits the top face in two; the hole refers to the right-hand piece by ordinal (#2) and the groove floor edges by the faces they join. Swept groove position and width must keep every reference valid.",
   "volume_mm3": 20329.679241353646,
-  "area_mm2": 6068.949089234813,
+  "area_mm2": 6068.949085149516,
   "center_of_mass_mm": [
-    30.041126296691562,
-    14.999999999999996,
-    5.814441212405764
+    30.04112630385493,
+    15.000000014760847,
+    5.81444121526928
   ],
   "bbox_min_mm": [
     0,
@@ -20,10 +20,6 @@
   "topology": {
     "solids": 1
   },
-  "baseline": [
-    "area_mm2",
-    "center_of_mass_mm"
-  ],
   "sweeps": [
     {
       "set": {

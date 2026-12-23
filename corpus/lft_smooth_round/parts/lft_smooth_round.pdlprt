@@ -1,0 +1,18 @@
+pardl 0.2
+
+part lft_smooth_round "A smooth loft of three circles" {
+  plane mid from=plane.XY offset=15 mm
+  plane high from=plane.XY offset=40 mm
+  sketch a on plane.XY {
+    circle c center=(0 mm, 0 mm) r=10 mm
+  }
+  sketch b on mid {
+    circle c center=(5 mm, 0 mm) r=6 mm
+  }
+  sketch c on high {
+    circle c center=(2 mm, 3 mm) r=9 mm
+  }
+  loft l sections=[a.c, b.c, c.c]
+
+  publish side = l.side(a.c)
+}

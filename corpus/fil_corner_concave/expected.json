@@ -1,0 +1,60 @@
+{
+  "note": "All three edges are concave: the ball lies in the pocket and the material fills up to it.",
+  "codes": [],
+  "volume_mm3": 167390.12116633222,
+  "area_mm2": 28701.332113226017,
+  "center_of_mass_mm": [
+    42.34390346516489,
+    47.576266510551775,
+    13.540563054247768
+  ],
+  "bbox_min_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    80.0,
+    90.0,
+    30.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 15
+  },
+  "info": [
+    "I4201",
+    "I4201"
+  ],
+  "sweeps": [
+    {
+      "set": {
+        "t": "6 mm"
+      },
+      "volume_mm3": 167803.99898089975,
+      "bbox_min_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        80.0,
+        90.0,
+        30.0
+      ]
+    }
+  ],
+  "published": {
+    "ball": [
+      {
+        "type": "sphere",
+        "centre_mm": [
+          48.5,
+          13.0,
+          13.0
+        ],
+        "radius_mm": 3.0
+      }
+    ]
+  }
+}

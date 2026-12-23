@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5004"
+  ],
+  "lines": [
+    15
+  ],
+  "fails": true,
+  "note": "The spline through the widths 30, 2 and 20 falls below 0 after the second section."
+}

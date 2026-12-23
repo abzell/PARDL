@@ -1,10 +1,10 @@
 {
   "note": "A stepped shaft in ISO: journals j1 and j2 are datums A and B, coaxial, so A-B is a common datum axis. Circularity, cylindricity and straightness of an axis (dia); circular runout of the middle to A-B and of the end face to A; total runout of j2 to A; concentricity (ISO only) to A-B; perpendicularity of the far end to A (90 deg between a plane and an axis); profile of a surface without datums.",
   "volume_mm3": 40840.70449666731,
-  "area_mm2": 7696.902001294993,
+  "area_mm2": 7696.902001294994,
   "center_of_mass_mm": [
-    4.453863923170791e-16,
-    -6.660689645628611e-16,
+    0.0,
+    0.0,
     40.000000000000014
   ],
   "bbox_min_mm": [
@@ -401,9 +401,5 @@
         "statistical": false
       }
     ]
-  },
-  "baseline": [
-    "area_mm2",
-    "center_of_mass_mm"
-  ]
+  }
 }

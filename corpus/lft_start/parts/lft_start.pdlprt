@@ -1,0 +1,18 @@
+pardl 0.2
+
+part lft_start "A loft whose second section starts elsewhere" {
+  param w = 16 mm range(10 mm, 18 mm)
+  plane up from=plane.XY offset=20 mm
+  sketch a on plane.XY {
+    rect r center=(0 mm, 0 mm) w=20 mm h=30 mm
+  }
+  sketch b on up {
+    line l0 start=(w / 2, 8 mm) end=(w / 2, -8 mm)
+    line l1 start=(w / 2, -8 mm) end=(-w / 2, -8 mm)
+    line l2 start=(-w / 2, -8 mm) end=(-w / 2, 8 mm)
+    line l3 start=(-w / 2, 8 mm) end=(w / 2, 8 mm)
+  }
+  loft l sections=[a.r, b]
+
+  publish front = l.side(a.r.bottom)
+}

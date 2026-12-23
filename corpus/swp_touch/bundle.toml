@@ -1,0 +1,5 @@
+format = "0.1"
+name = "swp_touch"
+entry = "parts/swp_touch.pdlprt"
+units = "mm"
+license = "Apache-2.0"

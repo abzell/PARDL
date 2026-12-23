@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Assembly-level feature cases (spec/assembly.md § Assembly-level features; issue #48).
-Writes `asm_match_drill`, `asm_cut_relief`, `asm_warn_feature_miss` and `asm_err_feature_*`.
+Writes `asm_match_drill`, `asm_cut_relief`, `asm_feature_nested`, `asm_warn_feature_miss` and `asm_err_feature_*`.
 
 The cut volumes are closed forms (boxes minus cylinders and slots that do not overlap), checked
 against build123d solids built independently: each part as a box, each tool as a cylinder or box
@@ -203,6 +203,39 @@ def cut_relief():
            "assemblies/asm_cut_relief.pdlasm", expected)
 
 
+NESTED = """pardl 0.2
+
+assembly asm_feature_nested "A grid of vents drilled by a pattern of a pattern" {
+  instance a = part("../parts/block.pdlprt")
+
+  ground a
+
+  hole vent on=a.top at=(-12 mm, -10 mm) d=4 mm affects=[a]
+  linear_pattern row of=vent dir=+X count=3 spacing=12 mm
+  linear_pattern grid of=row dir=+Y count=2 spacing=20 mm
+}
+"""
+
+
+def feature_nested():
+    case = "asm_feature_nested"
+    va = BLOCK_V - 6 * math.pi * 2.0 ** 2 * 20.0
+    a = box(0, 0, 0, 40, 40, 20)
+    for x in (-12, 0, 12):
+        for y in (-10, 10):
+            a = a - cyl(x, y, -1, 21, 4)
+    close(volume(a), va, "a")
+    expected = {
+        "note": "A pattern of a pattern repeats every instance of the first, its original included: the "
+                "2 x 3 grid has six vents, three of them at y = 10.",
+        "codes": [], "fails": False, "dof": 0,
+        "instances": {"a": {"file": "parts/block.pdlprt", "config": None, **as_json(placement())}},
+        "volumes_mm3": {"a": va},
+    }
+    bundle(case, {"assemblies/asm_feature_nested.pdlasm": NESTED, "parts/block.pdlprt": BLOCK},
+           "assemblies/asm_feature_nested.pdlasm", expected)
+
+
 # --- 3. a listed instance the tool misses ---------------------------------------------------------
 
 MISS = """pardl 0.2
@@ -260,6 +293,7 @@ def diagnostics():
 def main():
     match_drill()
     cut_relief()
+    feature_nested()
     warn_miss()
     diagnostics()
 

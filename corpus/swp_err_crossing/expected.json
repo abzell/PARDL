@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5004"
+  ],
+  "lines": [
+    12
+  ],
+  "fails": true,
+  "note": "The last line runs back through the first one."
+}

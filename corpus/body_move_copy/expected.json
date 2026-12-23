@@ -2,7 +2,7 @@
   "note": "A 20 x 4 x 4 bar lifted onto the plate (z 10..14), turned 90 deg about +Z (counterclockwise seen from above: x -4..0, y 0..20), moved from the world frame to a frame at (40, 0, 0) turned 90 deg (x 20..40, y -4..0), then copied 10 mm along +Y as bar2 (y 6..10); the bar stays.",
   "codes": [],
   "volume_mm3": 16640,
-  "area_mm2": 5504.0,
+  "area_mm2": 5504.000000000089,
   "center_of_mass_mm": [
     20.384615384615383,
     19.346153846153847,
@@ -85,8 +85,5 @@
         "solids": 1
       }
     }
-  },
-  "baseline": [
-    "area_mm2"
-  ]
+  }
 }

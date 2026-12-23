@@ -15,10 +15,10 @@ surface s3 boundary u=[c1, c2] v=[c3, c4] continuity=[G1, G0, G0, G0] support=[b
 surface s4 fill boundary=[e1, e2, e3] continuity=G0
 trim    t1 surface=s3 with=[plane.XY] keep=side(+Z)
 extend  e1 surface=s1 edges=[s1.edge(housing.cap_end)] distance=5 mm type=natural
-knit    k1 surfaces=[s2, cap_lo, cap_hi] solid tolerance=0.01 mm
+knit    k1 surfaces=[s2, cap_lo, cap_hi] tolerance=0.01 mm solid
 thicken th1 surface=s4 thickness=2.5 mm side=both
 split_line sl1 face=body.side(s.r.bottom) with=w.l
-blend   b1 between=[a.face, b.face] edges=[a.edge(top), b.edge(bottom)] continuity=[G2, G2] tangent_magnitude=[1.0, 1.0]
+blend   b1 between=[a.face, b.face] edges=[a.edge(top), b.edge(bottom)] continuity=[G2, G2] tangent_magnitude=[1, 1]
 fillet  soft edges=[edge(box.cap_end & box.side(s.r.top))] r=5 mm continuity=G2 shape=0.5
 ```
 

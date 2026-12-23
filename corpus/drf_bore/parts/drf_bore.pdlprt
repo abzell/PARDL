@@ -1,0 +1,12 @@
+pardl 0.2
+
+part drf_bore "A drafted bore" {
+  param a = 5 deg range(-10 deg, 20 deg)
+
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=40 mm h=30 mm
+  }
+  extrude b from s.r distance=20 mm
+  hole h on=b.cap_end at=(20 mm, 15 mm) d=10 mm end=through_all
+  draft d faces=[h.wall] angle=a pull=+Z neutral=b.cap_start
+}

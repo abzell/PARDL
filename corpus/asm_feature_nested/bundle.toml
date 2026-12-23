@@ -1,0 +1,5 @@
+format = "0.1"
+name = "asm_feature_nested"
+entry = "assemblies/asm_feature_nested.pdlasm"
+units = "mm"
+license = "Apache-2.0"

@@ -1,32 +1,25 @@
 {
   "note": "The gate: a rectangle of EN 10219 SHS 50x50x4 around a 600 x 400 mm outline (its outer edge, top at z = 0), the four corners mitered at 45 deg by default. Cut lengths long point to long point 600 and 400 mm; masses are the area times the centroid's length (550 and 350 mm) times 7850 kg/m^3.",
-  "volume_mm3": 1250633.6052644388,
-  "area_mm2": 633177.5271066667,
+  "volume_mm3": 1250633.605270155,
+  "area_mm2": 633177.5271067797,
   "center_of_mass_mm": [
-    299.99999999997095,
-    200.00000000002635,
-    -24.999999999999776
+    300.0,
+    200.0,
+    -25.000000000000313
   ],
   "bbox_min_mm": [
-    -2.2737367544323206e-13,
-    -1.1368683772161603e-13,
-    -50.00000000000003
+    0.0,
+    0.0,
+    -50.0
   ],
   "bbox_max_mm": [
-    600.0000000000002,
-    400.0000000000001,
-    3.197442310920451e-14
+    600.0,
+    400.0,
+    0.0
   ],
   "topology": {
     "solids": 4
   },
-  "baseline": [
-    "volume_mm3",
-    "area_mm2",
-    "center_of_mass_mm",
-    "bbox_min_mm",
-    "bbox_max_mm"
-  ],
   "cut_list": [
     {
       "kind": "member",

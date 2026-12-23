@@ -1,0 +1,25 @@
+{
+  "note": "Both sections are read counterclockwise about the way the loft goes: up at the first, along +X at the second. The first's outer edge (x = -10) belongs to the second's upper one.",
+  "codes": [],
+  "volume_mm3": 8800.0,
+  "area_mm2": 3188.308186167267,
+  "center_of_mass_mm": [
+    12.424242424242443,
+    0.0,
+    17.121212121212107
+  ],
+  "bbox_min_mm": [
+    -10.0,
+    -8.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    30.0,
+    8.0,
+    45.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 6
+  }
+}

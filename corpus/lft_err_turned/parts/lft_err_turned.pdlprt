@@ -1,0 +1,15 @@
+pardl 0.2
+
+part lft_err_turned "A square and the same turned by 45 deg" {
+  plane up from=plane.XY offset=20 mm
+  sketch a on plane.XY {
+    rect r center=(0 mm, 0 mm) w=16 mm h=16 mm
+  }
+  sketch b on up {
+    line l0 start=(8 mm, 0 mm) end=(0 mm, 8 mm)
+    line l1 start=(0 mm, 8 mm) end=(-8 mm, 0 mm)
+    line l2 start=(-8 mm, 0 mm) end=(0 mm, -8 mm)
+    line l3 start=(0 mm, -8 mm) end=(8 mm, 0 mm)
+  }
+  loft l sections=[a.r, b] ruled
+}

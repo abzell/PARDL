@@ -110,6 +110,6 @@ format 0.2; under a `pardl 0.1` header they are `E5001`.
 ## Conformance
 
 `feat_fillet_variable` (which end has which radius), `corpus/fil_*` cases (tools/gen_fillets.py): a
-start at a face, a radius list, a convex blend that removes a chamfer, a concave blend and a full round
+start at a face, a radius list, a variable radius along a curved edge, a convex blend that removes a chamfer, a concave blend and a full round
 on a rib (`feat_fillet_faces`), a full round on a tapered rib, and the errors above; volumes, areas,
 centres of mass and boxes in closed form or by Gauss-Legendre quadrature, checked against build123d.

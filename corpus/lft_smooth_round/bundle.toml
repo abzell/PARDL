@@ -1,0 +1,5 @@
+format = "0.1"
+name = "lft_smooth_round"
+entry = "parts/lft_smooth_round.pdlprt"
+units = "mm"
+license = "Apache-2.0"

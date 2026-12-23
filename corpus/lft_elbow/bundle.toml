@@ -1,0 +1,5 @@
+format = "0.1"
+name = "lft_elbow"
+entry = "parts/lft_elbow.pdlprt"
+units = "mm"
+license = "Apache-2.0"

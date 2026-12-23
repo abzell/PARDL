@@ -1,0 +1,43 @@
+{
+  "note": "Only the front edge is named. The edge goes on without a corner around the vertical round and along the right side, so all three are worked, each with a face named after it.",
+  "codes": [],
+  "volume_mm3": 23598.775263139632,
+  "area_mm2": 5013.283092313645,
+  "center_of_mass_mm": [
+    19.747939666433464,
+    15.195147617550159,
+    9.949997916456821
+  ],
+  "bbox_min_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    40.0,
+    30.0,
+    20.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 10
+  },
+  "sweeps": [
+    {
+      "set": {
+        "t": "5 mm"
+      },
+      "volume_mm3": 23377.590063011,
+      "bbox_min_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        40.0,
+        30.0,
+        20.0
+      ]
+    }
+  ]
+}

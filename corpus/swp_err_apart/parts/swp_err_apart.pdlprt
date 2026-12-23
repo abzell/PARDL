@@ -1,0 +1,11 @@
+pardl 0.2
+
+part swp_err_apart "A path that starts above the profile" {
+  sketch s on plane.XY {
+    rect r corner=(3 mm, -2 mm) w=6 mm h=4 mm
+  }
+  sketch p on plane.XZ {
+    line l start=(0 mm, 5 mm) end=(0 mm, 60 mm)
+  }
+  sweep w from s.r path=p
+}

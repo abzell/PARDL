@@ -21,26 +21,27 @@ decision takes, where implementations agree today, what they agree on. In this o
 
 | Step | Issue | Work | Conformance |
 | --- | --- | --- | --- |
-| 1 | #8, #109 | Compare the written rules (spec/features.md § Guided loft, § Fillet geometry; spec/fillets.md) with each issue's acceptance, then close them | #109: a variable fillet on a curved edge, where arc length and curve parameter differ; the existing cases have straight edges only |
-| 2 | #142 | spec/naming.md: one rule for every nesting of patterns and mirrors, outermost level first. Proposed: instance 1 and the original of a mirror add nothing, so names that are unambiguous today stay (`grid.i2.wall`, `grid.i2.i2.wall`, `my.wall`); the copy of a mirrored copy adds `m2`, as connectors do (`my.m2.wall`) | `nam_*`: pattern of a pattern, mirror of a mirror, mirror of a pattern, pattern of a mirror; every copy's wall named |
-| 3 | #112 | spec/kernel.md and spec/features.md: how offset and drafted faces join. Proposed: neighbouring faces are extended until they intersect (sharp edges), no face is added, and faces that do not meet are an error with a code | an `outward` shell, an inward shell with a concave edge, a shell of a drafted block, a draft of two faces that meet; closed-form values |
-| 4 | #111 | spec/features.md: the profile's orientation in a sweep with `guide=`. The frame without a guide is defined (spec/curves.md). Decide which point of the guide belongs to a point of the path, what turns the profile, and the errors for a guide that is too short or meets the path | guided sweeps along a line and an arc, and each error; no case uses `guide=` today |
-| 5 | #113 | spec/kernel.md § Implementation-defined results: each result that stays open (smooth lofts #108, fillet corner patches #110), what is guaranteed for it and what is not; a mark in `expected.json` so that a runner skips such values; an information diagnostic for files that use one | a smooth loft of three sections and a block with every edge rounded, tested for the guaranteed properties only |
-| 6 | #114 | Expected values computed from the definitions in place of the reference model's: 97 cases list `area_mm2`, `center_of_mass_mm` or more under `baseline` | `baseline` is empty, or names only values that step 5 lists |
-| 7 | #147, #15, #17, #18, #54, #76 | Correct the case count, and compare these older issues with the chapters written since; close what is done and say in the issue what is left of the rest | |
+| 1 (done) | #8, #109 | The written rules (spec/features.md § Guided loft, § Fillet geometry; spec/fillets.md) meet each issue's acceptance | `fil_variable_curved`: a variable fillet on a curved edge, where arc length and curve parameter differ |
+| 2 (done) | #142 | spec/naming.md § Nested patterns and mirrors, ADR 0063: one label per level, outermost first; a mirror's own label and the originals at the end are left out (`grid.i2.wall`, `my.m2.wall`), an original between two copies is written (`c.i2.i1.i3.wall`) | `nam_nested_*`: patterns and mirrors three levels deep and mixed, every copy's wall named; `asm_feature_nested` |
+| 3 (done) | #112 | spec/features.md § Shell geometry, § Draft geometry, ADR 0064: neighbouring faces are extended until they intersect (sharp edges), no face is added, and faces that do not meet are `E5010` with the limit; the angle of a draft is measured from the pull direction, and smooth neighbours lean along | `shl_*`, `drf_*`, `ext_draft_*`: expected values from the moved planes themselves, every wall published |
+| 4 (done) | #111 | spec/features.md § Sweep geometry, ADR 0065: the point of the guide that belongs to a point of the path is where the guide crosses the profile's plane; the guide turns the profile and does not scale it; errors for a guide that gives no direction, for corners and for a solid that would cut through itself | `swp_*`: guided sweeps along a line, an arc and a circle, chains, and each error |
+| 5 (done) | #113 | spec/kernel.md § Implementation-defined results, ADR 0066: corner patches (#110), rounds without room and the extension of free-form faces, with what is guaranteed for each; `implementation_defined` in `expected.json`; the information `I5011`. Defined around them: the points of loft sections that belong together, chains and mitres of rounds | `imp_*` for the guaranteed properties; `lft_*`, `fil_chain*` and `fil_miter*` for what is defined |
+| 6 (done) | #114 | Expected values computed from the definitions in place of the reference model's (`corpus/tools/solids.py`, `defined.py`, `profiles3d.py`): none differed by more than 4e-7 | `baseline` names only values that step 5 lists as open (five `imp_*` cases) |
+| 7 (done) | #15, #17, #18, #54, #76 | These older issues compared with the chapters written since: all are done. What needs the text of a standard has issues of its own (#131 for the hole tables, #138 for the thread table), and `spec/holes.md` and `spec/threads.md` stay drafts until those are closed | `tools/check_counts.py` (#147); every construct of #15, #17 and #18 has cases (`hlx_*`, `hole_*`, `thr_*`) |
 
 **Gate:** every operation in spec/kernel.md is fully defined or listed as implementation-defined with its
-guarantees, and no expected value of the corpus rests on one kernel. #108 and #110 stay open for a full
-definition of those two surfaces; the list of step 5 covers them until then. #115 closes with them.
+guarantees, and no expected value of the corpus rests on one kernel. #108 (smooth lofts) and
+the simple case of #110 (three equal rounds at a corner of plane faces) are defined since (ADR 0067, `lft_smooth*`,
+`fil_corner*`); the other corners of #110 are on the list of step 5.
 
-Decisions to record as ADRs: nested names (step 2), joins (step 3), guided sweeps (step 4) and
+Decisions to record as ADRs: guided sweeps (step 4) and
 implementation-defined results (step 5).
 
 ## Phase 1 (parts)
 
 | Issue | Construct |
 | --- | --- |
-| #8 | Guided loft rules (specified; to be checked and closed) |
+| #8 | Guided loft rules |
 | #9 | Part metadata (specified; conformance cases left) |
 | #13 | Format 0.2 and migration rules (specified; conformance cases left) |
 | #10 | Material properties and library |

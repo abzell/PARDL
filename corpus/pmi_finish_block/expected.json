@@ -1,11 +1,11 @@
 {
   "note": "A manifold block in ASME, roughness in microinches (reported in micrometres). A part default finish with exceptions: the bore honed with a machining allowance, the top lapped, two sides left as cast (removal prohibited), the ports as features of size; zinc plating on the whole part; flagged notes. The threads: the blind M10 ports (15 mm of thread, tap drill 8.5) and the through M8 mounting holes (the 40 mm of the wall). The configuration suppresses the ports: their finish and note are I7001 and their thread is left out.",
   "volume_mm3": 174301.05238783848,
-  "area_mm2": 25306.418312033704,
+  "area_mm2": 25306.418312033344,
   "center_of_mass_mm": [
-    40.0,
-    29.938763645460824,
-    19.869776994394268
+    40.000000000000625,
+    29.9387636454607,
+    19.869776994394055
   ],
   "bbox_min_mm": [
     0,
@@ -311,10 +311,6 @@
       ]
     }
   },
-  "baseline": [
-    "area_mm2",
-    "center_of_mass_mm"
-  ],
   "sweeps": [
     {
       "set": {

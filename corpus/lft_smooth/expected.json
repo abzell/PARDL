@@ -1,0 +1,94 @@
+{
+  "note": "The middle section is drawn from another corner. The width at the height z is the natural cubic spline through 20, 30 and 16, the depth the one through 30, 40 and 24; both are a little larger somewhere than at the middle section. No I5011.",
+  "codes": [],
+  "info": [
+    "I4201",
+    "I4201",
+    "I4201"
+  ],
+  "volume_mm3": 36500.85714285715,
+  "area_mm2": 6086.327497159624,
+  "center_of_mass_mm": [
+    0.0,
+    0.0,
+    19.05244234316741
+  ],
+  "bbox_min_mm": [
+    -15.028314888437672,
+    -20.059264160542902,
+    0.0
+  ],
+  "bbox_max_mm": [
+    15.028314888437672,
+    20.059264160542902,
+    40.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 6
+  },
+  "published": {
+    "bottom": [
+      {
+        "type": "plane",
+        "normal": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "point_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "area_mm2": 600.0
+      }
+    ],
+    "top": [
+      {
+        "type": "plane",
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "point_mm": [
+          0.0,
+          0.0,
+          40.0
+        ],
+        "area_mm2": 384.0
+      }
+    ],
+    "front": [
+      {
+        "type": "bspline",
+        "area_mm2": 1077.7182325078404
+      }
+    ]
+  },
+  "sweeps": [
+    {
+      "set": {
+        "h": "36 mm"
+      },
+      "volume_mm3": 33768.285714285725,
+      "area_mm2": 5822.298104509078,
+      "center_of_mass_mm": [
+        0.0,
+        0.0,
+        18.997876282902805
+      ],
+      "bbox_min_mm": [
+        -15.028314888437672,
+        -18.08670986290869,
+        0.0
+      ],
+      "bbox_max_mm": [
+        15.028314888437672,
+        18.08670986290869,
+        40.0
+      ]
+    }
+  ]
+}

@@ -1,32 +1,25 @@
 {
   "note": "A butt corner: mb runs through, extended 25 mm past the corner to cover ma, which stops 1 mm short of mb's face (474 mm); a miter corner of two RHS with a 2 mm gap, each 1 mm from the miter plane.",
-  "volume_mm3": 1208923.6779052499,
-  "area_mm2": 612527.1696050471,
+  "volume_mm3": 1208923.6779060415,
+  "area_mm2": 612527.1696050764,
   "center_of_mass_mm": [
-    518.1695121028692,
-    65.87613831989233,
-    27.039809394251062
+    518.169512103038,
+    65.8761383198661,
+    27.039809394252767
   ],
   "bbox_min_mm": [
     -25.0,
-    -25.000000000000007,
+    -25.0,
     -25.0
   ],
   "bbox_max_mm": [
     925.0,
     300.0,
-    100.00000000000001
+    100.0
   ],
   "topology": {
     "solids": 4
   },
-  "baseline": [
-    "volume_mm3",
-    "area_mm2",
-    "center_of_mass_mm",
-    "bbox_min_mm",
-    "bbox_max_mm"
-  ],
   "cut_list": [
     {
       "kind": "member",

@@ -32,7 +32,7 @@ import tempfile
 PROTOCOL = "pardl-conformance/1"
 
 # Keys of expected.json that are not values a tool reports.
-NOT_COMPARED = {"note", "baseline"}
+NOT_COMPARED = {"note", "baseline", "implementation_defined"}
 # Keys the runner checks itself, from the reply's diagnostics, lock, connectors or migration.
 DERIVED = {"codes", "info", "lines", "fails", "strict_codes", "lock_written", "absent", "canonical",
            "conflict", "not_named"}
@@ -96,6 +96,8 @@ class Case:
         path = os.path.join(self.dir, "expected.json")
         self.migration = not os.path.isfile(path)
         self.expected = {} if self.migration else json.load(open(path, encoding="utf-8"))
+        # values spec/kernel.md § Implementation-defined results leaves open: asked for, not compared
+        self.open = [n.split(".") for n in self.expected.get("implementation_defined", [])]
         self.entry = entry_of(self.dir, name)
         if os.path.isdir(os.path.join(self.dir, "drawings")) or self.entry.endswith(".pdldrw"):
             self.scope = "drawings"
@@ -494,8 +496,34 @@ def check_full(case, reply):
         if k not in res:
             out.append(f"{k}: " + ("unsupported" if k in reply.get("unsupported", []) else "missing"))
             continue
-        compare([k], v, strip_names(k, res[k]), out)
+        compare([k], v, settled(case, k, v, strip_names(k, res[k])), out)
     return out
+
+
+def open_places(case, key, value):
+    """(object, member) of every implementation-defined value of the case that is below `key`: at the
+    top, and in each entry of `sweeps` and `builds`."""
+    entries = value if key in ("sweeps", "builds") and isinstance(value, list) else [{key: value}]
+    for i, entry in enumerate(entries):
+        for name in case.open:
+            at = entry
+            for step in name[:-1]:
+                at = at.get(step) if isinstance(at, dict) else None
+            if isinstance(at, dict) and name[-1] in at:
+                yield (i, *name), at, name[-1]
+
+
+def settled(case, key, exp, got):
+    """The reply's value with its implementation-defined parts replaced by the expected ones; a part
+    that is missing stays missing and is reported."""
+    box = {key: copy.deepcopy(got)}
+    if [key] in case.open:
+        return exp
+    want = {where: at[last] for where, at, last in open_places(case, key, exp)}
+    for where, at, last in open_places(case, key, box[key]):
+        if where in want:
+            at[last] = want[where]
+    return box[key]
 
 
 def strip_names(key, value):
@@ -612,7 +640,7 @@ def perturb(path, value, scale):
     return value
 
 
-def oracle(corpus, scale, mutate=False):
+def oracle(corpus, scale, mutate=False, vary=False):
     """Answers a request from the case's expected values (stand-in tool for --self-test)."""
     req = json.load(sys.stdin)
     case = Case(corpus, req["case"])
@@ -642,6 +670,14 @@ def oracle(corpus, scale, mutate=False):
             res[k] = perturb([k], e[k], scale) if scale else e[k]
     if want.get("connectors") is True and "connectors" not in e:
         res["connectors"] = {}
+    if vary:  # implementation-defined values may be anything
+        for k in list(res):
+            if [k] in case.open:
+                res[k] = perturb([k], e[k], 1e6)
+                continue
+            res[k] = copy.deepcopy(res[k])
+            for _, at, last in open_places(case, k, res[k]):
+                at[last] = at[last] + 1 if last in EXACT else perturb([k, last], at[last], 1e6)
     if "names" in want:
         res["sweeps"] = [dict(s, names=["face:a", "edge:a.b"]) for s in res["sweeps"]]
     if mutate:  # a wrong first diagnostic, and a space at the end of every canonical text
@@ -662,7 +698,7 @@ def has_numbers(case):
             return any(walk(path + [i], x) for i, x in enumerate(v))
         return False
     return any(walk([k], v) for k, v in case.expected.items()
-               if k not in NOT_COMPARED and k not in DERIVED)
+               if k not in NOT_COMPARED and k not in DERIVED and [k] not in case.open)
 
 
 def self_test(corpus, cases, jobs):
@@ -673,6 +709,12 @@ def self_test(corpus, cases, jobs):
         bad = [r["case"] for r in results if not all(c["ok"] for c in r["checks"])]
         print(f"self-test, answers {label}: {len(results) - len(bad)} of {len(results)} cases pass")
         ok &= not bad
+    free = [c for c in cases if c.open]
+    results = run(me + ["--vary"], free, 4, 120, jobs, quiet=True)
+    bad = [r["case"] for r in results if not all(c["ok"] for c in r["checks"])]
+    print(f"self-test, other implementation-defined values: {len(results) - len(bad)} of "
+          f"{len(results)} cases with some pass" + (f"; failing: {bad[:10]}" if bad else ""))
+    ok &= not bad
     numeric = [c for c in cases if has_numbers(c)]
     results = run(me + ["--scale", "10"], numeric, 4, 120, jobs, quiet=True)
     passed = [r["case"] for r in results if all(c["ok"] for c in r["checks"])]
@@ -703,9 +745,10 @@ def main():
     ap.add_argument("--oracle", help=argparse.SUPPRESS)
     ap.add_argument("--scale", type=float, default=0, help=argparse.SUPPRESS)
     ap.add_argument("--mutate", action="store_true", help=argparse.SUPPRESS)
+    ap.add_argument("--vary", action="store_true", help=argparse.SUPPRESS)
     a = ap.parse_args()
     if a.oracle:
-        oracle(a.oracle, a.scale, a.mutate)
+        oracle(a.oracle, a.scale, a.mutate, a.vary)
         return 0
     if not a.corpus:
         ap.error("the corpus folder is required")

@@ -1,32 +1,25 @@
 {
   "note": "A CHS 48.3 branch coped onto a CHS 60.3 main tube (a fish mouth): extended to the main tube's axis plane and less the main tube's outer cylinder. The removed volume is the integral over the branch's ring of the cylinder's height sqrt(R^2 - y^2); the cut length runs to where the outer wall meets the cylinder, sqrt(30.15^2 - 24.15^2) above the axis.",
-  "volume_mm3": 354159.49343622115,
-  "area_mm2": 223524.2012262634,
+  "volume_mm3": 354159.4934932024,
+  "area_mm2": 223524.2012428118,
   "center_of_mass_mm": [
-    200.00000000412015,
-    -5.859759594024572e-13,
-    57.19065839927999
+    200.0000000000004,
+    0.0,
+    57.19065839752586
   ],
   "bbox_min_mm": [
     0.0,
-    -30.15,
-    -30.15
+    -30.149999999999892,
+    -30.150000000000027
   ],
   "bbox_max_mm": [
     400.0,
-    30.15,
-    300.0000001
+    30.150000000000105,
+    300.0
   ],
   "topology": {
     "solids": 2
   },
-  "baseline": [
-    "volume_mm3",
-    "area_mm2",
-    "center_of_mass_mm",
-    "bbox_min_mm",
-    "bbox_max_mm"
-  ],
   "cut_list": [
     {
       "kind": "member",

@@ -66,7 +66,8 @@ may be skipped: a key the tool does not support fails its case.
   must equal those the tool reports, in order; where `expected.json` has `lines`, on the same lines.
 
 **Level 2 and 3** (the case as a whole): every key of `expected.json` as `corpus/README.md` defines it,
-by the rules of § Comparing. `note` and `baseline` are not compared.
+by the rules of § Comparing. `note`, `baseline` and `implementation_defined` are not compared, nor are the
+values the last one names (§ Implementation-defined values).
 
 **Level 4** (cases with `sweeps`): the tool lists the persistent names of the part (§ Names) in the
 default build and in every parameter set of `sweeps`; the lists must not be empty and must be the same
@@ -115,6 +116,14 @@ set in every one.
   must contain, and must not contain. `strict_codes` are the codes of a build in strict lock mode (spec/assembly.md
   § Version lock). `lock_written` is true if the lock the tool writes must equal `bundle.lock` byte
   for byte. `absent` lists connectors that must not exist.
+
+### Implementation-defined values
+
+`implementation_defined` lists the values of a case that spec/kernel.md § Implementation-defined results
+leaves open: a key of `expected.json` (`volume_mm3`), or a key and a member of its object
+(`topology.faces`). A name holds at the top and in every entry of `sweeps` and `builds`. The runner asks for
+such a value, so that a tool that cannot give one fails, but does not compare it; `expected.json`
+gives it for information, from one implementation.
 
 ### Names
 

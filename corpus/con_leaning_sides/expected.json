@@ -1,11 +1,11 @@
 {
   "note": "The sides of a loft are named after the segments of its first section, and the sides of an extrusion after the segments of its profile, drafted or not (spec/naming.md). Each connector sits at the centroid of a trapezoid, along its outward normal.",
   "volume_mm3": 46085.237430454814,
-  "area_mm2": 8542.05472527159,
+  "area_mm2": 8542.0547252716,
   "center_of_mass_mm": [
-    6.170137125392027e-16,
-    1.6382137515394121e-15,
-    12.988986869391113
+    0.0,
+    0.0,
+    12.988986869391294
   ],
   "bbox_min_mm": [
     -30,
@@ -220,9 +220,5 @@
       ]
     }
   },
-  "absent": [],
-  "baseline": [
-    "area_mm2",
-    "center_of_mass_mm"
-  ]
+  "absent": []
 }

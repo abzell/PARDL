@@ -1,11 +1,11 @@
 {
   "note": "Four 90 deg flanges whose walls are extended across three corners: overlap (the first wall reaches the second's outer face), underlap (the reverse) and butt (both stop short of the other's inner face by the gap); the fourth corner stays open.",
   "volume_mm3": 12730.508105284936,
-  "area_mm2": 21764.840940387796,
+  "area_mm2": 21764.8409403878,
   "center_of_mass_mm": [
-    40.27697260555816,
-    30.072760363713627,
-    5.688104860603769
+    40.27697260555814,
+    30.072760363713673,
+    5.688104860603778
   ],
   "bbox_min_mm": [
     -2.200000000000002,
@@ -20,10 +20,6 @@
   "topology": {
     "solids": 1
   },
-  "baseline": [
-    "area_mm2",
-    "center_of_mass_mm"
-  ],
   "flat_pattern": {
     "size_mm": [
       120.2495571273129,

@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5010"
+  ],
+  "lines": [
+    9
+  ],
+  "fails": true,
+  "note": "The wall of a convex round of 3 mm would have a radius of -1 mm."
+}

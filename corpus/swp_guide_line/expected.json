@@ -1,0 +1,59 @@
+{
+  "note": "A 6 x 4 rectangle beside a vertical path of 60. At the height z the guide is at (20, -10 + (y + 10) z / 60), and the section has turned about the path by the change of that direction. The volume is 24 x 60 for every guide.",
+  "codes": [],
+  "volume_mm3": 1439.999999999997,
+  "area_mm2": 1254.3905484973404,
+  "center_of_mass_mm": [
+    4.345111642358961,
+    3.497111141516243,
+    30.000000000000068
+  ],
+  "bbox_min_mm": [
+    -0.9486832980505138,
+    -2.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    9.219544393486059,
+    9.1706052144883,
+    60.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 6
+  },
+  "sweeps": [
+    {
+      "set": {
+        "y": "0 mm"
+      },
+      "volume_mm3": 1439.999999999997,
+      "bbox_min_mm": [
+        1.788854381999832,
+        -2.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        9.219544457292887,
+        5.813776741499453,
+        60.0
+      ]
+    },
+    {
+      "set": {
+        "y": "60 mm"
+      },
+      "volume_mm3": 1439.999999999997,
+      "bbox_min_mm": [
+        -3.252691193458119,
+        -2.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        9.219544202050567,
+        9.219544457023314,
+        60.0
+      ]
+    }
+  ]
+}

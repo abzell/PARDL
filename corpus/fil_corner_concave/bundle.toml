@@ -1,0 +1,5 @@
+format = "0.1"
+name = "fil_corner_concave"
+entry = "parts/fil_corner_concave.pdlprt"
+units = "mm"
+license = "Apache-2.0"

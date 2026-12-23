@@ -1,11 +1,11 @@
 {
   "note": "Holes that start on plane.XZ inside the block and break out through a side. The connector sits on the plane with z opposite to the drilling direction: the plane's normal (-Y) for c, reversed (+Y) for the flipped cf.",
   "volume_mm3": 46869.02664470767,
-  "area_mm2": 8753.982236861548,
+  "area_mm2": 8753.982236861542,
   "center_of_mass_mm": [
-    20.0,
-    -1.552402116079577e-16,
-    15.0
+    19.999999999999666,
+    0.0,
+    15.000000000000504
   ],
   "bbox_min_mm": [
     0,
@@ -88,9 +88,5 @@
       ]
     }
   },
-  "absent": [],
-  "baseline": [
-    "area_mm2",
-    "center_of_mass_mm"
-  ]
+  "absent": []
 }

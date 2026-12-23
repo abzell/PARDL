@@ -1,0 +1,25 @@
+pardl 0.2
+
+part nam_nested_mirrors "A mirror of a mirror of a mirror" {
+  param u = 20 mm range(-25 mm, 25 mm)
+  param v = 12 mm range(-25 mm, 25 mm)
+
+  sketch s on plane.XY {
+    rect r corner=(-30 mm, -30 mm) w=180 mm h=60 mm
+  }
+  extrude plate from s.r distance=8 mm
+  plane mid from=plane.YZ offset=60 mm
+  hole h on=plate.cap_end at=(u, v) d=5 mm end=through_all
+  mirror a of=h plane=plane.YZ
+  mirror b of=a plane=plane.XZ
+  mirror c of=b plane=mid
+
+  publish w1 = h.wall
+  publish w2 = a.wall
+  publish w3 = b.wall
+  publish w4 = b.m2.wall
+  publish w5 = c.wall
+  publish w6 = c.m1.m2.wall
+  publish w7 = c.m2.wall
+  publish w8 = c.m2.m2.wall
+}

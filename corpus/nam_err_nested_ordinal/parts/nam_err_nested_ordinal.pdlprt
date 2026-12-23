@@ -1,0 +1,17 @@
+pardl 0.2
+
+part nam_err_nested_ordinal "An ordinal on the ID of a nested copy" {
+  param u = 20 mm range(-25 mm, 25 mm)
+  param v = 12 mm range(-25 mm, 25 mm)
+
+  sketch s on plane.XY {
+    rect r corner=(-30 mm, -30 mm) w=180 mm h=60 mm
+  }
+  extrude plate from s.r distance=8 mm
+  plane mid from=plane.YZ offset=60 mm
+  hole h on=plate.cap_end at=(u, v) d=5 mm end=through_all
+  mirror a of=h plane=plane.YZ
+  mirror b of=a plane=plane.XZ
+
+  publish w = b.wall#1
+}

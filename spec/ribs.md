@@ -76,7 +76,7 @@ plane and extrudes it along the sketch normal: a wall standing on a floor, a van
 
 `draft=<angle>` (0 < angle < 90 deg, `E5001`) leans the rib's sides so that the rib is thinner away from
 its foot. The sides are drafted as `draft faces=<sides> angle=<draft> pull=<pull> neutral=<neutral>`
-would draft them (spec/features.md § Draft), before the rib joins the body:
+would draft them (spec/features.md § Draft geometry), before the rib joins the body:
 
 | Form | Sides | Pull | Neutral plane |
 | --- | --- | --- | --- |

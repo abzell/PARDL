@@ -1,0 +1,59 @@
+{
+  "note": "The wall of a hole becomes a cone, 5 mm in radius in the neutral plane at the bottom. A positive angle makes the body narrower along the pull direction, so the hole gets wider.",
+  "codes": [],
+  "volume_mm3": 21815.371957045845,
+  "area_mm2": 5719.411045288087,
+  "center_of_mass_mm": [
+    20.0,
+    15.0,
+    9.901309065781
+  ],
+  "bbox_min_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    40.0,
+    30.0,
+    20.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 7
+  },
+  "sweeps": [
+    {
+      "set": {
+        "a": "-10 deg"
+      },
+      "volume_mm3": 23276.629705057847,
+      "bbox_min_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        40.0,
+        30.0,
+        20.0
+      ]
+    },
+    {
+      "set": {
+        "a": "20 deg"
+      },
+      "volume_mm3": 19032.496881238738,
+      "bbox_min_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        40.0,
+        30.0,
+        20.0
+      ]
+    }
+  ]
+}

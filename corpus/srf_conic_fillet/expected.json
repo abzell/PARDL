@@ -2,7 +2,7 @@
   "note": "The two top edges along x of a 60 x 40 x 30 block rounded by conics (continuity G1): at the back with r = 8 mm and rho 0.5, a parabola from (32, 30) to (40, 22) in (y, z) with its control point at the corner, whose corner region is a third of the triangle (32/3 mm^2); at the front with r = 6 mm and rho 0.7, the rational quadratic of weight 0.7/0.3. Volumes from the regions' areas by Green's theorem.",
   "codes": [],
   "volume_mm3": 71201.9939856412,
-  "area_mm2": 10506.600056611136,
+  "area_mm2": 10506.600466469185,
   "center_of_mass_mm": [
     29.999999999999996,
     19.877078924855724,
@@ -43,8 +43,5 @@
         "solids": 1
       }
     }
-  },
-  "baseline": [
-    "area_mm2"
-  ]
+  }
 }

@@ -1,11 +1,11 @@
 {
   "note": "The slot splits the pin bore's wall into two pieces on one axis. Without an ordinal the connector takes both, so origin_at=middle is the middle of the fork gap (y = 20); with #1 it takes the first piece only (y = 0 to 12).",
   "volume_mm3": 65993.62842102152,
-  "area_mm2": 15842.123859659492,
+  "area_mm2": 15842.123859659425,
   "center_of_mass_mm": [
-    29.999999999999996,
-    20.0,
-    17.726570557119096
+    30.0000000000005,
+    19.999999999999247,
+    17.7265705571196
   ],
   "bbox_min_mm": [
     0,
@@ -134,9 +134,5 @@
   },
   "absent": [
     "pin_mid.p1"
-  ],
-  "baseline": [
-    "area_mm2",
-    "center_of_mass_mm"
   ]
 }

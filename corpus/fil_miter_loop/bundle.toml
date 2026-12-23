@@ -1,0 +1,5 @@
+format = "0.1"
+name = "fil_miter_loop"
+entry = "parts/fil_miter_loop.pdlprt"
+units = "mm"
+license = "Apache-2.0"

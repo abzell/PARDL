@@ -1,32 +1,25 @@
 {
   "note": "One member per shape of the standard profile library (I, channel, angle, round and rectangular tubes, metric and inch), along lines of one sketch in several directions, placed by align=, rotate= and mirror; free ends square. Each volume is the section's area times the length.",
-  "volume_mm3": 6515071.507785514,
-  "area_mm2": 1867946.5744101806,
+  "volume_mm3": 6515071.507785632,
+  "area_mm2": 1867946.5744101785,
   "center_of_mass_mm": [
-    783.3321831129172,
-    299.53082511996536,
-    1.6071909913845857
+    783.3321831129226,
+    299.53082511996314,
+    1.6071909913845592
   ],
   "bbox_min_mm": [
     -50.0,
     -27.5,
-    -138.788181024499
+    -138.78818102449895
   ],
   "bbox_max_mm": [
-    1910.7426406867337,
+    1910.7426406871193,
     1100.0,
-    138.788181024499
+    138.78818102449895
   ],
   "topology": {
     "solids": 7
   },
-  "baseline": [
-    "volume_mm3",
-    "area_mm2",
-    "center_of_mass_mm",
-    "bbox_min_mm",
-    "bbox_max_mm"
-  ],
   "cut_list": [
     {
       "kind": "member",

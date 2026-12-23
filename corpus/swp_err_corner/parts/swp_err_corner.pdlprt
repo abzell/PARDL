@@ -1,0 +1,12 @@
+pardl 0.2
+
+part swp_err_corner "A path with a corner" {
+  sketch s on plane.XY {
+    rect r corner=(3 mm, -2 mm) w=6 mm h=4 mm
+  }
+  sketch p on plane.XZ {
+    line a start=(0 mm, 0 mm) end=(0 mm, 30 mm)
+    line b start=(0 mm, 30 mm) end=(30 mm, 30 mm)
+  }
+  sweep w from s.r path=p
+}

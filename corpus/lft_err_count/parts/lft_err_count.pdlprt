@@ -1,0 +1,12 @@
+pardl 0.2
+
+part lft_err_count "Sections with different numbers of segments" {
+  plane up from=plane.XY offset=20 mm
+  sketch a on plane.XY {
+    rect r center=(0 mm, 0 mm) w=16 mm h=16 mm
+  }
+  sketch b on up {
+    circle c center=(0 mm, 0 mm) r=6 mm
+  }
+  loft l sections=[a.r, b.c]
+}

@@ -3,9 +3,10 @@
 
 Each case is built twice. The sheet model (smlib.py) unrolls the part into its blank, folds every
 piece into place and gives the volume (flat areas times the thickness, bend sectors in closed form)
-and the bounding box (the extremes of the folded lines and arcs); the flat pattern comes from the
+and the bounding box (the extremes of the folded lines and arcs); area and centre of mass are the sums over the
+pieces (profiles3d.py), less the faces where a bend meets its neighbours; the flat pattern comes from the
 blank. A build123d model of the same part, made of a solid per piece, checks the volume and the box
-and gives the area and the centre of mass. The flat pattern's sizes and bend allowances are asserted
+and the area and the centre of mass. The flat pattern's sizes and bend allowances are asserted
 against hand formulas written out per case (bend allowance BA = theta (R + K t), the flat length of
 an L as the sum of its flats and one BA, and so on), so that the gate (flat lengths within 0.01 mm of
 the analytic bend allowance) is checked twice. Invalid cases give the code and its line.
@@ -21,8 +22,9 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
+import profiles3d as P3  # noqa: E402
 import smlib  # noqa: E402
-from corpuslib import ROOT, run_reference, write  # noqa: E402
+from corpuslib import ROOT, run_reference, settle, write  # noqa: E402
 from smlib import PI, P, Sheet, SheetError, app, frame, poly, seg_end, seg_start  # noqa: E402
 
 DEG = PI / 180
@@ -123,9 +125,37 @@ def ref_code(sh, extra=""):
     return "\n".join(code)
 
 
-def emit(name, source, sh, flat, note, extra_ref="", extra_volume=0.0, files=None):
-    """Writes a valid case: closed-form volume and box from the sheet model, checked against
-    build123d, which also gives the area and the centre of mass."""
+def measure(sh, extra=None):
+    """Volume, area and centre of mass of the folded sheet from its pieces."""
+    t, z = sh.t, np.array([0, 0, 1.0])
+    m = extra or P3.Measure()
+
+    def loop2(loop):
+        out = []
+        for s in loop:
+            out.append(("L", s[1], s[2]) if s[0] == "L" else ("P", s[1], s[2], s[3], s[4]))
+        return out
+    for r in sh.regions:
+        if r.loops_b is r.loops:
+            piece = P3.slab(P3.Profile([loop2(lp) for lp in r.loops]), np.zeros(3), [1, 0, 0], [0, 1, 0], t)
+        else:
+            assert len(r.loops) == 1 and all(s[0] == "L" for lp in (r.loops[0], r.loops_b[0]) for s in lp)
+            piece = P3.ruled([(*s[1], 0) for s in r.loops[0]], [(*s[1], t) for s in r.loops_b[0]])
+        m += piece.moved(r.G)
+    for b in sh.bends:
+        c, ax = sh.bend_axis(b)
+        r0, d = (-z if b.up else z), np.append(smlib.unit(b.q1 - b.q0), 0.0)
+        w = b.width()
+        q = [(b.R, 0), (b.R + t, 0), (b.R + t, w), (b.R, w)]
+        m += P3.sector(P3.Profile([[("L", p, n) for p, n in zip(q, q[1:] + q[:1])]]), c, r0, d, c, ax, b.theta).moved(b.parent.G)
+        m = m.touching(2 * w * t)
+    return m
+
+
+def emit(name, source, sh, flat, note, extra_ref="", extra_volume=0.0, files=None,
+         touching=0.0):
+    """Writes a valid case: the values of the sheet model, checked against build123d.
+    `touching`: the area where a closed hem's return lies on its wall, less the free end of a rolled one."""
     vol = sh.volume() + extra_volume
     lo, hi = sh.box()
     code = ref_code(sh, extra_ref)
@@ -146,9 +176,11 @@ def emit(name, source, sh, flat, note, extra_ref="", extra_volume=0.0, files=Non
         "bbox_min_mm": [float(x) for x in lo],
         "bbox_max_mm": [float(x) for x in hi],
         "topology": {"solids": 1},
-        "baseline": ["area_mm2", "center_of_mass_mm"],
         "flat_pattern": clean(flat),
     }
+    m = measure(sh).touching(touching)
+    assert abs(m.volume - vol) < 1e-9 * vol, (name, m.volume, vol)
+    settle(name, expected, None, m.area, m.centre)
     write_case(name, source, expected, code, files)
 
 
@@ -510,7 +542,8 @@ def enclosure():
 """)
     emit("sm_enclosure", src, sh, fl,
          "A tray of four 25 mm flanges: square and circular corner reliefs shorten the flanges at "
-         "each corner and notch the base; a closed hem (R = 0, BA = pi K t) folds f1's tip back.")
+         "each corner and notch the base; a closed hem (R = 0, BA = pi K t) folds f1's tip back.",
+         touching=(100 - 3 - 2.5) * (6 - t))
 
 
 def corners():
@@ -579,7 +612,7 @@ def hems():
 """)
     emit("sm_hems", src, sh, fl,
          "A closed hem (R = 0, return 8 - t), an open hem (R = gap / 2), a teardrop (220 deg, "
-         "return 3 mm from its tangent line) and a rolled edge (270 deg, no return).")
+         "return 3 mm from its tangent line) and a rolled edge (270 deg, no return).", touching=100 * (8 - t) - 60 * t)
 
 
 def sketched_bend():
@@ -686,11 +719,13 @@ def form():
     o, x, y, nrm = face_frame(sh, b, "b")
     extra_v = 0.0
     code = []
+    sh.bosses = []
     for nm, at, ang in (("d1", (30, 30), 0.0), ("d2", (70, 30), 30 * DEG)):
         c = o + x * at[0] + y * at[1]
         # boss: r 6 from the face up 3; cut: r 2 from 3 below to 3 above the face
         extra_v += PI * 36 * 3 - PI * 4 * 3 - PI * 4 * t
         sh.extra_box += [c + nrm * 3 + x * 6, c - x * 6, c + y * 6, c - y * 6]
+        sh.bosses.append((np.array(c, float), np.array(nrm, float)))
         sh.forms.append((nm, "dimple.pdlprt", b, smlib.to_blank(b, c), ang))
         code.append(f"parts.append(Pos({c[0]}, {c[1]}, {c[2]}) * Cylinder(6, 3, align=(Align.CENTER, Align.CENTER, Align.MIN)))")
         code.append(f"cuts.append(Pos({c[0]}, {c[1]}, {c[2]}) * Cylinder(2, 6, align=(Align.CENTER, Align.CENTER, Align.CENTER)))")
@@ -730,9 +765,18 @@ def emit_form(src, sh, fl, ref_extra):
                 "flat pattern has a marker per form.",
         "volume_mm3": vol, "area_mm2": got["area_mm2"], "center_of_mass_mm": got["center_of_mass_mm"],
         "bbox_min_mm": [float(x) for x in lo], "bbox_max_mm": [float(x) for x in hi],
-        "topology": {"solids": 1}, "baseline": ["area_mm2", "center_of_mass_mm"],
+        "topology": {"solids": 1},
         "flat_pattern": clean(fl),
     }
+    # each form: a boss of radius 6 and height 3 on the face, less a hole of radius 2 through both
+    m = measure(sh)
+    for c, nrm in sh.bosses:
+        m += P3.Measure(108 * PI, -4 * PI, 108 * PI * (c + 1.5 * nrm))
+        m = m.less(P3.Measure(12 * PI + 4 * PI * sh.t, 0, (12 * PI + 4 * PI * sh.t) * (c + (3 - sh.t) / 2 * nrm)))
+        # the disk under the boss, its side, the hole in its top and in the far face, the hole's side
+        m.area += -36 * PI + 36 * PI + 36 * PI - 4 * PI + 4 * PI * (3 + sh.t)
+    assert abs(m.volume - vol) < 1e-9 * vol, (name, m.volume, vol)
+    settle(name, expected, None, m.area, m.centre)
     write_case(name, src, expected, code, {"parts/dimple.pdlprt": DIMPLE})
 
 

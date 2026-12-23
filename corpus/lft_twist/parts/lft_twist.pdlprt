@@ -1,0 +1,15 @@
+pardl 0.2
+
+part lft_twist "A square lofted to one turned by 30 deg" {
+  plane up from=plane.XY offset=20 mm
+  sketch a on plane.XY {
+    rect r center=(0 mm, 0 mm) w=16 mm h=16 mm
+  }
+  sketch b on up {
+    line l0 start=(-2.928203230276 mm, -10.928203230276 mm) end=(10.928203230276 mm, -2.928203230276 mm)
+    line l1 start=(10.928203230276 mm, -2.928203230276 mm) end=(2.928203230276 mm, 10.928203230276 mm)
+    line l2 start=(2.928203230276 mm, 10.928203230276 mm) end=(-10.928203230276 mm, 2.928203230276 mm)
+    line l3 start=(-10.928203230276 mm, 2.928203230276 mm) end=(-2.928203230276 mm, -10.928203230276 mm)
+  }
+  loft l sections=[a.r, b] ruled
+}

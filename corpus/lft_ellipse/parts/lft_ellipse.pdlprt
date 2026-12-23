@@ -1,0 +1,12 @@
+pardl 0.2
+
+part lft_ellipse "A circle lofted to an ellipse" {
+  plane up from=plane.XY offset=20 mm
+  sketch a on plane.XY {
+    circle c center=(0 mm, 0 mm) r=10 mm
+  }
+  sketch b on up {
+    ellipse e center=(0 mm, 0 mm) a=9 mm b=5 mm angle=30 deg
+  }
+  loft l sections=[a.c, b.e]
+}

@@ -1,11 +1,11 @@
 {
   "note": "Faces named by profile segments, two tags, holes placed on tagged faces and a fillet on the edge between them; every swept parameter set must resolve all references and keep the same names.",
   "volume_mm3": 24697.96465458922,
-  "area_mm2": 10113.455727803466,
+  "area_mm2": 10113.455727870192,
   "center_of_mass_mm": [
-    18.46517752254321,
-    -5.826149136202209e-16,
-    13.46021133582652
+    18.465177512973796,
+    0.0,
+    13.460211330014332
   ],
   "bbox_min_mm": [
     0,
@@ -20,10 +20,6 @@
   "topology": {
     "solids": 1
   },
-  "baseline": [
-    "area_mm2",
-    "center_of_mass_mm"
-  ],
   "sweeps": [
     {
       "set": {

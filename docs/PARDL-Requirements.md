@@ -278,12 +278,12 @@ implementation.
 
 ## 14. Phase 1 completion criteria
 
-- [ ] Spec chapters complete for every Phase 1 construct, with grammar, examples and naming roles
+- [x] Spec chapters complete for every Phase 1 construct, with grammar, examples and naming roles
 - [x] About 40 conformance parts with expected results, cross-checked against build123d at T2
 - [x] Naming-robustness sweeps defined for the naming parts
 - [x] Over-constrained and broken-reference cases with the expected named diagnostics
 - [x] Examples and corpus in canonical form
-- [ ] ADR log covers every non-trivial format decision
+- [x] ADR log covers every non-trivial format decision
 
 ## 15. Illustrative syntax (non-normative)
 

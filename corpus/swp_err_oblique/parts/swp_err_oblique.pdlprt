@@ -1,0 +1,11 @@
+pardl 0.2
+
+part swp_err_oblique "A path that leaves at an angle" {
+  sketch s on plane.XY {
+    rect r corner=(3 mm, -2 mm) w=6 mm h=4 mm
+  }
+  sketch p on plane.XZ {
+    line l start=(0 mm, 0 mm) end=(10 mm, 30 mm)
+  }
+  sweep w from s.r path=p
+}

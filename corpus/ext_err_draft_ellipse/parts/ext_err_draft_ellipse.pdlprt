@@ -1,0 +1,8 @@
+pardl 0.2
+
+part ext_err_draft_ellipse "A drafted ellipse" {
+  sketch s on plane.XY {
+    ellipse e center=(0 mm, 0 mm) a=20 mm b=10 mm
+  }
+  extrude b from s.e distance=10 mm draft=5 deg
+}

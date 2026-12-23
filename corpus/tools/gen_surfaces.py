@@ -219,10 +219,9 @@ def close(a, b, tol):
     return abs(a - b) <= tol
 
 
-def valid(name, title, body, note, bodies, ref, extra=None, area_baseline=False):
+def valid(name, title, body, note, bodies, ref, extra=None, area=None):
     """`bodies`: name -> the dict of sheet() or solid(), from the formulas, in body order. A solid's
-    area is not given per body; the part's area is the solids' (from build123d, `baseline`) plus the
-    sheets'."""
+    area is not given per body; `area` is that of all the solids, and the part's is it plus the sheets'."""
     got = run_reference(ref)
     if list(got["bodies"]) != list(bodies):
         sys.exit(f"{name}: bodies {list(got['bodies'])} vs {list(bodies)}")
@@ -249,7 +248,11 @@ def valid(name, title, body, note, bodies, ref, extra=None, area_baseline=False)
     hi = [max(e["bbox_max_mm"][i] for e in bodies.values()) for i in range(3)]
     expected = {"note": note, "codes": [], "volume_mm3": vol}
     if sol:
-        expected["area_mm2"] = got["area_mm2"]
+        expected["area_mm2"] = float(area + sheet_area)
+        # within T2 only: the reference model's integration of a face along a quartic curve, asked for a
+        # precision of 1e-12, is 4e-6 off (the round of srf_g2_blend, 3e-7 of the block's area)
+        if not close(got["area_mm2"], area + sheet_area, 1e-6 * (area + sheet_area)):
+            sys.exit(f"{name}: area {area + sheet_area} disagrees with build123d {got['area_mm2']}")
     else:
         expected["area_mm2"] = sheet_area
         if not close(got["area_mm2"], sheet_area, 1e-7 * sheet_area):
@@ -258,8 +261,6 @@ def valid(name, title, body, note, bodies, ref, extra=None, area_baseline=False)
                      "topology": {"solids": len(sol)}, "bodies": bodies})
     if extra:
         expected.update(extra)
-    if sol:
-        expected["baseline"] = ["area_mm2"]
     d = fresh(name)
     bundle(d, name)
     write(os.path.join(d, "parts", f"{name}.pdlprt"), source(name, title, body))
@@ -308,6 +309,7 @@ valid(
     "main = Cylinder(20, 50, align=(Align.CENTER, Align.CENTER, Align.MIN))\n"
     "s1 = Cylinder(23, 50, align=(Align.CENTER, Align.CENTER, Align.MIN)).faces().filter_by(GeomType.CYLINDER)[0]\n"
     "bodies = {'main': (main, 'solid'), 's1': (Shell([s1]), 'sheet')}\n",
+    area=2 * PI * R * R + 2 * PI * R * Hc,
 )
 
 # --- 2. a ruled frustum ------------------------------------------------------------------------------
@@ -424,6 +426,7 @@ valid(
     "turned to agree with the side's (outward).",
     {"k1": solid(fr_v, [0, 0, fr_cz], [-R1, -R1, 0], [R1, R1, Hf])},
     "bodies = {'k1': (Solid.make_cone(30, 15, 60), 'solid')}\n",
+    area=PI * (R1 ** 2 + R2 ** 2 + (R1 + R2) * math.hypot(Hf, R1 - R2)),
 )
 
 Rt, Ht, T = 30.0, 40.0, 4.0
@@ -449,6 +452,8 @@ valid(
     "Cylinder(28, 40, align=(Align.CENTER, Align.CENTER, Align.MIN))\n"
     "slab = Pos(0, 0, 98.5) * Box(50, 30, 3)\n"
     "bodies = {'th1': (ring, 'solid'), 'th2': (slab, 'solid')}\n",
+    # the ring's two sides and two ends; the block
+    area=2 * PI * (32 + 28) * Ht + 2 * PI * (32 ** 2 - 28 ** 2) + 2 * (50 * 30 + 50 * 3 + 30 * 3),
 )
 
 # --- 6. a split line used by a draft -----------------------------------------------------------------
@@ -480,6 +485,8 @@ valid(
     "box = Box(60, 40, 30, align=(Align.MIN, Align.MIN, Align.MIN))\n"
     "wedge = extrude(Plane.YZ * Polygon((0, 0), (0, 10), (-w_t, 0), align=None), 60)\n"
     "bodies = {'main': (box + wedge, 'solid')}\n",
+    # the block's, with the lower piece 10 / cos 5 deg high, a longer bottom and a triangle at each end
+    area=2 * (60 * 40 + 60 * 30 + 40 * 30) + 600 / math.cos(A) - 600 + 60 * w_t + 10 * w_t,
 )
 
 # --- 7. trims: a side, a point's side, the piece holding a point --------------------------------------
@@ -575,6 +582,7 @@ valid(
     "sd = Pos(0, 0, -40) * Polygon((30, 30), (40, 40), (40, 60), (30, 60), align=None)\n"
     "e3 = sew(L.faces()[0], sc.faces()[0], sd.faces()[0])\n"
     "bodies = {'main': (main, 'solid'), 'e1': (Shell([e1]), 'sheet'), 'e2': (e2, 'sheet'), 'e3': (e3, 'sheet')}\n",
+    area=2 * PI * R * R + 2 * PI * R * Hc,
 )
 
 # --- 9. a solid split by a sheet; an extrusion up to a sheet ------------------------------------------
@@ -605,6 +613,10 @@ def split_body_case():
     above = solid(above_v, [ax, ay, 15], [30, 0, 0], [60, 40, 30])
     ramp_a = 110 * math.hypot(60, 20)
     ramp = sheet(ramp_a, [15, 20, 60], [-40, -10, 50], [70, 50, 70], 1, 4)
+    # the block's halves meet on the arc of the circle from (50, 0) to (30, 40); the post has a sloping top
+    arc = 50 * math.asin(0.8)
+    halves_a = 2 * 2400 + 30 * (50 + 30 + 40 + arc) + 30 * (10 + 40 + 30 + arc)
+    post_a = 400 + 400 * math.hypot(1, 1 / 3) + 2 * vol / 20 + 20 * (hy(0) + hy(20))
     cyl = sheet(2 * PI * 50 * 50, [0, 0, 15], [-50, -50, -10], [50, 50, 40], 1, 2)
     valid(
         "srf_split_body", "A solid split by a sheet, and an extrusion up to one",
@@ -637,6 +649,7 @@ def split_body_case():
         "post = split(post, bisect_by=Plane(origin=(0, -10, 50), z_dir=(0, -1 / 3, 1)), keep=Keep.BOTTOM)\n"
         "bodies = {'halves.above': (blk - cy, 'solid'), 'halves.below': (blk & cy, 'solid'),\n"
         "          's': (Shell([s]), 'sheet'), 'ramp': (Shell([ramp]), 'sheet'), 'post': (post, 'solid')}\n",
+        area=halves_a + post_a,
     )
 
 
@@ -760,6 +773,19 @@ def round_centroid(Ta, C, Tb, continuity, shape):
     return abs(a), mx / a, my / a
 
 
+def round_length(Ta, C, Tb, continuity, shape):
+    """The length of the cross-section."""
+    P, w = SL.section(Ta, C, Tb, continuity, shape)
+    xs, ws = np.polynomial.legendre.leggauss(100)
+    return sum(wi / 2 * np.linalg.norm(SL.bezier_d(P, (x + 1) / 2, w)) for x, wi in zip(xs, ws))
+
+
+def rounded_block_area(*rounds):
+    """The area of the block with edges along x rounded: each round (r, region, length) takes a strip r
+    wide off both faces and its region off both ends."""
+    return 2 * (BX * BY + BX * BZ + BY * BZ) + sum(BX * (length - 2 * r) - 2 * region for r, region, length in rounds)
+
+
 BX, BY, BZ = 60.0, 40.0, 30.0
 r_f = 8.0
 # the edge y = 40, z = 30 along x: in the (y, z) plane C = (40, 30), Ta on the top face, Tb on the back
@@ -789,6 +815,7 @@ valid(
     "w = Wire([Line(Vector(0, 40, 30), pts[0]), Bezier(*pts), Line(pts[-1], Vector(0, 40, 30))])\n"
     "cut = Pos(-1, 0, 0) * extrude(Face(w), 62, dir=(1, 0, 0))\n"
     "bodies = {'main': (blk - cut, 'solid')}\n",
+    area=rounded_block_area((r_f, g2_a, round_length(Ta, C, Tb, "G2", 0.5))),
     extra={"continuity": {"soft": zero_joins(f"edge({FACE} & box.cap_end)",
                                              f"edge({FACE} & box.side(b.r.top))")}},
 )
@@ -824,6 +851,7 @@ valid(
     "    return Pos(-1, 0, 0) * extrude(Face(wire), 62, dir=(1, 0, 0))\n"
     "res = blk - cut((40, 30), (32, 30), (40, 22), 1.0) - cut((0, 30), (6, 30), (0, 24), w7)\n"
     "bodies = {'main': (res, 'solid')}\n",
+    area=rounded_block_area((r_f, pa, round_length(Ta_b, Cb, Tb_b, "G1", 0.5)), (6, qa, round_length(Ta_f, Cf, Tb_f, "G1", 0.7))),
 )
 
 # --- invalid cases ------------------------------------------------------------------------------------

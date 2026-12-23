@@ -1,0 +1,5 @@
+format = "0.1"
+name = "fil_chain"
+entry = "parts/fil_chain.pdlprt"
+units = "mm"
+license = "Apache-2.0"

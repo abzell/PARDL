@@ -1,0 +1,15 @@
+pardl 0.2
+
+part swp_guide_closed "A closed path and a closed guide" {
+  sketch s on plane.XZ {
+    rect r corner=(27 mm, -2 mm) w=6 mm h=4 mm
+  }
+  sketch p on plane.XY {
+    circle c center=(0 mm, 0 mm) r=30 mm
+  }
+  plane gp from=plane.XY offset=12 mm
+  sketch g on gp {
+    circle c center=(5 mm, 0 mm) r=30 mm
+  }
+  sweep w from s.r path=p guide=g
+}

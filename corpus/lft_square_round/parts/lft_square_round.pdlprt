@@ -1,0 +1,15 @@
+pardl 0.2
+
+part lft_square_round "A rectangle lofted to a circle of four arcs" {
+  plane up from=plane.XY offset=20 mm
+  sketch a on plane.XY {
+    rect r center=(0 mm, 0 mm) w=20 mm h=30 mm
+  }
+  sketch b on up {
+    arc q0 center=(0 mm, 0 mm) start=(4.242640687119286 mm, -4.242640687119286 mm) end=(4.242640687119286 mm, 4.242640687119286 mm)
+    arc q1 center=(0 mm, 0 mm) start=(4.242640687119286 mm, 4.242640687119286 mm) end=(-4.242640687119286 mm, 4.242640687119286 mm)
+    arc q2 center=(0 mm, 0 mm) start=(-4.242640687119286 mm, 4.242640687119286 mm) end=(-4.242640687119286 mm, -4.242640687119286 mm)
+    arc q3 center=(0 mm, 0 mm) start=(-4.242640687119286 mm, -4.242640687119286 mm) end=(4.242640687119286 mm, -4.242640687119286 mm)
+  }
+  loft l sections=[a.r, b]
+}

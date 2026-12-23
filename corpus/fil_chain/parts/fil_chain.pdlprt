@@ -1,0 +1,15 @@
+pardl 0.2
+
+part fil_chain "A fillet that continues along a smooth chain" {
+  param t = 3 mm range(1 mm, 5 mm)
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=40 mm h=30 mm
+  }
+  extrude b from s.r distance=20 mm
+  fillet corner edges=[edge(b.side(s.r.bottom) & b.side(s.r.right))] r=8 mm
+  fillet f edges=[edge(b.cap_end & b.side(s.r.bottom))] r=t
+
+  tag along = f.face(b.cap_end & b.side(s.r.bottom))
+  tag around = f.face(b.cap_end & corner.face(b.side(s.r.bottom) & b.side(s.r.right)))
+  tag after = f.face(b.cap_end & b.side(s.r.right))
+}

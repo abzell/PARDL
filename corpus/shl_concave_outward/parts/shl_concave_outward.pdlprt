@@ -1,0 +1,25 @@
+pardl 0.2
+
+part shl_concave_outward "An outward shell around a concave edge" {
+  param t = 2 mm range(1 mm, 4 mm)
+
+  sketch s on plane.XY {
+    line l1 start=(0 mm, 0 mm) end=(40 mm, 0 mm)
+    line l2 start=(40 mm, 0 mm) end=(40 mm, 12 mm)
+    line l3 start=(40 mm, 12 mm) end=(12 mm, 12 mm)
+    line l4 start=(12 mm, 12 mm) end=(12 mm, 30 mm)
+    line l5 start=(12 mm, 30 mm) end=(0 mm, 30 mm)
+    line l6 start=(0 mm, 30 mm) end=(0 mm, 0 mm)
+  }
+  extrude b from s distance=20 mm
+  shell t1 faces=[b.cap_end] thickness=t outward
+
+  publish w1 = t1.outer(b.side(s.l1))
+  publish w2 = t1.outer(b.side(s.l2))
+  publish w3 = t1.outer(b.side(s.l3))
+  publish w4 = t1.outer(b.side(s.l4))
+  publish w5 = t1.outer(b.side(s.l5))
+  publish w6 = t1.outer(b.side(s.l6))
+  publish w7 = t1.outer(b.cap_start)
+  publish w8 = b.cap_end
+}

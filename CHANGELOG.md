@@ -6,6 +6,55 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
+- The surface of a smooth loft and the ball at a corner (#108, #110, ADR 0067; `spec/features.md` § Loft geometry,
+  § Fillet geometry): the sides of a smooth loft of three or more sections are the cubic splines with natural ends
+  through corresponding points, over the distances of the sections' centroids; a side that lies in a plane is a `plane`.
+  Three equal rounds between plane faces meet in a ball, at any angles, convex or concave. Both leave
+  the list of implementation-defined results, so they have no `I5011`; corners with other radii, chamfers or curved
+  faces stay on it. A loft whose sides cross is `E5004`. Cases `lft_smooth*`, `lft_err_cross`, `fil_corners`,
+  `fil_corner_slant` and `fil_corner_concave`; `imp_loft_smooth` and `imp_corners_fillet` are replaced by them.
+- Names of nested copies (#142, ADR 0063; `spec/naming.md` § Nested patterns and mirrors): a copy made by
+  patterns and mirrors of one another is named by its label at every level, outermost first
+  (`c.i2.i1.i3.wall`, `my.m2.wall`); a mirror's own label and the originals at the end are left out.
+  IDs that had one meaning keep it; copies that shared an ID, told apart by an ordinal, have IDs of
+  their own. An ordinal on the ID of a nested copy is `E3001`. Cases `nam_nested_*` and
+  `nam_err_nested_*` (`tools/gen_nested_names.py`), and `asm_feature_nested` for a pattern of a pattern
+  among assembly features.
+- The joins of shells and drafts (#112, ADR 0064; `spec/features.md` § Shell geometry, § Draft geometry):
+  walls and drafted faces are extended until they meet, with sharp edges and no added faces; a wall
+  that vanishes or crosses another is `E5010` (new), with the limit of the thickness or angle. A draft's
+  angle is measured from the pull direction, and smooth neighbours lean along. The walls of an
+  `outward` shell are `outer(<face>)`; the rim keeps the opened face's ID, and `rim(...)` is dropped
+  from the naming table, since no face is made from an edge. Cases `shl_*`, `drf_*` and `ext_draft_*`
+  (`tools/gen_joins.py`).
+- Sweeps along a sketch (#111, ADR 0065; `spec/features.md` § Sweep geometry): a `guide=` turns the
+  profile towards the point where the guide crosses the profile's plane, and does nothing else; it may be
+  longer than the path, and the profile may have holes. A guide that gives no direction is `E5002`, and so is
+  a path or a guide with a corner. Where a chain starts is defined, and a sweep that would cut through itself
+  is `E5004` for a sketch as for a path in space. Cases `swp_*` (`tools/gen_sweeps.py`).
+- Consistency of the chapters (#76): `spec/naming.md` lists the roles of modeled threads and of every
+  sheet-metal statement; `spec/canonical-form.md` points to the order of the surface statements and gives
+  `split ... with=`; eleven example statements in `spec/assembly.md`,
+  `spec/drawing.md`, `spec/pmi.md` and `spec/surfaces.md` are in canonical form. No file changes its meaning.
+- Expected values from the definitions (#114): the areas, centres of mass, volumes and boxes that 97 cases
+  took from the build123d model are integrated over the parts' defined surfaces, without a CAD kernel
+  (`corpus/tools/solids.py`, `defined.py`, `profiles3d.py`; closed forms for `srf_*`), and the model only
+  checks them. No value changed by more than 4e-7, within T2. `baseline` is left on the open values of
+  `imp_*` alone; those of `imp_shell_spline`, given for information, were 1e-3 off by the model's integration
+  and are corrected.
+- Implementation-defined results (#113, ADR 0066; `spec/kernel.md` § Implementation-defined results): a closed
+  list of the results that may differ between implementations (corner
+  patches, a round without room on its face, the extension of a free-form face), with what is guaranteed for
+  each. A tool reports `I5011` (new) for one, and `implementation_defined` in `expected.json` marks the values a
+  runner does not compare. Around them, `spec/features.md` § Loft geometry defines the direction of the sections, which
+  points belong together (`E5003` for a tie or different numbers of segments, `E5002` for a loft that
+  turns back) and that two sections are joined by straight lines; § Fillet geometry defines how a round follows a smooth
+  chain and that two rounds meet in a mitre. Cases `lft_*` without a guide (`tools/gen_lofts.py`), `fil_chain*`,
+  `fil_miter*` and `imp_*` (`tools/gen_corners.py`).
+- Conformance case `fil_variable_curved` (#109): a variable fillet along a curved edge, where the arc
+  length and the curve's parameter differ. No rule changes.
+- `corpus/tools/check_counts.py` compares the table of cases in `corpus/README.md` with the case
+  directories, in CI (#147). The table left out the migration cases and one PMI case.
 - Conformance case `con_leaning_sides` (`tools/gen_connectors.py`): a connector on every side of a ruled
   loft and of a drafted extrusion, each side referred to by the name of its segment (spec/naming.md).
   No rule changes; the names were not tested before.

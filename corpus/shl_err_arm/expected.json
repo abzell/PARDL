@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5010"
+  ],
+  "lines": [
+    13
+  ],
+  "fails": true,
+  "note": "The arm x < 10, y > 20 is 10 wide and has no room for two walls of 7; the rest of the part has. The arm is not filled silently."
+}

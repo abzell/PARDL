@@ -1,0 +1,20 @@
+pardl 0.2
+
+part fil_corner_concave "Three rounds at the inner corner of a pocket" {
+  param t = 3 mm range(1 mm, 8 mm)
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=80 mm h=90 mm
+  }
+  extrude b from s.r distance=30 mm
+  plane low from=plane.XY offset=10 mm
+  sketch o on low {
+    line l0 start=(10 mm, 10 mm) end=(50 mm, 10 mm)
+    line l1 start=(50 mm, 10 mm) end=(68 mm, 34 mm)
+    line l2 start=(68 mm, 34 mm) end=(10 mm, 77.5 mm)
+    line l3 start=(10 mm, 77.5 mm) end=(10 mm, 10 mm)
+  }
+  extrude p from o distance=20 mm op=subtract
+  fillet f edges=[edge(p.cap_start & p.side(o.l0)), edge(p.cap_start & p.side(o.l1)), edge(p.side(o.l0) & p.side(o.l1))] r=t
+
+  publish ball = f.extra
+}

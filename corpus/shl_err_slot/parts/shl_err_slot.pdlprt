@@ -1,0 +1,16 @@
+pardl 0.2
+
+part shl_err_slot "Walls that cross in a slot" {
+  sketch s on plane.XY {
+    line l1 start=(0 mm, 0 mm) end=(40 mm, 0 mm)
+    line l2 start=(40 mm, 0 mm) end=(40 mm, 30 mm)
+    line l3 start=(40 mm, 30 mm) end=(22 mm, 30 mm)
+    line l4 start=(22 mm, 30 mm) end=(22 mm, 10 mm)
+    line l5 start=(22 mm, 10 mm) end=(20 mm, 10 mm)
+    line l6 start=(20 mm, 10 mm) end=(20 mm, 30 mm)
+    line l7 start=(20 mm, 30 mm) end=(0 mm, 30 mm)
+    line l8 start=(0 mm, 30 mm) end=(0 mm, 0 mm)
+  }
+  extrude b from s distance=20 mm
+  shell t1 faces=[b.cap_end] thickness=1.5 mm outward
+}

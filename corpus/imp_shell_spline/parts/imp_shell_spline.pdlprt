@@ -1,0 +1,15 @@
+pardl 0.2
+
+part imp_shell_spline "An outward shell with a spline side" {
+  sketch s on plane.XY {
+    line a start=(0 mm, 0 mm) end=(40 mm, 0 mm)
+    line b start=(40 mm, 0 mm) end=(40 mm, 20 mm)
+    spline c points=[(40 mm, 20 mm), (20 mm, 28 mm), (0 mm, 20 mm)]
+    line d start=(0 mm, 20 mm) end=(0 mm, 0 mm)
+  }
+  extrude b from s distance=15 mm
+  shell h faces=[b.cap_end] thickness=2 mm outward
+
+  tag curved = h.outer(b.side(s.c))
+  tag right = h.outer(b.side(s.b))
+}

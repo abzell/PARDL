@@ -1,0 +1,12 @@
+pardl 0.2
+
+part drf_smooth "A drafted face with a round beside it" {
+  param a = 5 deg range(-10 deg, 7 deg)
+
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=40 mm h=30 mm
+  }
+  extrude b from s.r distance=20 mm
+  fillet f edges=[edge(b.side(s.r.bottom) & b.side(s.r.left))] r=3 mm
+  draft d faces=[b.side(s.r.bottom)] angle=a pull=+Z neutral=b.cap_start
+}

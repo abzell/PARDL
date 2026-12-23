@@ -1,0 +1,25 @@
+{
+  "note": "Two lines joined smoothly by an arc of radius 20, the last line and the arc drawn backwards. The two sides parallel to the path's plane are one plane each, and the other two are plane, cylinder, plane.",
+  "codes": [],
+  "volume_mm3": 1847.7875658030841,
+  "area_mm2": 1587.8229715025686,
+  "center_of_mass_mm": [
+    16.01902289195084,
+    0.0,
+    31.28586210015294
+  ],
+  "bbox_min_mm": [
+    3.0,
+    -2.0000000000000004,
+    0.0
+  ],
+  "bbox_max_mm": [
+    45.0,
+    2.0000000000000004,
+    47.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 10
+  }
+}

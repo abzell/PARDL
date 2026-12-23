@@ -1,0 +1,189 @@
+{
+  "note": "The same L shelled outward: sharp at its five convex edges, trimmed at the concave one.",
+  "codes": [],
+  "volume_mm3": 7904.0,
+  "area_mm2": 8216.0,
+  "center_of_mass_mm": [
+    16.429149797571,
+    11.429149797571,
+    7.238866396761
+  ],
+  "bbox_min_mm": [
+    -2.0,
+    -2.0,
+    -2.0
+  ],
+  "bbox_max_mm": [
+    42.0,
+    32.0,
+    20.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 15
+  },
+  "published": {
+    "w1": [
+      {
+        "type": "plane",
+        "normal": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "point_mm": [
+          20.0,
+          -2.0,
+          9.0
+        ],
+        "area_mm2": 968.0
+      }
+    ],
+    "w2": [
+      {
+        "type": "plane",
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "point_mm": [
+          42.0,
+          6.0,
+          9.0
+        ],
+        "area_mm2": 352.0
+      }
+    ],
+    "w3": [
+      {
+        "type": "plane",
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "point_mm": [
+          28.0,
+          14.0,
+          9.0
+        ],
+        "area_mm2": 616.0
+      }
+    ],
+    "w4": [
+      {
+        "type": "plane",
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "point_mm": [
+          14.0,
+          23.0,
+          9.0
+        ],
+        "area_mm2": 396.0
+      }
+    ],
+    "w5": [
+      {
+        "type": "plane",
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "point_mm": [
+          6.0,
+          32.0,
+          9.0
+        ],
+        "area_mm2": 352.0
+      }
+    ],
+    "w6": [
+      {
+        "type": "plane",
+        "normal": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "point_mm": [
+          -2.0,
+          15.0,
+          9.0
+        ],
+        "area_mm2": 748.0
+      }
+    ],
+    "w7": [
+      {
+        "type": "plane",
+        "normal": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "point_mm": [
+          15.935483870968,
+          10.935483870968,
+          -2.0
+        ],
+        "area_mm2": 992.0
+      }
+    ],
+    "w8": [
+      {
+        "type": "plane",
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "point_mm": [
+          16.594594594595,
+          11.594594594595,
+          20.0
+        ],
+        "area_mm2": 296.0
+      }
+    ]
+  },
+  "sweeps": [
+    {
+      "set": {
+        "t": "1 mm"
+      },
+      "volume_mm3": 3720.0,
+      "bbox_min_mm": [
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "bbox_max_mm": [
+        41.0,
+        31.0,
+        20.0
+      ]
+    },
+    {
+      "set": {
+        "t": "4 mm"
+      },
+      "volume_mm3": 17760.0,
+      "bbox_min_mm": [
+        -4.0,
+        -4.0,
+        -4.0
+      ],
+      "bbox_max_mm": [
+        44.0,
+        34.0,
+        20.0
+      ]
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 {
   "note": "Two overlapping blocks united, a column drilled through both, then clipped to x <= 50.",
   "volume_mm3": 34036.50459150638,
-  "area_mm2": 8028.318530717958,
+  "area_mm2": 8028.3185306538935,
   "center_of_mass_mm": [
-    25.59296696883994,
-    19.11859339376799,
-    12.059296696883994
+    25.592966969080816,
+    19.118593393936585,
+    12.059296696667118
   ],
   "bbox_min_mm": [
     0,
@@ -19,9 +19,5 @@
   ],
   "topology": {
     "solids": 1
-  },
-  "baseline": [
-    "area_mm2",
-    "center_of_mass_mm"
-  ]
+  }
 }

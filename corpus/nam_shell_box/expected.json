@@ -1,11 +1,11 @@
 {
   "note": "A box is shelled open at the top and a hole is drilled through two walls from the outer left face. Swept size and wall thickness must keep the shell faces and the hole faces named the same.",
   "volume_mm3": 39226.40710525538,
-  "area_mm2": 27081.73451754256,
+  "area_mm2": 27081.734517542554,
   "center_of_mass_mm": [
-    40.000000000000064,
-    25.00000000000003,
-    15.393205410959254
+    39.99999999999702,
+    24.999999999998906,
+    15.39320541096118
   ],
   "bbox_min_mm": [
     0,
@@ -20,10 +20,6 @@
   "topology": {
     "solids": 1
   },
-  "baseline": [
-    "area_mm2",
-    "center_of_mass_mm"
-  ],
   "sweeps": [
     {
       "set": {

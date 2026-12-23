@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E3001"
+  ],
+  "lines": [
+    15
+  ],
+  "fails": true,
+  "note": "Two copies come to mind for banks.i2.i3.wall; the one of cols' instance 3 in rows' original is banks.i2.i1.i3.wall, and rows has no instance 3."
+}

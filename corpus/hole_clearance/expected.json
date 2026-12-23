@@ -1,11 +1,11 @@
 {
   "note": "Through holes sized from ISO 273 (spec/tables/holes.toml): M8 close 8.4, normal (the default) 9, loose 10; M1.6 close 1.7.",
   "volume_mm3": 22001.554373235194,
-  "area_mm2": 7314.514336841669,
+  "area_mm2": 7314.5143368417175,
   "center_of_mass_mm": [
-    30.268665729570124,
-    20.000000000000007,
-    5.000000000000002
+    30.26866572957041,
+    20.000000000000117,
+    4.999999999999926
   ],
   "bbox_min_mm": [
     0,
@@ -19,9 +19,5 @@
   ],
   "topology": {
     "solids": 1
-  },
-  "baseline": [
-    "area_mm2",
-    "center_of_mass_mm"
-  ]
+  }
 }

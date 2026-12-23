@@ -1,0 +1,5 @@
+format = "0.1"
+name = "swp_err_guide_open"
+entry = "parts/swp_err_guide_open.pdlprt"
+units = "mm"
+license = "Apache-2.0"

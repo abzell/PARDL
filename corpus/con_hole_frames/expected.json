@@ -1,11 +1,11 @@
 {
   "note": "Connectors from holes: one per position (.p1, .p2), one per pattern instance (.i1, .i3; the skipped .i2 does not exist), at the top of a counterbore, on a side face (z out of the material, x by the hole-frame rule), and flipped. The thickness sweep moves every origin with the top face.",
   "volume_mm3": 21914.767876179772,
-  "area_mm2": 8033.075116533993,
+  "area_mm2": 8033.075116534004,
   "center_of_mass_mm": [
-    30.165395889409304,
-    19.922946660405195,
-    4.968013904377508
+    30.165395889407982,
+    19.92294666040556,
+    4.968013904377641
   ],
   "bbox_min_mm": [
     0,
@@ -225,10 +225,6 @@
     "pin_under",
     "bolt_seat",
     "bolt_seat.i2"
-  ],
-  "baseline": [
-    "area_mm2",
-    "center_of_mass_mm"
   ],
   "sweeps": [
     {

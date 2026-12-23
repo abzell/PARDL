@@ -1,0 +1,5 @@
+format = "0.1"
+name = "ext_draft_hole"
+entry = "parts/ext_draft_hole.pdlprt"
+units = "mm"
+license = "Apache-2.0"

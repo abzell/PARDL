@@ -1,0 +1,14 @@
+pardl 0.2
+
+part shl_err_arm "Walls that fill one arm" {
+  sketch s on plane.XY {
+    line l1 start=(0 mm, 0 mm) end=(40 mm, 0 mm)
+    line l2 start=(40 mm, 0 mm) end=(40 mm, 20 mm)
+    line l3 start=(40 mm, 20 mm) end=(10 mm, 20 mm)
+    line l4 start=(10 mm, 20 mm) end=(10 mm, 30 mm)
+    line l5 start=(10 mm, 30 mm) end=(0 mm, 30 mm)
+    line l6 start=(0 mm, 30 mm) end=(0 mm, 0 mm)
+  }
+  extrude b from s distance=20 mm
+  shell t1 faces=[b.cap_end] thickness=7 mm
+}

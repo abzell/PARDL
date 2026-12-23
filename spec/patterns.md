@@ -82,8 +82,9 @@ frame; along a helix of constant radius the length is exact, `turns · √((2πr
 
 ## Names
 
-The faces of instance k are `<pattern>.i<k>.<role of the copied face>`, and patterns of these patterns
-prefix both, as for the patterns of format 0.1 (spec/naming.md). A connector `from=` a point or
+The faces of instance k are `<pattern>.i<k>.<role of the copied face>`, and patterns and mirrors of
+these patterns add their labels, as for the patterns of format 0.1 (spec/naming.md § Nested patterns
+and mirrors). A connector `from=` a point or
 curve pattern of a hole gives `<name>.i<k>` for every instance that is not skipped
 (spec/features.md § Connectors); its frame moves with the instance.
 

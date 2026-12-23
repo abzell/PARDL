@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5003"
+  ],
+  "lines": [
+    11
+  ],
+  "fails": true,
+  "note": "Four segments and one; a circle of four arcs would do."
+}

@@ -5,9 +5,9 @@ Usage: B123_PYTHON=/path/to/python-with-build123d python3 corpus/tools/gen_featu
        (then bring the files into canonical form, spec/canonical-form.md)
 
 Volumes and bounding boxes are closed-form, computed here. Surface area and center of mass of
-parts with fillets and tapers have no short closed form; those two values are taken from the
-independent build123d model of each part (listed under "baseline" in expected.json) and are
-cross-checked against those models at tier T2 in CI. Sweeps list, for every swept parameter set, the
+parts with fillets and tapers have no short closed form; those two values are integrated over the
+part's defined surfaces (defined.py, solids.py, without a CAD kernel) and are cross-checked against an
+independent build123d model of each part at tier T2 in CI. Sweeps list, for every swept parameter set, the
 closed-form volume and bounding box.
 """
 import itertools

@@ -8,8 +8,9 @@ a straight body's volume is the section's area times the distance between its en
 centroid's line, a circular one's the area times the angle times the centroid's radius (Pappus), a
 cope's the integral of the round target's height over the coped section, gussets and end caps are
 prisms. A build123d model of the same part, made of the sections extruded or revolved and cut by the
-end planes as half spaces (not by the formulas above), checks the volume and gives the area, the
-centre of mass and the box (`baseline`). The cut list's lengths, angles and masses are the gate
+end planes as half spaces (not by the formulas above), checks the volume, the area, the
+centre of mass and the box, which are asserted; the values themselves are integrals over the sections
+(profiles3d.py). The cut list's lengths, angles and masses are the gate
 (`wm_frame`: closed-form cut lengths and masses of a mitered frame); each member's mass is also checked
 against the profile's listed mass per length within 2 %. Invalid cases give the code and its line.
 
@@ -25,7 +26,8 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
 import profiles as PR  # noqa: E402
-from corpuslib import ROOT, run_reference, write, REF_HEAD, REF_TAIL  # noqa: E402
+import profiles3d as P3  # noqa: E402
+from corpuslib import ROOT, run_reference, settle, write, REF_HEAD, REF_TAIL  # noqa: E402
 
 PI = math.pi
 DEG = PI / 180
@@ -533,6 +535,29 @@ def ref_seg(s):
     return code
 
 
+def measure_seg(s):
+    """The body of a segment, from its section."""
+    sec = P3.Profile(s.member.sec.loops_q())
+    if s.kind == "arc":
+        return P3.sector(sec, s.a, s.x, s.y, s.centre, s.axis, s.theta)
+    t = s.tangent(0)
+    ends = [P3.level(s.a, s.x, s.y, t, P, n) for P, n in s.ends]
+    for T, end in s.copes:
+        ends[end] = P3.on_tube(s.a, s.x, s.y, t, T.a, T.tangent(0), T.member.sec.dims["d"] / 2, 1 - 2 * end)
+    return P3.prism(sec, s.a, s.x, s.y, *ends)
+
+
+def measure_gusset(g):
+    x = unit(g.pts[1] - g.pts[0])
+    y = np.cross(g.n, x)
+    q = [((p - g.pts[0]) @ x, (p - g.pts[0]) @ y) for p in g.pts]
+    return P3.slab(P3.Profile([[("L", a, b) for a, b in zip(q, q[1:] + q[:1])]]), g.pts[0], x, y, g.th)
+
+
+def measure_cap(c):
+    return P3.slab(P3.Profile(c.loops_q), c.origin, c.x, c.y, c.th if np.cross(c.x, c.y) @ c.out > 0 else -c.th)
+
+
 def ref_gusset(g):
     pts = ", ".join(p3(p) for p in g.pts)
     return (f"_f = Face(Wire.make_polygon([Vector(*p) for p in [{pts}]], close=True))\n"
@@ -630,7 +655,7 @@ def bundle_toml(name):
     return f'format = "0.1"\nname = "{name}"\nentry = "parts/{name}.pdlprt"\nunits = "mm"\nlicense = "Apache-2.0"\n'
 
 
-def emit(name, source, note, volume, ref, solids, extra):
+def emit(name, source, note, volume, ref, solids, extra, m):
     code = REF_HELPERS + ref + "shape = Compound(children=parts)\n"
     got = run_reference(code)
     if abs(got["volume_mm3"] - volume) > 1e-6 * volume:
@@ -644,8 +669,9 @@ def emit(name, source, note, volume, ref, solids, extra):
         "bbox_min_mm": got["bbox_min_mm"],
         "bbox_max_mm": got["bbox_max_mm"],
         "topology": {"solids": solids},
-        "baseline": ["volume_mm3", "area_mm2", "center_of_mass_mm", "bbox_min_mm", "bbox_max_mm"],
     }
+    assert abs(m.volume - volume) < 1e-9 * volume, (name, m.volume, volume)
+    settle(name, expected, m.volume, m.area, m.centre, m.lo, m.hi)
     expected.update(extra)
     d = os.path.join(ROOT, name)
     shutil.rmtree(d, ignore_errors=True)
@@ -661,23 +687,27 @@ def part(name, title, body):
 
 
 def finish(name, title, body, note, segs, others=(), extra_ref="", extra_volume=0.0, welds=None,
-           removed=None, solids=None):
+           removed=None, solids=None, extra_measure=None):
     """Builds the expected values of a case from its bodies: segments, then gussets and caps."""
     removed = removed or {}
     pieces, ref, vol = [], "", 0.0
+    m = extra_measure or P3.Measure()
     for s in segs:
         p = piece_member(s, removed.get(s.body, 0.0))
         check_listed_mass(s, p) if s.body not in removed else None
         pieces.append(p)
         ref += ref_seg(s)
+        m += measure_seg(s)
         vol += p["_volume"]
     for o in others:
         if isinstance(o, Gusset):
             pieces.append(piece_gusset(o))
             ref += ref_gusset(o)
+            m += measure_gusset(o)
         else:
             pieces.append(piece_cap(o))
             ref += ref_cap(o)
+            m += measure_cap(o)
         vol += o.volume
     ref += extra_ref
     vol += extra_volume
@@ -685,7 +715,7 @@ def finish(name, title, body, note, segs, others=(), extra_ref="", extra_volume=
     if welds is not None:
         extra["welds"] = welds
     nsol = solids if solids is not None else len(segs) + len(others)
-    emit(name, part(name, title, body), note, vol, ref, nsol, extra)
+    emit(name, part(name, title, body), note, vol, ref, nsol, extra, m)
     return extra["cut_list"]
 
 
@@ -843,7 +873,8 @@ def wm_trim():
                 "extended down to a plane 40 mm above plane.XY (gap=), all three cut at a datum plane at "
                 "z = 250 mm; a 12 mm through hole in the rail goes through its top and bottom walls, so its "
                 "mass is the profile's less two discs.", rail.segs + [p.seg() for p in posts],
-                extra_ref=ref_hole, removed={"rail.l1": hole_vol})
+                extra_ref=ref_hole, removed={"rail.l1": hole_vol},
+                extra_measure=P3.Measure(-hole_vol, 4 * PI * r_h * t_w - 4 * PI * r_h ** 2, (-hole_vol * 700, 0, 0)))
     assert cl[1]["quantity"] == 3 and abs(cl[1]["length_mm"] - 210) < 1e-9
 
 
@@ -937,6 +968,22 @@ def bead_ring(B, s):
     return vol, path, lengths, loops
 
 
+def bead_measure(xs, top, loops, s):
+    """The same bead: a prism along each side and a quarter turn at each corner, which touch in the triangles."""
+    m = P3.Measure()
+    z = np.array([0, 0, 1.0])
+    for w, r, sign in loops:
+        tri = P3.Profile([[("L", (0, 0), (sign * s, 0)), ("L", (sign * s, 0), (0, s)), ("L", (0, s), (0, 0))]])
+        for k in range(4):
+            c, d = (rot(z, k * PI / 2, v) for v in ((1.0, 0, 0), (0, 1.0, 0)))
+            at = np.array([xs, 0, top]) + c * w / 2
+            # the section's plane is (c, z), whose normal c x z points along -d
+            m += P3.slab(tri, at + d * (w / 2 - r), c, z, w - 2 * r)
+            m += P3.sector(tri, at + d * (w / 2 - r), c, z, np.array([xs, 0, 0]) + (c + d) * (w / 2 - r), z, PI / 2)
+            m = m.touching(2 * s * s / 2)
+    return m
+
+
 def bead_code(xs, top, loops, s):
     """build123d: per loop, a triangle extruded along each flat side and revolved about each corner's
     axis, turned four times about the tube's axis; all fused into one body."""
@@ -995,7 +1042,7 @@ def wm_weld():
            "on each corner (Pappus, rho = r + s/3 outside, r - s/3 inside). w2 is intermittent (10 mm every "
            "30 mm on each edge at least 10 mm long) without a bead. The bead is a body (w1), not in the cut "
            "list.", t.segs + b1.segs + b2.segs, extra_ref=bead_code(300.0, 50.0, loops, s),
-           extra_volume=bead_vol, welds=welds, solids=5)
+           extra_volume=bead_vol, welds=welds, solids=5, extra_measure=bead_measure(300.0, 50.0, loops, s))
 
 
 # --- the BOM case -----------------------------------------------------------------------------------

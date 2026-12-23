@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5002"
+  ],
+  "lines": [
+    10
+  ],
+  "fails": true,
+  "note": "The path starts 5 above the profile's plane."
+}

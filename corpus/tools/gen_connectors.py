@@ -16,6 +16,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from corpuslib import *  # noqa: F401,F403
+from defined import settled  # noqa: E402
 
 from framelib import *  # noqa: F401,F403
 
@@ -69,7 +70,7 @@ def emit_connectors(name, title, body, note, volume, lo, hi, ref, frames_code, c
     write(os.path.join(d, "bundle.toml"),
           f'format = "0.1"\nname = "{name}"\nentry = "parts/{name}.pdlprt"\nunits = "mm"\nlicense = "Apache-2.0"\n')
     write(os.path.join(d, "parts", f"{name}.pdlprt"), f'pardl 0.2\n\npart {name} "{title}" {{\n{body}}}\n')
-    write(os.path.join(d, "expected.json"), json.dumps(expected, indent=2) + "\n")
+    write(os.path.join(d, "expected.json"), json.dumps(settled(name, expected, code), indent=2) + "\n")
     write(os.path.join(d, "reference.py"), code)
     print("wrote", name)
 

@@ -77,7 +77,7 @@ connector seat     csys=seat_csys rotate=90 deg offset=(0 mm, 0 mm, 2 mm)
 | Argument | Accepts | Meaning |
 | --- | --- | --- |
 | `from=` | a `thread` (spec/threads.md) | origin at the thread's start S, z = −`a` (out of the thread at its start), x by the rule below |
-| `from=` | a `hole` feature, or a pattern or mirror of one (also nested) | one connector per hole position: origin at the centre of the hole's entry (top of a counterbore or countersink; for a hole on a datum plane, the point on the plane), z **opposite to the drilling direction** (out of the material for a hole on a face without `flip`; for a hole on a datum plane, the plane's normal, reversed by `flip`), x by the rule below. A hole with one position gives the connector `<name>` itself; several positions give `<name>.p1`, `<name>.p2`, ... (and no bare `<name>`). A pattern gives `<name>.i<k>` for every instance that is not skipped, numbered as the pattern numbers them; a mirror gives `<name>.m1` (its `of=`, the original) and `<name>.m2` (the mirrored copy). Nested repetitions give one suffix per level, outermost first, then the position: `<name>.m2.i3.p1`, as semantic IDs do (spec/naming.md). A mirrored copy's connector is built like any hole's from the mirrored position and drilling direction, so it stays right-handed. |
+| `from=` | a `hole` feature, or a pattern or mirror of one (also nested) | one connector per hole position: origin at the centre of the hole's entry (top of a counterbore or countersink; for a hole on a datum plane, the point on the plane), z **opposite to the drilling direction** (out of the material for a hole on a face without `flip`; for a hole on a datum plane, the plane's normal, reversed by `flip`), x by the rule below. A hole with one position gives the connector `<name>` itself; several positions give `<name>.p1`, `<name>.p2`, ... (and no bare `<name>`). A pattern gives `<name>.i<k>` for every instance that is not skipped, numbered as the pattern numbers them; a mirror gives `<name>.m1` (its `of=`, the original) and `<name>.m2` (the mirrored copy). Nested repetitions give one suffix per level, outermost first, then the position: `<name>.m2.i3.p1`. The suffixes are the labels of semantic IDs (spec/naming.md § Nested patterns and mirrors), here all written. A mirrored copy's connector is built like any hole's from the mirrored position and drilling direction, so it stays right-handed. |
 | `csys=` | a `csys` | copies its frame |
 | `origin=` | `(x, y, z)`, a `point`, a vertex (format 0.2: [vertices.md](vertices.md)), a circular edge (its centre), a planar face (its centroid), a cylindrical, conical, spherical or toroidal face (a point on its axis or its centre; see `origin_at`), a sketch point | the origin |
 | `z=` | a direction (`+Z`, `(0, 1, 1)`), an `axis`, a planar face (its outward normal), a face of revolution or circular edge (its axis) | the z axis |
@@ -208,15 +208,92 @@ All solid features take `op=add|subtract|intersect` (default `add`). The first s
 negative value goes the other way. `symmetric` centers the distance on the plane. `distance2` adds a
 second distance on the other side. `through_all` reaches past the whole current body (twice its
 bounding box diagonal). `to=<plane>` stops at a plane parallel to the profile. A `draft` tapers the
-sides inward and cannot be combined with `symmetric` or `distance2`. Format 0.2 adds `to=` any face,
+sides inward (§ Draft geometry) and cannot be combined with `symmetric` or `distance2`. Format 0.2 adds `to=` any face,
 `to_next`, `to_body=`, `offset=` and `reverse` (format 0.2): [end-conditions.md](end-conditions.md).
 
 **Sweep.** The profile must lie at the start of the path, in a plane perpendicular to the path there
-(the kernel does not move it). A guide controls the orientation of the profile along the path; without
-one the profile is carried by the rotation-minimizing frame. Paths in space, `align=start` and the
-frame along a helix: [curves.md](curves.md).
+(the kernel does not move it). A guide turns the profile about the path; without one the profile is
+carried by the rotation-minimizing frame (§ Sweep geometry). Paths in space, `align=start` and the frame
+along a helix: [curves.md](curves.md).
 
-**Loft.** Sections must be single closed profiles. A smooth loft interpolates; `ruled` uses straight sides.
+**Loft geometry.** A loft joins two or more sections `S_1 ... S_n` in the order of `sections=`. The rules
+here are those of a loft without a guide; § Guided loft below has its own.
+
+- **Sections.** Each is one closed profile without holes (`E5005` otherwise). All have the same number of
+  segments (`E5003` otherwise, with the counts in the message); a circle, an ellipse and a closed spline
+  have one. A circle that is lofted to a square is drawn as four arcs.
+- **Direction.** The normal `n_k` of a section points to the side of its plane on which the centroid of
+  the next section lies, the normal of the last section away from the section before it. Seen along these
+  normals the loft only goes forward: the centroid of a section also lies on the side of `n_k` of the
+  section before it. It is `E5002` where a centroid lies in the plane of the section before or after
+  it (within ε), and where the loft turns back. Every section is read counterclockwise about its `n_k`.
+- **Corresponding vertices.** Of two consecutive sections with m > 1 segments, vertex i of the first belongs
+  to vertex i + j of the second, with j the shift that makes the sum of the squared distances of
+  the m pairs least. It is `E5003` if two shifts make the same least sum (within 1e-9 of it), as for a
+  square and the same square turned by 45 deg. Where a section's loop starts, in which direction it is drawn and which
+  way its sketch is turned so do not matter.
+- **Corresponding points.** A segment belongs to the segment between the corresponding vertices, and
+  a point of it to the point at the same fraction of the length. Two sections of one segment have no
+  vertices: the point at the fraction f of the length of the first loop belongs to the one at f + j of the second,
+  with j in [0, 1) the shift that makes the mean of the squared distances least. For two circles in parallel
+  planes these are the points at the same angle. Two loops with more than one such shift are `E5003`.
+- **`ruled`, and every loft of two sections.** Each side is the surface of the straight lines between
+  corresponding points of two consecutive sections. A loft of two sections is the same with and without `ruled`.
+- **A smooth loft of three or more sections.** Let `P_1(f) ... P_n(f)` be points of the n sections that belong together,
+  each to the one before. The side's curve through them is the cubic spline with natural ends of
+  spec/curves.md § `curve3d <name> spline`, but with parameters that are the same for every f: `u_1 = 0`
+  and `u_k = u_{k-1} + |c_k - c_{k-1}|`, c_k the centroid of the area of section k. So `s(u_k) = P_k(f)`, `s` and its
+  first and second derivatives are continuous at `u_2 ... u_{n-1}`, and `s'' = 0` at `u_1` and `u_n`. The side is
+  the surface of these curves, `S(f, u) = N_1(u) · P_1(f) + ... + N_n(u) · P_n(f)`, with `N_k` the
+  spline of this kind that is 1 at `u_k` and 0 at the other parameters. With two sections it would be straight, as above.
+- **No solid.** It is `E5004` where the sides cross each other, themselves or a cap. A smooth loft can overshoot
+  where the size changes quickly between two sections that are close together; one more section, or `ruled`, helps.
+- **Faces.** `cap_start` is the first section, `cap_end` the last. A side has the name of the segment of the
+  first section it starts from; a ruled loft of more than two sections has one for each pair of
+  sections, told apart by ordinals, less those that lie on one surface (spec/naming.md § One face, several
+  kernel faces). A smooth loft has one side face per segment of the first section. It is a `plane` where all of
+  the side lies in one plane, and `bspline` otherwise.
+
+**Sweep geometry.** The path of a sketch is a chain `C(s)`, `s` its arc length from its start and `T(s)`
+its unit tangent.
+
+- **Start.** An open chain starts at the start of the first of its elements, in file order, whose start
+  no other element shares (where every start is shared, at the end of the first whose end is not). The
+  elements after it are read in the direction that continues the chain. A closed chain starts at the
+  start of its first element. The start lies in the profile's plane (within ε), and the plane is normal to
+  `T(0)` (within 1e-9 rad); `E5002` otherwise.
+- **Joints.** Consecutive elements of a path, and of a guide, continue each other smoothly: their
+  tangents at the joint agree within 1e-6 rad. A path or guide with a corner is `E5002`, with the corner
+  in the message; an arc rounds it.
+- **Without a guide** the profile is carried by the rotation-minimizing frame (spec/curves.md § The
+  frame along the path). The path is plane, so the profile keeps its place relative to the normal of the
+  path's sketch.
+- **With a guide**, `guide=<sketch or entity>` holding a chain, open or closed, drawn in either
+  direction, the point `G(s)` of the guide that belongs to `C(s)` is where the guide crosses the plane
+  through `C(s)` normal to `T(s)`. `G(0)` is the crossing nearest to `C(0)`; from there `G(s)` follows the
+  guide without a jump. The unit vector `U(s)` from `C(s)` towards `G(s)` is normal to `T(s)`, and with
+  `V = T × U` it is the frame of the profile: a point of the profile at the start,
+  `C(0) + x U(0) + y V(0)`, is at `C(s) + x U(s) + y V(s)`. The guide turns the profile and does nothing
+  else: only its direction from the path counts, and the profile keeps its size and its place on the
+  path. The guide may be longer than the path at both ends.
+- **A guide that gives no direction** is `E5002`, with the point of the path in the message: the guide
+  does not cross the plane at the start, or it ends before the path does; it meets the path
+  (`G(s) = C(s)` within ε); it runs back, so that the crossing vanishes (the guide's tangent comes to lie
+  in the plane); or the path is closed and `G` does not return to `G(0)`. A guide of a path in space is
+  `E5003`.
+- **The solid** is the set of the profile's positions, holes included. Where it would cut through itself
+  it is `E5004`: a point of the profile lies beyond the path's centre of curvature, or the profile at one
+  place of the path crosses the profile at another. A profile that only touches is allowed.
+- **Faces.** Where the direction from the path to the guide keeps its angle to the frame of an unguided
+  sweep (within 1e-9 rad), as for a guide parallel to the path in the path's own sketch, the solid is that of
+  the sweep without the guide. Otherwise the side of a profile segment is one face along each stretch
+  of the path between joints, counting the joints of the path and the places where `G(s)` passes a joint of
+  the guide; pieces on one surface are one face as everywhere (spec/naming.md). The names are those of
+  a sweep without a guide.
+
+A section of area `A` sweeps the volume `A ∫ (1 - κ(s) n(s)) ds`, with κ the path's curvature and `n(s)` the
+distance of the section's centroid from the path towards the centre of curvature; along a line, or with
+the centroid on the path, that is `A L`, however the guide turns the section.
 
 **Guided loft.** With `guides=[g]` a loft follows one guide, a `line` or an `arc` of a sketch, from
 its first section to its last:
@@ -287,11 +364,82 @@ compared in that order. Format 0.2 adds `start_at=` to choose the start, a radiu
 points, blends between faces that need not share an edge, and full rounds:
 [fillets.md](fillets.md).
 
+**Where rounded edges end and meet.** The same holds for `fillet edges=` with a circular section and for
+`chamfer`; "round" stands for the new face of either. Other sections have the rules of spec/surfaces.md.
+
+- **Smooth continuation.** Where another edge continues a rounded edge at its end (the two tangents
+  agree there within 0.01 rad, and so do the normals of the faces on each side), it is rounded too, with the
+  same radius or distances, and so on along the chain. Naming one edge of a chain is enough. Each edge of the chain has its
+  own face, `face(<generator of the edge>)`.
+- **An end where no other rounded edge arrives.** The round is extended or trimmed to the surfaces of the
+  other faces at that corner. No face is added.
+- **Two rounds at a corner of three edges**, both at convex edges or both at concave ones: the two rounds
+  are extended or trimmed to where their surfaces meet, and to the surfaces of the faces at the
+  corner. They meet in an edge, a mitre; no face is added.
+- **Three equal rounds at a corner of three plane faces**, all three edges convex or all three concave, each
+  with the same constant radius r of one `fillet` (circular section): the corner is closed by a piece of the
+  **ball** of radius r that touches the three planes, on the inside of the material at a convex corner and outside it
+  at a concave one. The faces may meet at any angles. The axes of the three rounds meet in the ball's centre c; each round ends in the
+  plane through c normal to its edge, where it meets the ball in an arc of radius r without a crease.
+  The corner has one face, a `sphere` bounded by the three arcs, called `<feature>.extra`.
+- **Any other corner** where rounded edges meet (all three edges with different or varying radii, with a chamfer,
+  or with a face that is not a plane; a convex edge with a concave one; a corner of more than three edges) is
+  closed by a **corner patch**, which is implementation-defined (spec/kernel.md § Implementation-defined
+  results). Its faces are `<feature>.extra`.
+- **Room.** A round touches each of its two faces along a line, and takes the strip of the face between that
+  line and the edge. Where the strip is not whole, because the line leaves the face or a hole, a slot or
+  another edge reaches into the strip, the result is implementation-defined too, and a tool may refuse it (`E5004`). A
+  hole that is made after the round has no such limit.
+
 **Chamfer distances.** `d` is measured on the adjacent face whose name sorts first, so the choice
 never depends on kernel numbering; `d2` on the other face.
 
-**Draft.** A positive angle makes the faces lean so that the body is narrower along `pull`. The
-faces turn about their intersection with the neutral plane.
+**Shell geometry.** The faces in `faces=` are **opened**; the others **stay**. Each face that stays gets
+a **wall**: its surface moved by the thickness along its normal, into the material, or away from it
+with `outward`.
+
+- Along an edge between two faces that stay, the two walls are extended (or trimmed) to where their
+  surfaces meet. The walls so have sharp edges wherever the body has them, at convex and at concave
+  edges, inward and `outward`; they are not rounded, and no face is added between them.
+- Along an edge between a face that stays and an opened one, the wall ends on the opened face's
+  surface, extended if need be.
+- The walls and the opened faces' surfaces bound a solid. An inward shell is the body less that solid; an
+  `outward` shell is that solid less the body. Without `faces=` nothing is opened, and the shell
+  has a closed cavity: the moved solid inward, the body itself with `outward`.
+- What is left of an opened face is its **rim**, on the same surface.
+
+So a shell has every face that stayed, one wall for each, and one rim for each opened face. It is
+`E5010` where this gives no solid with walls of the full thickness: a wall vanishes or turns over (a
+shell inside a convex round with a radius that is not larger than the thickness, or in an arm that is not wider than
+twice the thickness), or a point of a wall is closer than the thickness to a face that stayed. The
+message gives the limit of the thickness.
+
+**Draft geometry.** `angle=` is measured from the pull direction, not from where the face was: a leaning face that is
+drafted gets the angle, not the sum. With the unit vector **p** along `pull`:
+
+- A plane turns about the line in which it meets the neutral plane, until its outward normal **n** has
+  `n · p = sin(angle)`; of the two planes through the line that do, it is the one whose normal is nearer
+  to the face's own. A cylinder or cone whose axis is parallel to **p** and normal to the neutral plane
+  becomes the cone about that axis, through the circle in which it meets the neutral plane, with
+  the same condition on **n**. A positive angle so makes the body narrower along `pull` and a hole
+  wider; 0 makes the faces parallel to `pull`. The angle lies between −90 deg and 90 deg (`E5001`).
+- A face that joins a drafted face smoothly (their normals agree along the whole edge) is drafted
+  with it, and so are its smooth neighbours in turn.
+- Any other kind of face, a plane parallel to the neutral plane and a plane that no turn about its line brings
+  to the angle cannot lean: `E5002`, also when it is a smooth neighbour.
+- Every other face keeps its surface. All faces are extended or trimmed to where their surfaces meet,
+  as for a shell: edges stay sharp and no face is added.
+
+How a face of a shell or a draft is extended is defined for a plane, cylinder, cone, sphere and torus, which
+go on past the face's edges. For any other surface it is implementation-defined (spec/kernel.md
+§ Implementation-defined results).
+
+It is `E5010` where a face or an edge vanishes, or two drafted faces cross. The message gives the limit of
+the angle.
+
+The sides of an extrusion with `draft=` lean in the same way: the pull direction is the direction of the extrusion
+and the neutral plane is the profile's plane, so the outer sides close in and the sides of holes open up.
+The profile has lines, arcs and circles only (`E5003` for any other segment).
 
 **Rib.** The rib region is the polygon of the centerline and its projection along `direction` onto the
 `to` plane (or moved by `reach`); it is extruded symmetrically by `thickness` about the sketch plane

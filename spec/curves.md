@@ -121,11 +121,12 @@ polyline is made of exact pieces (cylinders, planes and tori for circles and str
 spline an implementation follows the same law within ε. Along a **helix** the frame is instead the
 helical one: `U` is the outward direction from the axis, made normal to `T`, so a profile keeps its
 attitude to the axis (a screw motion for a cylindrical helix). A sweep along a sketch keeps the
-rotation-minimizing frame (for a plane curve it is the frame of its normals).
+rotation-minimizing frame (for a plane curve it is the frame of its normals), unless a `guide=` turns the
+profile (spec/features.md § Sweep geometry). A guide of a path in space is `E5003`.
 
-The swept solid is the set of the profile's positions. Where it would cut through itself (a section
-wider than twice the path's radius of curvature, a spring whose wire is thicker than its pitch), the
-feature is `E5004`.
+The swept solid is the set of the profile's positions. Where it would cut through itself (a point of
+the section beyond the path's centre of curvature, a spring whose wire is thicker than its pitch, a path
+that comes back through the solid), the feature is `E5004`.
 
 **Measures.** A section whose centroid lies on the path gives a solid of volume `A · L` (the
 section's area by the path's length) and a side of area `P · L` (its perimeter); a round section of

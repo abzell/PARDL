@@ -17,6 +17,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from corpuslib import PI, PY, REF_HEAD, ROOT, write  # noqa: E402
+from defined import settled  # noqa: E402
 from framelib import IDENTITY, REF_FRAMES, check_frames, clean, frame, ref_tail  # noqa: E402
 
 
@@ -137,7 +138,7 @@ def valid():
     shutil.rmtree(d, ignore_errors=True)
     bundle(d, name)
     write(os.path.join(d, "parts", f"{name}.pdlprt"), source(name, title, BODY))
-    write(os.path.join(d, "expected.json"), json.dumps(expected, indent=2) + "\n")
+    write(os.path.join(d, "expected.json"), json.dumps(settled(name, expected, code), indent=2) + "\n")
     write(os.path.join(d, "reference.py"), code)
     print("wrote", name)
 

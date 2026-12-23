@@ -1,0 +1,23 @@
+pardl 0.2
+
+part lft_smooth_flat "A smooth loft of four sections with two flat sides" {
+  plane p1 from=plane.XY offset=10 mm
+  plane p2 from=plane.XY offset=40 mm
+  plane p3 from=plane.XY offset=55 mm
+  sketch s0 on plane.XY {
+    rect r center=(0 mm, 0 mm) w=20 mm h=20 mm
+  }
+  sketch s1 on p1 {
+    rect r center=(0 mm, 0 mm) w=28 mm h=20 mm
+  }
+  sketch s2 on p2 {
+    rect r center=(0 mm, 0 mm) w=12 mm h=20 mm
+  }
+  sketch s3 on p3 {
+    rect r center=(0 mm, 0 mm) w=18 mm h=20 mm
+  }
+  loft l sections=[s0.r, s1.r, s2.r, s3.r]
+
+  publish front = l.side(s0.r.bottom)
+  publish right = l.side(s0.r.right)
+}
