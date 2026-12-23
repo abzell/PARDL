@@ -21,7 +21,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
-from corpuslib import PI, SPLIT_TAIL, chain, clean, run_reference, sketch, write_case, write_error  # noqa: E402
+from corpuslib import PI, SPLIT_TAIL, chain, clean, look, look_tail, run_reference, sketch, write_case, write_error  # noqa: E402
 
 GX, GW = np.polynomial.legendre.leggauss(20)
 UX, UW = (GX + 1) / 2, GW / 2
@@ -423,7 +423,9 @@ def smooth_side(rows, weights, knots, mults, degree):
                                   row(Array1_int, [4] + [3] * (len(u) - 2) + [4]), degree, 3)
     for k in range(2, len(u)):
         assert surface.RemoveVKnot(k, 1, 1e-9)
-    return Face(BRepBuilderAPI_MakeFace(surface, 1e-7).Face())
+    side = Face(BRepBuilderAPI_MakeFace(surface, 1e-7).Face())
+    flat = np.linalg.matrix_rank(np.concatenate(q) - q[0][0], tol=1e-9) == 2
+    return Face(side.outer_wire()) if flat else side
 
 
 faces = [smooth_side(*x) for x in sides] + caps
@@ -473,7 +475,11 @@ def write_smooth(job):
         expected["published"] = {k: [v if isinstance(v, dict) else {"type": "bspline", "area_mm2": float(sides[v])}] for k, v in published.items()}
     if sweeps:
         expected["sweeps"] = [{"set": text, **check(s, c)[0]} for text, s, c in sweeps]
-    write_case(name, title, body, expected, code, tail=SPLIT_TAIL)
+    if published:
+        seen = look({k: v[0] for k, v in expected["published"].items()})
+        write_case(name, title, body, expected, code + "\n" + seen + look_tail(SPLIT_TAIL), tail="")
+    else:
+        write_case(name, title, body, expected, code, tail=SPLIT_TAIL)
 
 
 SMOOTH = []

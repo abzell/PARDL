@@ -25,6 +25,7 @@ out = ({
     "topology": {"solids": len(shape.solids()), "faces": len(shape.faces()),
                  "edges": len(shape.edges()), "vertices": len(shape.vertices())},
 })
+from OCP.BRepAdaptor import BRepAdaptor_Surface
 flat, bores = [], []
 for f in shape.faces():
     if f.geom_type == GeomType.PLANE:
@@ -36,6 +37,15 @@ for name, (kind, p, q) in look.items():
     if kind == 'plane':
         c, n, a = min(flat, key=lambda x: (x[0] - Vector(*p)).length + (x[1] - Vector(*q)).length)
         got = {'type': kind, 'normal': list(n), 'point_mm': list(c), 'area_mm2': a}
+    elif kind == 'sphere':
+        balls = [f for f in shape.faces() if f.geom_type == GeomType.SPHERE]
+        balls = [BRepAdaptor_Surface(f.wrapped).Sphere() for f in balls]
+        balls = [([b.Location().X(), b.Location().Y(), b.Location().Z()], b.Radius()) for b in balls]
+        c, r = min(balls, key=lambda b: (Vector(*b[0]) - Vector(*p)).length)
+        got = {'type': kind, 'centre_mm': c, 'radius_mm': r}
+    elif kind == 'bspline':
+        areas = [area(f) for f in shape.faces() if f.geom_type == GeomType.BSPLINE]
+        got = {'type': kind, 'area_mm2': min(areas, key=lambda a: abs(a - p))}
     else:
         x, y, r, lo, hi, dz = min(bores, key=lambda b: abs(b[0] - p[0]) + abs(b[1] - p[1]) + abs(b[2] - q))
         got = {'type': kind, 'axis': [0.0, 0.0, dz], 'axis_point_mm': [x, y, 0.0], 'radius_mm': r,

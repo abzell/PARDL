@@ -10,11 +10,24 @@ shape = offset(b, amount=2, openings=[b.faces().sort_by(Axis.Z)[-1]], kind=Kind.
 
 from OCP.GeomAbs import GeomAbs_C3
 from OCP.ShapeUpgrade import ShapeUpgrade_ShapeDivideContinuity
-_d = ShapeUpgrade_ShapeDivideContinuity(shape.wrapped)
-_d.SetBoundaryCriterion(GeomAbs_C3)
-_d.SetPCurveCriterion(GeomAbs_C3)
-_d.SetSurfaceCriterion(GeomAbs_C3)
-_d.Perform()
+
+
+def split(s):
+    d = ShapeUpgrade_ShapeDivideContinuity(s.wrapped)
+    d.SetBoundaryCriterion(GeomAbs_C3)
+    d.SetPCurveCriterion(GeomAbs_C3)
+    d.SetSurfaceCriterion(GeomAbs_C3)
+    d.Perform()
+    return d
+
+
+def area(f):
+    g = GProp_GProps()
+    BRepGProp.SurfaceProperties_s(split(f).Result(), g, 1e-12)
+    return g.Mass()
+
+
+_d = split(shape)
 from OCP.BRepGProp import BRepGProp
 from OCP.GProp import GProp_GProps
 # integrate to a relative precision of 1e-12 (the default quadrature is only good to about 1e-6)

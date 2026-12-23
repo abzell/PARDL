@@ -142,8 +142,9 @@ def chain(name, points):
 # The reference model measures the published faces itself: `look` gives for each name its kind and a
 # point (and the normal or the radius) that tells it apart, and the model reports the nearest face it has.
 assert REF_TAIL.count("print(json.dumps({") == 1 and REF_TAIL.endswith("}))\n")
-LOOK_TAIL = REF_TAIL.replace("print(json.dumps({", "out = ({")[:-len("}))\n")] + (
+LOOK = (
     "})\n"
+    "from OCP.BRepAdaptor import BRepAdaptor_Surface\n"
     "flat, bores = [], []\n"
     "for f in shape.faces():\n"
     "    if f.geom_type == GeomType.PLANE:\n"
@@ -157,8 +158,13 @@ LOOK_TAIL = REF_TAIL.replace("print(json.dumps({", "out = ({")[:-len("}))\n")] +
     "        got = {'type': kind, 'normal': list(n), 'point_mm': list(c), 'area_mm2': a}\n"
     "    elif kind == 'sphere':\n"
     "        balls = [f for f in shape.faces() if f.geom_type == GeomType.SPHERE]\n"
-    "        f = min(balls, key=lambda f: (f.center_location.position - Vector(*p)).length)\n"
-    "        got = {'type': kind, 'centre_mm': list(f.center_location.position), 'radius_mm': f.radius}\n"
+    "        balls = [BRepAdaptor_Surface(f.wrapped).Sphere() for f in balls]\n"
+    "        balls = [([b.Location().X(), b.Location().Y(), b.Location().Z()], b.Radius()) for b in balls]\n"
+    "        c, r = min(balls, key=lambda b: (Vector(*b[0]) - Vector(*p)).length)\n"
+    "        got = {'type': kind, 'centre_mm': c, 'radius_mm': r}\n"
+    "    elif kind == 'bspline':\n"
+    "        areas = [area(f) for f in shape.faces() if f.geom_type == GeomType.BSPLINE]\n"
+    "        got = {'type': kind, 'area_mm2': min(areas, key=lambda a: abs(a - p))}\n"
     "    else:\n"
     "        x, y, r, lo, hi, dz = min(bores, key=lambda b: abs(b[0] - p[0]) + abs(b[1] - p[1]) + abs(b[2] - q))\n"
     "        got = {'type': kind, 'axis': [0.0, 0.0, dz], 'axis_point_mm': [x, y, 0.0], 'radius_mm': r,\n"
@@ -168,21 +174,37 @@ LOOK_TAIL = REF_TAIL.replace("print(json.dumps({", "out = ({")[:-len("}))\n")] +
 )
 
 
+def look_tail(tail):
+    """The end of a reference model, `tail`, that measures the published faces as well."""
+    return tail.replace("print(json.dumps({", "out = ({")[:-len("}))\n")] + LOOK
+
+
+LOOK_TAIL = look_tail(REF_TAIL)
+
+
 # the integration is wrong on a surface of several spans (1e-3 of the volume); on its pieces it is right
 SPLIT_TAIL = (
     "from OCP.GeomAbs import GeomAbs_C3\n"
     "from OCP.ShapeUpgrade import ShapeUpgrade_ShapeDivideContinuity\n"
-    "_d = ShapeUpgrade_ShapeDivideContinuity(shape.wrapped)\n"
-    "_d.SetBoundaryCriterion(GeomAbs_C3)\n"
-    "_d.SetPCurveCriterion(GeomAbs_C3)\n"
-    "_d.SetSurfaceCriterion(GeomAbs_C3)\n"
-    "_d.Perform()\n"
+    "\n\ndef split(s):\n"
+    "    d = ShapeUpgrade_ShapeDivideContinuity(s.wrapped)\n"
+    "    d.SetBoundaryCriterion(GeomAbs_C3)\n"
+    "    d.SetPCurveCriterion(GeomAbs_C3)\n"
+    "    d.SetSurfaceCriterion(GeomAbs_C3)\n"
+    "    d.Perform()\n"
+    "    return d\n"
+    "\n\ndef area(f):\n"
+    "    g = GProp_GProps()\n"
+    "    BRepGProp.SurfaceProperties_s(split(f).Result(), g, 1e-12)\n"
+    "    return g.Mass()\n"
+    "\n\n_d = split(shape)\n"
 ) + REF_TAIL.replace("Properties_s(shape.wrapped", "Properties_s(_d.Result()")
 
 
 def look(published):
     """What the reference model needs to find the published faces."""
     return "look = " + repr({k: ("plane", f["point_mm"], f["normal"]) if f["type"] == "plane"
+                             else ("bspline", f["area_mm2"], None) if f["type"] == "bspline"
                              else ("sphere", f["centre_mm"], f["radius_mm"]) if f["type"] == "sphere"
                              else ("cylinder", f["axis_point_mm"], f["radius_mm"])
                              for k, f in published.items()}) + "\n"

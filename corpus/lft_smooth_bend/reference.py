@@ -36,7 +36,9 @@ def smooth_side(rows, weights, knots, mults, degree):
                                   row(Array1_int, [4] + [3] * (len(u) - 2) + [4]), degree, 3)
     for k in range(2, len(u)):
         assert surface.RemoveVKnot(k, 1, 1e-9)
-    return Face(BRepBuilderAPI_MakeFace(surface, 1e-7).Face())
+    side = Face(BRepBuilderAPI_MakeFace(surface, 1e-7).Face())
+    flat = np.linalg.matrix_rank(np.concatenate(q) - q[0][0], tol=1e-9) == 2
+    return Face(side.outer_wire()) if flat else side
 
 
 faces = [smooth_side(*x) for x in sides] + caps
@@ -45,11 +47,24 @@ shape = shape if shape.volume > 0 else Solid(shape.wrapped.Reversed())
 
 from OCP.GeomAbs import GeomAbs_C3
 from OCP.ShapeUpgrade import ShapeUpgrade_ShapeDivideContinuity
-_d = ShapeUpgrade_ShapeDivideContinuity(shape.wrapped)
-_d.SetBoundaryCriterion(GeomAbs_C3)
-_d.SetPCurveCriterion(GeomAbs_C3)
-_d.SetSurfaceCriterion(GeomAbs_C3)
-_d.Perform()
+
+
+def split(s):
+    d = ShapeUpgrade_ShapeDivideContinuity(s.wrapped)
+    d.SetBoundaryCriterion(GeomAbs_C3)
+    d.SetPCurveCriterion(GeomAbs_C3)
+    d.SetSurfaceCriterion(GeomAbs_C3)
+    d.Perform()
+    return d
+
+
+def area(f):
+    g = GProp_GProps()
+    BRepGProp.SurfaceProperties_s(split(f).Result(), g, 1e-12)
+    return g.Mass()
+
+
+_d = split(shape)
 from OCP.BRepGProp import BRepGProp
 from OCP.GProp import GProp_GProps
 # integrate to a relative precision of 1e-12 (the default quadrature is only good to about 1e-6)
