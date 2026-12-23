@@ -3,9 +3,12 @@ import json
 from math import cos, sin, pi, tan, radians
 from build123d import *
 
-shape = loft([Pos(0, 0, z) * Rectangle(w, h) for w, h, z in [(20, 30, 0), (30, 40, 20), (16, 24, 40)]])
+b = Pos(40, 45, 15) * Box(80, 90, 30) - Pos(10, 10, 10) * extrude(Polygon(*[(0, 0), (40, 0), (58, 24), (0, 67.5)], align=None), amount=20)
+mids = [(30, 10, 10), (59, 22, 10), (50, 10, 20)]
+e = [x for x in b.edges() if any((x.center() - Vector(*m)).length < 1e-6 for m in mids)]
+shape = fillet(e, 3)
 
-look = {'bottom': ('plane', [0.0, 0.0, 0.0], [0.0, 0.0, -1.0]), 'top': ('plane', [0.0, 0.0, 40.0], [0.0, 0.0, 1.0])}
+look = {'ball': ('sphere', [48.5, 13.0, 13.0], 3.0)}
 from OCP.BRepGProp import BRepGProp
 from OCP.GProp import GProp_GProps
 # integrate to a relative precision of 1e-12 (the default quadrature is only good to about 1e-6)
@@ -32,6 +35,10 @@ for name, (kind, p, q) in look.items():
     if kind == 'plane':
         c, n, a = min(flat, key=lambda x: (x[0] - Vector(*p)).length + (x[1] - Vector(*q)).length)
         got = {'type': kind, 'normal': list(n), 'point_mm': list(c), 'area_mm2': a}
+    elif kind == 'sphere':
+        balls = [f for f in shape.faces() if f.geom_type == GeomType.SPHERE]
+        f = min(balls, key=lambda f: (f.center_location.position - Vector(*p)).length)
+        got = {'type': kind, 'centre_mm': list(f.center_location.position), 'radius_mm': f.radius}
     else:
         x, y, r, lo, hi, dz = min(bores, key=lambda b: abs(b[0] - p[0]) + abs(b[1] - p[1]) + abs(b[2] - q))
         got = {'type': kind, 'axis': [0.0, 0.0, dz], 'axis_point_mm': [x, y, 0.0], 'radius_mm': r,

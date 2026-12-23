@@ -1,0 +1,43 @@
+{
+  "note": "Three equal rounds meet at each corner in an eighth of a ball. The volume is that of the block of the balls' centres grown by r: with a, b, c its sides, abc + 2r(ab + bc + ca) + pi r^2 (a + b + c) + 4/3 pi r^3. No I5011.",
+  "codes": [],
+  "volume_mm3": 23340.84937505542,
+  "area_mm2": 4726.265361880023,
+  "center_of_mass_mm": [
+    20.0,
+    15.0,
+    10.0
+  ],
+  "bbox_min_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    40.0,
+    30.0,
+    20.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 26
+  },
+  "sweeps": [
+    {
+      "set": {
+        "t": "5 mm"
+      },
+      "volume_mm3": 22235.98775598299,
+      "bbox_min_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        40.0,
+        30.0,
+        20.0
+      ]
+    }
+  ]
+}

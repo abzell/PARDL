@@ -47,7 +47,7 @@ multi-segment entities: `profile.c1`, `profile.r1.top`. Rectangle roles are `bot
 of a projection with several (format 0.2, spec/projection.md) `e0`, `e1`, .... Inline
 profiles use `rect.bottom` ... `rect.left` and `circle`.
 
-A face that no rule names (for example a corner patch where fillets meet, spec/features.md § Fillet
+A face that no rule names (for example the ball or the patch at a corner where fillets meet, spec/features.md § Fillet
 geometry) is called `<feature>.extra`. Its name is stable but cannot be told apart from similar faces except by ordinal.
 
 ### Nested patterns and mirrors

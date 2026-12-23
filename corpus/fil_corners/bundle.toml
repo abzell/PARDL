@@ -1,0 +1,5 @@
+format = "0.1"
+name = "fil_corners"
+entry = "parts/fil_corners.pdlprt"
+units = "mm"
+license = "Apache-2.0"

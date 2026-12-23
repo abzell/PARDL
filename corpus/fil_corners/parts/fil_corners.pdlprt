@@ -1,11 +1,12 @@
 pardl 0.2
 
-part imp_corners_fillet "A block with every edge under a fillet" {
+part fil_corners "A block with every edge under a fillet" {
+  param t = 3 mm range(1 mm, 5 mm)
   sketch s on plane.XY {
     rect r corner=(0 mm, 0 mm) w=40 mm h=30 mm
   }
   extrude b from s.r distance=20 mm
-  fillet f edges=[b.cap_end, b.cap_start, edge(b.side(s.r.bottom) & b.side(s.r.right)), edge(b.side(s.r.right) & b.side(s.r.top)), edge(b.side(s.r.top) & b.side(s.r.left)), edge(b.side(s.r.bottom) & b.side(s.r.left))] r=3 mm
+  fillet f edges=[b.cap_end, b.cap_start, edge(b.side(s.r.bottom) & b.side(s.r.right)), edge(b.side(s.r.right) & b.side(s.r.top)), edge(b.side(s.r.top) & b.side(s.r.left)), edge(b.side(s.r.bottom) & b.side(s.r.left))] r=t
 
   tag t0 = f.face(b.cap_end & b.side(s.r.bottom))
   tag u0 = f.face(b.cap_start & b.side(s.r.bottom))

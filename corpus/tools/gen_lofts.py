@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Corpus cases for lofts without a guide (spec/features.md § Loft geometry): lft_* but the guided ones, and
-imp_loft_smooth.
+"""Corpus cases for lofts without a guide (spec/features.md § Loft geometry): lft_* but the guided ones.
 
 A ruled loft, and any loft of two sections, is bounded by surfaces S(f, t) = (1 - t) a(f) + t b(f)
 between corresponding points of two sections, and by its caps, which are such surfaces too: from a
@@ -8,8 +7,9 @@ point of the plane to the section. Volume, area and centre of mass are surface i
 theorem) of these closed forms by Gauss quadrature. The sections are written down here in the pairing the
 chapter gives; that it has the least sum of squared distances is asserted. Every value is asserted against
 a build123d model that joins the paired curves by ruled faces, or by a loft of polygons given in that
-order. The smooth loft of three sections is implementation-defined between them: its values are the
-model's, for information, and marked. Invalid cases give the code and its line.
+order. The sides of a smooth loft are S(f, u) = sum N_k(u) P_k(f), N_k the natural cubic splines over the
+distances of the sections' centroids: their values are the same integrals over every span, and the model is
+the B-spline surface through poles that follow the same splines. Invalid cases give the code and its line.
 
 Usage: B123_PYTHON=/path/to/python-with-build123d python3 corpus/tools/gen_lofts.py
 """
@@ -21,7 +21,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
-from corpuslib import LOOK_TAIL, PI, chain, clean, line, look, run_reference, sketch, write_case, write_error  # noqa: E402
+from corpuslib import PI, SPLIT_TAIL, chain, clean, run_reference, sketch, write_case, write_error  # noqa: E402
 
 GX, GW = np.polynomial.legendre.leggauss(20)
 UX, UW = (GX + 1) / 2, GW / 2
@@ -325,28 +325,227 @@ valid("lft_ellipse", "A circle lofted to an ellipse",
       "shape = shape if shape.volume > 0 else Solid(shape.wrapped.Reversed())\n", None)
 
 
-def smooth():
-    """Between its sections a smooth loft is open: the values are the model's, and marked."""
-    code = "shape = loft([Pos(0, 0, z) * Rectangle(w, h) for w, h, z in [(20, 30, 0), (30, 40, 20), (16, 24, 40)]])\n"
-    got = run_reference(code)
-    marked = ["volume_mm3", "area_mm2", "center_of_mass_mm", "bbox_min_mm", "bbox_max_mm"]
-    expected = {
-        "note": "The middle section is drawn from another corner. What spec/kernel.md § Implementation-defined results guarantees "
-                "is compared: a solid of six faces, twelve edges and eight vertices, the names of the faces, and I5011.",
-        "codes": [], "info": ["I4201", "I4201", "I4201", "I5011"], **{k: got[k] for k in marked},
-        "topology": {"solids": 1, "faces": 6, "edges": 12, "vertices": 8},
-        "implementation_defined": marked, "baseline": marked,
-        "published": {"bottom": [{"type": "plane", "normal": [0.0, 0.0, -1.0], "point_mm": [0.0, 0.0, 0.0], "area_mm2": 600.0}],
-                      "top": [{"type": "plane", "normal": [0.0, 0.0, 1.0], "point_mm": [0.0, 0.0, 40.0], "area_mm2": 384.0}]},
-        "sweeps": [{"set": {"h": "36 mm"}, **{k: run_reference(code.replace("40, 20", "36, 20"))[k] for k in marked}}],
-    }
-    write_case("imp_loft_smooth", "A smooth loft of three sections",
+# --- smooth lofts: cubic splines through the corresponding points
+class Smooth:
+    """The splines N_k(u) with natural ends, 1 at u_k and 0 at the other parameters, on every span."""
+
+    def __init__(self, centres):
+        c = np.array(centres, float)
+        self.u = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(c, axis=0), axis=1))])
+        n, h = len(self.u), np.diff(self.u)
+        a, b = np.eye(n), np.zeros((n, n))  # a s'' = b P
+        for i in range(1, n - 1):
+            a[i, i - 1:i + 2] = h[i - 1] / 6, (h[i - 1] + h[i]) / 3, h[i] / 6
+            b[i, i - 1:i + 2] = 1 / h[i - 1], -1 / h[i - 1] - 1 / h[i], 1 / h[i]
+        self.bend = np.linalg.solve(a, b)
+
+    def at(self, u):
+        """N_k(u) and its derivative as arrays over k."""
+        i = min(max(int(np.searchsorted(self.u, u)) - 1, 0), len(self.u) - 2)
+        h = self.u[i + 1] - self.u[i]
+        q, one = (u - self.u[i]) / h, np.eye(len(self.u))
+        p = 1 - q
+        m, k = self.bend[i], self.bend[i + 1]
+        return (p * one[i] + q * one[i + 1] + h * h / 6 * ((p ** 3 - p) * m + (q ** 3 - q) * k),
+                (one[i + 1] - one[i]) / h + h / 6 * ((1 - 3 * p * p) * m + (3 * q * q - 1) * k))
+
+
+def smooth_solid(sections, centres):
+    """Volume, area and centre of mass of the smooth loft of paired sections, and the area of every side."""
+    s = Smooth(centres)
+    total, sides = np.zeros(5), []
+    for curves in zip(*sections):
+        n = curves[0].panels * 4
+        f, w = (np.add.outer(np.arange(n), UX) / n).ravel(), np.tile(UW / n, n)
+        p, d = np.array([c.p(f) for c in curves]), np.array([c.d(f) for c in curves])
+        side = np.zeros(5)
+        for lo, hi in zip(s.u, s.u[1:]):
+            for t, wt in zip(UX, UW):
+                v, dv = s.at(lo + (hi - lo) * t)
+                x, nn = np.tensordot(v, p, 1), np.cross(np.tensordot(v, d, 1), np.tensordot(dv, p, 1))
+                k = w * wt * (hi - lo)
+                side += [np.sum(k * np.linalg.norm(nn, axis=1)), np.sum(k * np.einsum("ij,ij->i", x, nn)) / 3,
+                         *(np.sum(k[:, None] * x * x * nn, axis=0) / 2)]
+        total, sides = total + side, sides + [side[0]]
+    first, last = sections[0], sections[-1]
+    total = total + sum(patch(Point(first[0].p(np.zeros(1))[0]), c) for c in first)
+    total = total + sum(patch(c, Point(last[0].p(np.zeros(1))[0])) for c in last)
+    return total[1], total[0], total[2:] / total[1], sides
+
+
+def smooth_box(sections, centres):
+    """The box of the sides, by a grid that closes in on each extreme."""
+    s, box = Smooth(centres), []
+    for sign in (-1, 1):
+        for axis in range(3):
+            best = -np.inf
+            for curves in zip(*sections):
+                (f0, f1), (u0, u1) = (0.0, 1.0), (0.0, s.u[-1])
+                for _ in range(12):
+                    f, u = np.linspace(f0, f1, 81), np.linspace(u0, u1, 81)
+                    x = sign * np.array([s.at(k)[0] for k in u]) @ np.array([c.p(f)[:, axis] for c in curves])
+                    i, j = np.unravel_index(int(np.argmax(x)), x.shape)
+                    best = max(best, x[i, j])
+                    df, du = (f1 - f0) / 20, (u1 - u0) / 20
+                    f0, f1, u0, u1 = max(f[j] - df, 0.0), min(f[j] + df, 1.0), max(u[i] - du, 0.0), min(u[i] + du, s.u[-1])
+            box.append(sign * best)
+    return clean(box[:3]), clean(box[3:])
+
+
+SMOOTH_REF = """
+import numpy as np
+from scipy.interpolate import CubicSpline
+from OCP.Geom import Geom_BSplineSurface
+from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeFace
+from OCP.collections import Array1_double, Array1_int, Array2_double, Array2_gp_Pnt
+from OCP.gp import gp_Pnt
+
+
+def row(kind, values):
+    a = kind(1, len(values))
+    for i, v in enumerate(values):
+        a.SetValue(i + 1, v)
+    return a
+
+
+def smooth_side(rows, weights, knots, mults, degree):
+    # a cubic Bezier piece per span, from the values and slopes of the spline through each row of poles
+    s = CubicSpline(u, np.array(rows), axis=0, bc_type='natural')
+    q = [s(u[0])]
+    for lo, hi in zip(u, u[1:]):
+        q += [s(lo) + s(lo, 1) * (hi - lo) / 3, s(hi) - s(hi, 1) * (hi - lo) / 3, s(hi)]
+    poles, w = Array2_gp_Pnt(1, len(weights), 1, len(q)), Array2_double(1, len(weights), 1, len(q))
+    for j, r in enumerate(q):
+        for i, p in enumerate(r):
+            poles.SetValue(i + 1, j + 1, gp_Pnt(*map(float, p)))
+            w.SetValue(i + 1, j + 1, weights[i])
+    surface = Geom_BSplineSurface(poles, w, row(Array1_double, knots), row(Array1_double, u), row(Array1_int, mults),
+                                  row(Array1_int, [4] + [3] * (len(u) - 2) + [4]), degree, 3)
+    for k in range(2, len(u)):
+        assert surface.RemoveVKnot(k, 1, 1e-9)
+    return Face(BRepBuilderAPI_MakeFace(surface, 1e-7).Face())
+
+
+faces = [smooth_side(*x) for x in sides] + caps
+shape = Solid(Shell(faces))
+shape = shape if shape.volume > 0 else Solid(shape.wrapped.Reversed())
+"""
+
+
+def smooth_ref(sections, centres):
+    sides, caps = [], []
+    for curves in zip(*sections):
+        if isinstance(curves[0], Seg):
+            sides.append(([[c.a.tolist(), c.b.tolist()] for c in curves], [1.0, 1.0], [0.0, 1.0], [2, 2], 1))
+        else:  # whole circles: the square around each
+            w = math.sqrt(0.5)
+            ring = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1), (1, 0)]
+            sides.append(([[(c.c + c.r * (x * c.x + y * c.y)).tolist() for x, y in ring] for c in curves],
+                          [1.0, w] * 4 + [1.0], [0.0, 0.25, 0.5, 0.75, 1.0], [3, 2, 2, 2, 3], 2))
+    for s in (sections[0], sections[-1]):
+        if isinstance(s[0], Seg):
+            caps.append(f"Face(Wire.make_polygon({[tuple(c.a.tolist()) for c in s]!r}))")
+        else:
+            caps.append(f"Pos{tuple(s[0].c.tolist())!r} * Face(Wire.make_circle({s[0].r!r}))")
+    return f"u = {Smooth(centres).u.tolist()!r}\nsides = {sides!r}\ncaps = [{', '.join(caps)}]" + SMOOTH_REF
+
+
+def write_smooth(job):
+    name, title, body, note, sections, centres, faces, published, sweeps = job
+
+    def check(s, c):
+        for a, b in zip(s, s[1:]):
+            if len(a) > 1:
+                nearest(a, b)
+        v, a, m, sides = smooth_solid(s, c)
+        lo, hi = smooth_box(s, c)
+        code = smooth_ref(s, c)
+        got = run_reference(code, SPLIT_TAIL)
+        assert abs(v - got["volume_mm3"]) < 5e-7 * v, (name, v, got)
+        assert abs(a - got["area_mm2"]) < 5e-7 * a, (name, a, got)
+        assert np.allclose(m, got["center_of_mass_mm"], atol=3e-6), (name, m, got)
+        assert np.allclose([*lo, *hi], got["bbox_min_mm"] + got["bbox_max_mm"], atol=2e-5), (name, lo, hi, got)
+        return {"volume_mm3": float(v), "area_mm2": float(a), "center_of_mass_mm": clean(m), "bbox_min_mm": lo, "bbox_max_mm": hi}, code, sides
+
+    values, code, sides = check(sections, centres)
+    expected = {"note": note, "codes": [], **values, "topology": {"solids": 1, "faces": faces}}
+    if published:
+        expected["published"] = {k: [v if isinstance(v, dict) else {"type": "bspline", "area_mm2": float(sides[v])}] for k, v in published.items()}
+    if sweeps:
+        expected["sweeps"] = [{"set": text, **check(s, c)[0]} for text, s, c in sweeps]
+    write_case(name, title, body, expected, code, tail=SPLIT_TAIL)
+
+
+SMOOTH = []
+
+
+def rects(*items):
+    """Sections (w, h, z) about the z axis, and their centroids."""
+    return [polygon(box_points(*q)) for q in items], [(0, 0, q[2]) for q in items]
+
+
+SMOOTH.append(("lft_smooth", "A smooth loft of three sections",
                "  param h = 40 mm range(32 mm, 44 mm)\n" + UP + UPPER + sketch("a", "plane.XY", "rect r center=(0 mm, 0 mm) w=20 mm h=30 mm")
                + "  sketch b on up {\n    line l0 start=(15 mm, h / 2) end=(-15 mm, h / 2)\n    line l1 start=(-15 mm, h / 2) end=(-15 mm, -h / 2)\n"
                "    line l2 start=(-15 mm, -h / 2) end=(15 mm, -h / 2)\n    line l3 start=(15 mm, -h / 2) end=(15 mm, h / 2)\n  }\n"
                + sketch("c", "high", "rect r center=(0 mm, 0 mm) w=16 mm h=24 mm") + "  loft l sections=[a.r, b, c.r]\n"
-               "\n  publish bottom = l.cap_start\n  publish top = l.cap_end\n", expected,
-               code + "\n" + look({k: v[0] for k, v in expected["published"].items()}) + LOOK_TAIL, tail="")
+               "\n  publish bottom = l.cap_start\n  publish top = l.cap_end\n  publish front = l.side(a.r.bottom)\n",
+               "The middle section is drawn from another corner. The width at the height z is the natural cubic spline through 20, 30 and 16, "
+               "the depth the one through 30, 40 and 24; both are a little larger somewhere than at the middle section. No I5011.",
+               *rects((20, 30, 0), (30, 40, 20), (16, 24, 40)), 6,
+               {"bottom": {"type": "plane", "normal": [0.0, 0.0, -1.0], "point_mm": [0.0, 0.0, 0.0], "area_mm2": 600.0},
+                "top": {"type": "plane", "normal": [0.0, 0.0, 1.0], "point_mm": [0.0, 0.0, 40.0], "area_mm2": 384.0}, "front": 0},
+               [({"h": "36 mm"}, *rects((20, 30, 0), (30, 36, 20), (16, 24, 40)))]))
+
+
+def flat_front(sections):
+    """The front side (y = -10) of sections whose depth is the same: its area and centroid."""
+    s = Smooth([(0, 0, z) for _, z in sections])
+    w = np.array([q[0] for q in sections], float)
+    a = m = 0.0
+    for lo, hi in zip(s.u, s.u[1:]):
+        for t, wt in zip(UX, UW):
+            z = lo + (hi - lo) * t
+            v = wt * (hi - lo) * (s.at(z)[0] @ w)
+            a, m = a + v, m + v * z
+    return {"type": "plane", "normal": [0.0, -1.0, 0.0], "point_mm": [0.0, -10.0, float(m / a)], "area_mm2": float(a)}
+
+
+STEPS = [(20, 0), (28, 10), (12, 40), (18, 55)]
+SMOOTH.append(("lft_smooth_flat", "A smooth loft of four sections with two flat sides",
+               "".join(f"  plane p{i} from=plane.XY offset={z} mm\n" for i, (_, z) in enumerate(STEPS) if i)
+               + "".join(sketch(f"s{i}", f"p{i}" if i else "plane.XY", f"rect r center=(0 mm, 0 mm) w={w} mm h=20 mm") for i, (w, _) in enumerate(STEPS))
+               + "  loft l sections=[s0.r, s1.r, s2.r, s3.r]\n\n  publish front = l.side(s0.r.bottom)\n  publish right = l.side(s0.r.right)\n",
+               "The sections lie 10, 30 and 15 mm apart, and so do the parameters of the splines. The depth stays 20 mm: the front and "
+               "the back are planes with curved edges.",
+               *rects(*[(w, 20, z) for w, z in STEPS]), 6, {"front": flat_front(STEPS), "right": 1}, None))
+
+R, Q = 40.0, math.sqrt(0.5)
+
+
+def bend_section(o, y, centre, out):
+    """A rectangle 2o by 2y about `centre`, its first axis pointing out of the bend."""
+    return polygon([np.array(centre) + s * o * np.array(out) + np.array([0, t * y, 0]) for s, t in ((1, -1), (-1, -1), (-1, 1), (1, 1))])
+
+
+ELBOW = [((0, 0, 0), (-1, 0, 0), 10, 8), ((R - R * Q, 0, R * Q), (-Q, 0, Q), 7, 6), ((R, 0, R), (0, 0, 1), 10, 8)]
+SMOOTH.append(("lft_smooth_bend", "A smooth loft around a bend",
+               f"  plane mid from=plane.XY offset={R * Q!r} mm angle=45 deg about=axis.Y\n  plane side from=plane.YZ offset=40 mm\n"
+               + sketch("a", "plane.XY", "rect r center=(0 mm, 0 mm) w=20 mm h=16 mm")
+               + sketch("b", "mid", f"rect r center=({R * Q - R!r} mm, 0 mm) w=14 mm h=12 mm")
+               + sketch("c", "side", "rect r center=(0 mm, 40 mm) w=16 mm h=20 mm") + "  loft l sections=[a.r, b.r, c.r]\n",
+               "The sections stand at 0, 45 and 90 deg of a quarter circle. The parameters of the splines are the distances of the "
+               "sections' centroids, the same for the outer edges, which are longer, and the inner ones.",
+               [bend_section(o, y, c, out) for c, out, o, y in ELBOW], [q[0] for q in ELBOW], 6, None, None))
+
+ROUND = [((0, 0, 0), 10), ((5, 0, 15), 6), ((2, 3, 40), 9)]
+SMOOTH.append(("lft_smooth_round", "A smooth loft of three circles",
+               "  plane mid from=plane.XY offset=15 mm\n" + UPPER
+               + "".join(sketch(n, p, f"circle c center=({c[0]} mm, {c[1]} mm) r={r} mm") for n, p, (c, r) in zip("abc", ("plane.XY", "mid", "high"), ROUND))
+               + "  loft l sections=[a.c, b.c, c.c]\n\n  publish side = l.side(a.c)\n",
+               "Points at the same angle belong together, so every level is a circle; its centre and radius follow the splines, whose parameters "
+               "are the distances of the centres, sqrt(250) and sqrt(643).",
+               [[Arc(c, (1, 0, 0), (0, 1, 0), float(r), 0, 2 * PI)] for c, r in ROUND], [q[0] for q in ROUND], 3, {"side": 0}, None))
 
 
 def errors():
@@ -369,10 +568,17 @@ def errors():
                 "  plane side from=plane.YZ offset=30 mm\n" + rect_a + sketch("b", "side", "rect r center=(0 mm, 0 mm) w=16 mm h=10 mm")
                 + "  loft l sections=[a.r, b.r]\n",
                 "E5002", "loft l", "The centre of the second section lies in the plane of the first, so there is no way to leave it.")
+    dip = Smooth([(0, 0, 0), (0, 0, 10), (0, 0, 40)])
+    assert min(dip.at(u)[0] @ [30, 2, 20] for u in np.linspace(0, 40, 81)) < -5
+    write_error("lft_err_cross", "A smooth loft whose sides cross",
+                "  plane near from=plane.XY offset=10 mm\n" + UPPER
+                + "".join(sketch(n, p, f"rect r center=(0 mm, 0 mm) w={w} mm h=30 mm") for n, p, w in [("a", "plane.XY", 30), ("b", "near", 2), ("c", "high", 20)])
+                + "  loft l sections=[a.r, b.r, c.r]\n",
+                "E5004", "loft l", "The spline through the widths 30, 2 and 20 falls below 0 after the second section.")
 
 
 if __name__ == "__main__":
     with ThreadPoolExecutor(max_workers=os.cpu_count() or 4) as pool:
         list(pool.map(write_valid, JOBS))
-    smooth()
+        list(pool.map(write_smooth, SMOOTH))
     errors()

@@ -6,6 +6,13 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
+- The surface of a smooth loft and the ball at a corner (#108, #110, ADR 0067; `spec/features.md` § Loft geometry,
+  § Fillet geometry): the sides of a smooth loft of three or more sections are the cubic splines with natural ends
+  through corresponding points, over the distances of the sections' centroids; a side that lies in a plane is a `plane`.
+  Three equal rounds between plane faces meet in a ball, at any angles, convex or concave. Both leave
+  the list of implementation-defined results, so they have no `I5011`; corners with other radii, chamfers or curved
+  faces stay on it. A loft whose sides cross is `E5004`. Cases `lft_smooth*`, `lft_err_cross`, `fil_corners`,
+  `fil_corner_slant` and `fil_corner_concave`; `imp_loft_smooth` and `imp_corners_fillet` are replaced by them.
 - Names of nested copies (#142, ADR 0063; `spec/naming.md` § Nested patterns and mirrors): a copy made by
   patterns and mirrors of one another is named by its label at every level, outermost first
   (`c.i2.i1.i3.wall`, `my.m2.wall`); a mirror's own label and the originals at the end are left out.
@@ -36,7 +43,7 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   `imp_*` alone; those of `imp_shell_spline`, given for information, were 1e-3 off by the model's integration
   and are corrected.
 - Implementation-defined results (#113, ADR 0066; `spec/kernel.md` § Implementation-defined results): a closed
-  list of the four results that may differ between implementations (smooth lofts of three or more sections, corner
+  list of the results that may differ between implementations (corner
   patches, a round without room on its face, the extension of a free-form face), with what is guaranteed for
   each. A tool reports `I5011` (new) for one, and `implementation_defined` in `expected.json` marks the values a
   runner does not compare. Around them, `spec/features.md` § Loft geometry defines the direction of the sections, which

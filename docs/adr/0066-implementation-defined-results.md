@@ -1,6 +1,6 @@
 # 0066. Which results stay open, and how lofts and rounds are defined up to there
 
-- Status: accepted
+- Status: accepted; the list is shorter since 0067
 - Date: 2026-12-23
 
 ## Context

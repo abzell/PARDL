@@ -239,12 +239,20 @@ here are those of a loft without a guide; § Guided loft below has its own.
   planes these are the points at the same angle. Two loops with more than one such shift are `E5003`.
 - **`ruled`, and every loft of two sections.** Each side is the surface of the straight lines between
   corresponding points of two consecutive sections. A loft of two sections is the same with and without `ruled`.
-- **A smooth loft of three or more sections** passes through every section. Between the sections its
-  surface is implementation-defined (spec/kernel.md § Implementation-defined results).
+- **A smooth loft of three or more sections.** Let `P_1(f) ... P_n(f)` be points of the n sections that belong together,
+  each to the one before. The side's curve through them is the cubic spline with natural ends of
+  spec/curves.md § `curve3d <name> spline`, but with parameters that are the same for every f: `u_1 = 0`
+  and `u_k = u_{k-1} + |c_k - c_{k-1}|`, c_k the centroid of the area of section k. So `s(u_k) = P_k(f)`, `s` and its
+  first and second derivatives are continuous at `u_2 ... u_{n-1}`, and `s'' = 0` at `u_1` and `u_n`. The side is
+  the surface of these curves, `S(f, u) = N_1(u) · P_1(f) + ... + N_n(u) · P_n(f)`, with `N_k` the
+  spline of this kind that is 1 at `u_k` and 0 at the other parameters. With two sections it would be straight, as above.
+- **No solid.** It is `E5004` where the sides cross each other, themselves or a cap. A smooth loft can overshoot
+  where the size changes quickly between two sections that are close together; one more section, or `ruled`, helps.
 - **Faces.** `cap_start` is the first section, `cap_end` the last. A side has the name of the segment of the
   first section it starts from; a ruled loft of more than two sections has one for each pair of
   sections, told apart by ordinals, less those that lie on one surface (spec/naming.md § One face, several
-  kernel faces). A smooth loft has one side face per segment of the first section.
+  kernel faces). A smooth loft has one side face per segment of the first section. It is a `plane` where all of
+  the side lies in one plane, and `bspline` otherwise.
 
 **Sweep geometry.** The path of a sketch is a chain `C(s)`, `s` its arc length from its start and `T(s)`
 its unit tangent.
@@ -368,9 +376,16 @@ points, blends between faces that need not share an edge, and full rounds:
 - **Two rounds at a corner of three edges**, both at convex edges or both at concave ones: the two rounds
   are extended or trimmed to where their surfaces meet, and to the surfaces of the faces at the
   corner. They meet in an edge, a mitre; no face is added.
-- **Any other corner** where rounded edges meet (all three edges of it, a convex one with a concave one, or a corner
-  of more than three edges) is closed by a **corner patch**, which is implementation-defined
-  (spec/kernel.md § Implementation-defined results). Its faces are `<feature>.extra`.
+- **Three equal rounds at a corner of three plane faces**, all three edges convex or all three concave, each
+  with the same constant radius r of one `fillet` (circular section): the corner is closed by a piece of the
+  **ball** of radius r that touches the three planes, on the inside of the material at a convex corner and outside it
+  at a concave one. The faces may meet at any angles. The axes of the three rounds meet in the ball's centre c; each round ends in the
+  plane through c normal to its edge, where it meets the ball in an arc of radius r without a crease.
+  The corner has one face, a `sphere` bounded by the three arcs, called `<feature>.extra`.
+- **Any other corner** where rounded edges meet (all three edges with different or varying radii, with a chamfer,
+  or with a face that is not a plane; a convex edge with a concave one; a corner of more than three edges) is
+  closed by a **corner patch**, which is implementation-defined (spec/kernel.md § Implementation-defined
+  results). Its faces are `<feature>.extra`.
 - **Room.** A round touches each of its two faces along a line, and takes the strip of the face between that
   line and the edge. Where the strip is not whole, because the line leaves the face or a hole, a slot or
   another edge reaches into the strip, the result is implementation-defined too, and a tool may refuse it (`E5004`). A

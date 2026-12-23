@@ -1,6 +1,6 @@
 pardl 0.2
 
-part imp_loft_smooth "A smooth loft of three sections" {
+part lft_smooth "A smooth loft of three sections" {
   param h = 40 mm range(32 mm, 44 mm)
   plane up from=plane.XY offset=20 mm
   plane high from=plane.XY offset=40 mm
@@ -20,4 +20,5 @@ part imp_loft_smooth "A smooth loft of three sections" {
 
   publish bottom = l.cap_start
   publish top = l.cap_end
+  publish front = l.side(a.r.bottom)
 }

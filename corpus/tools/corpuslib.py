@@ -155,6 +155,10 @@ LOOK_TAIL = REF_TAIL.replace("print(json.dumps({", "out = ({")[:-len("}))\n")] +
     "    if kind == 'plane':\n"
     "        c, n, a = min(flat, key=lambda x: (x[0] - Vector(*p)).length + (x[1] - Vector(*q)).length)\n"
     "        got = {'type': kind, 'normal': list(n), 'point_mm': list(c), 'area_mm2': a}\n"
+    "    elif kind == 'sphere':\n"
+    "        balls = [f for f in shape.faces() if f.geom_type == GeomType.SPHERE]\n"
+    "        f = min(balls, key=lambda f: (f.center_location.position - Vector(*p)).length)\n"
+    "        got = {'type': kind, 'centre_mm': list(f.center_location.position), 'radius_mm': f.radius}\n"
     "    else:\n"
     "        x, y, r, lo, hi, dz = min(bores, key=lambda b: abs(b[0] - p[0]) + abs(b[1] - p[1]) + abs(b[2] - q))\n"
     "        got = {'type': kind, 'axis': [0.0, 0.0, dz], 'axis_point_mm': [x, y, 0.0], 'radius_mm': r,\n"
@@ -164,9 +168,22 @@ LOOK_TAIL = REF_TAIL.replace("print(json.dumps({", "out = ({")[:-len("}))\n")] +
 )
 
 
+# the integration is wrong on a surface of several spans (1e-3 of the volume); on its pieces it is right
+SPLIT_TAIL = (
+    "from OCP.GeomAbs import GeomAbs_C3\n"
+    "from OCP.ShapeUpgrade import ShapeUpgrade_ShapeDivideContinuity\n"
+    "_d = ShapeUpgrade_ShapeDivideContinuity(shape.wrapped)\n"
+    "_d.SetBoundaryCriterion(GeomAbs_C3)\n"
+    "_d.SetPCurveCriterion(GeomAbs_C3)\n"
+    "_d.SetSurfaceCriterion(GeomAbs_C3)\n"
+    "_d.Perform()\n"
+) + REF_TAIL.replace("Properties_s(shape.wrapped", "Properties_s(_d.Result()")
+
+
 def look(published):
     """What the reference model needs to find the published faces."""
     return "look = " + repr({k: ("plane", f["point_mm"], f["normal"]) if f["type"] == "plane"
+                             else ("sphere", f["centre_mm"], f["radius_mm"]) if f["type"] == "sphere"
                              else ("cylinder", f["axis_point_mm"], f["radius_mm"])
                              for k, f in published.items()}) + "\n"
 

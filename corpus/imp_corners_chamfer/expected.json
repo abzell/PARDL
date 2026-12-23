@@ -1,5 +1,5 @@
 {
-  "note": "Three worked edges meet at each corner, whose patch is implementation-defined: its shape and number of faces, and with them volume, area and centre of mass. The box and the names of the twelve faces along the edges are not.",
+  "note": "Three worked edges meet at each corner, whose patch is implementation-defined for a chamfer: its shape and number of faces, and with them volume, area and centre of mass. The box and the names of the twelve faces along the edges are not.",
   "codes": [],
   "info": [
     "I4201",

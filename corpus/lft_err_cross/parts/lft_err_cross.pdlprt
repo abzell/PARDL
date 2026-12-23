@@ -1,0 +1,16 @@
+pardl 0.2
+
+part lft_err_cross "A smooth loft whose sides cross" {
+  plane near from=plane.XY offset=10 mm
+  plane high from=plane.XY offset=40 mm
+  sketch a on plane.XY {
+    rect r center=(0 mm, 0 mm) w=30 mm h=30 mm
+  }
+  sketch b on near {
+    rect r center=(0 mm, 0 mm) w=2 mm h=30 mm
+  }
+  sketch c on high {
+    rect r center=(0 mm, 0 mm) w=20 mm h=30 mm
+  }
+  loft l sections=[a.r, b.r, c.r]
+}

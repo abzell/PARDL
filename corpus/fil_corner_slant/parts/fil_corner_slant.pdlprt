@@ -1,0 +1,15 @@
+pardl 0.2
+
+part fil_corner_slant "Three rounds at a corner that is not square" {
+  param t = 3 mm range(1 mm, 8 mm)
+  sketch s on plane.XY {
+    line l0 start=(0 mm, 0 mm) end=(40 mm, 0 mm)
+    line l1 start=(40 mm, 0 mm) end=(58 mm, 24 mm)
+    line l2 start=(58 mm, 24 mm) end=(0 mm, 67.5 mm)
+    line l3 start=(0 mm, 67.5 mm) end=(0 mm, 0 mm)
+  }
+  extrude b from s distance=20 mm
+  fillet f edges=[edge(b.cap_end & b.side(s.l0)), edge(b.cap_end & b.side(s.l1)), edge(b.side(s.l0) & b.side(s.l1))] r=t
+
+  publish ball = f.extra
+}

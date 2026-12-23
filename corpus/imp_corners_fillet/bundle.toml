@@ -1,5 +1,0 @@
-format = "0.1"
-name = "imp_corners_fillet"
-entry = "parts/imp_corners_fillet.pdlprt"
-units = "mm"
-license = "Apache-2.0"

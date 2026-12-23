@@ -1,0 +1,49 @@
+{
+  "note": "The sections lie 10, 30 and 15 mm apart, and so do the parameters of the splines. The depth stays 20 mm: the front and the back are planes with curved edges.",
+  "codes": [],
+  "volume_mm3": 21824.60317460318,
+  "area_mm2": 5246.579184404265,
+  "center_of_mass_mm": [
+    0.0,
+    0.0,
+    23.631707819678304
+  ],
+  "bbox_min_mm": [
+    -14.203348552596546,
+    -10.000000000000004,
+    0.0
+  ],
+  "bbox_max_mm": [
+    14.203348552596546,
+    10.000000000000004,
+    55.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 6
+  },
+  "published": {
+    "front": [
+      {
+        "type": "plane",
+        "normal": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "point_mm": [
+          0.0,
+          -10.0,
+          23.631707819678308
+        ],
+        "area_mm2": 1091.2301587301586
+      }
+    ],
+    "right": [
+      {
+        "type": "bspline",
+        "area_mm2": 1152.0594334719738
+      }
+    ]
+  }
+}
