@@ -26,7 +26,7 @@ part rod_clevis "Rod clevis, 20 mm pin" {
   tag gap_floor = slot.side(fork.gap.left)
 
   fillet root_round edges=[edge(gap_floor & jaw_inner_a), edge(gap_floor & jaw_inner_b)] r=4 mm
-  fillet nose_round edges=[edge(body.side(side.outline.right)#2 & body.side(side.outline.top)), edge(body.side(side.outline.right)#1 & body.side(side.outline.bottom))] r=4 mm
+  fillet nose_round edges=[edge(body.side(side.outline.right)#2 & body.side(side.outline.top)), edge(body.side(side.outline.right)#1 & body.side(side.outline.bottom))] r=3 mm
 
   hole pin_bore on=body.side(side.outline.top) at=(-(body_len - 20 mm), 0 mm) d=pin_dia end=through_all
   hole rod_thread on=body.side(side.outline.left) at=(0 mm, 0 mm) thread=thread depth=28 mm

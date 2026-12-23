@@ -20,6 +20,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
+import asm_models  # noqa: E402
 from corpuslib import PI, PY, REF_HEAD, ROOT, write  # noqa: E402
 from framelib import REF_FRAMES, check_frames, clean, ref_tail  # noqa: E402
 
@@ -265,6 +266,7 @@ def leaf_box(geom, p):
 
 
 def bundle(name, files, entry, expected, reference=None):
+    reference = reference or asm_models.reference(name)
     d = os.path.join(ROOT, name)
     shutil.rmtree(d, ignore_errors=True)
     write(os.path.join(d, "bundle.toml"),
