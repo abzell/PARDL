@@ -560,6 +560,37 @@ emit_connectors(
                        "info": ["I6014", "I6014"]}},
 )
 
+emit_connectors(
+    "con_suppressed_tag", "Plate with a tagged hole that is suppressed in one configuration",
+    "  sketch s on plane.XY {\n    rect r corner=(0 mm, 0 mm) w=60 mm h=40 mm\n  }\n"
+    "  extrude base from s.r distance=20 mm\n"
+    "  hole h on=base.cap_end at=(45 mm, 20 mm) d=10 mm end=through_all\n"
+    "  tag wall = h.wall\n"
+    "  tag bearing = wall\n\n"
+    "  connector seat origin=bearing z=+Z\n"
+    "  connector top origin=base.cap_end z=base.cap_end\n"
+    "  publish bore = bearing\n\n"
+    "  config plain { suppress h }\n",
+    "A connector and a published face that refer to a suppressed feature through a tag, also a tag of a "
+    "tag, are suppressed with it in that configuration (information I6014 for each); the tags themselves "
+    "name nothing there and are no error.",
+    48000 - PI * 25 * 20, [0, 0, 0], [60, 40, 20],
+    "shape = Box(60, 40, 20, align=(Align.MIN, Align.MIN, Align.MIN))\n"
+    "shape = shape - Pos(45, 20, 10) * Cylinder(5, 20)\n",
+    "_o, _top = face_frame(planar_face(shape, [0, 0, 1], (30, 20, 20)))\n"
+    "connectors['seat'] = _frame((45, 20, 0), _top)\n"
+    "connectors['top'] = _frame(_o, _top)\n"
+    "published['bore'] = [pub_face(f) for f in shape.faces() if f.geom_type == GeomType.CYLINDER]\n",
+    {"seat": frame([45, 20, 0], [0, 0, 1]),
+     "top": frame([(72000 - 1125 * PI) / (2400 - 25 * PI), 20, 20], [0, 0, 1]),
+     "origin": IDENTITY},
+    [],
+    published={"bore": [{"type": "cylinder", "axis": [0, 0, 1], "axis_point_mm": [45, 20, 0],
+                         "radius_mm": 5, "span_mm": [0, 20]}]},
+    configs={"plain": {"connectors": {"top": sup_top, "origin": IDENTITY}, "published": {},
+                       "info": ["I6014", "I6014"]}},
+)
+
 # 7. connectors through the naming sweeps ----------------------------------------------------------
 # The four naming-robustness parts of gen_naming_parts.py (format 0.1 cases nam_*), raised to format
 # 0.2 with connectors. Every swept parameter set lists its connectors: they must keep resolving and
