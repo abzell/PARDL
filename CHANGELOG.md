@@ -557,6 +557,7 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   whose frames are listed for every swept parameter set (#28).
 
 ### Changed
+- `spec/expressions.md` lists every kind that `type` takes in `query(...)`, for faces and for edges, as `spec/naming.md` does.
 - Guided lofts are specified in full (spec/features.md § Guided loft): one guide, a sketch `line` or
   `arc`; exactly two sections, both circles or both polygons with the same number of sides, in planes
   normal to the guide at its ends; the sections carried in the guide's rotation-minimizing frame, the

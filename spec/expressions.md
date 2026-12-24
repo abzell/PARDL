@@ -60,7 +60,7 @@ Wrong arity or an unknown function is `E2206`; an invalid root or exponent is `E
 
 Some arguments take a fixed set of words instead of a reference ([features.md](features.md)): `op` of `extrude revolve sweep loft` (`add subtract intersect`), `type` of
 `hole` (`simple counterbore countersink tapped`), `end` of `hole` (`through_all blind`) and `type` in
-`query(...)` (`plane cylinder cone torus bspline`). Another word is `E2501`.
+`query(...)` (`plane cylinder cone sphere torus bspline` for faces, `line circle ellipse bspline` for edges). Another word is `E2501`.
 
 ## Static evaluation
 
