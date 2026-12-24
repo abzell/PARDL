@@ -71,7 +71,7 @@ Formatting is idempotent: `format(format(x)) == format(x)` for every input that 
 | thread | on, spec, form, d, pitch, tpi, taper, gauge, starts, length, from, class, hand, label, then the flag `modeled` (draft, spec/threads.md) |
 | groove | on, center, d, from, at, width, depth, r, break, runout, then the flag `undercut` (spec/grooves.md) |
 | keyway | on, from, at, length, width, depth, end, cutter_d, angle (spec/grooves.md) |
-| extrude | distance, depth, to, to_body, offset, draft, op, body, new_body, affects (in an assembly) |
+| extrude | distance, to, to_body, offset, draft, op, body, new_body, affects (in an assembly) |
 | revolve | axis, angle, op, body, new_body |
 | sweep | path, guide, align, op, body, new_body (`align`: spec/curves.md) |
 | loft | sections, guides, op, body, new_body |
