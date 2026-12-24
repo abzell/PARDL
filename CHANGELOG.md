@@ -6,6 +6,8 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
+- Case `con_suppressed_tag`: a connector and a published face that refer to a suppressed feature through tags are suppressed
+  with it, and the tags are no error.
 - Independent build123d models of 16 more assembly cases (#54; `corpus/tools/asm_models.py`). `compare_reference.py`
   compares placements, joints, volumes, mass properties, checks, welds and routes with them, in every configuration
   and step of a sweep. `asm_pin_clevis`, `asm_plate_stack`, `asm_cylinder_basic` and `asm_four_bar` list the volume, area,
