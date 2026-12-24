@@ -6,6 +6,8 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
+- `at=` for a `show_pmi` with one item (#158, ADR 0068; `spec/drawing.md` § PMI in views): the item is placed as a
+  dimension or the end of a leader is. With several items it is `E9001`. Cases `ddm_pmi_at` and `ddm_err_pmi_at`.
 - Case `con_suppressed_tag`: a connector and a published face that refer to a suppressed feature through tags are suppressed
   with it, and the tags are no error.
 - Independent build123d models of 16 more assembly cases (#54; `corpus/tools/asm_models.py`). `compare_reference.py`

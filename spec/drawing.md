@@ -74,7 +74,7 @@ drawing <name> ["<title>"] of=part("<path>") | of=assembly("<path>") [config=<na
 | `auxiliary` | `auxiliary <name> on=<sheet> of=<view> normal_to=... at=(x, y) ...` | § Derived views |
 | `breakout` | `breakout <name> in=<view> boundary=... depth=...` | § Derived views |
 | `dim` | `dim <name> in=<view> linear \| diameter \| radius \| angle \| ordinate \| chamfer ...` | § Dimensions and annotations |
-| `show_pmi` | `show_pmi <name> in=<view> items=[...]` | § Dimensions and annotations |
+| `show_pmi` | `show_pmi <name> in=<view> items=[...] [at=(x, y)]` | § Dimensions and annotations |
 | `note` | `note <name> on=<sheet> at=(x, y) text="..."` | § Dimensions and annotations |
 | `leader` | `leader <name> in=<view> to=<ref> text="..."` | § Dimensions and annotations |
 | `hole_callout` | `hole_callout <name> in=<view> of=<hole>` | § Dimensions and annotations |
@@ -811,7 +811,7 @@ model changes.
 | Statement | Form |
 | --- | --- |
 | `dim` | `dim <name> in=<view> <kind> <arguments of the kind> [offset=<length>] [at=(x, y)] [decimals=<n>] [<tolerance>] [text="<text>"] [basic] [reference]` |
-| `show_pmi` | `show_pmi <name> in=<view> items=[<item>, ...]` |
+| `show_pmi` | `show_pmi <name> in=<view> items=[<item>, ...] [at=(x, y)]` |
 | `note` | `note <name> on=<sheet> at=(x, y) text="<text>" [height=<length>] [align=left \| center \| right]` |
 | `leader` | `leader <name> in=<view> to=<reference> text="<text>" [at=(x, y)]` |
 | `hole_callout` | `hole_callout <name> in=<view> of=<hole> [at=(x, y)]` |
@@ -1109,6 +1109,11 @@ symbol's anchor is the leader's end, alignment `left` or `right` as for a radius
 finish has its anchor 10 mm above the top left corner of the title block's first `rect` on the
 item's sheet (or of the sheet's frame without one).
 
+`at=` (sheet coordinates) places a statement's only item: a `size` or an `angle` as `at=` places a
+`dim` of its kind; the end of the leader of any other symbol, with the alignment that a leader has
+there (`left` when the end is not to the left of the tip, else `right`); the anchor of the part default finish.
+With several items `at=` is `E9001`: an item that is to stand elsewhere has a statement of its own.
+
 A **feature control frame** is reported as its compartments, in order: the characteristic's symbol
 (ISO 1101, ASME Y14.5: `⏤` straightness, `⏥` flatness, `○` circularity, `⌭` cylindricity, `∥`
 parallelism, `⟂` perpendicularity, `∠` angularity, `⌖` position, `◎` concentricity, `⌯` symmetry,
@@ -1381,7 +1386,7 @@ The arguments of the drawing statements are ordered (spec/canonical-form.md):
 | auxiliary | on, of, normal_to, at, scale, label, hidden, tangent_edges, centers, breaks, break_direction, break_gap |
 | breakout | in, boundary, depth, hatch_angle, hatch_spacing |
 | dim | in, the kind word, between, of, origin, items, direction, at, offset, decimals, pm, dev, limits, class, text, then the flags `basic` and `reference` |
-| show_pmi | in, items |
+| show_pmi | in, items, at |
 | note | on, at, text, height, align |
 | leader | in, to, at, text |
 | hole_callout, weld_symbol | in, of, at |
