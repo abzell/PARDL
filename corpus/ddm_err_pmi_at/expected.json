@@ -1,0 +1,7 @@
+{
+  "note": "`at=` with two PMI items.",
+  "codes": [
+    "E9001"
+  ],
+  "fails": true
+}

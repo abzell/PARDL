@@ -6,6 +6,10 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
+- `at=` for a `show_pmi` with one item (#158, ADR 0068; `spec/drawing.md` § PMI in views): the item is placed as a
+  dimension or the end of a leader is. With several items it is `E9001`. Cases `ddm_pmi_at` and `ddm_err_pmi_at`.
+- Case `con_suppressed_tag`: a connector and a published face that refer to a suppressed feature through tags are suppressed
+  with it, and the tags are no error.
 - Independent build123d models of 16 more assembly cases (#54; `corpus/tools/asm_models.py`). `compare_reference.py`
   compares placements, joints, volumes, mass properties, checks, welds and routes with them, in every configuration
   and step of a sweep. `asm_pin_clevis`, `asm_plate_stack`, `asm_cylinder_basic` and `asm_four_bar` list the volume, area,
@@ -557,6 +561,8 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
   whose frames are listed for every swept parameter set (#28).
 
 ### Changed
+- `spec/expressions.md` lists every kind that `type` takes in `query(...)`, for faces and for edges, as `spec/naming.md` does.
+- `spec/canonical-form.md` no longer lists `depth` for `extrude`, which has no such argument.
 - Guided lofts are specified in full (spec/features.md § Guided loft): one guide, a sketch `line` or
   `arc`; exactly two sections, both circles or both polygons with the same number of sides, in planes
   normal to the guide at its ends; the sections carried in the guide's rotation-minimizing frame, the

@@ -802,6 +802,7 @@ def valid():
               "farther middle, the shorter way between the two sides.")
 
     pmi_valid()
+    pmi_placed()
     holes_valid()
     weld_valid()
     round_valid()
@@ -872,6 +873,61 @@ def pmi_valid():
               "datum A) on the bolt holes and a flag note in the top view. A plain diameter of the "
               "bore takes the class `H7` of the size item on it; the general tolerance shows "
               "nothing.")
+
+
+def pmi_placed():
+    """ddm_pmi_at: single PMI items placed by `at=`, each as a statement of its kind is."""
+    pmi = ("\n  pmi standard=iso_1101_2017 {\n"
+           "    size bore_d on=bore class=\"H7\"\n"
+           "    size thick on=[body.cap_start, body.cap_end] pm=0.1 mm\n"
+           "    datum_feature a on=body.cap_start\n"
+           "    gdt flat on=body.cap_end flatness=0.05 mm\n"
+           "    finish all ra=6.3 um\n"
+           "  }\n")
+    front, top = bracket_views()
+    fe, te = bracket_elements(front, top)
+    D = Dims(Fmt())
+
+    def shown(view, name, kind, a, **kw):
+        a = dict(a, kind=kind, **kw)
+        if a["text"] is None:
+            a["text"] = a["texts"][0]["text"]
+        return ann("show_pmi", view, items={name: a})
+
+    a_ = D.leader(front, "datum_feature", (0, 0), None, "A", sources=[fe[CAP0].sources],
+                  at=(105.0, 178.0))
+    flat = D.leader(front, "gdt", fe[CAP1].middle(), None, "⏥|0,05", sources=[fe[CAP1].sources],
+                    at=(140.0, 226.0))
+    thick = D.linear(front, fe[CAP0], fe[CAP1], value=20, tol=("pm", 0.1), at=(186.0, 216.0))
+    bore_d = D.round_end_on(top, "diameter", (0, 10), 10, None, tol=("class", "H7"),
+                            sources=[[edge(CAP1, BORE)]], at=(100.0, 150.0))
+    every = ann("finish", front, texts=lines_of("Ra 6,3", (30.0, 40.0), "left"))
+    # the end of a leader left of its tip turns the text
+    assert a_["texts"][0]["align"] == bore_d["texts"][0]["align"] == "right"
+    assert flat["texts"][0]["align"] == "left"
+    # the width's line stands at x = 186 and its text at the height of `at=`
+    assert thick["lines_mm"][0] == [[186.0, 190.0], [186.0, 210.0]]
+    assert thick["texts"][0]["anchor_mm"][1] == 216.0
+    anns = {"p_a": shown(front, "a", "datum_feature", a_, label="A"),
+            "p_flat": shown(front, "flat", "gdt", flat, compartments=[["⏥", "0,05"]]),
+            "p_thick": shown(front, "thick", "size", thick),
+            "p_bore": shown(top, "bore_d", "size", bore_d),
+            "p_all": shown(front, "all", "finish", every, process="any", lay=None,
+                           lines=["Ra 6,3"], method=None, allowance_mm=None)}
+    body = [f"sheet s1 size=a3 {ISO}",
+            "view front on=s1 orient=front at=(120 mm, 200 mm)",
+            "view top on=s1 projected_from=front direction=down gap=40 mm",
+            "show_pmi p_a in=front items=[a] at=(105 mm, 178 mm)",
+            "show_pmi p_flat in=front items=[flat] at=(140 mm, 226 mm)",
+            "show_pmi p_thick in=front items=[thick] at=(186 mm, 216 mm)",
+            "show_pmi p_bore in=top items=[bore_d] at=(100 mm, 150 mm)",
+            "show_pmi p_all in=front items=[all] at=(30 mm, 40 mm)"]
+    case("ddm_pmi_at", {"parts/bracket.pdlprt": bracket(pmi=pmi),
+                        "drawings/ddm_pmi_at.pdldrw": drawing("ddm_pmi_at", body)},
+         {"codes": [], "fails": False, "annotations": anns},
+         note="Single PMI items placed by `at=`: a datum symbol to the left of its tip (its text ends "
+              "there), a flatness frame to the right, a width whose line and text stand where `at=` "
+              "says, a diameter turned toward it, and the part's default finish.")
 
 
 def cover():
@@ -1183,6 +1239,9 @@ def errors():
         ["show_pmi p1 in=front items=[b]"], part=bracket(pmi=pmi))
     err("ddm_err_pmi_kind", ["E9018"], "A datum system has no symbol of its own in a view.",
         ["show_pmi p1 in=front items=[drf_a]"], part=bracket(pmi=pmi))
+    err("ddm_err_pmi_at", ["E9001"], "`at=` with two PMI items.",
+        ["show_pmi p1 in=front items=[a, flat] at=(150 mm, 230 mm)"],
+        part=bracket(pmi=pmi.replace("  }\n", "    gdt flat on=body.cap_end flatness=0.05 mm\n  }\n")))
     err("ddm_err_weld_part", ["E9001"], "A weld symbol in a drawing of a part.",
         ["weld_symbol w1 in=top of=w1"])
     asm = weld_assembly()
