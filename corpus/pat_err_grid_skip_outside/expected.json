@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5001"
+  ],
+  "lines": [
+    9
+  ],
+  "fails": true,
+  "note": "The grid has three copies along dir=, so there is no (4, 1)."
+}

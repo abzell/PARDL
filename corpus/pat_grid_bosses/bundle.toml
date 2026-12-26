@@ -1,0 +1,5 @@
+format = "0.1"
+name = "pat_grid_bosses"
+entry = "parts/pat_grid_bosses.pdlprt"
+units = "mm"
+license = "Apache-2.0"

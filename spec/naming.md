@@ -64,6 +64,11 @@ mirror in which the face is a copy, `<labels>` its labels from that level inward
 - the first, where `<feature>` is a mirror: it is always `m2`;
 - every `i1` and `m1` after which no other label than `i1` and `m1` follows.
 
+A `linear_pattern` in two directions (format 0.2, spec/features.md § Patterns) is two levels of one name: copy `(i, j)`
+has the labels `i<j>` and `i<i>`, the second direction outside the first, as if a pattern along `dir2` repeated a
+pattern along `dir`. Its copies are `grid.i3.i2.wall` for `(2, 3)`, `grid.i3.wall` for `(1, 3)` and `grid.i1.i2.wall` for
+`(2, 1)`. The last is a copy in `grid` itself, where two statements would make it a copy in the first of them (`row.i2.wall`).
+
 An `i1` or `m1` with a copy's label after it is written. With `hole h`, and `a`, `b` and `c` each
 repeating the one before:
 

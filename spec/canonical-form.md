@@ -103,7 +103,7 @@ Formatting is idempotent: `format(format(x)) == format(x)` for every input that 
 | shell | faces, thickness, outward, body |
 | draft | faces, angle, pull, neutral, body |
 | rib | profile, thickness, direction, thicken, to, reach, draft, body (`thicken` and `draft`: spec/ribs.md) |
-| linear_pattern | of, dir, count, spacing, skip |
+| linear_pattern | of, dir, count, spacing, dir2, count2, spacing2, skip (the second direction: spec/features.md § Patterns) |
 | circular_pattern | of, axis, count, angle, skip |
 | point_pattern | of, on, points, from, skip (spec/patterns.md) |
 | curve_pattern | of, path, count, spacing, start, orient, skip (spec/patterns.md) |

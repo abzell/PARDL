@@ -6,6 +6,10 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
+- A second direction for `linear_pattern` (format 0.2; #161, ADR 0070; `spec/features.md` § Patterns): `dir2=`, `count2=` and
+  `spacing2=` make a grid, and `skip=[(i, j), ...]` leaves out single copies of it, in the first row and column too. The
+  copies are named as those of a pattern of a pattern (`grid.i3.i2.wall`), and in an assembly it patterns the assembly's holes
+  and cuts. Cases `pat_grid_*`, `pat_err_grid_*`, `pat_err_skip_pair` (`tools/gen_grid_patterns.py`) and `asm_feature_grid`.
 - A smooth curve between two faces is one edge, however a kernel stores it (#160, ADR 0069; `spec/naming.md` § Edges): pieces that go
   on into one another without a corner, where no other edge ends, are one edge, as pieces of one line or circle were. The
   position of such an edge, and so its ordinal, is the centroid of its length. Files with a `pardl 0.1` header keep the

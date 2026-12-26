@@ -1,0 +1,5 @@
+format = "0.1"
+name = "pat_err_grid_skip_outside"
+entry = "parts/pat_err_grid_skip_outside.pdlprt"
+units = "mm"
+license = "Apache-2.0"

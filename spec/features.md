@@ -77,7 +77,7 @@ connector seat     csys=seat_csys rotate=90 deg offset=(0 mm, 0 mm, 2 mm)
 | Argument | Accepts | Meaning |
 | --- | --- | --- |
 | `from=` | a `thread` (spec/threads.md) | origin at the thread's start S, z = −`a` (out of the thread at its start), x by the rule below |
-| `from=` | a `hole` feature, or a pattern or mirror of one (also nested) | one connector per hole position: origin at the centre of the hole's entry (top of a counterbore or countersink; for a hole on a datum plane, the point on the plane), z **opposite to the drilling direction** (out of the material for a hole on a face without `flip`; for a hole on a datum plane, the plane's normal, reversed by `flip`), x by the rule below. A hole with one position gives the connector `<name>` itself; several positions give `<name>.p1`, `<name>.p2`, ... (and no bare `<name>`). A pattern gives `<name>.i<k>` for every instance that is not skipped, numbered as the pattern numbers them; a mirror gives `<name>.m1` (its `of=`, the original) and `<name>.m2` (the mirrored copy). Nested repetitions give one suffix per level, outermost first, then the position: `<name>.m2.i3.p1`. The suffixes are the labels of semantic IDs (spec/naming.md § Nested patterns and mirrors), here all written. A mirrored copy's connector is built like any hole's from the mirrored position and drilling direction, so it stays right-handed. |
+| `from=` | a `hole` feature, or a pattern or mirror of one (also nested) | one connector per hole position: origin at the centre of the hole's entry (top of a counterbore or countersink; for a hole on a datum plane, the point on the plane), z **opposite to the drilling direction** (out of the material for a hole on a face without `flip`; for a hole on a datum plane, the plane's normal, reversed by `flip`), x by the rule below. A hole with one position gives the connector `<name>` itself; several positions give `<name>.p1`, `<name>.p2`, ... (and no bare `<name>`). A pattern gives `<name>.i<k>` for every instance that is not skipped, numbered as the pattern numbers them, and a `linear_pattern` in two directions `<name>.i<j>.i<i>` for its copy `(i, j)`; a mirror gives `<name>.m1` (its `of=`, the original) and `<name>.m2` (the mirrored copy). Nested repetitions give one suffix per level, outermost first, then the position: `<name>.m2.i3.p1`. The suffixes are the labels of semantic IDs (spec/naming.md § Nested patterns and mirrors), here all written. A mirrored copy's connector is built like any hole's from the mirrored position and drilling direction, so it stays right-handed. |
 | `csys=` | a `csys` | copies its frame |
 | `origin=` | `(x, y, z)`, a `point`, a vertex (format 0.2: [vertices.md](vertices.md)), a circular edge (its centre), a planar face (its centroid), a cylindrical, conical, spherical or toroidal face (a point on its axis or its centre; see `origin_at`), a sketch point | the origin |
 | `z=` | a direction (`+Z`, `(0, 1, 1)`), an `axis`, a planar face (its outward normal), a face of revolution or circular edge (its axis) | the z axis |
@@ -455,12 +455,35 @@ instances of a pattern (instance 1 cannot be skipped).
 
 | Statement | Arguments |
 | --- | --- |
-| `linear_pattern p` | `of=<feature or pattern>`, `dir=<direction>`, `count=<n>` (including the original), `spacing=<length>`, optional `skip` |
+| `linear_pattern p` | `of=<feature or pattern>`, `dir=<direction>`, `count=<n>` (including the original), `spacing=<length>`, optional `skip`; format 0.2: `dir2=`, `count2=`, `spacing2=` for a second direction (below) |
 | `circular_pattern p` | `of=`, `axis=<axis>`, `count=<n>`, optional `angle=<angle>` (default 360 deg: `count` evenly spaced copies; otherwise the copies span the angle with the last at its end), optional `skip` |
 | `mirror m` | `of=`, `plane=<plane or face>` (one mirrored copy) |
 
 A pattern of a pattern repeats every instance of the first pattern, so patterns about several axes
-are patterns of patterns. Format 0.2 adds `point_pattern` (at a list of points) and `curve_pattern`
+are patterns of patterns.
+
+**Two directions** (format 0.2). A `linear_pattern` with `dir2=<direction>`, `count2=<n>` and
+`spacing2=<length>` is a grid:
+
+```
+linear_pattern grid of=bolt dir=+X count=5 spacing=20 mm dir2=+Y count2=4 spacing2=15 mm skip=[(3, 2), (4, 2)]
+```
+
+Copy `(i, j)`, `i` from 1 to `count` and `j` from 1 to `count2`, is the original moved by
+`(i - 1) * spacing` along `dir` and `(j - 1) * spacing2` along `dir2`. The directions need not be
+perpendicular. `(1, 1)` is the original. `skip=[(i, j), ...]` leaves out single copies, in the first row and
+column too; `(1, 1)` cannot be skipped. The copies are in the order of `j`, then of `i`. They are named as those
+of two patterns, the second a pattern of the first ([naming.md](naming.md) § Nested patterns and mirrors).
+
+These are `E5001`:
+
+- one or two of `dir2=`, `count2=` and `spacing2=` without the others;
+- a `count` or `count2` below 1, and both 1;
+- a `dir2` parallel to `dir`, in the same sense or the opposite one (the sine of the angle between them is at most 1e-9);
+- in `skip=` of a grid, a plain number, a pair outside the grid, or `(1, 1)`; a pair in `skip=` of any other pattern;
+- any of the three arguments in a file with a `pardl 0.1` header.
+
+Format 0.2 adds `point_pattern` (at a list of points) and `curve_pattern`
 (along a curve, by arc length): [patterns.md](patterns.md). Sketches may lie on a planar
 face (`sketch s on boss.cap_end { ... }`), and `to=` accepts a planar face as well as a plane.
 

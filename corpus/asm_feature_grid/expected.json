@@ -1,0 +1,35 @@
+{
+  "note": "A pattern in two directions in an assembly, the second along a connector's y axis: 3 x 3 vents less (2, 2), the one in the middle.",
+  "codes": [],
+  "fails": false,
+  "dof": 0,
+  "instances": {
+    "a": {
+      "file": "parts/block.pdlprt",
+      "config": null,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "volumes_mm3": {
+    "a": 29989.380701702532
+  }
+}

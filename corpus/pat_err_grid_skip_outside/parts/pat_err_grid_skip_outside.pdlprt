@@ -1,0 +1,10 @@
+pardl 0.2
+
+part pat_err_grid_skip_outside "A copy outside the grid" {
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=100 mm h=60 mm
+  }
+  extrude plate from s.r distance=8 mm
+  hole h on=plate.cap_end at=(10 mm, 10 mm) d=5 mm end=through_all
+  linear_pattern grid of=h dir=+X count=3 spacing=20 mm dir2=+Y count2=3 spacing2=15 mm skip=[(2, 3), (4, 1)]
+}

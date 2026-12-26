@@ -1,0 +1,58 @@
+pardl 0.2
+
+part pat_grid_nested "A grid of a pattern, repeated and mirrored" {
+  param a = 8 mm range(-70 mm, 12 mm)
+
+  sketch s on plane.XY {
+    rect r corner=(-80 mm, 0 mm) w=160 mm h=70 mm
+  }
+  extrude plate from s.r distance=8 mm
+  hole h on=plate.cap_end at=(a, 10 mm) d=4 mm end=through_all
+  linear_pattern pair of=h dir=+X count=2 spacing=8 mm
+  linear_pattern cells of=pair dir=+X count=3 spacing=20 mm dir2=+Y count2=2 spacing2=12 mm skip=[(2, 2)]
+  linear_pattern line of=cells dir=+Y count=2 spacing=30 mm
+  mirror both of=line plane=plane.YZ
+
+  connector seat from=both
+
+  publish w1 = h.wall
+  publish w2 = pair.i2.wall
+  publish w3 = cells.i1.i2.wall
+  publish w4 = cells.i1.i2.i2.wall
+  publish w5 = cells.i1.i3.wall
+  publish w6 = cells.i1.i3.i2.wall
+  publish w7 = cells.i2.wall
+  publish w8 = cells.i2.i1.i2.wall
+  publish w9 = cells.i2.i3.wall
+  publish w10 = cells.i2.i3.i2.wall
+  publish w11 = line.i2.wall
+  publish w12 = line.i2.i1.i1.i2.wall
+  publish w13 = line.i2.i1.i2.wall
+  publish w14 = line.i2.i1.i2.i2.wall
+  publish w15 = line.i2.i1.i3.wall
+  publish w16 = line.i2.i1.i3.i2.wall
+  publish w17 = line.i2.i2.wall
+  publish w18 = line.i2.i2.i1.i2.wall
+  publish w19 = line.i2.i2.i3.wall
+  publish w20 = line.i2.i2.i3.i2.wall
+  publish w21 = both.wall
+  publish w22 = both.i1.i1.i1.i2.wall
+  publish w23 = both.i1.i1.i2.wall
+  publish w24 = both.i1.i1.i2.i2.wall
+  publish w25 = both.i1.i1.i3.wall
+  publish w26 = both.i1.i1.i3.i2.wall
+  publish w27 = both.i1.i2.wall
+  publish w28 = both.i1.i2.i1.i2.wall
+  publish w29 = both.i1.i2.i3.wall
+  publish w30 = both.i1.i2.i3.i2.wall
+  publish w31 = both.i2.wall
+  publish w32 = both.i2.i1.i1.i2.wall
+  publish w33 = both.i2.i1.i2.wall
+  publish w34 = both.i2.i1.i2.i2.wall
+  publish w35 = both.i2.i1.i3.wall
+  publish w36 = both.i2.i1.i3.i2.wall
+  publish w37 = both.i2.i2.wall
+  publish w38 = both.i2.i2.i1.i2.wall
+  publish w39 = both.i2.i2.i3.wall
+  publish w40 = both.i2.i2.i3.i2.wall
+}

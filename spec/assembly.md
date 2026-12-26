@@ -956,7 +956,7 @@ at once, where they stand after solving (match drilling). The part files are not
 | `sketch s on <plane> { ... }` | as in a part (spec/sketch.md); the plane is an assembly plane (below) |
 | `hole h` | as in a part (spec/features.md § Detail features), with `on=<assembly plane>` (`from=<sketch>` takes the positions from an assembly sketch's points) and the required `affects=` |
 | `extrude e` | as in a part, with `op=subtract` and the required `affects=`; the profile is an assembly sketch (or an inline `rect`/`circle` on an assembly plane); end conditions `distance`, `symmetric`, `distance2`, `through_all` |
-| `linear_pattern p`, `circular_pattern p` | of an assembly `hole`, `extrude` or pattern of them, as in a part; `dir=` and `axis=` take a direction of the assembly's frame (`+Y`, `(1, 1, 0)`) or a connector axis (`frame.mid.x`, a bare connector for its z axis) |
+| `linear_pattern p`, `circular_pattern p` | of an assembly `hole`, `extrude` or pattern of them, as in a part; `dir=`, `dir2=` and `axis=` take a direction of the assembly's frame (`+Y`, `(1, 1, 0)`) or a connector axis (`frame.mid.x`, a bare connector for its z axis) |
 
 Every other part statement in an assembly (`revolve`, `fillet`, `mirror`, ...), and an `extrude`
 without `op=subtract`, is `E5003`. A pattern takes no `affects=`: its copies cut what the feature it

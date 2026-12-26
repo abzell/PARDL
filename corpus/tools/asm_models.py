@@ -347,6 +347,14 @@ for x in (-12, 0, 12):
 print(json.dumps({"instances": poses({"a": Location()}), "volumes_mm3": {"a": volume(a).Mass()}}))
 '''
 
+MODELS["asm_feature_grid"] = BLOCK + '''a = block()
+for x in (-12, -4, 4):
+    for y in (-12, 0, 12):
+        if (x, y) != (-4, 0):
+            a -= face(block(), (0, 0, 1)) * Pos(x, y, 0) * Cylinder(2, 100)
+print(json.dumps({"instances": poses({"a": Location()}), "volumes_mm3": {"a": volume(a).Mass()}}))
+'''
+
 MODELS["asm_warn_feature_miss"] = BLOCK + '''at = {"a": Location(), "b": Pos(100, 0, 0)}
 hole = at["a"] * face(block(), (0, 0, 1)) * Cylinder(5, 100)
 print(json.dumps({"instances": poses(at), "volumes_mm3": {k: volume(p * block() - hole).Mass() for k, p in at.items()}}))

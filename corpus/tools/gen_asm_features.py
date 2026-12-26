@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Assembly-level feature cases (spec/assembly.md § Assembly-level features; issue #48).
-Writes `asm_match_drill`, `asm_cut_relief`, `asm_feature_nested`, `asm_warn_feature_miss` and `asm_err_feature_*`.
+Writes `asm_match_drill`, `asm_cut_relief`, `asm_feature_nested`, `asm_feature_grid`, `asm_warn_feature_miss` and `asm_err_feature_*`.
 
 The cut volumes are closed forms (boxes minus cylinders and slots that do not overlap), checked
 against build123d solids built independently: each part as a box, each tool as a cylinder or box
@@ -236,6 +236,41 @@ def feature_nested():
            "assemblies/asm_feature_nested.pdlasm", expected)
 
 
+GRID = """pardl 0.2
+
+assembly asm_feature_grid "A grid of vents drilled by one pattern, one left out" {
+  param n = 3 range(2, 4)
+
+  instance a = part("../parts/block.pdlprt")
+
+  ground a
+
+  hole vent on=a.top at=(-12 mm, -12 mm) d=4 mm affects=[a]
+  linear_pattern grid of=vent dir=+X count=n spacing=8 mm dir2=a.top.y count2=3 spacing2=12 mm skip=[(2, 2)]
+}
+"""
+
+
+def feature_grid():
+    case = "asm_feature_grid"
+    va = BLOCK_V - 8 * math.pi * 2.0 ** 2 * 20.0
+    a = box(0, 0, 0, 40, 40, 20)
+    for i in range(3):
+        for j in range(3):
+            if (i, j) != (1, 1):
+                a = a - cyl(-12 + 8 * i, -12 + 12 * j, -1, 21, 4)
+    close(volume(a), va, "a")
+    expected = {
+        "note": "A pattern in two directions in an assembly, the second along a connector's y axis: 3 x 3 vents "
+                "less (2, 2), the one in the middle.",
+        "codes": [], "fails": False, "dof": 0,
+        "instances": {"a": {"file": "parts/block.pdlprt", "config": None, **as_json(placement())}},
+        "volumes_mm3": {"a": va},
+    }
+    bundle(case, {"assemblies/asm_feature_grid.pdlasm": GRID, "parts/block.pdlprt": BLOCK},
+           "assemblies/asm_feature_grid.pdlasm", expected)
+
+
 # --- 3. a listed instance the tool misses ---------------------------------------------------------
 
 MISS = """pardl 0.2
@@ -294,6 +329,7 @@ def main():
     match_drill()
     cut_relief()
     feature_nested()
+    feature_grid()
     warn_miss()
     diagnostics()
 
