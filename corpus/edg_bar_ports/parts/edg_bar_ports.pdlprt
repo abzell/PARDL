@@ -1,0 +1,26 @@
+pardl 0.2
+
+part edg_bar_ports "A round bar with a cross bore and an open one" {
+  param h = 50 mm range(46 mm, 54 mm)
+  param r = 8 mm range(6 mm, 10 mm)
+
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=20 mm
+  }
+  extrude bar from s.c distance=h
+  sketch k on plane.YZ {
+    circle low center=(0 mm, 20 mm) r=r
+    circle high center=(0 mm, 48 mm) r=r
+  }
+  extrude lower from k.low distance=60 mm op=subtract symmetric
+  extrude upper from k.high distance=60 mm op=subtract symmetric
+
+  connector left_a origin=vertex(edge(upper.side(k.high) & bar.side(s.c))#1, start) z=-X
+  connector left_b origin=vertex(edge(upper.side(k.high) & bar.side(s.c))#1, end) z=-X
+  connector right_a origin=vertex(edge(upper.side(k.high) & bar.side(s.c))#2, start) z=+X
+  connector right_b origin=vertex(edge(upper.side(k.high) & bar.side(s.c))#2, end) z=+X
+  connector by_query origin=query(vertices, adjacent_to=query(edges, adjacent_to=upper.side(k.high), adjacent_to=bar.side(s.c), nearest=(20 mm, 0 mm, 40 mm)), nearest=(0 mm, 20 mm, 50 mm)) z=+Z
+
+  publish mouth = edge(lower.side(k.low) & bar.side(s.c))#2
+  publish groove = edge(upper.side(k.high) & bar.side(s.c))#1
+}

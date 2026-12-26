@@ -6,6 +6,14 @@ Changes to the PARDL format, its specification and its conformance corpus. Forma
 ## [Unreleased]
 
 ### Added
+- A smooth curve between two faces is one edge, however a kernel stores it (#160, ADR 0069; `spec/naming.md` § Edges): pieces that go
+  on into one another without a corner, where no other edge ends, are one edge, as pieces of one line or circle were. The
+  position of such an edge, and so its ordinal, is the centroid of its length. Files with a `pardl 0.1` header keep the
+  old rule; a migration lists the references to edges by ordinal (`spec/versioning.md` § What 0.2 names otherwise).
+  Topology counts follow the rule. `adjacent_to=` in every query takes a query, and a filter may be given more than
+  once. Cases `edg_*` (`tools/gen_smooth_edges.py`).
+- `spec/vertices.md` no longer says that a query can be the generator of `vertex(...)`; the grammar never allowed it. The end of an edge
+  that a query finds is a query for vertices with that query as its `adjacent_to`.
 - `at=` for a `show_pmi` with one item (#158, ADR 0068; `spec/drawing.md` § PMI in views): the item is placed as a
   dimension or the end of a leader is. With several items it is `E9001`. Cases `ddm_pmi_at` and `ddm_err_pmi_at`.
 - Case `con_suppressed_tag`: a connector and a published face that refer to a suppressed feature through tags are suppressed

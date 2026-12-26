@@ -83,7 +83,7 @@ rounded to 1e-6 mm, are compared in that order. Arcs and elliptic arcs run count
 
 With `mode=edges` a face stands for its boundary edges. The seams along which a face meets itself (the
 seam of a full cylinder) are left out, and so are degenerate edges (the pole of a sphere). The edges are
-the format's edges (spec/naming.md): two kernel edges that continue one line or one circle are one edge.
+the format's edges (spec/naming.md § Edges): kernel edges that are pieces of one smooth curve are one edge.
 
 ## Silhouettes
 
@@ -113,8 +113,8 @@ point itself for a point. Points are compared by their sketch coordinates (x, y)
 
 Then:
 
-- Two pieces of the same line or circle that share an end are one piece. Two arcs that close a circle
-  are a circle.
+- An edge gives one piece, however a kernel stores it (spec/naming.md § Edges). Two pieces of the same line
+  or circle that share an end are one piece, also from different edges. Two arcs that close a circle are a circle.
 - A piece that coincides with an earlier piece is left out: the same kind, with the same points and
   radii within ε. For example, the two circular edges of a cylinder parallel to `n` give one circle.
 - A point piece that lies on an end of another piece is left out.

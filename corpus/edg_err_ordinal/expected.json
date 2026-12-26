@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E3001"
+  ],
+  "lines": [
+    18
+  ],
+  "fails": true,
+  "note": "The bore meets the bar's side in two edges, whatever the number of pieces a kernel stores."
+}

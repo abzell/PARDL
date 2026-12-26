@@ -18,9 +18,9 @@ connector far origin=query(vertices, adjacent_to=block.side(s.r.top), nearest=(1
 ## What a vertex is
 
 The vertices of a shape are the end points of its edges that are not closed curves, with edges as
-spec/naming.md § Edges defines them: pieces of one curve between the same two faces are one edge, so a
-point where a kernel only cuts an edge (the seam of a periodic surface) is not a vertex. A full circle
-has no vertex; the apex of a cone or the pole of a sphere where no edge ends is not a vertex. A vertex
+spec/naming.md § Edges defines them: pieces of one smooth curve between the same two faces are one edge, so
+a point where a kernel only cuts an edge (the seam of a periodic surface) is not a vertex. A full circle
+has no vertex, nor has any other edge that closes without a corner; the apex of a cone or the pole of a sphere where no edge ends is not a vertex. A vertex
 *lies on* a face when it is an end of an edge of that face, and *belongs to* an edge when it is one of
 the edge's two ends.
 
@@ -36,7 +36,7 @@ gives ordinals and the order of query results, and never depends on kernel numbe
 | `vertex(<edge>)` | the two ends of the edge |
 | `vertex(<edge>, start)`, `vertex(<edge>, end)` | one end of the edge: `start` is the end that comes first in position order, `end` the other |
 
-- The generators are faces, or one edge (a reference to an edge: `edge(...)`, a query or a tag of one);
+- The generators are faces, or one edge (a reference to an edge: `edge(...)` or a tag of one);
   a mix, or a vertex among them, is `E3005`. In `vertex(<edge>, ...)` the reference must denote exactly
   one edge (`E3002` with the candidates when it denotes several). A closed edge has no ends: `vertex` of
   it is `E3005`. A second argument other than `start` or `end` is `E2501`.
@@ -50,16 +50,27 @@ gives ordinals and the order of query results, and never depends on kernel numbe
 
 ## Queries
 
-`query(vertices, ...)` takes these filters; all must hold, and the result is in position order.
+`query(vertices, ...)` takes these filters; all must hold, also when one is given more than once, and the
+result is in position order.
 
 | Filter | Value | Selects |
 | --- | --- | --- |
 | `created_by` | feature name | vertices that lie on a face with an ID from that feature |
-| `adjacent_to` | face or edge reference | vertices that lie on the face, or belong to the edge |
+| `adjacent_to` | face or edge reference, or a query for faces or edges | vertices that lie on the face, or belong to the edge; of a query, on any of its faces or to any of its edges |
 | `nearest` | point | the single closest vertex (a tie within 1e-6 mm is `E3003`, with the candidates) |
 
 Any other filter (`type`, `normal`, `parallel_to`, `axis`, `radius`, `largest`, `smallest`) is `E3004`.
 The count rules of spec/naming.md § Queries apply: `E3003` for nothing or the wrong number.
+
+A query inside a query tells a corner of one piece of a split face from those of the others without an ordinal:
+
+```
+query(vertices, adjacent_to=block.cap_end, adjacent_to=block.side(s.r.left),
+      adjacent_to=query(faces, normal=+Y, created_by=slot))
+```
+
+A query is no generator of `vertex(...)` (spec/grammar.ebnf). The end of an edge that a query finds is
+`query(vertices, adjacent_to=query(edges, ...), ...)`, with a face at that end or `nearest` as a further filter.
 
 ## Where a vertex goes
 
@@ -82,4 +93,5 @@ supported (`E5003`), as format 0.1 says.
 
 `corpus/vtx_*` (corpus/tools/gen_vertices.py). The valid case resolves every form above to the same
 corners over a sweep of the block's length and height, past a later boss and hole; the invalid cases
-cover each code.
+cover each code. `corpus/edg_*` (corpus/tools/gen_smooth_edges.py) cover the ends of smooth curves that
+kernels store in pieces, and queries inside queries.
