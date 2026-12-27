@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E5001"
+  ],
+  "lines": [
+    9
+  ],
+  "fails": true,
+  "note": "dir2= is the opposite of dir=; the two directions of a grid are not parallel."
+}

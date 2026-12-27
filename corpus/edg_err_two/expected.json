@@ -1,0 +1,10 @@
+{
+  "codes": [
+    "E3002"
+  ],
+  "lines": [
+    18
+  ],
+  "fails": true,
+  "note": "The open bore meets the bar's side in two edges; one is meant."
+}

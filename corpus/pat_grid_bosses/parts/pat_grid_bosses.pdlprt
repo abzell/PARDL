@@ -1,0 +1,26 @@
+pardl 0.2
+
+part pat_grid_bosses "A leaning grid of bosses" {
+  param p = 20 mm range(10 mm, 50 mm)
+
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=80 mm h=150 mm
+  }
+  extrude plate from s.r distance=6 mm
+  sketch b on plate.cap_end {
+    circle c center=(10 mm, 10 mm) r=4 mm
+  }
+  extrude boss from b.c distance=9 mm
+  linear_pattern grid of=boss dir=(0, 1, 0) count=4 spacing=15 mm dir2=(3, 4, 0) count2=3 spacing2=p skip=[(3, 2), (4, 1)]
+
+  publish w1 = boss.side(b.c)
+  publish w2 = grid.i1.i2.side(b.c)
+  publish w3 = grid.i1.i3.side(b.c)
+  publish w4 = grid.i2.side(b.c)
+  publish w5 = grid.i2.i2.side(b.c)
+  publish w6 = grid.i2.i4.side(b.c)
+  publish w7 = grid.i3.side(b.c)
+  publish w8 = grid.i3.i2.side(b.c)
+  publish w9 = grid.i3.i3.side(b.c)
+  publish w10 = grid.i3.i4.side(b.c)
+}

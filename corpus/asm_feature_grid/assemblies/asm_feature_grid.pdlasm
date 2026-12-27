@@ -1,0 +1,12 @@
+pardl 0.2
+
+assembly asm_feature_grid "A grid of vents drilled by one pattern, one left out" {
+  param n = 3 range(2, 4)
+
+  instance a = part("../parts/block.pdlprt")
+
+  ground a
+
+  hole vent on=a.top at=(-12 mm, -12 mm) d=4 mm affects=[a]
+  linear_pattern grid of=vent dir=+X count=n spacing=8 mm dir2=a.top.y count2=3 spacing2=12 mm skip=[(2, 2)]
+}

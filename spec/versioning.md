@@ -100,6 +100,16 @@ A **migration** moves a file to a newer version of the format. Tools that offer 
 
 A file already at the target version is unchanged by a migration.
 
+### What 0.2 names otherwise
+
+A file means what its own header's version says. Under `pardl 0.2` an edge that is neither a line nor a circle is
+one edge however many pieces a kernel stores it in, and its position is its centroid (spec/naming.md
+§ Edges). Under `pardl 0.1` each piece is an edge of its own, at the point halfway along it. A reference to
+such an edge **by ordinal** (`edge(a & b)#2`) can therefore denote another edge after a migration, or none
+(`E3001`); no other reference changes its meaning. A tool that migrates a file from 0.1 must therefore tell the
+author which references to edges with an ordinal the file has, so that they can be checked; it may leave
+out those that it knows to denote lines or circles. In format 0.1 what such an ordinal denotes already depended on the kernel.
+
 ## Bundle format
 
 `bundle.toml`'s `format` is the version of the **bundle layout** (spec/bundle.md). It is separate from

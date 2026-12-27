@@ -21,22 +21,10 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
-from corpuslib import PI, PY, REF_HEAD, ROOT, write  # noqa: E402
+from corpuslib import PI, PY, REF_HEAD, ROOT, topology_rule, write  # noqa: E402
 
 
-def _topology_rule():
-    """The counting rule of corpus/README.md § Topology, as gen_primitives.py gives it to its reference
-    models (read from its source, so that importing it does not run that generator)."""
-    import ast
-    with open(os.path.join(os.path.dirname(__file__), "gen_primitives.py"), encoding="utf-8") as f:
-        tree = ast.parse(f.read())
-    for node in tree.body:
-        if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "TOPOLOGY_RULE":
-            return ast.literal_eval(node.value)
-    sys.exit("gen_primitives.py has no TOPOLOGY_RULE")
-
-
-TOPOLOGY_RULE = _topology_rule()
+TOPOLOGY_RULE = topology_rule()
 
 REF_TAIL = TOPOLOGY_RULE + (
     "shape = shape.clean()\n"

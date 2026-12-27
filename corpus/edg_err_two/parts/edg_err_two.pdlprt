@@ -1,0 +1,19 @@
+pardl 0.2
+
+part edg_err_two "One edge of two without an ordinal" {
+  param h = 50 mm range(46 mm, 54 mm)
+  param r = 8 mm range(6 mm, 10 mm)
+
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=20 mm
+  }
+  extrude bar from s.c distance=h
+  sketch k on plane.YZ {
+    circle low center=(0 mm, 20 mm) r=r
+    circle high center=(0 mm, 48 mm) r=r
+  }
+  extrude lower from k.low distance=60 mm op=subtract symmetric
+  extrude upper from k.high distance=60 mm op=subtract symmetric
+
+  connector v origin=vertex(edge(upper.side(k.high) & bar.side(s.c)), start) z=+Z
+}

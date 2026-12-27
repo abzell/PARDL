@@ -1,0 +1,20 @@
+pardl 0.2
+
+part edg_split_corners "Corners of the pieces of a split face" {
+  param pos = 25 mm range(15 mm, 45 mm)
+  param w = 60 mm range(55 mm, 80 mm)
+
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=w h=40 mm
+  }
+  extrude block from s.r distance=20 mm
+  sketch k on block.cap_end {
+    rect r corner=(pos, 0 mm) w=8 mm h=40 mm
+  }
+  extrude slot from k.r distance=-10 mm op=subtract
+
+  connector a origin=query(vertices, adjacent_to=query(faces, normal=+Z, created_by=block, adjacent_to=slot.side(k.r.left)), adjacent_to=block.side(s.r.bottom), adjacent_to=slot.side(k.r.left)) z=+Z
+  connector b origin=query(vertices, adjacent_to=query(faces, normal=+Z, created_by=block, adjacent_to=slot.side(k.r.right)), adjacent_to=block.side(s.r.top), adjacent_to=block.side(s.r.right)) z=+Z
+  connector c origin=query(vertices, adjacent_to=query(edges, adjacent_to=query(faces, normal=+Z, created_by=block, adjacent_to=slot.side(k.r.left)), adjacent_to=block.side(s.r.top)), adjacent_to=block.side(s.r.left)) z=+Z
+  connector d origin=query(vertices, adjacent_to=query(edges, adjacent_to=query(faces, normal=+Z, created_by=block, adjacent_to=slot.side(k.r.right)), adjacent_to=block.side(s.r.bottom)), adjacent_to=slot.side(k.r.right)) z=+Z
+}

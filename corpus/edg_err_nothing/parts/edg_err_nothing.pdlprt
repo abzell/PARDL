@@ -1,0 +1,17 @@
+pardl 0.2
+
+part edg_err_nothing "A query inside a query that matches nothing" {
+  param pos = 25 mm range(15 mm, 45 mm)
+  param w = 60 mm range(55 mm, 80 mm)
+
+  sketch s on plane.XY {
+    rect r corner=(0 mm, 0 mm) w=w h=40 mm
+  }
+  extrude block from s.r distance=20 mm
+  sketch k on block.cap_end {
+    rect r corner=(pos, 0 mm) w=8 mm h=40 mm
+  }
+  extrude slot from k.r distance=-10 mm op=subtract
+
+  connector v origin=query(vertices, adjacent_to=query(faces, type=cylinder, created_by=slot), nearest=(0 mm, 0 mm, 0 mm)) z=+Z
+}

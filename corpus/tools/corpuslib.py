@@ -46,6 +46,18 @@ REF_TAIL = (
 )
 
 
+def topology_rule():
+    """The counting rule of corpus/README.md § Topology, as gen_primitives.py gives it to its reference
+    models (read from its source, so that importing it does not run that generator)."""
+    import ast
+    with open(os.path.join(os.path.dirname(__file__), "gen_primitives.py"), encoding="utf-8") as f:
+        tree = ast.parse(f.read())
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "TOPOLOGY_RULE":
+            return ast.literal_eval(node.value)
+    sys.exit("gen_primitives.py has no TOPOLOGY_RULE")
+
+
 def run_reference(code, tail=REF_TAIL):
     out = subprocess.run([PY, "-c", REF_HEAD + code + "\n" + tail], capture_output=True, text=True)
     if out.returncode != 0:

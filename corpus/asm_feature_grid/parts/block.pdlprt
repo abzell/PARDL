@@ -1,0 +1,10 @@
+pardl 0.2
+
+part block "Block 40 x 40 x 20" {
+  sketch profile on plane.XY {
+    rect r center=(0 mm, 0 mm) w=40 mm h=40 mm
+  }
+  extrude body from profile.r distance=20 mm
+
+  connector top origin=(0 mm, 0 mm, 20 mm) z=+Z
+}

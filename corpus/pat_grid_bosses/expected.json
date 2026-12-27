@@ -1,0 +1,261 @@
+{
+  "note": "Four by three bosses, the second direction along (0.6, 0.8), less (3, 2) and (4, 1). The spacing is measured along the direction, whatever its length as written.",
+  "codes": [],
+  "volume_mm3": 76523.8934211693,
+  "area_mm2": 29021.946710584652,
+  "center_of_mass_mm": [
+    39.00682772297862,
+    73.35062461137521,
+    3.4433804808131177
+  ],
+  "bbox_min_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "bbox_max_mm": [
+    80.0,
+    150.0,
+    15.0
+  ],
+  "topology": {
+    "solids": 1,
+    "faces": 26
+  },
+  "published": {
+    "w1": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          10.0,
+          10.0,
+          0.0
+        ],
+        "radius_mm": 4.0,
+        "span_mm": [
+          6.0,
+          15.0
+        ]
+      }
+    ],
+    "w2": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          10.0,
+          25.0,
+          0.0
+        ],
+        "radius_mm": 4.0,
+        "span_mm": [
+          6.0,
+          15.0
+        ]
+      }
+    ],
+    "w3": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          10.0,
+          40.0,
+          0.0
+        ],
+        "radius_mm": 4.0,
+        "span_mm": [
+          6.0,
+          15.0
+        ]
+      }
+    ],
+    "w4": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          22.0,
+          26.0,
+          0.0
+        ],
+        "radius_mm": 4.0,
+        "span_mm": [
+          6.0,
+          15.0
+        ]
+      }
+    ],
+    "w5": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          22.0,
+          41.0,
+          0.0
+        ],
+        "radius_mm": 4.0,
+        "span_mm": [
+          6.0,
+          15.0
+        ]
+      }
+    ],
+    "w6": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          22.0,
+          71.0,
+          0.0
+        ],
+        "radius_mm": 4.0,
+        "span_mm": [
+          6.0,
+          15.0
+        ]
+      }
+    ],
+    "w7": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          34.0,
+          42.0,
+          0.0
+        ],
+        "radius_mm": 4.0,
+        "span_mm": [
+          6.0,
+          15.0
+        ]
+      }
+    ],
+    "w8": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          34.0,
+          57.0,
+          0.0
+        ],
+        "radius_mm": 4.0,
+        "span_mm": [
+          6.0,
+          15.0
+        ]
+      }
+    ],
+    "w9": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          34.0,
+          72.0,
+          0.0
+        ],
+        "radius_mm": 4.0,
+        "span_mm": [
+          6.0,
+          15.0
+        ]
+      }
+    ],
+    "w10": [
+      {
+        "type": "cylinder",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "axis_point_mm": [
+          34.0,
+          87.0,
+          0.0
+        ],
+        "radius_mm": 4.0,
+        "span_mm": [
+          6.0,
+          15.0
+        ]
+      }
+    ]
+  },
+  "sweeps": [
+    {
+      "set": {
+        "p": "15 mm"
+      },
+      "volume_mm3": 76523.8934211693,
+      "bbox_min_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        80.0,
+        150.0,
+        15.0
+      ]
+    },
+    {
+      "set": {
+        "p": "40 mm"
+      },
+      "volume_mm3": 76523.8934211693,
+      "bbox_min_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max_mm": [
+        80.0,
+        150.0,
+        15.0
+      ]
+    }
+  ]
+}

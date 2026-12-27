@@ -1,0 +1,19 @@
+pardl 0.2
+
+part edg_cross "Two equal bars that cross" {
+  param n = 80 mm range(60 mm, 100 mm)
+
+  sketch s on plane.XY {
+    circle c center=(0 mm, 0 mm) r=15 mm
+  }
+  extrude up from s.c distance=n symmetric
+  sketch k on plane.YZ {
+    circle c center=(0 mm, 0 mm) r=15 mm
+  }
+  extrude over from k.c distance=n symmetric
+
+  connector c1 origin=vertex(edge(up.side(s.c) & over.side(k.c))#1, start) z=-X
+  connector c2 origin=vertex(edge(up.side(s.c) & over.side(k.c))#2, end) z=-X
+  connector c3 origin=vertex(edge(up.side(s.c) & over.side(k.c))#3, start) z=+X
+  connector c4 origin=vertex(edge(up.side(s.c) & over.side(k.c))#4, end) z=+X
+}

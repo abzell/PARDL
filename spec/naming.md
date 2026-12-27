@@ -64,6 +64,11 @@ mirror in which the face is a copy, `<labels>` its labels from that level inward
 - the first, where `<feature>` is a mirror: it is always `m2`;
 - every `i1` and `m1` after which no other label than `i1` and `m1` follows.
 
+A `linear_pattern` in two directions (format 0.2, spec/features.md § Patterns) is two levels of one name: copy `(i, j)`
+has the labels `i<j>` and `i<i>`, the second direction outside the first, as if a pattern along `dir2` repeated a
+pattern along `dir`. Its copies are `grid.i3.i2.wall` for `(2, 3)`, `grid.i3.wall` for `(1, 3)` and `grid.i1.i2.wall` for
+`(2, 1)`. The last is a copy in `grid` itself, where two statements would make it a copy in the first of them (`row.i2.wall`).
+
 An `i1` or `m1` with a copy's label after it is written. With `hole h`, and `a`, `b` and `c` each
 repeating the one before:
 
@@ -101,16 +106,30 @@ the IDs of the other copies with that role. The labels do not depend on where th
 
 An edge is named by the faces it joins: `edge(<face> & <face>)` (the order does not matter; aliases
 are accepted). `edge(a)` names edges of a single face. When several edges join the same faces
-(for example two circles) they are told apart by ordinal, ordered by the position (x, then y, then
-z) of the point halfway along each edge, or the centre of a closed circle. A face reference where
-edges are wanted stands for all edges of the face.
+(for example two circles) they are told apart by ordinal, ordered by the edges' positions (x, then y,
+then z). The **position of an edge** is the point halfway along a line or an arc, the centre of a closed
+circle, and the centroid of the length of any other curve, open or closed. A face reference where edges
+are wanted stands for all edges of the face.
 
-Edges that join the same faces and continue one another end to end on the same line or circle are
-one edge, however a kernel stores them: a kernel may cut an edge at a vertex where nothing else
-changes, such as the seam of a periodic surface, and where that vertex lies differs between kernels.
+An edge is **one curve, however a kernel stores it**: a kernel may cut an edge at a vertex where nothing
+else changes, such as the seam of a periodic surface, and where that vertex lies differs between
+kernels. Two pieces that join the same two faces and meet end to end are one edge
+
+* when they lie on the same line or circle, or
+* when they go on into one another without a corner (their directions at the common point agree within
+  0.01 rad), and no other edge ends at that point. Seams and degenerate edges (the pole of a sphere) are
+  not edges, so they do not count as one that ends there.
+
 For example, where a later feature cuts a gap into the circle in which a bore meets a face, what
-remains is one arc, even if the kernel stores it as two edges at the bore's seam. A reference to such
-an edge selects all of its parts.
+remains is one arc, even if the kernel stores it as two edges at the bore's seam; and the curve in which a
+bore meets the side of a round bar is one closed edge, though kernels cut it at the seams of both. Two
+curves that cross, as those in which two equal cylinders meet, stay four edges: other edges end where they
+cross. A reference to an edge selects all of its parts, and an edge whose pieces close has no ends
+(spec/vertices.md).
+
+The second rule and the position by the centroid are from format 0.2. Under a `pardl 0.1` header only pieces of
+one line or circle are one edge, and the position of any other curve is the point halfway along it
+(spec/versioning.md § What 0.2 names otherwise).
 
 **Free edges** (format 0.2, spec/surfaces.md). An edge of a sheet that bounds only one face is
 named by the feature that made it: `<feature>.edge(<generator>)`, the generator being a curve as
@@ -128,7 +147,10 @@ denotes.
 ## Queries
 
 `query(faces, normal=+Z, created_by=boss)` and `query(edges, parallel_to=+X, adjacent_to=boss.cap_end)`.
-All filters must hold. Results are ordered by position, not by kernel numbering.
+All filters must hold; a filter may be given more than once, and then each one must (`adjacent_to=a,
+adjacent_to=b` selects what lies beside both). The entities are faces and edges as this chapter defines them:
+pieces that are one face or one edge are selected together, count as one, and have one size, that of all pieces together, and
+one position, that of a face its centroid. Results are ordered by position, not by kernel numbering.
 
 | Filter | Value | Selects |
 | --- | --- | --- |
@@ -138,7 +160,7 @@ All filters must hold. Results are ordered by position, not by kernel numbering.
 | `axis` | direction or axis | cylinders, cones, tori with this axis |
 | `radius` | length | cylinders, cones, spheres, tori, circular edges |
 | `created_by` | feature name | entities with an ID from that feature (edges: next to such a face) |
-| `adjacent_to` | face reference | faces sharing an edge with it; edges of it |
+| `adjacent_to` | face reference, or a query for faces | faces sharing an edge with it, or with any face of the query; edges of it, or of any of them |
 | `nearest` | point | the single closest entity |
 | `largest`, `smallest` | flag | greatest or least area (faces) or length (edges) |
 

@@ -13,6 +13,7 @@ shape = wedge + boss - pocket
 
 from OCP.BRep import BRep_Tool
 from OCP.BRepAdaptor import BRepAdaptor_Curve, BRepAdaptor_Surface
+from OCP.gp import gp_Pnt, gp_Vec
 
 
 def _r(*v):
@@ -51,9 +52,27 @@ def _curve_key(edge, pair):
     return None
 
 
+def _goes_on(a, b, v):
+    """Whether two edges that share the point v go on into one another there without a corner."""
+    ways = []
+    for e in (a, b):
+        c = BRepAdaptor_Curve(e.wrapped)
+        found = []
+        for t, sign in ((c.FirstParameter(), 1.0), (c.LastParameter(), -1.0)):
+            p, d = gp_Pnt(), gp_Vec()
+            c.D1(t, p, d)
+            found.append((p.Distance(gp_Pnt(*v)), sign, d))
+        _, sign, d = min(found, key=lambda x: x[0])
+        if d.Magnitude() < 1e-12:
+            return False
+        ways.append(d.Multiplied(sign))
+    return ways[0].Angle(ways[1].Reversed()) <= 0.01
+
+
 def topology(shape):
     """Counts by corpus/README.md § Topology: faces are connected pieces of one surface; edges are
-    maximal curves between two different pieces (seam and degenerate edges are not counted);
+    maximal curves between two different pieces (seam and degenerate edges are not counted), of pieces that lie
+    on one line or circle or go on without a corner where no other edge ends (spec/naming.md § Edges);
     vertices are the end points of counted edges that are not closed curves."""
     faces = shape.faces()
     keys = [_surface_key(f, i) for i, f in enumerate(faces)]
@@ -98,7 +117,8 @@ def topology(shape):
     for v, ks in at.items():
         if len(ks) == 2:
             ka, kb = (_curve_key(*boundary[k]) for k in ks)
-            if ka is not None and ka == kb:
+            (ea, pa), (eb, pb) = (boundary[k] for k in ks)
+            if (ka is not None and ka == kb) or (pa == pb and all(len(ends[k]) == 2 for k in ks) and _goes_on(ea, eb, v)):
                 group[gfind(ks[0])] = gfind(ks[1])
                 gone.add(v)
     chains = {}

@@ -25,21 +25,9 @@ from scipy.interpolate import BSpline, CubicSpline
 from scipy.optimize import minimize_scalar
 
 sys.path.insert(0, os.path.dirname(__file__))
-from corpuslib import PY, REF_HEAD, ROOT, write  # noqa: E402
+from corpuslib import PY, REF_HEAD, ROOT, topology_rule, write  # noqa: E402
 
 XS, WS = np.polynomial.legendre.leggauss(40)
-
-
-def _topology_rule():
-    """The counting rule of corpus/README.md § Topology, as gen_primitives.py gives it to its reference
-    models (read from its source, so that importing it does not run that generator)."""
-    import ast
-    with open(os.path.join(os.path.dirname(__file__), "gen_primitives.py"), encoding="utf-8") as f:
-        tree = ast.parse(f.read())
-    for node in tree.body:
-        if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "TOPOLOGY_RULE":
-            return ast.literal_eval(node.value)
-    sys.exit("gen_primitives.py has no TOPOLOGY_RULE")
 
 
 REF_SPLINE = (
@@ -50,7 +38,7 @@ REF_SPLINE = (
     "    return Edge.make_bspline([Vector(x, y, 0) for x, y in poles], knots, 3)\n\n\n"
 )
 
-REF_TAIL = _topology_rule() + (
+REF_TAIL = topology_rule() + (
     "shape = shape.clean()\n"
     "from OCP.BRepGProp import BRepGProp\n"
     "from OCP.GProp import GProp_GProps\n"
