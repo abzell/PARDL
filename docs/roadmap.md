@@ -13,9 +13,18 @@ GitHub issues in this repository, one epic per phase. Items that need the mainta
 | 5 — Surfacing, sheet metal, weldments | `spec/sheet-metal.md`, `spec/weldments.md`, `spec/surfaces.md` | normative: sheet-metal model, features and flat patterns (#62 to #64), weldments (#65), surfacing (#66) and G2 blends (#67) | #7 |
 | Governance and evaluations | conformance levels, governance, direct editing | planned | #70 |
 
-## Next: exact geometry rules (#115)
+## Next
 
-The next body of work closes the places where a file's shape or its face names still depend on the
+No large body of work is planned in the format. What is open:
+
+- #157, a redundant constraint reported for a tangent at a point on a curve, and #110, the fillet corners that are still implementation-defined.
+- What needs the text of a standard, and so a person: #131 (hole tables), #138 (thread table) and #141 (tolerance table). #140 (inch fits) follows #141.
+- #92, realistic parts beyond machined metal. Constructs that such parts lack become issues of their own.
+- #27, the review of `spec/assembly.md`, and #88, the evaluation of direct editing.
+
+## Exact geometry rules (#115; done except for #110)
+
+This work closed the places where a file's shape or its face names still depended on the
 implementation. A rule fixed here must keep every valid file's meaning (spec/versioning.md), so each
 decision takes, where implementations agree today, what they agree on. In this order:
 
@@ -33,9 +42,6 @@ decision takes, where implementations agree today, what they agree on. In this o
 guarantees, and no expected value of the corpus rests on one kernel. #108 (smooth lofts) and
 the simple case of #110 (three equal rounds at a corner of plane faces) are defined since (ADR 0067, `lft_smooth*`,
 `fil_corner*`); the other corners of #110 are on the list of step 5.
-
-Decisions to record as ADRs: guided sweeps (step 4) and
-implementation-defined results (step 5).
 
 ## Phase 1 (parts)
 
